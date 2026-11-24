@@ -19,11 +19,19 @@ import (
 
 type namespaceIdentity struct{ UID, InstallationID string }
 type stageResource struct {
+	Namespace           string `json:"namespace,omitempty"`
 	Kind                string `json:"kind"`
 	Name                string `json:"name"`
 	UID                 string `json:"uid"`
 	Release             string `json:"release"`
 	ConfigurationDigest string `json:"configurationDigest,omitempty"`
+}
+
+func stageResourceKey(installationNamespace, namespace, kind, name string) string {
+	if namespace != "" && namespace != installationNamespace {
+		return namespace + "/" + kind + "/" + name
+	}
+	return kind + "/" + name
 }
 
 func stageConfigurationDigest(live map[string]any) string {
@@ -78,6 +86,9 @@ func jsonDigest(v any) string {
 }
 func currentDependencyReleases(p profile.ResolvedProfile) []string {
 	releases := []string{"ops-dependencies", "ops-platform"}
+	if p.Components["vlagent"].Mode == "bundled" {
+		releases = append(releases, "ops-collection")
+	}
 	for _, pair := range []struct{ Component, Release string }{{"victoriaMetrics", "victoria-metrics"}, {"victoriaLogs", "victoria-logs"}, {"vmalert", "vmalert"}} {
 		if p.Components[pair.Component].Mode == "bundled" {
 			releases = append(releases, pair.Release)
@@ -109,7 +120,13 @@ func currentStageInventory(ctx context.Context, p profile.ResolvedProfile, b Bus
 			}
 			kind, name := textValue(obj, "kind"), textValue(object(obj, "metadata"), "name")
 			meta := object(obj, "metadata")
-			if !offlineResourceKinds[kind] || name == "" || strings.ContainsAny(name, "/ \\\n\r") || (textValue(meta, "namespace") != "" && textValue(meta, "namespace") != b.Namespace()) || object(meta, "annotations")["helm.sh/hook"] != nil {
+			resourceNamespace := textValue(meta, "namespace")
+			if resourceNamespace == "" {
+				resourceNamespace = b.Namespace()
+			}
+			scopes := businessResourceScopes(&b)
+			scoped := release == "ops-platform" && scopes[resourceNamespace+"/"+kind+"/"+name] == resourceNamespace
+			if !offlineResourceKinds[kind] || name == "" || strings.ContainsAny(name, "/ \\\n\r") || (resourceNamespace != b.Namespace() && !scoped) || object(meta, "annotations")["helm.sh/hook"] != nil {
 				return nil, errors.New("dependency manifest outside fixed scope")
 			}
 			bootstrap := len(apiBootstrap) == 1 && apiBootstrap[0]
@@ -118,14 +135,18 @@ func currentStageInventory(ctx context.Context, p profile.ResolvedProfile, b Bus
 			}
 			args := []string{"--context", p.Kubernetes.Context, "get", kind, name, "-o", "json"}
 			if kind != "ClusterRole" && kind != "ClusterRoleBinding" {
-				args = append(args, "-n", b.Namespace())
+				args = append(args, "-n", resourceNamespace)
 			}
 			liveRaw, err := run(ctx, "kubectl", args...)
 			var live map[string]any
 			if err != nil || json.Unmarshal(liveRaw, &live) != nil || !exactHelmOwner(live, b.Namespace(), release) {
 				return nil, errors.New("dependency resource Helm ownership differs")
 			}
-			resources = append(resources, stageResource{Kind: kind, Name: name, UID: textValue(object(live, "metadata"), "uid"), Release: release, ConfigurationDigest: stageConfigurationDigest(live)})
+			recordedNamespace := ""
+			if resourceNamespace != b.Namespace() {
+				recordedNamespace = resourceNamespace
+			}
+			resources = append(resources, stageResource{Namespace: recordedNamespace, Kind: kind, Name: name, UID: textValue(object(live, "metadata"), "uid"), Release: release, ConfigurationDigest: stageConfigurationDigest(live)})
 			count++
 		}
 		if count == 0 {
@@ -195,10 +216,10 @@ func createCurrentAPIBootstrapReceipt(ctx context.Context, m Manifest, p profile
 	}
 	current := map[string]stageResource{}
 	for _, r := range resources {
-		current[r.Release+"/"+r.Kind+"/"+r.Name] = r
+		current[r.Release+"/"+stageResourceKey(b.Namespace(), r.Namespace, r.Kind, r.Name)] = r
 	}
 	for _, r := range prior.Resources {
-		if current[r.Release+"/"+r.Kind+"/"+r.Name] != r {
+		if current[r.Release+"/"+stageResourceKey(b.Namespace(), r.Namespace, r.Kind, r.Name)] != r {
 			return errors.New("dependency resource identity/configuration changed during API initialization")
 		}
 	}
@@ -248,7 +269,14 @@ func verifyCurrentAPIBootstrapReceipt(ctx context.Context, m Manifest, p profile
 		}
 		args := []string{"--context", p.Kubernetes.Context, "get", r.Kind, r.Name, "-o", "json"}
 		if r.Kind != "ClusterRole" && r.Kind != "ClusterRoleBinding" {
-			args = append(args, "-n", b.Namespace())
+			namespace := b.Namespace()
+			if r.Namespace != "" {
+				if r.Release != "ops-platform" || businessResourceScopes(b)[r.Namespace+"/"+r.Kind+"/"+r.Name] != r.Namespace {
+					return errors.New("API bootstrap namespace outside declared scope")
+				}
+				namespace = r.Namespace
+			}
+			args = append(args, "-n", namespace)
 		}
 		raw, err := run(ctx, "kubectl", args...)
 		var live map[string]any
@@ -272,7 +300,7 @@ func verifyCurrentAPIBootstrapReceipt(ctx context.Context, m Manifest, p profile
 				}
 				apiFound = true
 			}
-			key := r.Kind + "/" + r.Name
+			key := stageResourceKey(b.Namespace(), r.Namespace, r.Kind, r.Name)
 			if identities[key] != "" {
 				return errors.New("API bootstrap resource repeated")
 			}

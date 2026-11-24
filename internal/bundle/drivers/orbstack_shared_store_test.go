@@ -81,3 +81,39 @@ func TestVerifyNormalizesDockerHubNameWithoutChangingDigest(t *testing.T) {
 		})
 	}
 }
+
+func TestImportReusesOnlyExactNativeDigest(t *testing.T) {
+	digest := "sha256:" + strings.Repeat("a", 64)
+	image := bundle.ImageArtifact{Reference: "ops.local/api@" + digest, Architecture: "linux/arm64", Path: "/verified/api.tar"}
+	for _, test := range []struct {
+		name, response string
+		load           bool
+	}{
+		{"exact", `[{"Os":"linux","Architecture":"arm64","RepoDigests":["ops.local/api@` + digest + `"]}]`, false},
+		{"wrong architecture", `[{"Os":"linux","Architecture":"amd64","RepoDigests":["ops.local/api@` + digest + `"]}]`, true},
+		{"lost digest", `[{"Os":"linux","Architecture":"arm64","RepoDigests":[]}]`, true},
+		{"missing", "", true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			loaded := false
+			d := OrbStackSharedStore{Run: func(_ context.Context, _ string, args ...string) ([]byte, error) {
+				joined := strings.Join(args, " ")
+				if strings.Contains(joined, "image inspect") {
+					if test.response == "" {
+						return nil, errors.New("missing")
+					}
+					return []byte(test.response), nil
+				}
+				if strings.Contains(joined, "image load --platform linux/arm64 --input /verified/api.tar") {
+					loaded = true
+					return nil, nil
+				}
+				t.Fatalf("unexpected operation: %s", joined)
+				return nil, nil
+			}}
+			if err := d.Import(t.Context(), image); err != nil || loaded != test.load {
+				t.Fatalf("load=%v: %v", loaded, err)
+			}
+		})
+	}
+}

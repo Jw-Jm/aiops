@@ -107,6 +107,10 @@ func (d OrbStackSharedStore) Probe(ctx context.Context, p profile.ResolvedProfil
 }
 
 func (d OrbStackSharedStore) Import(ctx context.Context, image bundle.ImageArtifact) error {
+	// Repeated stages must not unpack a cached multi-gigabyte image again.
+	if d.Verify(ctx, image) == nil {
+		return nil
+	}
 	_, err := d.execute(ctx, "docker", "--context", "orbstack", "image", "load", "--platform", image.Architecture, "--input", image.Path)
 	return err
 }

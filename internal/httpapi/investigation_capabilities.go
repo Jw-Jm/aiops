@@ -91,13 +91,27 @@ func (h *SP04Handlers) ServeCapabilities(w http.ResponseWriter, r *http.Request)
 				Freshness string   `json:"freshness"`
 				Partial   bool     `json:"partial"`
 				Degraded  []string `json:"degradedSources"`
+				Warnings  []string `json:"warnings"`
 			} `json:"meta"`
 		}
 		graphOK := output.status == 200 && json.Unmarshal(output.b.Bytes(), &response) == nil
-		data["graphReady"] = graphOK && response.Meta.Freshness == "fresh" && !response.Meta.Partial
-		data["sourceDegraded"] = !graphOK || response.Meta.Partial || len(response.Meta.Degraded) > 0
+		ready, degraded := graphCapabilityState(graphOK, response.Meta.Freshness, response.Meta.Partial, response.Meta.Degraded, response.Meta.Warnings)
+		data["graphReady"] = ready
+		data["sourceDegraded"] = degraded
 	}
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Vary", "Authorization")
 	writeJSON(w, 200, envelope)
+}
+
+// Authorization filtering describes coverage, not source availability.
+func graphCapabilityState(ok bool, freshness string, partial bool, sources, warnings []string) (bool, bool) {
+	scopeOnly := partial && len(warnings) > 0
+	for _, warning := range warnings {
+		if warning != "scope_limited" {
+			scopeOnly = false
+		}
+	}
+	degraded := !ok || len(sources) > 0 || (partial && !scopeOnly)
+	return ok && freshness == "fresh" && !degraded, degraded
 }

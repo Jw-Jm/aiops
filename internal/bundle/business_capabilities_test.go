@@ -117,11 +117,10 @@ func TestWebProfileAndAuthenticatedMaterialBoundary(t *testing.T) {
 		}
 	}
 	p.Architecture = "arm64"
-	if _, err := InstallCurrent(t.Context(), Manifest{}, TrustRoot{}, p, nil, func(context.Context, string, ...string) ([]byte, error) {
-		t.Fatal("unsupported architecture reached cluster")
-		return nil, nil
-	}, b, "dependencies"); err == nil {
-		t.Fatal("unsupported Web architecture accepted")
+	keycloak.Endpoint = "https://ops-keycloak:8443"
+	p.Components["keycloak"] = keycloak
+	if err := validateWebProfile(b, p); err != nil {
+		t.Fatalf("ARM64 Web profile rejected: %v", err)
 	}
 	values := map[string]any{"components": map[string]any{}}
 	images := map[string]string{"holmesgpt": "signed-holmes", "platform-web": "signed-web"}

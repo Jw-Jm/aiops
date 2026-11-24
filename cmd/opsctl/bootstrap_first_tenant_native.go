@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"ops-platform/internal/identity"
 )
@@ -18,6 +19,7 @@ import (
 // native cold start. It carries no OIDC issuer, CA or bearer token: the native
 // first tenant never depends on an identity provider.
 type nativeFirstTenantInput struct {
+	TenantID         string `json:"tenantId,omitempty"`
 	DatabaseURL      string `json:"databaseUrl"`
 	TenantSlug       string `json:"tenantSlug"`
 	TenantDisplay    string `json:"tenantDisplayName"`
@@ -26,6 +28,12 @@ type nativeFirstTenantInput struct {
 }
 
 func (input nativeFirstTenantInput) validate() error {
+	if input.TenantID != "" {
+		id, err := uuid.Parse(input.TenantID)
+		if err != nil || id == uuid.Nil || id.String() != input.TenantID {
+			return errors.New("tenantId must be a canonical nonzero UUID")
+		}
+	}
 	if input.DatabaseURL == "" {
 		return errors.New("databaseUrl is required")
 	}
@@ -93,7 +101,12 @@ func runBootstrapFirstTenantNative(ctx context.Context, args []string, stdout, s
 	if err != nil {
 		return errors.New("identity repository unavailable")
 	}
+	tenantID := uuid.Nil
+	if config.TenantID != "" {
+		tenantID = uuid.MustParse(config.TenantID) // validated before connecting
+	}
 	result, err := repository.CreateFirstTenant(bounded, identity.FirstTenantInput{
+		TenantID:         tenantID,
 		Slug:             config.TenantSlug,
 		DisplayName:      config.TenantDisplay,
 		AdminLoginName:   config.AdminLoginName,
@@ -103,7 +116,7 @@ func runBootstrapFirstTenantNative(ctx context.Context, args []string, stdout, s
 	if err != nil {
 		switch {
 		case errors.Is(err, identity.ErrTenantExists):
-			return errors.New("tenant slug is already initialized; existing tenant was not changed")
+			return errors.New("tenant slug or ID is already initialized; existing tenant was not changed")
 		case errors.Is(err, identity.ErrBootstrapDuty):
 			return errors.New("identity bootstrap requires a dedicated NOINHERIT migration-duty LOGIN; ordinary CLI/API roles are refused")
 		case errors.Is(err, identity.ErrTenantUnavailable):

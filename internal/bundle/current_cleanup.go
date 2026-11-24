@@ -120,6 +120,9 @@ func planCurrentCleanup(ctx context.Context, m Manifest, p profile.ResolvedProfi
 	result = CurrentCleanupReport{Namespace: b.Namespace(), NamespaceUID: identity.UID, InstallationID: identity.InstallationID, BundleID: m.BundleID, Resources: []CleanupResource{}, ProtectedClaims: []CleanupResource{}, Checkpoints: []CleanupResource{}}
 	// Removing the platform first stops consumers before their dependencies.
 	result.Releases = []string{"ops-platform"}
+	if b.collectionEnabled() {
+		result.Releases = append(result.Releases, "ops-collection")
+	}
 	for _, pair := range []struct{ component, release string }{{"vmalert", "vmalert"}, {"victoriaLogs", "victoria-logs"}, {"victoriaMetrics", "victoria-metrics"}} {
 		if p.Components[pair.component].Mode == "bundled" {
 			result.Releases = append(result.Releases, pair.release)
@@ -224,7 +227,7 @@ func planCurrentCleanup(ctx context.Context, m Manifest, p profile.ResolvedProfi
 func currentCleanupReleaseResources(ctx context.Context, raw []byte, release string, p profile.ResolvedProfile, b BusinessValues, run CommandRunner) ([]CleanupResource, error) {
 	resources := []CleanupResource{}
 	decoder := yaml.NewDecoder(bytes.NewReader(raw))
-	scopes := commandCredentialScopes(&b)
+	scopes := businessResourceScopes(&b)
 	for {
 		var manifest map[string]any
 		err := decoder.Decode(&manifest)
@@ -260,7 +263,7 @@ func currentCleanupReleaseResources(ctx context.Context, raw []byte, release str
 			if namespace == "" {
 				namespace = b.Namespace()
 			}
-			if namespace != b.Namespace() && (release != "ops-platform" || scopes[kind+"/"+name] != namespace) {
+			if namespace != b.Namespace() && (release != "ops-platform" || (scopes[kind+"/"+name] != namespace && scopes[namespace+"/"+kind+"/"+name] != namespace)) {
 				return nil, errors.New("cleanup resource targets foreign namespace")
 			}
 		}

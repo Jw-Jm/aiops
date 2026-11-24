@@ -9,10 +9,21 @@ import (
 	"time"
 
 	"ops-platform/internal/app"
+	"ops-platform/internal/collection"
 	"ops-platform/internal/observability"
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "kubelet-stats-exporter" {
+		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+		defer stop()
+		if err := collection.Run(ctx, os.Args[2:]); err != nil {
+			slog.Error("native kubelet exporter stopped", "error", err)
+			os.Exit(1)
+		}
+		return
+	}
+
 	logger := observability.NewLogger(os.Stdout, slog.LevelInfo)
 	application, err := app.NewWorker(app.ConfigFromEnv())
 	if err != nil {

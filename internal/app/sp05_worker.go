@@ -97,6 +97,18 @@ func startSP05Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 	return nil
 }
 func sp05RCAPass(ctx context.Context, pool persistence.TxBeginner, archive *evidence.ArchiveService, cluster SP04Cluster, h graph.InternalHandler, registry *configregistry.Service, trust configregistry.Ed25519TrustStore) error {
+	// The standby has no owned graph. It must not replace an owner's diagnosis
+	// with a graph-unavailable evaluation while competing for the same incidents.
+	if h.Graph == nil || h.Lease == nil {
+		return graph.ErrNotReady
+	}
+	epoch := h.Graph.OwnerEpoch()
+	if epoch < 1 {
+		return nil
+	}
+	if err := h.Lease.Confirm(ctx, epoch); err != nil {
+		return err
+	}
 	return (SP05Reducer{Pool: pool, Archive: archive, Cluster: cluster, Handler: h, Registry: registry, Trust: trust}).Pass(ctx)
 }
 

@@ -20,13 +20,6 @@ import (
 // applies migrations 1..60.
 func TestNativeFirstTenantBootstrap(t *testing.T) {
 	ctx, db, dir, dsn := newMigrationDatabaseWithTimeout(t, 10*time.Minute)
-	var database string
-	if err := db.QueryRowContext(ctx, `SELECT current_database()`).Scan(&database); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := db.ExecContext(ctx, `GRANT CREATE ON DATABASE "`+database+`" TO schema_owner`); err != nil {
-		t.Fatalf("grant schema duty on the disposable database: %v", err)
-	}
 	goose.SetDialect("postgres")
 	if err := goose.UpToContext(ctx, db, dir, 1); err != nil {
 		t.Fatal(err)
@@ -42,7 +35,8 @@ func TestNativeFirstTenantBootstrap(t *testing.T) {
 	}
 
 	input := identity.FirstTenantInput{
-		Slug: "primary", DisplayName: "Primary Tenant",
+		TenantID: uuid.New(),
+		Slug:     "primary", DisplayName: "Primary Tenant",
 		AdminLoginName: "root-admin", AdminDisplayName: "Root Administrator",
 		Password: "native-first-tenant-password",
 	}
@@ -50,7 +44,7 @@ func TestNativeFirstTenantBootstrap(t *testing.T) {
 	if err != nil {
 		t.Fatalf("create first tenant: %v", err)
 	}
-	if result.TenantID == uuid.Nil || result.Administrator.UserID == [16]byte{} || result.Administrator.LoginName != "root-admin" {
+	if result.TenantID != input.TenantID || result.Administrator.UserID == [16]byte{} || result.Administrator.LoginName != "root-admin" {
 		t.Fatalf("first tenant result = %+v", result)
 	}
 	var status, slug string
@@ -113,6 +107,11 @@ func TestNativeFirstTenantBootstrap(t *testing.T) {
 	if _, err := repository.CreateFirstTenant(ctx, input); !errors.Is(err, identity.ErrTenantExists) {
 		t.Fatalf("repeat first tenant error = %v", err)
 	}
+	duplicateID := input
+	duplicateID.Slug = "same-id-other-slug"
+	if _, err := repository.CreateFirstTenant(ctx, duplicateID); !errors.Is(err, identity.ErrTenantExists) {
+		t.Fatalf("existing tenant ID adopted under another slug: %v", err)
+	}
 	var tenants int
 	if err := db.QueryRowContext(ctx, `SELECT count(*) FROM platform.tenants`).Scan(&tenants); err != nil {
 		t.Fatal(err)
@@ -135,6 +134,7 @@ func TestNativeFirstTenantBootstrap(t *testing.T) {
 	// Concurrent identical bootstraps are linearizable: exactly one wins and the
 	// loser leaves no partial tenant.
 	concurrent := input
+	concurrent.TenantID = uuid.Nil // preserve and exercise automatic UUID generation
 	concurrent.Slug = "concurrent"
 	concurrent.AdminLoginName = "concurrent-admin"
 	var wg sync.WaitGroup

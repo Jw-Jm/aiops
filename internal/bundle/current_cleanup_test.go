@@ -211,3 +211,28 @@ func TestCleanupAuthenticatesRetiredBundleWithoutPromotingItForRuntime(t *testin
 		})
 	}
 }
+
+func TestCurrentCleanupCollectorUsesOnlyExplicitNamespaces(t *testing.T) {
+	b := readBusinessTest(t, validBusinessDocument())
+	for _, namespace := range []string{"apps", "foreign"} {
+		raw := "kind: Role\nmetadata:\n  name: ops-platform-sp04-collect\n  namespace: " + namespace + "\n  labels: {ops.platform.io/release: ops-platform}\n"
+		looked := false
+		run := func(_ context.Context, _ string, args ...string) ([]byte, error) {
+			looked = true
+			if !strings.Contains(strings.Join(args, " "), "-n "+namespace) {
+				t.Fatalf("foreign lookup: %v", args)
+			}
+			return []byte(`{"metadata":{"uid":"collector-uid","resourceVersion":"1","labels":{"ops.platform.io/release":"ops-platform","app.kubernetes.io/managed-by":"Helm"},"annotations":{"meta.helm.sh/release-name":"ops-platform","meta.helm.sh/release-namespace":"ops-system"}}}`), nil
+		}
+		resources, err := currentCleanupReleaseResources(t.Context(), []byte(raw), "ops-platform", importProfile(), b, run)
+		if namespace == "foreign" {
+			if err == nil || looked {
+				t.Fatal("cleanup crossed undeclared scope")
+			}
+			continue
+		}
+		if err != nil || len(resources) != 1 || resources[0].Namespace != "apps" || resources[0].UID != "collector-uid" {
+			t.Fatalf("explicit collector cleanup: %+v, %v", resources, err)
+		}
+	}
+}

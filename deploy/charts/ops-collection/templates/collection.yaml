@@ -1,0 +1,267 @@
+{{- $node := required "explicit collection node required" .Values.nodeName -}}
+{{- $address := required "explicit kubelet address required" .Values.nodeAddress -}}
+{{- $tenant := required "explicit tenant required" .Values.tenant -}}
+{{- $cluster := required "native cluster identity required" .Values.cluster -}}
+{{- range $name := list "ops-kube-state-metrics" "ops-log-collector" }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}
+  labels: {ops.platform.io/release: {{ $.Release.Name | quote }}}
+automountServiceAccountToken: false
+{{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ops-kube-state-metrics
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ops-kube-state-metrics
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+subjects:
+  - {kind: ServiceAccount, name: ops-kube-state-metrics, namespace: {{ .Release.Namespace | quote }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: ops-kube-state-metrics}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Release.Namespace }}-ops-log-collector
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+rules:
+  # The upstream collector watches node-local Pod/Namespace metadata globally.
+  # File selection is restricted before opening logs; this is not metadata isolation.
+  - apiGroups: [""]
+    resources: [pods, namespaces]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [nodes]
+    resourceNames: [{{ $node | quote }}]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Release.Namespace }}-ops-log-collector
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+subjects:
+  - {kind: ServiceAccount, name: ops-log-collector, namespace: {{ .Release.Namespace | quote }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: {{ .Release.Namespace }}-ops-log-collector}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ops-collection-trust
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+data:
+  kubelet-ca.pem: {{ required "verified kubelet CA required" .Values.kubeletCA | quote }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ops-kube-state-metrics
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+spec:
+  selector: {app.kubernetes.io/name: ops-kube-state-metrics}
+  ports: [{name: metrics, port: 8080, targetPort: 8080}, {name: native-stats, port: 8082, targetPort: 8082}]
+{{- range $name := list "ops-kube-state-metrics" "ops-log-collector" }}
+{{- $logs := eq $name "ops-log-collector" }}
+---
+apiVersion: apps/v1
+kind: {{ ternary "StatefulSet" "Deployment" $logs }}
+metadata:
+  name: {{ $name }}
+  labels: {ops.platform.io/release: {{ $.Release.Name | quote }}}
+spec:
+  replicas: 1
+  {{- if $logs }}
+  serviceName: ops-log-collector
+  volumeClaimTemplates:
+    - metadata:
+        name: queue
+        labels: {ops.platform.io/release: {{ $.Release.Name | quote }}}
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: {{ $.Values.storageClass | quote }}
+        resources: {requests: {storage: 2Gi}}
+  {{- else }}
+  strategy: {type: Recreate}
+  {{- end }}
+  selector: {matchLabels: {app.kubernetes.io/name: {{ $name }}}}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: {{ $name }}, ops.platform.io/release: {{ $.Release.Name | quote }}}
+    spec:
+      nodeSelector: {kubernetes.io/hostname: {{ $node | quote }}}
+      serviceAccountName: {{ $name }}
+      automountServiceAccountToken: false
+      securityContext: {fsGroup: 65534}
+      containers:
+        - name: collector
+          image: {{ required "digest-pinned collector image required" (ternary $.Values.images.logs $.Values.images.kubeState $logs) | quote }}
+          imagePullPolicy: Never
+          {{- if $logs }}
+          command: [/vlagent]
+          args:
+            - -kubernetesCollector
+            - -tmpDataPath=/queue
+            - -kubernetesCollector.logsPath=/var/log/containers
+            - {{ printf "-kubernetesCollector.excludeFilter=NOT kubernetes.pod_namespace:%s OR kubernetes.pod_name:~%s" ($.Release.Namespace | toJson) ("ops-log-collector-.*" | toJson) | quote }}
+            - {{ printf "-remoteWrite.url=https://ops-victoria-logs.%s.svc.cluster.local:9428/insert/native" $.Release.Namespace | quote }}
+            - {{ printf "-kubernetesCollector.extraFields=%s" (dict "tenant" $tenant "cluster" $cluster "collector" "vlagent-kubernetes/v1" | toJson) | quote }}
+            - -kubernetesCollector.includePodLabels=false
+            - -kubernetesCollector.streamFields=tenant,cluster,collector,kubernetes.pod_namespace,kubernetes.pod_uid,kubernetes.container_name
+            - -remoteWrite.queues=1
+            - -remoteWrite.tlsCAFile=/security/ca.pem
+            - -remoteWrite.basicAuth.passwordFile=/security/password
+            - -envflag.enable=true
+            - -envflag.prefix=OPS_
+            - -remoteWrite.maxDiskUsagePerURL=1GB
+            - -httpListenAddr=:9429
+            - -memory.allowedBytes=128MB
+          env:
+            - {name: POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+            - name: OPS_remoteWrite_basicAuth_username
+              valueFrom: {secretKeyRef: {name: ops-victoria-logs-security, key: username}}
+          {{- else }}
+          args:
+            - --host=0.0.0.0
+            - --port=8080
+            - --telemetry-host=127.0.0.1
+            - --telemetry-port=8081
+            - {{ printf "--namespaces=%s" $.Release.Namespace | quote }}
+            - --resources=pods
+            - --metric-allowlist=kube_pod_container_status_restarts_total,kube_pod_status_phase
+          {{- end }}
+          readinessProbe: {httpGet: {path: {{ ternary "/health" "/healthz" $logs }}, port: {{ ternary 9429 8080 $logs }}}, initialDelaySeconds: 2, periodSeconds: 10}
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: "1", memory: 256Mi}}
+          securityContext:
+            runAsUser: {{ ternary 0 65534 $logs }}
+            runAsNonRoot: {{ not $logs }}
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: api-access, mountPath: /var/run/secrets/kubernetes.io/serviceaccount, readOnly: true}
+            {{- if $logs }}
+            - {name: queue, mountPath: /queue}
+            - {name: containers, mountPath: /var/log/containers, readOnly: true}
+            - {name: pods, mountPath: /var/log/pods, readOnly: true}
+            {{- if eq $.Values.containerRuntime "docker" }}
+            - {name: docker-logs, mountPath: /var/lib/docker/containers, readOnly: true}
+            {{- end }}
+            - {name: security, mountPath: /security, readOnly: true}
+            {{- end }}
+        {{- if not $logs }}
+        - name: native-stats
+          image: {{ required "signed native stats image required" $.Values.images.nativeStats | quote }}
+          imagePullPolicy: Never
+          command: [/ops-process]
+          args:
+            - kubelet-stats-exporter
+            - {{ printf "--endpoint=https://%s:10250/stats/summary" $address | quote }}
+            - {{ printf "--server-name=%s" $node | quote }}
+            - --ca-file=/trust/kubelet-ca.pem
+            - --token-file=/var/run/secrets/kubernetes.io/serviceaccount/token
+            - {{ printf "--namespace=%s" $.Release.Namespace | quote }}
+            - --listen=:8082
+          resources: {requests: {cpu: 20m, memory: 32Mi}, limits: {cpu: 500m, memory: 128Mi}}
+          securityContext: {runAsUser: 65534, runAsNonRoot: true, readOnlyRootFilesystem: true, allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: api-access, mountPath: /var/run/secrets/kubernetes.io/serviceaccount, readOnly: true}
+            - {name: trust, mountPath: /trust, readOnly: true}
+        {{- end }}
+      volumes:
+        - {name: trust, configMap: {name: ops-collection-trust}}
+        - name: api-access
+          projected:
+            defaultMode: 0440
+            sources:
+              - serviceAccountToken: {expirationSeconds: 600, path: token}
+              - configMap: {name: kube-root-ca.crt, items: [{key: ca.crt, path: ca.crt}]}
+              - downwardAPI: {items: [{path: namespace, fieldRef: {fieldPath: metadata.namespace}}]}
+        {{- if $logs }}
+        - {name: containers, hostPath: {path: /var/log/containers, type: Directory}}
+        - {name: pods, hostPath: {path: /var/log/pods, type: Directory}}
+        {{- if eq $.Values.containerRuntime "docker" }}
+        - {name: docker-logs, hostPath: {path: /var/lib/docker/containers, type: Directory}}
+        {{- end }}
+        - name: security
+          secret:
+            secretName: ops-victoria-logs-security
+            defaultMode: 0440
+            items: [{key: ca.pem, path: ca.pem}, {key: password, path: password}]
+        {{- end }}
+{{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ops-collection
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+spec:
+  podSelector: {matchLabels: {ops.platform.io/release: {{ .Release.Name | quote }}}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {ops.platform.io/component: victoria-metrics}}}]
+      ports: [{port: 8080, protocol: TCP}, {port: 8082, protocol: TCP}]
+  egress:
+    - to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}]
+      ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+    - to: [{podSelector: {matchLabels: {ops.platform.io/component: victoria-logs}}}]
+      ports: [{port: 9428, protocol: TCP}]
+    {{- range .Values.apiCIDRs }}
+    - to: [{ipBlock: {cidr: {{ . | quote }}}}]
+      ports: [{port: {{ $.Values.apiPort }}, protocol: TCP}]
+    {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ops-log-collector
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+spec:
+  clusterIP: None
+  selector: {app.kubernetes.io/name: ops-log-collector}
+  ports: [{name: health, port: 9429, targetPort: 9429}]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Release.Namespace }}-ops-native-stats
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+rules:
+  - apiGroups: [""]
+    resources: [nodes/stats]
+    resourceNames: [{{ $node | quote }}]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Release.Namespace }}-ops-native-stats
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+subjects:
+  - {kind: ServiceAccount, name: ops-kube-state-metrics, namespace: {{ .Release.Namespace | quote }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: {{ .Release.Namespace }}-ops-native-stats}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ops-collection-native-stats
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+spec:
+  podSelector: {matchLabels: {app.kubernetes.io/name: ops-kube-state-metrics}}
+  policyTypes: [Egress]
+  egress:
+    - to: [{ipBlock: {cidr: {{ printf "%s/32" $address | quote }}}}]
+      ports: [{port: 10250, protocol: TCP}]

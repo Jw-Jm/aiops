@@ -4,6 +4,7 @@ import argparse, difflib, hashlib, json, os, pathlib, subprocess, tarfile
 parser=argparse.ArgumentParser()
 parser.add_argument('--archive',type=pathlib.Path,required=True)
 parser.add_argument('--output',type=pathlib.Path,required=True)
+parser.add_argument('--architecture', choices=['amd64', 'arm64'], default='amd64')
 args=parser.parse_args()
 assert hashlib.sha256(args.archive.read_bytes()).hexdigest()=='66671ddad5d614eda7cec045e500cdaf48248cd68d4be2d454f4ba21bd6c6767'
 args.output.mkdir(parents=True,exist_ok=False)
@@ -50,9 +51,9 @@ subprocess.run(['gofmt','-w',str(base/'client.go'),str(base/'collector.go'),str(
 patch=''
 for name,old in before.items():patch+=''.join(difflib.unified_diff(old.splitlines(True),(base/name).read_text().splitlines(True),fromfile='a/app/vlagent/kubernetescollector/'+name,tofile='b/app/vlagent/kubernetescollector/'+name))
 (args.output/'ops-native-identity.patch').write_text(patch)
-env=os.environ.copy();env['CGO_ENABLED']='0'
+env=os.environ.copy();env.update(CGO_ENABLED='0', GOPROXY='off', GOSUMDB='off', GOVCS='*:off', GOTOOLCHAIN='local')
 with (args.output/'unit.log').open('w') as log:subprocess.run(['go','test','-mod=vendor','./app/vlagent/kubernetescollector','-run','TestOpsIdentityAndOriginalMessage','-timeout','60s'],cwd=source,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
-env.update(GOOS='linux',GOARCH='amd64')
+env.update(GOOS='linux',GOARCH=args.architecture)
 with (args.output/'build.log').open('w') as log:subprocess.run(['go','build','-mod=vendor','-trimpath','-o',str(args.output/'vlagent-ops'), './app/vlagent'],cwd=source,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
-receipt={'sourceCommit':'46a54c976fa3d404396050e8a5ee6c5b0320efc5','version':'v1.52.0-ops1','sourceArchiveSHA256':hashlib.sha256(args.archive.read_bytes()).hexdigest(),'patchSHA256':hashlib.sha256((args.output/'ops-native-identity.patch').read_bytes()).hexdigest(),'binarySHA256':hashlib.sha256((args.output/'vlagent-ops').read_bytes()).hexdigest(),'license':'Apache-2.0','CGO_ENABLED':'0','unit':'TestOpsIdentityAndOriginalMessage passed','scope':'task canary collector only; no core Bundle promotion'}
+receipt={'sourceCommit':'46a54c976fa3d404396050e8a5ee6c5b0320efc5','version':'v1.52.0-ops1','sourceArchiveSHA256':hashlib.sha256(args.archive.read_bytes()).hexdigest(),'patchSHA256':hashlib.sha256((args.output/'ops-native-identity.patch').read_bytes()).hexdigest(),'binarySHA256':hashlib.sha256((args.output/'vlagent-ops').read_bytes()).hexdigest(),'license':'Apache-2.0','CGO_ENABLED':'0','architecture':'linux/'+args.architecture,'unit':'TestOpsIdentityAndOriginalMessage passed','scope':'task canary collector only; no core Bundle promotion'}
 (args.output/'material.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt))

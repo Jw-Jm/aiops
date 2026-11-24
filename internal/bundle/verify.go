@@ -30,6 +30,7 @@ var firstPartyMaterialNames = map[string]struct{}{
 	"opsctl":                   {},
 	"ops-platform-chart":       {},
 	"ops-dependencies-chart":   {},
+	"ops-collection-chart":     {},
 	"ops-metrics-server-chart": {},
 	"opsctl-source":            {},
 }

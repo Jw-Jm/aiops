@@ -31,12 +31,13 @@ type EnvironmentSecret struct {
 }
 
 type EnvironmentReceipt struct {
-	Namespace       string              `json:"namespace"`
-	NamespaceUID    string              `json:"namespaceUid"`
-	InstallationID  string              `json:"installationId"`
-	PublicTrustKeys []string            `json:"publicTrustKeys"`
-	SecretKeys      map[string][]string `json:"secretKeys"`
-	HumanAuthMode   string              `json:"humanAuthMode,omitempty"`
+	PreviousEnvironmentReset *EnvironmentReset   `json:"previousEnvironmentReset,omitempty"`
+	Namespace                string              `json:"namespace"`
+	NamespaceUID             string              `json:"namespaceUid"`
+	InstallationID           string              `json:"installationId"`
+	PublicTrustKeys          []string            `json:"publicTrustKeys"`
+	SecretKeys               map[string][]string `json:"secretKeys"`
+	HumanAuthMode            string              `json:"humanAuthMode,omitempty"`
 }
 
 var environmentName = regexp.MustCompile(`^[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?$`)

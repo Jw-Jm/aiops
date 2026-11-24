@@ -9,16 +9,18 @@ import (
 )
 
 var componentImages = map[string]string{
-	"metrics-server":   "registry.k8s.io/metrics-server/metrics-server",
-	"victoria-metrics": "victoriametrics/victoria-metrics",
-	"victoria-logs":    "victoriametrics/victoria-logs",
-	"postgresql":       "docker.io/library/postgres",
-	"keycloak":         "quay.io/keycloak/keycloak",
-	"seaweedfs":        "docker.io/chrislusf/seaweedfs",
-	"openbao":          "ghcr.io/openbao/openbao",
-	"vmalert":          "docker.io/victoriametrics/vmalert",
-	"kubevirt":         "quay.io/kubevirt/virt-operator",
-	"cdi":              "quay.io/kubevirt/cdi-operator",
+	"vlagent":            "ops.local/ops-current/vlagent",
+	"kube-state-metrics": "ops.local/ops-current/kube-state-metrics",
+	"metrics-server":     "registry.k8s.io/metrics-server/metrics-server",
+	"victoria-metrics":   "victoriametrics/victoria-metrics",
+	"victoria-logs":      "victoriametrics/victoria-logs",
+	"postgresql":         "docker.io/library/postgres",
+	"keycloak":           "quay.io/keycloak/keycloak",
+	"seaweedfs":          "docker.io/chrislusf/seaweedfs",
+	"openbao":            "ghcr.io/openbao/openbao",
+	"vmalert":            "docker.io/victoriametrics/vmalert",
+	"kubevirt":           "quay.io/kubevirt/virt-operator",
+	"cdi":                "quay.io/kubevirt/cdi-operator",
 }
 
 func loadComponentLocks(catalogPath, architecture string) (map[string]ComponentLock, error) {

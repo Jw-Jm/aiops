@@ -39,3 +39,11 @@
 - core 离线验收仍须有合格 Bundle、有效公网出口阻断、空镜像缓存安装及 release 范围内的干净重装证据；`make check` 或跳过的 live 测试不能替代这些证据。
 - 范围内门禁全部满足后，可以报告“SP-02 非虚拟化部分通过”；同时保留“KubeVirt/CDI 延期、未验证”，不宣称原 SP-02 完整验收通过。
 - 延期持续到用户明确恢复虚拟化开发阶段。恢复后的运行准入另需实际环境、兼容版本和 VM/VMI/DataVolume 生命周期证据。
+
+## 默认工作模式：ponytail（最小改动模式）
+
+编码任务（写码、修 bug、重构、评审、选依赖）默认启用 ponytail 模式：每次会话处理编码任务前，读取 `.codex/skills/ponytail/SKILL.md` 并遵循其全部规则——最小完整改动、拒绝过度设计、结尾说明跳过了什么和已知风险。默认 full 档。
+
+- 「stop ponytail」/「normal mode」退出；「/ponytail lite|full|ultra」切换档位。
+- 本模式只约束工作风格；本文件中的开发边界、验收门禁与安全约定始终优先，不得因"最小改动"跳过任何门禁或验收证据。
+- 单次变更评审用 `/ponytail-review`，整仓质量审计用 `/ponytail-audit`。

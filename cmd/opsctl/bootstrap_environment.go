@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"flag"
+	"fmt"
 	"io"
 	"os"
 	"os/exec"
@@ -20,6 +21,9 @@ func runBootstrapEnvironment(ctx context.Context, args []string, stdout, stderr 
 	flags.SetOutput(stderr)
 	configPath := flags.String("config", "", "explicit public environment bootstrap JSON")
 	secretPath := flags.String("secrets-file", "", "repository-external private dependency inputs")
+	resetExisting := flags.Bool("reset-existing", false, "destroy the explicitly identified local installation and all its data before fresh initialization")
+	previousUID := flags.String("previous-namespace-uid", "", "exact namespace UID approved for destruction")
+	previousID := flags.String("previous-installation-id", "", "exact installation ID approved for destruction")
 	if err := flags.Parse(args); err != nil {
 		return err
 	}
@@ -52,7 +56,33 @@ func runBootstrapEnvironment(ctx context.Context, args []string, stdout, stderr 
 	if err := config.Validate(secrets); err != nil {
 		return err
 	}
+	if !*resetExisting && (*previousUID != "" || *previousID != "") {
+		return errors.New("previous installation identity requires --reset-existing")
+	}
+	var reset *bootstrap.EnvironmentReset
+	if *resetExisting {
+		result, err := bootstrap.ResetEnvironment(ctx, config.Context, config.Namespace, *previousUID, *previousID, func(ctx context.Context, command string, args ...string) ([]byte, error) {
+			return exec.CommandContext(ctx, command, args...).Output()
+		})
+		reset = &result
+		if err != nil {
+			_ = json.NewEncoder(stdout).Encode(result)
+			return err
+		}
+	}
+	check, err := inspectEnvironment(ctx, config.Context, config.Namespace)
+	if err != nil || check.State != "CLEAN" {
+		if outputErr := json.NewEncoder(stdout).Encode(check); outputErr != nil {
+			return outputErr
+		}
+		if err != nil {
+			return err
+		}
+		return errors.New("ENVIRONMENT_RESIDUAL: fresh bootstrap refuses existing resources or retained storage")
+	}
+	fmt.Fprintln(stderr, "Environment check: CLEAN; initializing a new environment.")
 	receipt, err := bootstrap.CreateEnvironment(ctx, environmentKubectl{context: config.Context}, config, secrets)
+	receipt.PreviousEnvironmentReset = reset
 	if receipt.NamespaceUID != "" {
 		if outputErr := json.NewEncoder(stdout).Encode(receipt); outputErr != nil {
 			return outputErr

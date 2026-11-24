@@ -3,6 +3,7 @@ package bundle
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -238,7 +239,7 @@ func TestCleanupReleaseAcceptsOwnedMonitoringResourcesAndRejectsForeignOnes(t *t
 
 func TestCommandCredentialNamespacesAreExactAndNeverAdopted(t *testing.T) {
 	b := BusinessValues{values: map[string]any{"sp07": map[string]any{"enabled": true, "kubernetesCredentials": []any{map[string]any{"namespace": "target", "name": "runner", "clusterScoped": false}}}}}
-	scopes := commandCredentialScopes(&b)
+	scopes := businessResourceScopes(&b)
 	manifest := []byte("apiVersion: v1\nkind: ServiceAccount\nmetadata:\n  name: runner\n  namespace: target\n  labels: {ops.platform.io/release: ops-platform}\nautomountServiceAccountToken: false\n")
 	looked := false
 	run := func(_ context.Context, _ string, args ...string) ([]byte, error) {
@@ -264,5 +265,51 @@ func TestCommandCredentialNamespacesAreExactAndNeverAdopted(t *testing.T) {
 	}
 	if err := validateRenderedChartStage(context.Background(), "ops-system", manifest, nil, p, "ops-platform", run, false); err == nil {
 		t.Fatal("implicit cross namespace accepted")
+	}
+}
+
+func TestCollectorNamespacesAreExactAndNeverAdopted(t *testing.T) {
+	b := BusinessValues{values: map[string]any{"sp04": map[string]any{"enabled": true, "kubernetesAPI": map[string]any{"localCollector": true}, "clusters": []any{map[string]any{"Namespaces": []any{"apps", "kube-system"}}}}}}
+	scopes := businessResourceScopes(&b)
+	for _, namespace := range []string{"apps", "kube-system", "foreign"} {
+		for _, kind := range []string{"Role", "RoleBinding", "ServiceAccount"} {
+			for _, name := range []string{"ops-platform-sp04-collect", "foreign"} {
+				manifest := []byte(fmt.Sprintf("apiVersion: rbac.authorization.k8s.io/v1\nkind: %s\nmetadata:\n  name: %s\n  namespace: %s\n  labels: {ops.platform.io/release: ops-platform}\n", kind, name, namespace))
+				run := func(_ context.Context, _ string, args ...string) ([]byte, error) {
+					if !strings.Contains(strings.Join(args, " "), "-n "+namespace) {
+						t.Fatalf("wrong namespace: %v", args)
+					}
+					return nil, nil
+				}
+				err := validateRenderedChartStageScoped(t.Context(), "ops-system", manifest, nil, importProfile(), "ops-platform", run, false, nil, scopes)
+				allowed := namespace != "foreign" && kind != "ServiceAccount" && name == "ops-platform-sp04-collect"
+				if (err == nil) != allowed {
+					t.Fatalf("%s/%s/%s: %v", namespace, kind, name, err)
+				}
+				if !allowed {
+					continue
+				}
+				existing := func(context.Context, string, ...string) ([]byte, error) {
+					return []byte(`{"metadata":{"uid":"foreign"}}`), nil
+				}
+				if validateRenderedChartStageScoped(t.Context(), "ops-system", manifest, nil, importProfile(), "ops-platform", existing, false, nil, scopes) == nil {
+					t.Fatal("unrecorded collector adopted")
+				}
+				key := stageResourceKey("ops-system", namespace, kind, name)
+				if key != namespace+"/"+kind+"/"+name {
+					t.Fatalf("scope identity collapsed: %s", key)
+				}
+				owned := func(context.Context, string, ...string) ([]byte, error) {
+					return []byte(`{"metadata":{"uid":"recorded","labels":{"ops.platform.io/release":"ops-platform","app.kubernetes.io/managed-by":"Helm"},"annotations":{"meta.helm.sh/release-name":"ops-platform","meta.helm.sh/release-namespace":"ops-system"}}}`), nil
+				}
+				if err := validateRenderedChartStageScoped(t.Context(), "ops-system", manifest, nil, importProfile(), "ops-platform", owned, false, map[string]string{key: "recorded"}, scopes); err != nil {
+					t.Fatalf("recorded collector refused: %v", err)
+				}
+				if validateRenderedChartStageScoped(t.Context(), "ops-system", manifest, nil, importProfile(), "ops-platform", owned, false, map[string]string{key: "replaced"}, scopes) == nil {
+					t.Fatal("changed collector UID accepted")
+				}
+
+			}
+		}
 	}
 }

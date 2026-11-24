@@ -78,6 +78,9 @@ spec:
             - --run-service-proxy=false
             - --run-loadbalancer=false
             - --run-firewall=true
+            # Local OrbStack acceptance: avoid repeated iptables compatibility backend failures.
+            # Upstream marks this backend experimental; validate DNS and public egress on install.
+            - --use-nftables-for-netpol=true
           env:
             - name: NODE_NAME
               valueFrom:

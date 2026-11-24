@@ -75,6 +75,9 @@ func ReadBusinessValues(r io.Reader) (BusinessValues, error) {
 	if json.Unmarshal(encoded, &document) != nil {
 		return BusinessValues{}, errors.New("business values invalid")
 	}
+	if err := validateCollection(BusinessValues{values: document}); err != nil {
+		return BusinessValues{}, err
+	}
 	if sp07 := object(document, "sp07"); sp07 != nil {
 		tenants := stringSet(object(document, "sp06")["tenants"])
 		for _, tenant := range sp07["tenants"].([]any) {

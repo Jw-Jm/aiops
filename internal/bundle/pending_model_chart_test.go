@@ -55,8 +55,8 @@ func TestPendingModelChartKeepsSP07WithoutInvestigatorOrModelEgress(t *testing.T
 					t.Fatal(err)
 				}
 				name := textValue(object(document, "metadata"), "name")
-				if document["kind"] == "Deployment" && name == "ops-investigator" {
-					t.Fatal("pending investigator deployed")
+				if (document["kind"] == "Deployment" || document["kind"] == "Service") && name == "ops-investigator" {
+					t.Fatal("pending investigator resource rendered")
 				}
 				if document["kind"] == "Deployment" && name == "ops-api" {
 					hasAPI = true

@@ -4,8 +4,8 @@ FROM nginxinc/nginx-unprivileged:1.30.0-alpine@sha256:808f7846d21a9c94cf53833e88
 FROM scratch
 COPY --from=upstream /usr/sbin/nginx /usr/sbin/nginx
 COPY --from=upstream /etc/nginx/mime.types /etc/nginx/mime.types
-COPY --from=upstream /lib/ld-musl-x86_64.so.1 /lib/ld-musl-x86_64.so.1
-COPY --from=upstream /lib/libc.musl-x86_64.so.1 /lib/libc.musl-x86_64.so.1
+COPY --from=upstream /lib/ld-musl-*.so.1 /lib/
+COPY --from=upstream /lib/libc.musl-*.so.1 /lib/
 COPY --from=upstream /usr/lib/libcrypto.so.3 /usr/lib/libcrypto.so.3
 COPY --from=upstream /usr/lib/libssl.so.3 /usr/lib/libssl.so.3
 COPY --from=upstream /usr/lib/libpcre2-8.so.0 /usr/lib/libpcre2-8.so.0

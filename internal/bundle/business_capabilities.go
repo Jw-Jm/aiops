@@ -57,10 +57,6 @@ func validateWebProfile(b BusinessValues, p profile.ResolvedProfile) error {
 	if !b.WebEnabled() {
 		return nil
 	}
-	// shortcut: the current Web recipe copies amd64 libraries; remove this fence only after per-architecture material qualification.
-	if p.Architecture != "amd64" {
-		return errors.New("SP08 Web image recipe currently supports amd64 only; other architectures remain unverified")
-	}
 	if b.NativeIdentity() {
 		return nil
 	}

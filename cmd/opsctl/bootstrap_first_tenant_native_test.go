@@ -26,6 +26,9 @@ func TestNativeFirstTenantInputRequiresCompleteExplicitFields(t *testing.T) {
 		mutate func(*nativeFirstTenantInput)
 		want   string
 	}{
+		{"tenant id", func(i *nativeFirstTenantInput) { i.TenantID = "invalid" }, "tenantId"},
+		{"zero tenant id", func(i *nativeFirstTenantInput) { i.TenantID = "00000000-0000-0000-0000-000000000000" }, "tenantId"},
+		{"noncanonical tenant id", func(i *nativeFirstTenantInput) { i.TenantID = "AB000000-0000-4000-8000-000000000001" }, "tenantId"},
 		{"database", func(i *nativeFirstTenantInput) { i.DatabaseURL = "https://127.0.0.1/ops" }, "databaseUrl"},
 		{"slug", func(i *nativeFirstTenantInput) { i.TenantSlug = " " }, "tenantSlug"},
 		{"tenant display", func(i *nativeFirstTenantInput) { i.TenantDisplay = "" }, "tenantDisplayName"},
@@ -39,6 +42,11 @@ func TestNativeFirstTenantInputRequiresCompleteExplicitFields(t *testing.T) {
 		if err == nil || !strings.Contains(err.Error(), test.want) {
 			t.Fatalf("%s: error = %v", test.name, err)
 		}
+	}
+	explicit := validNativeFirstTenant()
+	explicit.TenantID = "ab000000-0000-4000-8000-000000000001"
+	if err := explicit.validate(); err != nil {
+		t.Fatalf("predeclared installation tenant rejected: %v", err)
 	}
 }
 

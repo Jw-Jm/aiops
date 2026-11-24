@@ -32,6 +32,9 @@ func InstallCurrent(ctx context.Context, manifest Manifest, trust TrustRoot, p p
 	if business.values == nil || run == nil || (stage != "dependencies" && stage != "bootstrap-api" && stage != "business") {
 		return ImportReport{}, errors.New("explicit current configuration and initialization stage required")
 	}
+	if err := validateCollectionProfile(business, p); err != nil {
+		return ImportReport{}, err
+	}
 	if textValue(object(business.values, "sp06"), "modelNetworkMode") == "orbstack-host" && p.Kubernetes.Distribution != "orbstack" {
 		return ImportReport{}, errors.New("native model bridge requires an OrbStack target")
 	}
@@ -47,6 +50,26 @@ func InstallCurrent(ctx context.Context, manifest Manifest, trust TrustRoot, p p
 		report.ModelStatus = "PENDING_NOT_CONFIGURED_NOT_VERIFIED"
 	}
 	return report, err
+}
+
+// Image closures are validated before selection; a disabled investigator stays in
+// the signed Bundle but consumes no runtime image storage until configured.
+func activeInstallationImages(images []ImageArtifact, business *BusinessValues) []ImageArtifact {
+	if business == nil {
+		return images
+	}
+	active := make([]ImageArtifact, 0, len(images))
+	for _, image := range images {
+		if image.Name == "holmesgpt" && business.ModelPending() {
+			continue
+		}
+		if (image.Name == "vlagent" || image.Name == "kube-state-metrics") && !business.collectionEnabled() {
+			continue
+		}
+		active = append(active, image)
+	}
+
+	return active
 }
 
 func install(ctx context.Context, manifest Manifest, trust TrustRoot, p profile.ResolvedProfile, runtime RuntimeImporter, run CommandRunner, business *BusinessValues) (ImportReport, error) {
@@ -100,7 +123,7 @@ func install(ctx context.Context, manifest Manifest, trust TrustRoot, p profile.
 			return ImportReport{}, err
 		}
 	}
-	report, err := importImages(ctx, v.manifest.BundleID, p, images, runtime)
+	report, err := importImages(ctx, v.manifest.BundleID, p, activeInstallationImages(images, business), runtime)
 	if err != nil {
 		return report, err
 	}
@@ -328,6 +351,9 @@ func planCharts(ctx context.Context, installationNamespace string, v *verifiedPa
 		}
 	}
 	names := []string{"ops-dependencies-chart"}
+	if business != nil && business.collectionEnabled() {
+		names = append(names, "ops-collection-chart")
+	}
 	for _, entry := range []struct{ profileName, materialName string }{{"victoriaMetrics", "victoria-metrics-chart"}, {"victoriaLogs", "victoria-logs-chart"}} {
 		if p.Components[entry.profileName].Mode == "bundled" {
 			names = append(names, entry.materialName)
@@ -388,6 +414,15 @@ func planCharts(ctx context.Context, installationNamespace string, v *verifiedPa
 				return nil, err
 			}
 			values = chartValues
+			if name == "victoria-metrics-chart" && business != nil && business.collectionEnabled() {
+				collectionScrapeValues(*business, values)
+			}
+		case "ops-collection-chart":
+			var err error
+			values, err = collectionChartValues(*business, p, imageNames)
+			if err != nil {
+				return nil, err
+			}
 		case "ops-dependencies-chart":
 			components := map[string]any{}
 			for _, componentName := range []string{"postgresql", "keycloak", "seaweedfs", "openbao"} {
@@ -490,7 +525,7 @@ func planCharts(ctx context.Context, installationNamespace string, v *verifiedPa
 		if business != nil {
 			recorded = business.bootstrapResources
 		}
-		if err := validateRenderedChartStageScoped(ctx, installationNamespace, rendered, allowed, p, release, run, business != nil && business.installStage != "dependencies", recorded, commandCredentialScopes(business)); err != nil {
+		if err := validateRenderedChartStageScoped(ctx, installationNamespace, rendered, allowed, p, release, run, business != nil && business.installStage != "dependencies", recorded, businessResourceScopes(business)); err != nil {
 			return nil, err
 		}
 		if name == "ops-platform-chart" {
@@ -507,7 +542,7 @@ func planCharts(ctx context.Context, installationNamespace string, v *verifiedPa
 					return nil, err
 				}
 			}
-			if err := validateRenderedChartStageScoped(ctx, installationNamespace, bootstrap, allowed, p, release, run, business != nil && business.installStage != "dependencies", recorded, commandCredentialScopes(business)); err != nil {
+			if err := validateRenderedChartStageScoped(ctx, installationNamespace, bootstrap, allowed, p, release, run, business != nil && business.installStage != "dependencies", recorded, businessResourceScopes(business)); err != nil {
 				return nil, err
 			}
 		}
@@ -621,9 +656,28 @@ func validateRenderedChartStage(ctx context.Context, installationNamespace strin
 	return validateRenderedChartStageScoped(ctx, installationNamespace, rendered, allowed, p, release, run, ownPolicyBootstrap, previous, nil)
 }
 
-func commandCredentialScopes(b *BusinessValues) map[string]string {
+func businessResourceScopes(b *BusinessValues) map[string]string {
 	result := map[string]string{}
-	if b == nil || object(b.values, "sp07")["enabled"] != true {
+	if b == nil {
+		return result
+	}
+	sp04 := object(b.values, "sp04")
+	if sp04["enabled"] == true && object(sp04, "kubernetesAPI")["localCollector"] == true {
+		clusters, _ := sp04["clusters"].([]any)
+		for _, raw := range clusters {
+			cluster, _ := raw.(map[string]any)
+			namespaces, _ := cluster["Namespaces"].([]any)
+			for _, raw := range namespaces {
+				ns, _ := raw.(string)
+				if ns != "" {
+					for _, kind := range []string{"Role", "RoleBinding"} {
+						result[ns+"/"+kind+"/ops-platform-sp04-collect"] = ns
+					}
+				}
+			}
+		}
+	}
+	if object(b.values, "sp07")["enabled"] != true {
 		return result
 	}
 	credentials, _ := object(b.values, "sp07")["kubernetesCredentials"].([]any)
@@ -671,7 +725,7 @@ func validateRenderedChartStageScoped(ctx context.Context, installationNamespace
 		}
 		resourceNamespace := installationNamespace
 		if namespace, _ := metadata["namespace"].(string); namespace != "" && namespace != installationNamespace {
-			if release != "ops-platform" || credentialScopes[kind+"/"+name] != namespace {
+			if release != "ops-platform" || (credentialScopes[kind+"/"+name] != namespace && credentialScopes[namespace+"/"+kind+"/"+name] != namespace) {
 				return fmt.Errorf("offline core resource %s/%s targets unexpected namespace %s", kind, name, namespace)
 			}
 			resourceNamespace = namespace
@@ -697,13 +751,14 @@ func validateRenderedChartStageScoped(ctx context.Context, installationNamespace
 			return err
 		}
 		if len(bytes.TrimSpace(existing)) != 0 {
-			if resourceNamespace == installationNamespace && recorded[kind+"/"+name] != "" {
+			key := stageResourceKey(installationNamespace, resourceNamespace, kind, name)
+			if recorded[key] != "" {
 				var live map[string]any
 				if json.Unmarshal(existing, &live) != nil {
 					return errors.New("API bootstrap resource response invalid")
 				}
 				liveMetadata, _ := live["metadata"].(map[string]any)
-				if exactHelmOwner(live, installationNamespace, release) && textValue(liveMetadata, "uid") == recorded[kind+"/"+name] {
+				if exactHelmOwner(live, installationNamespace, release) && textValue(liveMetadata, "uid") == recorded[key] {
 					continue
 				}
 				return errors.New("API bootstrap resource UID/ownership differs; activation refuses adoption")

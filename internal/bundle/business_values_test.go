@@ -335,3 +335,21 @@ func TestBusinessValuesAdmitExplicitQwenWithoutExpandingEgressOrBudget(t *testin
 		}
 	}
 }
+
+func TestPendingModelDoesNotImportInvestigator(t *testing.T) {
+	images := []ImageArtifact{{Name: "platform-api"}, {Name: "holmesgpt"}, {Name: "platform-worker"}}
+	doc := validBusinessDocument()
+	object(doc, "sp06")["modelState"] = "pending"
+	for _, key := range []string{"model", "modelCIDRs", "modelPort", "modelKeySecret", "modelNetworkMode"} {
+		delete(object(doc, "sp06"), key)
+	}
+	pending := readBusinessTest(t, doc)
+	active := activeInstallationImages(images, &pending)
+	if len(active) != 2 || active[0].Name != "platform-api" || active[1].Name != "platform-worker" || len(images) != 3 {
+		t.Fatalf("pending imports: %+v", active)
+	}
+	ready := readBusinessTest(t, validBusinessDocument())
+	if len(activeInstallationImages(images, &ready)) != 3 || len(activeInstallationImages(images, nil)) != 3 {
+		t.Fatal("configured or historical image selection changed")
+	}
+}

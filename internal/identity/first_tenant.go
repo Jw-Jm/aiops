@@ -14,9 +14,9 @@ import (
 	"ops-platform/internal/audit"
 )
 
-// ErrTenantExists is returned when the requested first-tenant slug is already
+// ErrTenantExists is returned when the requested first-tenant slug or ID is already
 // present. Bootstrapping never adopts or rewrites an existing tenant.
-var ErrTenantExists = errors.New("tenant slug is already initialized")
+var ErrTenantExists = errors.New("tenant slug or ID is already initialized")
 
 var firstTenantSlugPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{1,62}$`)
 
@@ -24,6 +24,8 @@ var firstTenantSlugPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{1,62}$`)
 // controlled bootstrap transaction. It is the native cold-start path: no OIDC
 // realm, issuer or bearer token is involved.
 type FirstTenantInput struct {
+	// TenantID binds a cold install to its predeclared scope; zero generates an ID.
+	TenantID         uuid.UUID
 	Slug             string
 	DisplayName      string
 	AdminLoginName   string
@@ -105,16 +107,19 @@ func (r *Repository) CreateFirstTenant(ctx context.Context, input FirstTenantInp
 			return fmt.Errorf("lock first tenant bootstrap: %w", err)
 		}
 		var existing uuid.UUID
-		err := tx.QueryRow(ctx, `SELECT tenant_id FROM platform.tenants WHERE slug=$1`, input.Slug).Scan(&existing)
+		err := tx.QueryRow(ctx, `SELECT tenant_id FROM platform.tenants WHERE slug=$1 OR tenant_id=$2`, input.Slug, input.TenantID).Scan(&existing)
 		if err == nil {
 			return ErrTenantExists
 		}
 		if !errors.Is(err, pgx.ErrNoRows) {
 			return fmt.Errorf("check first tenant slug: %w", err)
 		}
-		tenantID, err := uuid.NewV7()
-		if err != nil {
-			return fmt.Errorf("generate tenant id: %w", err)
+		tenantID := input.TenantID
+		if tenantID == uuid.Nil {
+			tenantID, err = uuid.NewV7()
+			if err != nil {
+				return fmt.Errorf("generate tenant id: %w", err)
+			}
 		}
 		if _, err := tx.Exec(ctx, `INSERT INTO platform.tenants(tenant_id,slug,display_name) VALUES($1,$2,$3)`, tenantID, input.Slug, input.DisplayName); err != nil {
 			return fmt.Errorf("create first tenant: %w", err)

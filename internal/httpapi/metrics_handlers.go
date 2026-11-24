@@ -7,9 +7,11 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"ops-platform/internal/analytics"
 	"ops-platform/internal/auth"
 	"ops-platform/internal/graph"
+	"ops-platform/internal/persistence"
 	"ops-platform/internal/resource"
 )
 
@@ -83,7 +85,15 @@ func (h *SP04Handlers) serveMetrics(w http.ResponseWriter, r *http.Request) {
 		fail(403, "FORBIDDEN")
 		return
 	}
-	scope, err := analytics.RestrictScope(grant, analytics.Selection{CanonicalIDs: []string{canonical}})
+	var namespace string
+	err = persistence.WithTenantTx(r.Context(), h.Pool, actor.TenantID, func(tx pgx.Tx) error {
+		return tx.QueryRow(r.Context(), `SELECT namespace FROM platform.resource_entities WHERE tenant_id=$1 AND canonical_id=$2 AND deleted_at IS NULL`, actor.TenantID, canonical).Scan(&namespace)
+	})
+	if err != nil {
+		fail(403, "FORBIDDEN")
+		return
+	}
+	scope, err := metricResourceScope(grant, canonical, namespace)
 	if err != nil {
 		fail(403, "FORBIDDEN")
 		return
@@ -127,4 +137,14 @@ func (h *SP04Handlers) serveMetrics(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, 200, map[string]any{"requestId": actor.RequestID, "data": out.Result})
+}
+
+// A UID-selected Pod query needs its authoritative namespace, not every namespace in the grant.
+func metricResourceScope(grant graph.Scope, canonical, namespace string) (graph.Scope, error) {
+	if namespace == "" || !grant.Allows(canonical, namespace) {
+		return graph.Scope{}, analytics.ErrDenied
+	}
+	narrowed := analytics.CloneScope(grant)
+	narrowed.Namespaces = []string{namespace}
+	return analytics.RestrictScope(narrowed, analytics.Selection{CanonicalIDs: []string{canonical}})
 }
