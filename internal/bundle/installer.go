@@ -3,6 +3,7 @@ package bundle
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -329,6 +330,21 @@ func validateReleaseOwnership(ctx context.Context, manifest []byte, release stri
 	return nil
 }
 
+// autoUnsealSecretKeyID reads the key id recorded by the install bootstrap.
+// Only the id is read; the key content stays in the Secret and is mounted
+// solely into the OpenBao container (plan S03).
+func autoUnsealSecretKeyID(ctx context.Context, p profile.ResolvedProfile, namespace string, run CommandRunner) (string, error) {
+	out, err := run(ctx, "kubectl", "--context", p.Kubernetes.Context, "-n", namespace, "get", "secret", "ops-openbao-auto-unseal", "-o", `jsonpath={.data.keyId}`)
+	if err != nil {
+		return "", errors.New("AUTO_UNSEAL_SECRET_REQUIRED: the dependencies stage requires the ops-openbao-auto-unseal Secret provisioned by the install bootstrap")
+	}
+	decoded, decodeErr := base64.StdEncoding.DecodeString(strings.TrimSpace(string(out)))
+	if decodeErr != nil || strings.TrimSpace(string(decoded)) == "" {
+		return "", errors.New("AUTO_UNSEAL_SECRET_KEY_ID_INVALID: the Secret's keyId must be non-empty base64")
+	}
+	return strings.TrimSpace(string(decoded)), nil
+}
+
 func planCharts(ctx context.Context, installationNamespace string, v *verifiedPayload, p profile.ResolvedProfile, images []ImageArtifact, run CommandRunner, business *BusinessValues) ([]chartPlan, error) {
 	byName := map[string]Material{}
 	imageMaterials := map[string]bool{}
@@ -435,6 +451,20 @@ func planCharts(ctx context.Context, installationNamespace string, v *verifiedPa
 					return nil, fmt.Errorf("required core component %s is missing", componentName)
 				}
 				components[componentName] = map[string]any{"mode": component.Mode, "endpoint": component.Endpoint, "image": component.Image}
+			}
+			// Current (business) installs default to OpenBao static auto-unseal:
+			// the bootstrap provisioned the key Secret, and its keyId drives the
+			// chart's seal stanza. Historical foundation installs keep the manual
+			// seal path recognizable by rendering no seal block at all.
+			if business != nil {
+				if component, ok := p.Components["openbao"]; ok && component.Mode == "bundled" {
+					keyID, err := autoUnsealSecretKeyID(ctx, p, installationNamespace, run)
+					if err != nil {
+						return nil, err
+					}
+					components["openbao"].(map[string]any)["staticUnsealKeyID"] = keyID
+					components["openbao"].(map[string]any)["autoUnsealSecretName"] = "ops-openbao-auto-unseal"
+				}
 			}
 			values["components"] = components
 			values["global"] = map[string]any{"imagePullPolicy": "Never", "storageClass": p.Kubernetes.StorageClass}

@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"bytes"
 	"errors"
 	"flag"
 	"fmt"
@@ -388,10 +389,25 @@ func runOpenBao(ctx context.Context, args []string, stdout, stderr io.Writer) er
 
 	switch operation {
 	case "init":
-		if err := client.Initialize(ctx, *recoveryFile); err != nil {
+		mode, err := client.SealMode(ctx)
+		if err != nil {
 			return err
 		}
-		_, err := fmt.Fprintf(stdout, "OpenBao initialized; state=sealed; key-shares=3; key-threshold=2; recovery material stored at %s\n", *recoveryFile)
+		if mode != "static" {
+			if err := client.Initialize(ctx, *recoveryFile, ""); err != nil {
+				return err
+			}
+			_, err := fmt.Fprintf(stdout, "OpenBao initialized; state=sealed; key-shares=3; key-threshold=2; recovery material stored at %s\n", *recoveryFile)
+			return err
+		}
+		keyID, err := readAutoUnsealKeyID(ctx, contextName, namespace)
+		if err != nil {
+			return err
+		}
+		if err := client.Initialize(ctx, *recoveryFile, keyID); err != nil {
+			return err
+		}
+		_, err = fmt.Fprintf(stdout, "OpenBao initialized with static auto-unseal (key id %s); state=unsealed automatically; recovery shares=3 threshold=2 stored at %s; no manual unseal shares exist\n", keyID, *recoveryFile)
 		return err
 	case "status":
 		status, err := client.Status(ctx)
@@ -400,6 +416,9 @@ func runOpenBao(ctx context.Context, args []string, stdout, stderr io.Writer) er
 		}
 		return writeOpenBaoStatus(stdout, status)
 	case "unseal":
+		if recovery.Static() {
+			return errors.New("OPENBAO_STATIC_AUTO_UNSEAL: this instance auto-unseals from its static key; no unseal shares exist and recovery shares must never be posted to the unseal API")
+		}
 		if *shareIndex < 0 || *shareIndex >= len(recovery.Shares) {
 			return errors.New("unseal requires --share-index in the range 0..2")
 		}
@@ -500,6 +519,25 @@ func waitOpenBaoPod(ctx context.Context, kubeContext, namespace string) error {
 		return errors.New("OPENBAO_UNAVAILABLE: OpenBao pod did not become Ready")
 	}
 	return nil
+}
+
+// readAutoUnsealKeyID loads the static seal key id recorded by the install
+// bootstrap. Only the id is read; the key itself never leaves its Secret and
+// is never needed by the initializer.
+func readAutoUnsealKeyID(ctx context.Context, kubeContext, namespace string) (string, error) {
+	command := exec.CommandContext(ctx, "kubectl", "--context", kubeContext, "--namespace", namespace, "get", "secret", "ops-openbao-auto-unseal", "-o", `jsonpath={.data.keyId}`)
+	var stdout bytes.Buffer
+	command.Stdout = &stdout
+	command.Stderr = io.Discard
+	if err := command.Run(); err != nil {
+		return "", errors.New("OPENBAO_STATIC_UNSEAL_KEY_ID_UNAVAILABLE: ops-openbao-auto-unseal Secret is missing or unreadable; static auto-unseal requires it before initialization")
+	}
+	encoded := strings.TrimSpace(stdout.String())
+	decoded, err := base64.StdEncoding.DecodeString(encoded)
+	if err != nil || strings.TrimSpace(string(decoded)) == "" {
+		return "", errors.New("OPENBAO_STATIC_UNSEAL_KEY_ID_INVALID: ops-openbao-auto-unseal keyId is missing or not base64")
+	}
+	return strings.TrimSpace(string(decoded)), nil
 }
 
 func startOpenBaoPortForward(ctx context.Context, kubeContext, namespace, service string) (string, func(), error) {

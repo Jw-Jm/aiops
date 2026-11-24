@@ -28,29 +28,54 @@ import (
 const (
 	initKeyShares    = 3
 	initKeyThreshold = 2
-	pkiMaxLeaseTTL   = 8760 * time.Hour
-	transitKeyName   = "evidence-archive"
-	transitKeyType   = "aes256-gcm96"
-	pkiRoleName      = "platform-client"
-	sshRoleName      = "ops-command-runner"
+	// Static auto-unseal mode initializes recovery shares instead of Shamir
+	// unseal shares; the seal itself is opened by the mounted static key
+	// (2026-11-24 plan §4.2).
+	staticRecoveryShares    = 3
+	staticRecoveryThreshold = 2
+	pkiMaxLeaseTTL          = 8760 * time.Hour
+	transitKeyName          = "evidence-archive"
+	transitKeyType          = "aes256-gcm96"
+	pkiRoleName             = "platform-client"
+	sshRoleName             = "ops-command-runner"
 )
 
+// RecoveryMaterial is the private, out-of-repository recovery record. Version
+// 1 is the historical Shamir layout and stays readable so manual-seal
+// material from earlier installations remains identifiable; version 2 is the
+// static auto-unseal default where shares are recovery shares, never unseal
+// shares, and keyId names the static seal key guarding this instance.
 type RecoveryMaterial struct {
-	Version   string   `json:"version"`
-	Shares    []string `json:"shares"`
-	RootToken string   `json:"rootToken"`
+	Version        string   `json:"version"`
+	Mode           string   `json:"mode,omitempty"`
+	KeyID          string   `json:"keyId,omitempty"`
+	Shares         []string `json:"shares,omitempty"`
+	RecoveryShares []string `json:"recoveryShares,omitempty"`
+	RootToken      string   `json:"rootToken"`
+}
+
+// Static reports whether the material belongs to a static auto-unseal
+// installation; unseal APIs must refuse to consume it.
+func (m RecoveryMaterial) Static() bool {
+	return m.Version == "2" && m.Mode == "static"
 }
 
 type initResponse struct {
-	Shares    []string `json:"keys_base64"`
-	RootToken string   `json:"root_token"`
+	Shares         []string `json:"keys_base64"`
+	RecoveryShares []string `json:"recovery_keys_base64"`
+	RootToken      string   `json:"root_token"`
 }
 
 type dataResponse struct {
 	Data map[string]any `json:"data"`
 }
 
-func (c *Client) Initialize(ctx context.Context, recoveryFile string) error {
+// Initialize brings an uninitialized OpenBao online. With staticKeyID set the
+// instance is initialized for static auto-unseal: the request carries recovery
+// shares only, the response's recovery_keys are stored, and keyId records
+// which static seal key guards this instance. Without it the historical
+// Shamir path is preserved for manual-seal installations.
+func (c *Client) Initialize(ctx context.Context, recoveryFile, staticKeyID string) error {
 	if err := validateExternalPath(recoveryFile, c.repositoryRoot, c.bundleDirectory); err != nil {
 		return fmt.Errorf("recovery material path: %w", err)
 	}
@@ -96,10 +121,12 @@ func (c *Client) Initialize(ctx context.Context, recoveryFile string) error {
 		return fmt.Errorf("set recovery material permissions: %w", err)
 	}
 
+	request := map[string]any{"secret_shares": initKeyShares, "secret_threshold": initKeyThreshold}
+	if staticKeyID != "" {
+		request = map[string]any{"recovery_shares": staticRecoveryShares, "recovery_threshold": staticRecoveryThreshold}
+	}
 	var response initResponse
-	if err := c.request(ctx, http.MethodPut, "/v1/sys/init", map[string]any{
-		"secret_shares": initKeyShares, "secret_threshold": initKeyThreshold,
-	}, &response); err != nil {
+	if err := c.request(ctx, http.MethodPut, "/v1/sys/init", request, &response); err != nil {
 		var statusErr *apiError
 		if errors.As(err, &statusErr) && statusErr.statusCode < http.StatusInternalServerError {
 			_ = file.Close()
@@ -118,10 +145,18 @@ func (c *Client) Initialize(ctx context.Context, recoveryFile string) error {
 		}
 		return fmt.Errorf("OPENBAO_INIT_OUTCOME_UNCERTAIN: no recovery material was received and the instance still reports uninitialized; retrying initialization is safe")
 	}
-	if len(response.Shares) != initKeyShares || response.RootToken == "" {
-		return errors.New("OPENBAO_INIT_RESPONSE_INVALID: initialization response did not contain the expected recovery material")
+	var material RecoveryMaterial
+	if staticKeyID != "" {
+		if len(response.RecoveryShares) != staticRecoveryShares || response.RootToken == "" {
+			return errors.New("OPENBAO_INIT_RESPONSE_INVALID: static initialization did not contain the expected recovery shares")
+		}
+		material = RecoveryMaterial{Version: "2", Mode: "static", KeyID: staticKeyID, RecoveryShares: response.RecoveryShares, RootToken: response.RootToken}
+	} else {
+		if len(response.Shares) != initKeyShares || response.RootToken == "" {
+			return errors.New("OPENBAO_INIT_RESPONSE_INVALID: initialization response did not contain the expected recovery material")
+		}
+		material = RecoveryMaterial{Version: "1", Shares: response.Shares, RootToken: response.RootToken}
 	}
-	material := RecoveryMaterial{Version: "1", Shares: response.Shares, RootToken: response.RootToken}
 	encoded, err := json.Marshal(material)
 	if err != nil {
 		return fmt.Errorf("encode recovery material: %w", err)
@@ -161,13 +196,27 @@ func readRecoveryMaterial(path string) (RecoveryMaterial, error) {
 	if err := json.Unmarshal(contents, &material); err != nil {
 		return RecoveryMaterial{}, errors.New("recovery material file is invalid")
 	}
-	if material.Version != "1" || len(material.Shares) != initKeyShares || material.RootToken == "" {
-		return RecoveryMaterial{}, errors.New("recovery material file is incomplete")
-	}
-	for _, share := range material.Shares {
-		if strings.TrimSpace(share) == "" {
-			return RecoveryMaterial{}, errors.New("recovery material file contains an empty key share")
+	switch {
+	case material.Version == "1":
+		if len(material.Shares) != initKeyShares || material.RootToken == "" {
+			return RecoveryMaterial{}, errors.New("recovery material file is incomplete")
 		}
+		for _, share := range material.Shares {
+			if strings.TrimSpace(share) == "" {
+				return RecoveryMaterial{}, errors.New("recovery material file contains an empty key share")
+			}
+		}
+	case material.Static():
+		if len(material.RecoveryShares) != staticRecoveryShares || material.RootToken == "" || material.KeyID == "" {
+			return RecoveryMaterial{}, errors.New("recovery material file is incomplete")
+		}
+		for _, share := range material.RecoveryShares {
+			if strings.TrimSpace(share) == "" {
+				return RecoveryMaterial{}, errors.New("recovery material file contains an empty recovery share")
+			}
+		}
+	default:
+		return RecoveryMaterial{}, errors.New("recovery material file version is not recognized")
 	}
 	return material, nil
 }

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -9,9 +10,13 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
+	"time"
 
 	"ops-platform/internal/bundle"
 	"ops-platform/internal/bundle/drivers"
+	"ops-platform/internal/profile"
+	"ops-platform/internal/sealrecovery"
 )
 
 func runOffline(ctx context.Context, args []string, install bool, stdout, stderr io.Writer) error {
@@ -25,6 +30,7 @@ func runOffline(ctx context.Context, args []string, install bool, stdout, stderr
 	foundationOnly := flags.Bool("foundation-only", false, "explicit historical foundation deployment; does not deliver SP04–SP06")
 	initializeCommands := flags.Bool("initialize-commands", false, "explicit first SP07 initialization during business activation after native PKI/SSH bootstrap")
 	stage := flags.String("stage", "", "current initialization phase: dependencies, bootstrap-api or business")
+	autoUnsealBackup := flags.String("auto-unseal-backup", "", "repository-external private 0600 backup for the generated OpenBao static auto-unseal key (required for --stage dependencies)")
 	tokenPath := flags.String("registration-token-file", "", "repository-external private session token (native) or operator bearer (legacy) for source binding verification")
 	offline := flags.Bool("offline", false, "require offline installation")
 	nodeName := flags.String("node-name", "", "containerd import-only: explicit local Kubernetes node name")
@@ -50,6 +56,22 @@ func runOffline(ctx context.Context, args []string, install bool, stdout, stderr
 		}
 		if *foundationOnly && *stage != "" {
 			return errors.New("stages require current business values")
+		}
+		if !*foundationOnly && *stage == "dependencies" && *autoUnsealBackup == "" {
+			return errors.New("dependencies stage requires --auto-unseal-backup <private path> for the static auto-unseal key backup")
+		}
+		if *autoUnsealBackup != "" && (*foundationOnly || *stage != "dependencies") {
+			return errors.New("--auto-unseal-backup is only valid for current --stage dependencies")
+		}
+		if *autoUnsealBackup != "" && !outsideGitTree(filepath.Dir(*autoUnsealBackup)) {
+			return errors.New("the auto-unseal key backup must remain outside every Git checkout")
+		}
+		if *autoUnsealBackup != "" {
+			if _, err := os.Lstat(*autoUnsealBackup); err == nil && !outsideGitTree(*autoUnsealBackup) {
+				return errors.New("the auto-unseal key backup must remain outside every Git checkout")
+			} else if err != nil && !os.IsNotExist(err) {
+				return errors.New("auto-unseal key backup path is unavailable")
+			}
 		}
 		if *businessPath != "" {
 			f, err := os.Open(*businessPath)
@@ -155,6 +177,11 @@ func runOffline(ctx context.Context, args []string, install bool, stdout, stderr
 		return errors.New("CAPABILITY_DISABLED: unresolved or unsupported image importer")
 	}
 	if install {
+		if !*foundationOnly && *stage == "dependencies" {
+			if err := provisionAutoUnseal(ctx, p, drivers.Run, *autoUnsealBackup, stderr); err != nil {
+				return err
+			}
+		}
 		if *foundationOnly {
 			report, err = bundle.Install(ctx, manifest, trust, p, runtime, drivers.Run)
 		} else {
@@ -169,5 +196,56 @@ func runOffline(ctx context.Context, args []string, install bool, stdout, stderr
 	if err := json.NewEncoder(stdout).Encode(report); err != nil {
 		return fmt.Errorf("write import report: %w", err)
 	}
+	return nil
+}
+
+// provisionAutoUnseal generates this installation's static auto-unseal key,
+// stores it as the ops-openbao-auto-unseal Secret attributed to the current
+// installation id, and writes the repository-external private backup. Re-runs
+// refuse: the previous installation's Secret and backup must be retired
+// explicitly by the reset path first (plan S02, §4.4).
+func provisionAutoUnseal(ctx context.Context, p profile.ResolvedProfile, run bundle.CommandRunner, backupPath string, stderr io.Writer) error {
+	const namespace = "ops-system"
+	if _, err := run(ctx, "kubectl", "--context", p.Kubernetes.Context, "-n", namespace, "get", "secret", "ops-openbao-auto-unseal"); err == nil {
+		return errors.New("AUTO_UNSEAL_SECRET_EXISTS: ops-openbao-auto-unseal already exists; retire the previous installation's Secret and backup before generating a new key")
+	}
+	key, keyID, err := sealrecovery.Generate()
+	if err != nil {
+		return err
+	}
+	dir, err := os.MkdirTemp("", "ops-auto-unseal-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(dir)
+	keyFile := filepath.Join(dir, "unseal.key")
+	if err := os.WriteFile(keyFile, key, 0o600); err != nil {
+		return err
+	}
+	if _, err := run(ctx, "kubectl", "--context", p.Kubernetes.Context, "-n", namespace, "create", "secret", "generic", "ops-openbao-auto-unseal", "--from-file=unseal.key="+keyFile, "--from-literal=keyId="+keyID); err != nil {
+		return errors.New("AUTO_UNSEAL_SECRET_CREATE_FAILED: the Secret was not created; no key material was persisted")
+	}
+	installation, err := run(ctx, "kubectl", "--context", p.Kubernetes.Context, "get", "namespace", namespace, "-o", `jsonpath={.metadata.labels.ops\.platform\.io/installation-id}`)
+	if err != nil || strings.TrimSpace(string(installation)) == "" {
+		return errors.New("AUTO_UNSEAL_INSTALLATION_UNRESOLVED: the namespace installation id label is required to attribute the auto-unseal Secret")
+	}
+	if _, err := run(ctx, "kubectl", "--context", p.Kubernetes.Context, "-n", namespace, "label", "secret", "ops-openbao-auto-unseal", "ops.platform.io/installation-id="+strings.TrimSpace(string(installation))); err != nil {
+		return errors.New("AUTO_UNSEAL_SECRET_ATTRIBUTION_FAILED: attribute the Secret by installation id before continuing")
+	}
+	backup := sealrecovery.RecoveryFile{
+		SchemaVersion:  sealrecovery.SchemaVersion,
+		ClusterUID:     p.Kubernetes.ClusterUID,
+		InstallationID: strings.TrimSpace(string(installation)),
+		KeyID:          keyID,
+		Key:            base64.StdEncoding.EncodeToString(key),
+		CreatedAt:      time.Now().UTC().Format(time.RFC3339),
+		Note:           "installer-generated OpenBao static auto-unseal key; retire together with the installation Secret on clean reinstall",
+	}
+	if err := sealrecovery.WriteBackup(backupPath, backup); err != nil {
+		// The Secret now exists without its private backup: stop loudly instead
+		// of leaving key material unaccounted for.
+		return fmt.Errorf("AUTO_UNSEAL_BACKUP_WRITE_FAILED: %w; retire the just-created Secret before retrying", err)
+	}
+	fmt.Fprintf(stderr, "auto-unseal Secret ops-openbao-auto-unseal created (key id %s); private backup at %s\n", keyID, backupPath)
 	return nil
 }

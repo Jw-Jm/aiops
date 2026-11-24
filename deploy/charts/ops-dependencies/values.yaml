@@ -43,6 +43,8 @@ components:
     image: ghcr.io/openbao/openbao@sha256:4ca9310dd2a50c746d4227f44058088ee0470a8470031ee3f09cc8b1a69dd7f6
     storage: 2Gi
     tlsSecretName: ops-openbao-bootstrap-tls
+    staticUnsealKeyID: ""
+    autoUnsealSecretName: ops-openbao-auto-unseal
     auth:
       existingSecret: ops-openbao-auth
       usernameKey: username

@@ -77,6 +77,7 @@ type sealResponse struct {
 	Shares      int    `json:"n"`
 	Progress    int    `json:"progress"`
 	Version     string `json:"version"`
+	Type        string `json:"type"`
 }
 
 type apiError struct {
@@ -190,6 +191,17 @@ func (c *Client) readSealStatus(ctx context.Context) (sealResponse, error) {
 		return sealResponse{}, err
 	}
 	return response, nil
+}
+
+// SealMode reports the live seal mechanism ("static" for auto-unseal, empty
+// for the default Shamir seal). The initialization path uses it to pick the
+// recovery format from the server itself instead of trusting flags.
+func (c *Client) SealMode(ctx context.Context) (string, error) {
+	seal, err := c.readSealStatus(ctx)
+	if err != nil {
+		return "", err
+	}
+	return seal.Type, nil
 }
 
 func (s sealResponse) status() Status {

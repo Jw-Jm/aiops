@@ -75,6 +75,15 @@ data:
       tls_cert_file = "/openbao/tls/tls.crt"
       tls_key_file = "/openbao/tls/tls.key"
     }
+    {{- if $component.staticUnsealKeyID }}
+    # Static auto-unseal: the 32-byte key arrives through the read-only
+    # ops-openbao-auto-unseal Secret projection; the key id permanently
+    # identifies exactly this key content.
+    seal "static" {
+      current_key_id = "{{ $component.staticUnsealKeyID }}"
+      current_key    = "file:///openbao/secrets/unseal.key"
+    }
+    {{- end }}
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -149,6 +158,11 @@ spec:
             - name: bootstrap-tls
               mountPath: /openbao/tls
               readOnly: true
+            {{- if $component.staticUnsealKeyID }}
+            - name: auto-unseal
+              mountPath: /openbao/secrets
+              readOnly: true
+            {{- end }}
             - name: tmp
               mountPath: /tmp
       volumes:
@@ -159,6 +173,12 @@ spec:
           secret:
             secretName: {{ $component.tlsSecretName | quote }}
             defaultMode: 0440
+        {{- if $component.staticUnsealKeyID }}
+        - name: auto-unseal
+          secret:
+            secretName: {{ $component.autoUnsealSecretName | quote }}
+            defaultMode: 0440
+        {{- end }}
         - name: tmp
           emptyDir: {}
   volumeClaimTemplates:
