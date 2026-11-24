@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "path": "/api/v1/overview?clusterUid=b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "status": 200,
+      "responseSHA256": "sha256:26c7301c24feb9baa144838afa56ae39cf1e978ab55f16032a57f4e646846f1d",
+      "dataKeys": [
+        "clusterUid",
+        "counts",
+        "distribution",
+        "observedAt",
+        "priorityIncidents",
+        "resourceError",
+        "resourceObservation",
+        "scope"
+      ]
+    },
+    {
+      "path": "/api/v1/resources?clusterUid=b6fb49c6-61eb-450f-a1c4-a794958b5c62&limit=10",
+      "status": 200,
+      "responseSHA256": "sha256:b28f84713e72d5766813c5404f1514e0ffb2354af6666fb341797009f458aa04",
+      "dataKeys": [],
+      "returnedResources": 10
+    },
+    {
+      "path": "/api/v1/findings?clusterUid=b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "status": 200,
+      "responseSHA256": "sha256:0cefde685bc32cc3a97bfdf4c655f5fc96afb6586a40eb0dfe0138a83df013d8",
+      "dataKeys": []
+    },
+    {
+      "path": "/api/v1/incidents?clusterUid=b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "status": 200,
+      "responseSHA256": "sha256:561a33eff743e93fe6878914744813c32b310233e51047506033fd9d26a31083",
+      "dataKeys": []
+    },
+    {
+      "path": "/api/v1/capabilities?clusterUid=b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "status": 200,
+      "responseSHA256": "sha256:dd873dec4ab32b394285651d862fff7eee872cd91622ff98059efac6b22f7f8c",
+      "dataKeys": [
+        "apiReady",
+        "cdi",
+        "commandExecution",
+        "graphReady",
+        "investigation",
+        "kubevirt",
+        "pyrca",
+        "schemaVersion",
+        "sourceDegraded"
+      ]
+    }
+  ],
+  "scope": "Authenticated native reads, live resource graph, findings/incidents and capability state; model inference untested"
+}

@@ -1,0 +1,159 @@
+{
+  "data": {
+    "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+    "counts": {
+      "activeFinding": 2,
+      "cluster": 1,
+      "criticalIncident": 0,
+      "finding": 3,
+      "incident": 2,
+      "node": 0,
+      "openIncident": 2,
+      "resource": 96,
+      "runningInvestigation": 0,
+      "server": null
+    },
+    "distribution": {
+      "domains": {
+        "kubernetes": {
+          "byHealth": {
+            "abnormal": 1,
+            "normal": 15,
+            "unknown": 50
+          },
+          "total": 66
+        },
+        "network": {
+          "byHealth": {
+            "unknown": 24
+          },
+          "total": 24
+        },
+        "storage": {
+          "byHealth": {
+            "normal": 6
+          },
+          "total": 6
+        }
+      },
+      "health": {
+        "abnormal": 1,
+        "normal": 21,
+        "unknown": 74
+      },
+      "resourceKinds": {
+        "ConfigMap": 20,
+        "Deployment": 7,
+        "EndpointSlice": 12,
+        "Event": 9,
+        "PersistentVolumeClaim": 6,
+        "Pod": 16,
+        "ReplicaSet": 8,
+        "Service": 12,
+        "StatefulSet": 6
+      }
+    },
+    "observedAt": "2026-11-23T11:58:22.75450277Z",
+    "priorityIncidents": [
+      {
+        "incidentId": "01a20825-2737-762e-9b0c-41940bd793b9",
+        "title": "ProbeFailure",
+        "resourceCanonicalId": "k8s+v1://5abce51a-2b96-4f07-ad0b-a1c956f6d6e6/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4c708f5a-103e-4df8-81df-b33cedc3fa67",
+        "state": "open",
+        "severity": "warning",
+        "startedAt": "2026-11-23T11:22:57.353165Z",
+        "durationSeconds": 2125.397066,
+        "rcaRevision": 2,
+        "rcaStatus": "unresolved",
+        "impact": {
+          "dependencyOnly": 0,
+          "direct": 0,
+          "frozenRevision": 2,
+          "indirect": 0,
+          "partial": true
+        }
+      },
+      {
+        "incidentId": "01a20825-273e-74eb-9164-5999854fd4b8",
+        "title": "ProbeFailure",
+        "resourceCanonicalId": "k8s+v1://5abce51a-2b96-4f07-ad0b-a1c956f6d6e6/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/64529e27-a7c1-4386-bd5c-9e481fc4d50e",
+        "state": "open",
+        "severity": "warning",
+        "startedAt": "2026-11-23T11:22:57.795898Z",
+        "durationSeconds": 2124.95436,
+        "rcaRevision": 15,
+        "rcaStatus": "unverified",
+        "impact": null
+      }
+    ],
+    "resourceError": null,
+    "resourceObservation": {
+      "collectedAt": "2026-11-23T11:58:22.731065996Z",
+      "degradedSources": [],
+      "freshness": "fresh",
+      "graphRevision": {
+        "graphGeneration": 233,
+        "ownerEpoch": 1
+      },
+      "nextCursor": "eyJzb3VyY2UiOiJsZWdhY3kiLCJhdWRpZW5jZSI6InBsYXRmb3JtLWdyYXBoLWN1cnNvciIsInN1YmplY3QiOiJjdXJzb3IiLCJzY29wZSI6eyJ0ZW5hbnRJZCI6IiIsImNsdXN0ZXJVaWQiOiIiLCJuYW1lc3BhY2VzIjpbXSwicmVzb3VyY2VzIjpbImV5SnpZMjl3WlVScFoyVnpkQ0k2SW5Ob1lUSTFOam81WldSbU9UZG1aVGhsTlRrNE16UTJNak14T1dNNE1HTTJZVGxrT0RObE5UTTVZMll5WXpreU5HVTJNRGhpT1Roa1lUVTFNMlkzTjJZek5tWXlZVFEwSWl3aWNYVmxjbmxFYVdkbGMzUWlPaUp6YUdFeU5UWTZOR0ZpWkdZMU1tWTNPRGd5WkdGak5UTmpNMk00TURrd1lUazBZamsyTm1Jek9HWTRZV05oTnpFek5EQXhObUZqT1RFMk5UVXhaV014WW1JM05qRXhZaUlzSW5KbGRtbHphVzl1SWpwN0ltOTNibVZ5UlhCdlkyZ2lPakVzSW1keVlYQm9SMlZ1WlhKaGRHbHZiaUk2TWpNemZTd2lZV1owWlhJaU9pSnJPSE1yZGpFNkx5ODFZV0pqWlRVeFlTMHlZamsyTFRSbU1EY3RZV1F3WWkxaE1XTTVOVFptTm1RMlpUWXZZalptWWpRNVl6WXROakZsWWkwME5UQm1MV0V4WXpRdFlUYzVORGsxT0dJMVl6WXlMMkZ3Y0hNdlJHVndiRzk1YldWdWRDOHdZVFZoTm1SaU55MWlOREF3TFRRNE1tUXRPR00yTkMxa1pqa3labU0yWW1Wa01URWlmUSJdLCJjbHVzdGVyU2NvcGVkIjpmYWxzZSwiYXV0aG9yaXphdGlvblJldmlzaW9uIjoiIn0sImRlYWRsaW5lIjoiMjAyNi0xMS0yM1QxMTo1ODo0Ny43NDcxNDg1MVoiLCJxdWVyeURpZ2VzdCI6InNoYTI1NjpmOTBjOWRiZjMyY2RhZDBhMjI3NmNkNmVlY2UwODAwYzFiNDVlMmIzZjRmN2ZlNTNlMzhiMDliYWJmNThmOWY5In0.ersQZDE42IkbHhX-b3mtV2h4ql18iRlhluW82ISRXBAGxtKkXwCrzbPxZ-FztA9c0UmM67VpwtuNF61HrapCDA",
+      "partial": true,
+      "schemaVersion": "resource-graph/v2",
+      "summary": {
+        "byDomain": {
+          "kubernetes": {
+            "byHealth": {
+              "abnormal": 1,
+              "normal": 15,
+              "unknown": 50
+            },
+            "total": 66
+          },
+          "network": {
+            "byHealth": {
+              "unknown": 24
+            },
+            "total": 24
+          },
+          "storage": {
+            "byHealth": {
+              "normal": 6
+            },
+            "total": 6
+          }
+        },
+        "byHealth": {
+          "abnormal": 1,
+          "normal": 21,
+          "unknown": 74
+        },
+        "byKind": {
+          "ConfigMap": 20,
+          "Deployment": 7,
+          "EndpointSlice": 12,
+          "Event": 9,
+          "PersistentVolumeClaim": 6,
+          "Pod": 16,
+          "ReplicaSet": 8,
+          "Service": 12,
+          "StatefulSet": 6
+        },
+        "total": 96
+      },
+      "warnings": [
+        "scope_limited"
+      ]
+    },
+    "scope": {
+      "tenantId": "5abce51a-2b96-4f07-ad0b-a1c956f6d6e6",
+      "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "namespaces": [
+        "kube-system",
+        "ops-system"
+      ],
+      "resources": [],
+      "clusterScoped": false,
+      "authorizationRevision": "sha256:17ee82541bf2271dbbd19e9b65a519705a9b6615fc438c166dec8afbfddf9cb3"
+    }
+  },
+  "requestId": "01a20845-8147-7961-810c-6e07170ed270"
+}

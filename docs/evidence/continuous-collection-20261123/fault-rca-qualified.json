@@ -1,0 +1,973 @@
+{
+  "currentDegradedSources": [],
+  "currentEligible": true,
+  "currentGraphRevision": {
+    "ownerEpoch": 5,
+    "graphGeneration": 83
+  },
+  "revision": {
+    "schemaVersion": "rca-revision/v2",
+    "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+    "incidentId": "01a2076a-5381-7b31-9798-6a6aac57a8e3",
+    "revision": 44,
+    "baseIncidentRevision": 29,
+    "inputDigest": "sha256:d1267ae314ffc874d85504b8ab321ddd8a2cd20d639a00ba0ba104d1ad931ca2",
+    "actor": "deterministic-worker",
+    "source": "deterministic",
+    "superseded": false,
+    "inputManifest": {
+      "schemaVersion": "rca-input/v2",
+      "findingRevisions": [
+        {
+          "findingId": "01a2076a-4fba-74a4-bb9c-e3a0a7da321e",
+          "aggregateRevision": 22,
+          "occurrenceId": "01a2076a-4fb5-74d1-9be7-5c3f81d183d8",
+          "sourceFingerprint": "sha256:5632b27265dd3fa0407c2ed23b2c8afcff28016ea5c6352b3a09896d74473db1",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "namespace": "ops-system",
+          "lifecycleState": "resolved",
+          "digest": "sha256:5b38b831a7715bbddabd47b3bd6f7181b02c5261aa33d6e0168565af4394f3be",
+          "observedAt": "2026-11-23T08:00:32.193734751Z"
+        },
+        {
+          "findingId": "01a20777-d9f4-7b3d-a4a8-05d0839c2403",
+          "aggregateRevision": 8,
+          "occurrenceId": "01a20777-d9e9-7a74-bb89-2a2b8b3aacab",
+          "sourceFingerprint": "sha256:5632b27265dd3fa0407c2ed23b2c8afcff28016ea5c6352b3a09896d74473db1",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "namespace": "ops-system",
+          "lifecycleState": "firing",
+          "digest": "sha256:c50cc85d3df0e707cf26988d9f24c457b8930b47336bb8ec281c5fed40c1f47e",
+          "observedAt": "2026-11-23T08:15:57.137781059Z"
+        }
+      ],
+      "graphSources": [
+        {
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "revision": 1,
+          "scopeDigest": "sha256:62c91bcb02c2ce78a309000387b786e554e15e1f4be1252badff9a70e1178349"
+        }
+      ],
+      "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+      "evidence": [
+        {
+          "sourceScopeDigest": "sha256:62c91bcb02c2ce78a309000387b786e554e15e1f4be1252badff9a70e1178349",
+          "schemaVersion": "evidence/v2",
+          "evidenceId": "0542b8ec-4a20-54fe-8aac-24ec75bdac6d",
+          "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "type": "resource_state",
+          "dataClass": "D0",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "sourceSystem": "kubernetes",
+          "backendLogicalId": "current-kubernetes-b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+          "queryTemplateVersion": "sp05-signal/v1",
+          "queryHash": "sha256:ce6101ca4578a2b15d5c4a4093d0d1f6c2ccdf8f94ba0b7fe3f96abdaf92dcb0",
+          "effectiveScope": {
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "namespaces": [
+              "ops-system"
+            ],
+            "resources": [],
+            "clusterScoped": false,
+            "authorizationRevision": "collector/01a2031c-fa06-7665-9d56-c1e7752478a6/1"
+          },
+          "evaluatedAt": "2026-11-23T08:13:44.145047895Z",
+          "observedFrom": "2026-11-23T08:13:44.145047895Z",
+          "observedTo": "2026-11-23T08:13:44.145047895Z",
+          "sourceRetentionUntil": "2026-11-23T08:13:44.145047895Z",
+          "timeReliable": true,
+          "replayState": "archived_verified",
+          "contentDigest": "sha256:8e2d860d89bb724eedd076d54f2f24f5f9f3ed80fdb75bd71f6fcde0c020fc46",
+          "derivationEvidenceRefs": [],
+          "independenceGroup": "01a2031c-fa06-7665-9d56-c1e7752478a6/3af1e9b4-cc9b-4846-8af2-b967c22a312e",
+          "archiveRef": {
+            "backendLogicalId": "current-archive-ops-system",
+            "object": {
+              "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+              "objectId": "0542b8ec-4a20-54fe-8aac-24ec75bdac6d",
+              "category": "evidence",
+              "key": "tenants/737d01e5011561414003e4ac9b18cfb1607b77711e4595495ec9bde8d12dc08e/evidence/0542b8ec-4a20-54fe-8aac-24ec75bdac6d",
+              "digest": "sha256:e3b62f0800d9e355aed4ca9fc94416f8c782c413226d47562bef08e025a89d43",
+              "size": 620,
+              "contentType": "application/vnd.ops.transit-envelope+json",
+              "versionId": "6715618a31e2f19c4de594ad83fbaa1c",
+              "etag": "\"df5c1acca5f0ab980d1bd745cf0da78c\"",
+              "retainUntil": "2027-11-24T08:13:51Z"
+            },
+            "encryptionKeyVersion": "1",
+            "plaintextDigest": "sha256:8e2d860d89bb724eedd076d54f2f24f5f9f3ed80fdb75bd71f6fcde0c020fc46",
+            "ciphertextDigest": "sha256:e3b62f0800d9e355aed4ca9fc94416f8c782c413226d47562bef08e025a89d43"
+          }
+        },
+        {
+          "sourceScopeDigest": "sha256:62c91bcb02c2ce78a309000387b786e554e15e1f4be1252badff9a70e1178349",
+          "schemaVersion": "evidence/v2",
+          "evidenceId": "602f7131-fd4f-5d7d-9a6c-bf015530ef6f",
+          "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "type": "resource_state",
+          "dataClass": "D0",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "sourceSystem": "kubernetes",
+          "backendLogicalId": "current-kubernetes-b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+          "queryTemplateVersion": "sp05-signal/v1",
+          "queryHash": "sha256:b71b84c0019f0055cc243acaf6e0ee3d8856589989524ad4f4bd228ff1fd3f75",
+          "effectiveScope": {
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "namespaces": [
+              "ops-system"
+            ],
+            "resources": [],
+            "clusterScoped": false,
+            "authorizationRevision": "collector/01a2031c-fa06-7665-9d56-c1e7752478a6/1"
+          },
+          "evaluatedAt": "2026-11-23T08:15:42.153686216Z",
+          "observedFrom": "2026-11-23T08:15:42.153686216Z",
+          "observedTo": "2026-11-23T08:15:42.153686216Z",
+          "sourceRetentionUntil": "2026-11-23T08:15:42.153686216Z",
+          "timeReliable": true,
+          "replayState": "archived_verified",
+          "contentDigest": "sha256:960368a3eccc86412942783d4ec61dd37e764dc298162fb89d6ed558cd06cd84",
+          "derivationEvidenceRefs": [],
+          "independenceGroup": "01a2031c-fa06-7665-9d56-c1e7752478a6/3af1e9b4-cc9b-4846-8af2-b967c22a312e",
+          "archiveRef": {
+            "backendLogicalId": "current-archive-ops-system",
+            "object": {
+              "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+              "objectId": "602f7131-fd4f-5d7d-9a6c-bf015530ef6f",
+              "category": "evidence",
+              "key": "tenants/737d01e5011561414003e4ac9b18cfb1607b77711e4595495ec9bde8d12dc08e/evidence/602f7131-fd4f-5d7d-9a6c-bf015530ef6f",
+              "digest": "sha256:998ead8add77c23d7a1a5e32cb6f22cbaa6e154dce6ae713a212dce093d19249",
+              "size": 620,
+              "contentType": "application/vnd.ops.transit-envelope+json",
+              "versionId": "6715616fb481119035e02c82fd59b0f4",
+              "etag": "\"b778d2d174fb61ea7fbc21412c3ba93d\"",
+              "retainUntil": "2027-11-24T08:15:45Z"
+            },
+            "encryptionKeyVersion": "1",
+            "plaintextDigest": "sha256:960368a3eccc86412942783d4ec61dd37e764dc298162fb89d6ed558cd06cd84",
+            "ciphertextDigest": "sha256:998ead8add77c23d7a1a5e32cb6f22cbaa6e154dce6ae713a212dce093d19249"
+          }
+        },
+        {
+          "sourceScopeDigest": "sha256:62c91bcb02c2ce78a309000387b786e554e15e1f4be1252badff9a70e1178349",
+          "schemaVersion": "evidence/v2",
+          "evidenceId": "9902dfb5-1db5-58b2-aebf-ee12c80c67ed",
+          "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "type": "resource_state",
+          "dataClass": "D0",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "sourceSystem": "kubernetes",
+          "backendLogicalId": "current-kubernetes-b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+          "queryTemplateVersion": "sp05-signal/v1",
+          "queryHash": "sha256:1c2d991121caa63a364691100d21e3fcb0f533795bda971f2b079939ad92eb98",
+          "effectiveScope": {
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "namespaces": [
+              "ops-system"
+            ],
+            "resources": [],
+            "clusterScoped": false,
+            "authorizationRevision": "collector/01a2031c-fa06-7665-9d56-c1e7752478a6/1"
+          },
+          "evaluatedAt": "2026-11-23T08:15:32.120274594Z",
+          "observedFrom": "2026-11-23T08:15:32.120274594Z",
+          "observedTo": "2026-11-23T08:15:32.120274594Z",
+          "sourceRetentionUntil": "2026-11-23T08:15:32.120274594Z",
+          "timeReliable": true,
+          "replayState": "archived_verified",
+          "contentDigest": "sha256:0391316f432eaac374074f1ef3861942634050928acf48c897465915a9a13635",
+          "derivationEvidenceRefs": [],
+          "independenceGroup": "01a2031c-fa06-7665-9d56-c1e7752478a6/3af1e9b4-cc9b-4846-8af2-b967c22a312e",
+          "archiveRef": {
+            "backendLogicalId": "current-archive-ops-system",
+            "object": {
+              "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+              "objectId": "9902dfb5-1db5-58b2-aebf-ee12c80c67ed",
+              "category": "evidence",
+              "key": "tenants/737d01e5011561414003e4ac9b18cfb1607b77711e4595495ec9bde8d12dc08e/evidence/9902dfb5-1db5-58b2-aebf-ee12c80c67ed",
+              "digest": "sha256:b7bdf69b39feb081b8b7dbcbf0e273d19c451357e1798273d8556a4f4bf173bb",
+              "size": 620,
+              "contentType": "application/vnd.ops.transit-envelope+json",
+              "versionId": "67156172057df513793bda168a8c76d3",
+              "etag": "\"0fb4874d0669d0c624ebe05b32f3e02e\"",
+              "retainUntil": "2027-11-24T08:15:35Z"
+            },
+            "encryptionKeyVersion": "1",
+            "plaintextDigest": "sha256:0391316f432eaac374074f1ef3861942634050928acf48c897465915a9a13635",
+            "ciphertextDigest": "sha256:b7bdf69b39feb081b8b7dbcbf0e273d19c451357e1798273d8556a4f4bf173bb"
+          }
+        },
+        {
+          "sourceScopeDigest": "sha256:62c91bcb02c2ce78a309000387b786e554e15e1f4be1252badff9a70e1178349",
+          "schemaVersion": "evidence/v2",
+          "evidenceId": "a3aeacb2-04a0-5b01-b470-c122f98c6704",
+          "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "type": "resource_state",
+          "dataClass": "D0",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "sourceSystem": "kubernetes",
+          "backendLogicalId": "current-kubernetes-b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+          "queryTemplateVersion": "sp05-signal/v1",
+          "queryHash": "sha256:0e866d47a5c241a44e4e45dc23e5939cb3d6eecd58c1acd33882b28e2f003f53",
+          "effectiveScope": {
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "namespaces": [
+              "ops-system"
+            ],
+            "resources": [],
+            "clusterScoped": false,
+            "authorizationRevision": "collector/01a2031c-fa06-7665-9d56-c1e7752478a6/1"
+          },
+          "evaluatedAt": "2026-11-23T08:15:37.161908465Z",
+          "observedFrom": "2026-11-23T08:15:37.161908465Z",
+          "observedTo": "2026-11-23T08:15:37.161908465Z",
+          "sourceRetentionUntil": "2026-11-23T08:15:37.161908465Z",
+          "timeReliable": true,
+          "replayState": "archived_verified",
+          "contentDigest": "sha256:792d3431021196dd194d14b769f642ad17fff15e9d5691fc1fab85d42a17fe3d",
+          "derivationEvidenceRefs": [],
+          "independenceGroup": "01a2031c-fa06-7665-9d56-c1e7752478a6/3af1e9b4-cc9b-4846-8af2-b967c22a312e",
+          "archiveRef": {
+            "backendLogicalId": "current-archive-ops-system",
+            "object": {
+              "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+              "objectId": "a3aeacb2-04a0-5b01-b470-c122f98c6704",
+              "category": "evidence",
+              "key": "tenants/737d01e5011561414003e4ac9b18cfb1607b77711e4595495ec9bde8d12dc08e/evidence/a3aeacb2-04a0-5b01-b470-c122f98c6704",
+              "digest": "sha256:63ab550196ceef9772c1e40a7b3d878aa1a18af6c01ec26d1208250034029d81",
+              "size": 620,
+              "contentType": "application/vnd.ops.transit-envelope+json",
+              "versionId": "6715617098713bfba48485a48c78efab",
+              "etag": "\"63c48187cdbcbc8789f9c9580e34e95b\"",
+              "retainUntil": "2027-11-24T08:15:41Z"
+            },
+            "encryptionKeyVersion": "1",
+            "plaintextDigest": "sha256:792d3431021196dd194d14b769f642ad17fff15e9d5691fc1fab85d42a17fe3d",
+            "ciphertextDigest": "sha256:63ab550196ceef9772c1e40a7b3d878aa1a18af6c01ec26d1208250034029d81"
+          }
+        },
+        {
+          "sourceScopeDigest": "sha256:62c91bcb02c2ce78a309000387b786e554e15e1f4be1252badff9a70e1178349",
+          "schemaVersion": "evidence/v2",
+          "evidenceId": "b202f71a-cdf8-5028-827d-3db5b6d2dc92",
+          "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "type": "resource_state",
+          "dataClass": "D0",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "sourceSystem": "kubernetes",
+          "backendLogicalId": "current-kubernetes-b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+          "queryTemplateVersion": "sp05-signal/v1",
+          "queryHash": "sha256:671d6f721c316ae559e2243ae688c49cb26c76e62c1989ac155744635a9c823a",
+          "effectiveScope": {
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "namespaces": [
+              "ops-system"
+            ],
+            "resources": [],
+            "clusterScoped": false,
+            "authorizationRevision": "collector/01a2031c-fa06-7665-9d56-c1e7752478a6/1"
+          },
+          "evaluatedAt": "2026-11-23T08:15:47.152984641Z",
+          "observedFrom": "2026-11-23T08:15:47.152984641Z",
+          "observedTo": "2026-11-23T08:15:47.152984641Z",
+          "sourceRetentionUntil": "2026-11-23T08:15:47.152984641Z",
+          "timeReliable": true,
+          "replayState": "archived_verified",
+          "contentDigest": "sha256:beceb3982fd6867f55cb87473a59aace6366e100b7a30e8d141f1a7989433be4",
+          "derivationEvidenceRefs": [],
+          "independenceGroup": "01a2031c-fa06-7665-9d56-c1e7752478a6/3af1e9b4-cc9b-4846-8af2-b967c22a312e",
+          "archiveRef": {
+            "backendLogicalId": "current-archive-ops-system",
+            "object": {
+              "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+              "objectId": "b202f71a-cdf8-5028-827d-3db5b6d2dc92",
+              "category": "evidence",
+              "key": "tenants/737d01e5011561414003e4ac9b18cfb1607b77711e4595495ec9bde8d12dc08e/evidence/b202f71a-cdf8-5028-827d-3db5b6d2dc92",
+              "digest": "sha256:5648b4b18515b55d086899171e067461a1d5561b01e5d02202597296f1a6c49b",
+              "size": 620,
+              "contentType": "application/vnd.ops.transit-envelope+json",
+              "versionId": "6715616e4410a7e2f10d7492ce37c335",
+              "etag": "\"ad9a8f3e3ea907cdb8e0a11f330a70bb\"",
+              "retainUntil": "2027-11-24T08:15:51Z"
+            },
+            "encryptionKeyVersion": "1",
+            "plaintextDigest": "sha256:beceb3982fd6867f55cb87473a59aace6366e100b7a30e8d141f1a7989433be4",
+            "ciphertextDigest": "sha256:5648b4b18515b55d086899171e067461a1d5561b01e5d02202597296f1a6c49b"
+          }
+        },
+        {
+          "sourceScopeDigest": "sha256:62c91bcb02c2ce78a309000387b786e554e15e1f4be1252badff9a70e1178349",
+          "schemaVersion": "evidence/v2",
+          "evidenceId": "be6b566e-be4e-5a6e-9b55-930ccc61bbc9",
+          "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "type": "resource_state",
+          "dataClass": "D0",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "sourceSystem": "kubernetes",
+          "backendLogicalId": "current-kubernetes-b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+          "queryTemplateVersion": "sp05-signal/v1",
+          "queryHash": "sha256:8a6b552c2c65e162530f010570354be16fe6bbad494274f861527d5f55e87851",
+          "effectiveScope": {
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "namespaces": [
+              "ops-system"
+            ],
+            "resources": [],
+            "clusterScoped": false,
+            "authorizationRevision": "collector/01a2031c-fa06-7665-9d56-c1e7752478a6/1"
+          },
+          "evaluatedAt": "2026-11-23T08:15:57.137781059Z",
+          "observedFrom": "2026-11-23T08:15:57.137781059Z",
+          "observedTo": "2026-11-23T08:15:57.137781059Z",
+          "sourceRetentionUntil": "2026-11-23T08:15:57.137781059Z",
+          "timeReliable": true,
+          "replayState": "archived_verified",
+          "contentDigest": "sha256:fa09e566d9f9cf8e3fa3f87bf3a89054d9caed4b119f4b8df46497cd1bef5093",
+          "derivationEvidenceRefs": [],
+          "independenceGroup": "01a2031c-fa06-7665-9d56-c1e7752478a6/3af1e9b4-cc9b-4846-8af2-b967c22a312e",
+          "archiveRef": {
+            "backendLogicalId": "current-archive-ops-system",
+            "object": {
+              "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+              "objectId": "be6b566e-be4e-5a6e-9b55-930ccc61bbc9",
+              "category": "evidence",
+              "key": "tenants/737d01e5011561414003e4ac9b18cfb1607b77711e4595495ec9bde8d12dc08e/evidence/be6b566e-be4e-5a6e-9b55-930ccc61bbc9",
+              "digest": "sha256:be607cd8ee82af4ac026543837be5b0325f5b6aa7c436fd18911bd0b675cf767",
+              "size": 620,
+              "contentType": "application/vnd.ops.transit-envelope+json",
+              "versionId": "6715616befc9f9e28e1bed764d8f08e3",
+              "etag": "\"81285773f5886aa803bb62b2890d982a\"",
+              "retainUntil": "2027-11-24T08:16:01Z"
+            },
+            "encryptionKeyVersion": "1",
+            "plaintextDigest": "sha256:fa09e566d9f9cf8e3fa3f87bf3a89054d9caed4b119f4b8df46497cd1bef5093",
+            "ciphertextDigest": "sha256:be607cd8ee82af4ac026543837be5b0325f5b6aa7c436fd18911bd0b675cf767"
+          }
+        },
+        {
+          "sourceScopeDigest": "sha256:62c91bcb02c2ce78a309000387b786e554e15e1f4be1252badff9a70e1178349",
+          "schemaVersion": "evidence/v2",
+          "evidenceId": "e1ea92f5-38a9-5408-9f7e-12e6d476ef87",
+          "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "type": "resource_state",
+          "dataClass": "D0",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "sourceSystem": "kubernetes",
+          "backendLogicalId": "current-kubernetes-b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+          "queryTemplateVersion": "sp05-signal/v1",
+          "queryHash": "sha256:6f44d87db9d03f925c5ddc6833565c05e7023b5c9eca4d9e6b8a26469280c76d",
+          "effectiveScope": {
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "namespaces": [
+              "ops-system"
+            ],
+            "resources": [],
+            "clusterScoped": false,
+            "authorizationRevision": "collector/01a2031c-fa06-7665-9d56-c1e7752478a6/1"
+          },
+          "evaluatedAt": "2026-11-23T08:15:32.177462305Z",
+          "observedFrom": "2026-11-23T08:15:32.177462305Z",
+          "observedTo": "2026-11-23T08:15:32.177462305Z",
+          "sourceRetentionUntil": "2026-11-23T08:15:32.177462305Z",
+          "timeReliable": true,
+          "replayState": "archived_verified",
+          "contentDigest": "sha256:76d566320908de481c29dc1377c66abf4e3be6f6b8898e5c035c436174b0fda3",
+          "derivationEvidenceRefs": [],
+          "independenceGroup": "01a2031c-fa06-7665-9d56-c1e7752478a6/3af1e9b4-cc9b-4846-8af2-b967c22a312e",
+          "archiveRef": {
+            "backendLogicalId": "current-archive-ops-system",
+            "object": {
+              "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+              "objectId": "e1ea92f5-38a9-5408-9f7e-12e6d476ef87",
+              "category": "evidence",
+              "key": "tenants/737d01e5011561414003e4ac9b18cfb1607b77711e4595495ec9bde8d12dc08e/evidence/e1ea92f5-38a9-5408-9f7e-12e6d476ef87",
+              "digest": "sha256:2e617bd5d8049fca0bbdbbf4efdd71d10e6a5e958f485735a729ee65d2e1f126",
+              "size": 620,
+              "contentType": "application/vnd.ops.transit-envelope+json",
+              "versionId": "6715617205324e69aa025ece33f204d4",
+              "etag": "\"44e5ca3fc03318c311305d14a12f681d\"",
+              "retainUntil": "2027-11-24T08:15:35Z"
+            },
+            "encryptionKeyVersion": "1",
+            "plaintextDigest": "sha256:76d566320908de481c29dc1377c66abf4e3be6f6b8898e5c035c436174b0fda3",
+            "ciphertextDigest": "sha256:2e617bd5d8049fca0bbdbbf4efdd71d10e6a5e958f485735a729ee65d2e1f126"
+          }
+        },
+        {
+          "sourceScopeDigest": "sha256:62c91bcb02c2ce78a309000387b786e554e15e1f4be1252badff9a70e1178349",
+          "schemaVersion": "evidence/v2",
+          "evidenceId": "ef5f1370-b7a0-527b-920b-ec6b0d249c56",
+          "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "type": "resource_state",
+          "dataClass": "D0",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "sourceSystem": "kubernetes",
+          "backendLogicalId": "current-kubernetes-b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+          "queryTemplateVersion": "kubernetes-projection/v4",
+          "queryHash": "sha256:774decaeea2bb4b43462d7253543788f9382c0268b692a062489aacf0340e196",
+          "effectiveScope": {
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "namespaces": [
+              "ops-system"
+            ],
+            "resources": [],
+            "clusterScoped": true,
+            "authorizationRevision": "collector/01a2031c-fa06-7665-9d56-c1e7752478a6/1"
+          },
+          "evaluatedAt": "2026-11-23T08:15:32.127112472Z",
+          "observedFrom": "2026-11-23T08:15:32.127112472Z",
+          "observedTo": "2026-11-23T08:15:32.127112472Z",
+          "sourceRetentionUntil": "2026-11-23T08:15:32.127112472Z",
+          "timeReliable": true,
+          "replayState": "archived_verified",
+          "contentDigest": "sha256:6521449b75f93402ccb0be9cc4876fee79d734aae1acca58f2da47263d16d320",
+          "derivationEvidenceRefs": [],
+          "independenceGroup": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "archiveRef": {
+            "backendLogicalId": "current-archive-ops-system",
+            "object": {
+              "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+              "objectId": "ef5f1370-b7a0-527b-920b-ec6b0d249c56",
+              "category": "evidence",
+              "key": "tenants/737d01e5011561414003e4ac9b18cfb1607b77711e4595495ec9bde8d12dc08e/evidence/ef5f1370-b7a0-527b-920b-ec6b0d249c56",
+              "digest": "sha256:d44cc6898a0e85fa17c33b981a7dc632f2522f9fc3b1e0932658f607c8393e53",
+              "size": 2192,
+              "contentType": "application/vnd.ops.transit-envelope+json",
+              "versionId": "6715617276aa286a455c3d4ad4b93133",
+              "etag": "\"08109694c19545242f84ed85bfd7ad1f\"",
+              "retainUntil": "2027-11-24T08:15:33Z"
+            },
+            "encryptionKeyVersion": "1",
+            "plaintextDigest": "sha256:6521449b75f93402ccb0be9cc4876fee79d734aae1acca58f2da47263d16d320",
+            "ciphertextDigest": "sha256:d44cc6898a0e85fa17c33b981a7dc632f2522f9fc3b1e0932658f607c8393e53"
+          }
+        },
+        {
+          "sourceScopeDigest": "sha256:62c91bcb02c2ce78a309000387b786e554e15e1f4be1252badff9a70e1178349",
+          "schemaVersion": "evidence/v2",
+          "evidenceId": "f45b8a0e-db48-5b4e-bfbe-188969bd2903",
+          "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "type": "resource_state",
+          "dataClass": "D0",
+          "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+          "sourceRevision": 1,
+          "sourceSystem": "kubernetes",
+          "backendLogicalId": "current-kubernetes-b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+          "queryTemplateVersion": "sp05-signal/v1",
+          "queryHash": "sha256:f9d942dd4a488e71eec6c749d6773d3907143ed2e558a9c67269c8f615e5d7cc",
+          "effectiveScope": {
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "clusterUid": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "namespaces": [
+              "ops-system"
+            ],
+            "resources": [],
+            "clusterScoped": false,
+            "authorizationRevision": "collector/01a2031c-fa06-7665-9d56-c1e7752478a6/1"
+          },
+          "evaluatedAt": "2026-11-23T08:15:52.159983159Z",
+          "observedFrom": "2026-11-23T08:15:52.159983159Z",
+          "observedTo": "2026-11-23T08:15:52.159983159Z",
+          "sourceRetentionUntil": "2026-11-23T08:15:52.159983159Z",
+          "timeReliable": true,
+          "replayState": "archived_verified",
+          "contentDigest": "sha256:7384419ffa66f8221898d935dfbad6fd95d19f24a788ddefe93f804252a30aba",
+          "derivationEvidenceRefs": [],
+          "independenceGroup": "01a2031c-fa06-7665-9d56-c1e7752478a6/3af1e9b4-cc9b-4846-8af2-b967c22a312e",
+          "archiveRef": {
+            "backendLogicalId": "current-archive-ops-system",
+            "object": {
+              "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+              "objectId": "f45b8a0e-db48-5b4e-bfbe-188969bd2903",
+              "category": "evidence",
+              "key": "tenants/737d01e5011561414003e4ac9b18cfb1607b77711e4595495ec9bde8d12dc08e/evidence/f45b8a0e-db48-5b4e-bfbe-188969bd2903",
+              "digest": "sha256:590cfb33b2b457e6835d50fab446f41d6644345c3b8008518030f29e98098c0e",
+              "size": 620,
+              "contentType": "application/vnd.ops.transit-envelope+json",
+              "versionId": "6715616d63c87c8595accbb5e4bec1b3",
+              "etag": "\"529e227884fa5c9e90f3f04e3077f730\"",
+              "retainUntil": "2027-11-24T08:15:54Z"
+            },
+            "encryptionKeyVersion": "1",
+            "plaintextDigest": "sha256:7384419ffa66f8221898d935dfbad6fd95d19f24a788ddefe93f804252a30aba",
+            "ciphertextDigest": "sha256:590cfb33b2b457e6835d50fab446f41d6644345c3b8008518030f29e98098c0e"
+          }
+        }
+      ],
+      "graph": {
+        "directlyAffected": [],
+        "indirectlyAffected": [],
+        "dependencyOnly": [
+          "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Node/eb8ec5c4-1a38-4694-ad66-67031b3b2f40"
+        ],
+        "schemaVersion": "resource-graph/v2",
+        "graphRevision": {
+          "ownerEpoch": 5,
+          "graphGeneration": 83
+        },
+        "ownerInstance": "aa303995-f263-44d7-a190-884fc8125297",
+        "collectedAt": "2026-11-23T08:16:59.888509521Z",
+        "freshness": "fresh",
+        "partial": false,
+        "warnings": [],
+        "degradedSources": [],
+        "nodes": [
+          {
+            "canonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+            "kind": "Pod",
+            "name": "ops-collection-fault-probe",
+            "updatedAt": "2026-11-23T08:15:32.127112472Z",
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "domain": "k8s",
+            "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "apiGroup": "core",
+            "stableId": "4d86df10-c4e2-4036-822b-889be5a5e176",
+            "namespace": "ops-system",
+            "labels": {
+              "ops.platform.io/acceptance": "continuous-collection"
+            },
+            "attributes": {
+              "health": "abnormal",
+              "resourceDomain": "kubernetes",
+              "status": {
+                "conditions": [
+                  {
+                    "lastTransitionTime": "2026-11-23T07:58:11Z",
+                    "status": "True",
+                    "type": "PodReadyToStartContainers"
+                  },
+                  {
+                    "lastTransitionTime": "2026-11-23T07:58:10Z",
+                    "status": "True",
+                    "type": "Initialized"
+                  },
+                  {
+                    "lastTransitionTime": "2026-11-23T08:15:32Z",
+                    "reason": "ContainersNotReady",
+                    "status": "False",
+                    "type": "Ready"
+                  },
+                  {
+                    "lastTransitionTime": "2026-11-23T08:15:32Z",
+                    "reason": "ContainersNotReady",
+                    "status": "False",
+                    "type": "ContainersReady"
+                  },
+                  {
+                    "lastTransitionTime": "2026-11-23T07:58:10Z",
+                    "status": "True",
+                    "type": "PodScheduled"
+                  }
+                ],
+                "containerStatuses": [
+                  {
+                    "containerID": "docker://ef151eafa15c9a09cd97456fdf3879fd90e29e4fef6efe5c022fc95727ddd73d",
+                    "imageID": "docker-pullable://postgres@sha256:75731e2765e7d0c8bb7dea960ef3bdcde68d16314991ab2057a2a74ea0fff257",
+                    "lastState": {},
+                    "name": "probe",
+                    "ready": false,
+                    "restartCount": 0,
+                    "state": {
+                      "running": {
+                        "startedAt": "2026-11-23T07:58:11Z"
+                      }
+                    }
+                  }
+                ],
+                "phase": "Running"
+              }
+            },
+            "sourceRefs": [
+              "01a2031c-fa06-7665-9d56-c1e7752478a6"
+            ],
+            "firstObservedAt": "2026-11-23T08:13:35.257642225Z",
+            "lastObservedAt": "2026-11-23T08:15:32.127112472Z"
+          },
+          {
+            "canonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Node/eb8ec5c4-1a38-4694-ad66-67031b3b2f40",
+            "kind": "Node",
+            "name": "orbstack",
+            "updatedAt": "2026-11-23T08:13:42.858432015Z",
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "domain": "k8s",
+            "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "apiGroup": "core",
+            "stableId": "eb8ec5c4-1a38-4694-ad66-67031b3b2f40",
+            "namespace": null,
+            "labels": {
+              "beta.kubernetes.io/arch": "arm64",
+              "beta.kubernetes.io/instance-type": "k3s",
+              "beta.kubernetes.io/os": "linux",
+              "kubernetes.io/arch": "arm64",
+              "kubernetes.io/hostname": "orbstack",
+              "kubernetes.io/os": "linux",
+              "node-role.kubernetes.io/control-plane": "true",
+              "node.kubernetes.io/instance-type": "k3s"
+            },
+            "attributes": {
+              "health": "normal",
+              "resourceDomain": "kubernetes",
+              "status": {
+                "addresses": [
+                  {
+                    "address": "192.168.139.2",
+                    "type": "InternalIP"
+                  },
+                  {
+                    "address": "fd07:b51a:cc66::2",
+                    "type": "InternalIP"
+                  },
+                  {
+                    "address": "orbstack",
+                    "type": "Hostname"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "lastTransitionTime": "2026-10-18T00:48:14Z",
+                    "reason": "KubeletHasSufficientMemory",
+                    "status": "False",
+                    "type": "MemoryPressure"
+                  },
+                  {
+                    "lastTransitionTime": "2026-10-18T00:48:14Z",
+                    "reason": "KubeletHasNoDiskPressure",
+                    "status": "False",
+                    "type": "DiskPressure"
+                  },
+                  {
+                    "lastTransitionTime": "2026-10-18T00:48:14Z",
+                    "reason": "KubeletHasSufficientPID",
+                    "status": "False",
+                    "type": "PIDPressure"
+                  },
+                  {
+                    "lastTransitionTime": "2026-11-23T07:43:56Z",
+                    "reason": "KubeletReady",
+                    "status": "True",
+                    "type": "Ready"
+                  }
+                ],
+                "nodeInfo": {
+                  "machineID": "82ddc538b9e95ae7c1d309201ccb5f9d",
+                  "systemUUID": "82ddc538b9e95ae7c1d309201ccb5f9d"
+                }
+              }
+            },
+            "sourceRefs": [
+              "01a2031c-fa06-7665-9d56-c1e7752478a6"
+            ],
+            "firstObservedAt": "2026-11-23T08:13:33.943620038Z",
+            "lastObservedAt": "2026-11-23T08:13:42.858432015Z"
+          }
+        ],
+        "edges": [
+          {
+            "from": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+            "to": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Node/eb8ec5c4-1a38-4694-ad66-67031b3b2f40",
+            "kind": "scheduled_on",
+            "provenance": {
+              "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+              "ruleVersion": "ariadne/fa2232ce45c4c869e47ddae1c57e8886830cfb6c/structural/identity-projection-v1",
+              "sourceValues": null,
+              "observedAt": "2026-11-23T08:15:32.127112472Z"
+            },
+            "confidence": 1,
+            "observedAt": "2026-11-23T08:15:32.127112472Z",
+            "validFrom": "2026-11-23T08:15:32.127112472Z",
+            "ttl": 0
+          }
+        ],
+        "budgets": {
+          "maxDepth": 2,
+          "storageMaxDepth": 2,
+          "maxNodes": 200,
+          "maxEdges": 400,
+          "nodeCount": 2,
+          "edgeCount": 1,
+          "truncated": false
+        },
+        "rankedEvidence": [],
+        "conflicts": null
+      },
+      "from": "2026-11-23T08:11:59.885696074Z",
+      "to": "2026-11-23T08:16:59.885696074Z",
+      "evaluatedAt": "2026-11-23T08:16:59.885696074Z"
+    },
+    "result": {
+      "schemaVersion": "rca-evaluation/v2",
+      "status": "probable",
+      "partial": false,
+      "candidates": [
+        {
+          "candidateKey": "sha256:c40fd9485ed21518b2e19f87607ed9bb599cb30e1a2ce0ba7f657770f6cf2c9a",
+          "candidateType": "pod_probe_failure",
+          "resourceCanonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+          "source": "deterministic",
+          "evidenceRefs": [
+            "0542b8ec-4a20-54fe-8aac-24ec75bdac6d"
+          ],
+          "score": 90,
+          "provenance": [
+            "pod-probe-failure/v1",
+            "ontology/346236312685a2e2e824c46b9ecdb3e8e8a10c76"
+          ]
+        }
+      ],
+      "evidenceBundle": {
+        "supporting": [
+          "0542b8ec-4a20-54fe-8aac-24ec75bdac6d"
+        ],
+        "contradicting": [],
+        "missing": [],
+        "degradedSources": [],
+        "ranked": [
+          {
+            "rank": 1,
+            "source": "event",
+            "nodeId": "0542b8ec-4a20-54fe-8aac-24ec75bdac6d",
+            "kind": "Event",
+            "severity": "warning",
+            "reason": "FailureEvidence",
+            "message": "pod_probe_failure",
+            "confidence": "observed",
+            "score": 90,
+            "timestamp": "2026-11-23T08:13:44.145047895Z"
+          }
+        ],
+        "conflicts": []
+      },
+      "recipeVersion": "v1",
+      "recipeDigest": "sha256:51f6ca299d23fde41b877e49dfdb8719d572e175c125216a0b2bea6433a07e27",
+      "impact": {
+        "directlyAffected": [],
+        "indirectlyAffected": [],
+        "dependencyOnly": [
+          "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Node/eb8ec5c4-1a38-4694-ad66-67031b3b2f40"
+        ],
+        "schemaVersion": "resource-graph/v2",
+        "graphRevision": {
+          "ownerEpoch": 5,
+          "graphGeneration": 83
+        },
+        "ownerInstance": "aa303995-f263-44d7-a190-884fc8125297",
+        "collectedAt": "2026-11-23T08:16:59.888509521Z",
+        "freshness": "fresh",
+        "partial": false,
+        "warnings": [],
+        "degradedSources": [],
+        "nodes": [
+          {
+            "canonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+            "kind": "Pod",
+            "name": "ops-collection-fault-probe",
+            "updatedAt": "2026-11-23T08:15:32.127112472Z",
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "domain": "k8s",
+            "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "apiGroup": "core",
+            "stableId": "4d86df10-c4e2-4036-822b-889be5a5e176",
+            "namespace": "ops-system",
+            "labels": {
+              "ops.platform.io/acceptance": "continuous-collection"
+            },
+            "attributes": {
+              "health": "abnormal",
+              "resourceDomain": "kubernetes",
+              "status": {
+                "conditions": [
+                  {
+                    "lastTransitionTime": "2026-11-23T07:58:11Z",
+                    "status": "True",
+                    "type": "PodReadyToStartContainers"
+                  },
+                  {
+                    "lastTransitionTime": "2026-11-23T07:58:10Z",
+                    "status": "True",
+                    "type": "Initialized"
+                  },
+                  {
+                    "lastTransitionTime": "2026-11-23T08:15:32Z",
+                    "reason": "ContainersNotReady",
+                    "status": "False",
+                    "type": "Ready"
+                  },
+                  {
+                    "lastTransitionTime": "2026-11-23T08:15:32Z",
+                    "reason": "ContainersNotReady",
+                    "status": "False",
+                    "type": "ContainersReady"
+                  },
+                  {
+                    "lastTransitionTime": "2026-11-23T07:58:10Z",
+                    "status": "True",
+                    "type": "PodScheduled"
+                  }
+                ],
+                "containerStatuses": [
+                  {
+                    "containerID": "docker://ef151eafa15c9a09cd97456fdf3879fd90e29e4fef6efe5c022fc95727ddd73d",
+                    "imageID": "docker-pullable://postgres@sha256:75731e2765e7d0c8bb7dea960ef3bdcde68d16314991ab2057a2a74ea0fff257",
+                    "lastState": {},
+                    "name": "probe",
+                    "ready": false,
+                    "restartCount": 0,
+                    "state": {
+                      "running": {
+                        "startedAt": "2026-11-23T07:58:11Z"
+                      }
+                    }
+                  }
+                ],
+                "phase": "Running"
+              }
+            },
+            "sourceRefs": [
+              "01a2031c-fa06-7665-9d56-c1e7752478a6"
+            ],
+            "firstObservedAt": "2026-11-23T08:13:35.257642225Z",
+            "lastObservedAt": "2026-11-23T08:15:32.127112472Z"
+          },
+          {
+            "canonicalId": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Node/eb8ec5c4-1a38-4694-ad66-67031b3b2f40",
+            "kind": "Node",
+            "name": "orbstack",
+            "updatedAt": "2026-11-23T08:13:42.858432015Z",
+            "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+            "domain": "k8s",
+            "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+            "apiGroup": "core",
+            "stableId": "eb8ec5c4-1a38-4694-ad66-67031b3b2f40",
+            "namespace": null,
+            "labels": {
+              "beta.kubernetes.io/arch": "arm64",
+              "beta.kubernetes.io/instance-type": "k3s",
+              "beta.kubernetes.io/os": "linux",
+              "kubernetes.io/arch": "arm64",
+              "kubernetes.io/hostname": "orbstack",
+              "kubernetes.io/os": "linux",
+              "node-role.kubernetes.io/control-plane": "true",
+              "node.kubernetes.io/instance-type": "k3s"
+            },
+            "attributes": {
+              "health": "normal",
+              "resourceDomain": "kubernetes",
+              "status": {
+                "addresses": [
+                  {
+                    "address": "192.168.139.2",
+                    "type": "InternalIP"
+                  },
+                  {
+                    "address": "fd07:b51a:cc66::2",
+                    "type": "InternalIP"
+                  },
+                  {
+                    "address": "orbstack",
+                    "type": "Hostname"
+                  }
+                ],
+                "conditions": [
+                  {
+                    "lastTransitionTime": "2026-10-18T00:48:14Z",
+                    "reason": "KubeletHasSufficientMemory",
+                    "status": "False",
+                    "type": "MemoryPressure"
+                  },
+                  {
+                    "lastTransitionTime": "2026-10-18T00:48:14Z",
+                    "reason": "KubeletHasNoDiskPressure",
+                    "status": "False",
+                    "type": "DiskPressure"
+                  },
+                  {
+                    "lastTransitionTime": "2026-10-18T00:48:14Z",
+                    "reason": "KubeletHasSufficientPID",
+                    "status": "False",
+                    "type": "PIDPressure"
+                  },
+                  {
+                    "lastTransitionTime": "2026-11-23T07:43:56Z",
+                    "reason": "KubeletReady",
+                    "status": "True",
+                    "type": "Ready"
+                  }
+                ],
+                "nodeInfo": {
+                  "machineID": "82ddc538b9e95ae7c1d309201ccb5f9d",
+                  "systemUUID": "82ddc538b9e95ae7c1d309201ccb5f9d"
+                }
+              }
+            },
+            "sourceRefs": [
+              "01a2031c-fa06-7665-9d56-c1e7752478a6"
+            ],
+            "firstObservedAt": "2026-11-23T08:13:33.943620038Z",
+            "lastObservedAt": "2026-11-23T08:13:42.858432015Z"
+          }
+        ],
+        "edges": [
+          {
+            "from": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/4d86df10-c4e2-4036-822b-889be5a5e176",
+            "to": "k8s+v1://05063d26-85a4-4e88-90ca-4233aba10e37/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Node/eb8ec5c4-1a38-4694-ad66-67031b3b2f40",
+            "kind": "scheduled_on",
+            "provenance": {
+              "sourceRegistrationId": "01a2031c-fa06-7665-9d56-c1e7752478a6",
+              "ruleVersion": "ariadne/fa2232ce45c4c869e47ddae1c57e8886830cfb6c/structural/identity-projection-v1",
+              "sourceValues": null,
+              "observedAt": "2026-11-23T08:15:32.127112472Z"
+            },
+            "confidence": 1,
+            "observedAt": "2026-11-23T08:15:32.127112472Z",
+            "validFrom": "2026-11-23T08:15:32.127112472Z",
+            "ttl": 0
+          }
+        ],
+        "budgets": {
+          "maxDepth": 2,
+          "storageMaxDepth": 2,
+          "maxNodes": 200,
+          "maxEdges": 400,
+          "nodeCount": 2,
+          "edgeCount": 1,
+          "truncated": false
+        },
+        "rankedEvidence": [],
+        "conflicts": null
+      },
+      "graphPlan": "single-query/v1"
+    },
+    "createdAt": "2026-11-23T08:16:59.902578216Z"
+  },
+  "schemaVersion": "current-rca/v2",
+  "semantics": "frozen-revision-with-current-reference-authorization"
+}

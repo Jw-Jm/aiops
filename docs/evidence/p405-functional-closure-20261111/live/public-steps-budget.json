@@ -1,0 +1,70 @@
+{
+  "jobStatus": 200,
+  "stepStatus": 200,
+  "state": "partial",
+  "budget": {
+    "toolCalls": 40,
+    "rawQueries": 10,
+    "resultBytes": 41943040,
+    "graphNodes": 8000,
+    "evidenceItems": 4000,
+    "modelRequests": 8,
+    "inputTokens": 524288,
+    "outputTokens": 32768,
+    "modelCostMicros": 0,
+    "durationSeconds": 600,
+    "allowedDataClasses": [
+      "D0",
+      "D1"
+    ]
+  },
+  "consumed": {
+    "toolCalls": 5,
+    "rawQueries": 1,
+    "resultBytes": 819425,
+    "graphNodes": 0,
+    "evidenceItems": 2,
+    "modelRequests": 3,
+    "inputTokens": 79442,
+    "outputTokens": 2033,
+    "modelCostMicros": 0
+  },
+  "steps": [
+    {
+      "tool": "get_assistant_context",
+      "state": "succeeded"
+    },
+    {
+      "tool": "get_incident_context",
+      "state": "succeeded"
+    },
+    {
+      "tool": "get_formal_references",
+      "state": "succeeded"
+    },
+    {
+      "tool": "model",
+      "state": "succeeded"
+    },
+    {
+      "tool": "describe_analysis_dataset",
+      "state": "succeeded"
+    },
+    {
+      "tool": "model",
+      "state": "succeeded"
+    },
+    {
+      "tool": "execute_analysis_query",
+      "state": "succeeded"
+    },
+    {
+      "tool": "model",
+      "state": "succeeded"
+    }
+  ],
+  "forbiddenPaths": [],
+  "visibleBudgetMatches": true,
+  "fixedReferenceMatches": true,
+  "writes": []
+}

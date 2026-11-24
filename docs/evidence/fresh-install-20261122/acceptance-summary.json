@@ -1,0 +1,90 @@
+{
+  "status": "passed-with-recorded-limitations",
+  "date": "2026-11-22",
+  "architecture": "linux/arm64",
+  "bundleID": "ops-current-arm64",
+  "payloadDigest": "sha256:19c21e27fed24580aa9e200cd3cb1f456d867e36fdfcd61d5b62705f61029644",
+  "scope": "Fresh empty-environment offline base installation; model pending",
+  "freshInstall": {
+    "status": "passed",
+    "verifiedAt": "2026-11-22T12:02:10.477613+00:00",
+    "environmentBeforeBootstrap": "CLEAN",
+    "automaticBootstrapCleanGatePassed": true,
+    "namespaceUID": "d93d0c54-0375-48a0-964b-01967530be4f",
+    "installationId": "babc5afb-d182-4db9-b041-645c84a7771c",
+    "allFiveVolumesNew": true,
+    "databaseBeforeTenant": {
+      "tenants": 0,
+      "audits": 0,
+      "findings": 0,
+      "incidents": 0,
+      "version": 76
+    },
+    "archiveInitiallyEmpty": true,
+    "openbaoInitiallyUninitialized": true,
+    "databaseAfterInitialization": {
+      "tenantCount": 1,
+      "oldTenantCount": 0,
+      "oldAdministratorCount": 0,
+      "newTenantCount": 1,
+      "administratorCount": 1,
+      "migrationVersion": 76
+    },
+    "tenantId": "05063d26-85a4-4e88-90ca-4233aba10e37",
+    "administratorId": "01a2031b-132d-78ca-8ba1-083b31826460",
+    "runningPodCount": 10,
+    "serviceCount": 9,
+    "repeatInitializationBlocked": true,
+    "modelState": "pending",
+    "oldHistoryNotRestored": true,
+    "oldPrivateRootAbsent": true
+  },
+  "recipes": [
+    {
+      "file": "registry-deployment-rollout-stuck-activation.json",
+      "sha256": "sha256:1dcdbe0dc3b5faad9aa8c12e46d4fe1c316859fbfb4fb7e334f2b26ddd20ce7e"
+    },
+    {
+      "file": "registry-node-failure-activation.json",
+      "sha256": "sha256:301e73c2bccd40b27824db732940162800542e9ba7d31f49a8b92de60791610e"
+    },
+    {
+      "file": "registry-pod-crashloop-failure-activation.json",
+      "sha256": "sha256:a16c84b75b76fed3c5eacaa73fed236ded03d62f0095ca3526c899b7251a3ef9"
+    },
+    {
+      "file": "registry-pod-image-pull-failure-activation.json",
+      "sha256": "sha256:e23445d93ebf2935a4ef20ca2bd61e99f9485c1af1929d6ffd2639a8989165ad"
+    },
+    {
+      "file": "registry-pod-oom-failure-activation.json",
+      "sha256": "sha256:a4b015c7ae153739a71176dd19ea8d4a97ff92acdc02e6e92a6cd006e44b4ab9"
+    },
+    {
+      "file": "registry-pod-probe-failure-activation.json",
+      "sha256": "sha256:03ae59918d636205c8ae0aac6c73eb326565f362c15b784f9ae9b775d5c8c9b8"
+    },
+    {
+      "file": "registry-pod-scheduling-failure-activation.json",
+      "sha256": "sha256:9601b22a6fdd280f10641c81cd731d16efec4320ee2ca1ddaeac8a193f61be9c"
+    },
+    {
+      "file": "registry-pvc-csi-failure-activation.json",
+      "sha256": "sha256:fe01eeb5781356367aa6f781e862df85e394cd9586648e2a87e390694ca40673"
+    },
+    {
+      "file": "registry-service-no-endpoints-activation.json",
+      "sha256": "sha256:827c67f533102d5b660e5c2a64650ad81e58e1ec00c7acfd9ecd12d734e6b7f9"
+    }
+  ],
+  "limitations": [
+    "AMD64 full current package incomplete and native acceptance deferred",
+    "Model assistant and model investigation unverified",
+    "Continuous metrics/log collection not configured; sourceDegraded true and graphReady false",
+    "OrbStack Kubernetes required; no Kubernetes-free acceptance",
+    "Experimental nftables NetworkPolicy backend; no production network qualification",
+    "KubeVirt/CDI deferred per ADR-0008"
+  ],
+  "failedAttemptEvidence": "artifacts/current-release/evidence/failed-fresh-initialization-14468e79",
+  "historicalResetEvidence": "../fresh-environment-20261122/reset-result.json"
+}

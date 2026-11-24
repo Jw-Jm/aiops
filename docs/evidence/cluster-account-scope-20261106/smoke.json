@@ -1,0 +1,113 @@
+{
+  "at": "2026-11-06T01:25:03.910Z",
+  "origin": "https://192.168.0.63:30471",
+  "resources": [
+    {
+      "namespace": "kube-system",
+      "kind": "Pod",
+      "name": "coredns-6b5f954497-bm49k",
+      "count": 1
+    },
+    {
+      "namespace": "ops-current",
+      "kind": "Pod",
+      "name": "ops-seaweedfs-0",
+      "count": 1
+    },
+    {
+      "namespace": "__cluster__",
+      "kind": "Node",
+      "name": "mssc",
+      "count": 1
+    },
+    {
+      "namespace": "__cluster__",
+      "kind": "PersistentVolume",
+      "name": "ops-current-acceptance",
+      "count": 1
+    }
+  ],
+  "metrics": [
+    {
+      "datasetId": "metrics.pod-cpu",
+      "rows": 4,
+      "status": "partial",
+      "exact": false,
+      "requestId": "01a1ae75-fe8a-7e7e-8236-38927c21b7e7"
+    },
+    {
+      "datasetId": "metrics.pod-memory",
+      "rows": 4,
+      "status": "partial",
+      "exact": false,
+      "requestId": "01a1ae76-05c4-7ec5-b7a1-5fabd861e182"
+    },
+    {
+      "datasetId": "metrics.pod-restarts",
+      "rows": 4,
+      "status": "partial",
+      "exact": false,
+      "requestId": "01a1ae76-094f-702d-a892-6d12f367f5f9"
+    },
+    {
+      "datasetId": "metrics.pod-phase",
+      "rows": 4,
+      "status": "partial",
+      "exact": false,
+      "requestId": "01a1ae76-0c0e-7c21-bd20-d5b89406f0ab"
+    }
+  ],
+  "roles": [
+    {
+      "role": "operator",
+      "scope": {
+        "clusterUids": [
+          "79014400-9453-4cb4-9678-0fae47981d79"
+        ],
+        "namespaces": []
+      }
+    },
+    {
+      "role": "platform_admin",
+      "scope": {
+        "clusterUids": [],
+        "namespaces": []
+      }
+    }
+  ],
+  "permissionsUI": true,
+  "foreignCluster": 403,
+  "capabilities": {
+    "apiReady": true,
+    "cdi": {
+      "reason": "ADR0008-development-deferred",
+      "status": "disabled",
+      "verification": "unverified"
+    },
+    "commandExecution": {
+      "reason": "SP07-runtime-not-configured",
+      "status": "disabled",
+      "verification": "unverified"
+    },
+    "graphReady": false,
+    "investigation": {
+      "enabled": true,
+      "readOnly": true,
+      "reason": "configured-awaiting-successful-job",
+      "status": "unverified"
+    },
+    "kubevirt": {
+      "reason": "ADR0008-development-deferred",
+      "status": "disabled",
+      "verification": "unverified"
+    },
+    "pyrca": {
+      "reason": "ADR0020-not-admitted",
+      "status": "disabled"
+    },
+    "schemaVersion": "platform-capabilities/v1",
+    "sourceDegraded": true
+  },
+  "status": "failed",
+  "failure": "Expected values to be strictly equal:\n\n503 !== 200\n"
+}

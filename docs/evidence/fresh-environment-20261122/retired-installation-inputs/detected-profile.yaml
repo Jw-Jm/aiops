@@ -1,0 +1,117 @@
+schemaVersion: 1
+kind: detected
+profileId: dev-orbstack-arm64
+environment: development
+architecture: arm64
+context: orbstack
+selectedProfile: core
+kubernetes:
+  distribution: orbstack
+  version: v1.36.5+orb1
+  architecture: arm64
+  context: orbstack
+  clusterUid: b6fb49c6-61eb-450f-a1c4-a794958b5c62
+  storageClass: local-path
+  crds:
+    - addons.k3s.cattle.io
+    - etcdsnapshotfiles.k3s.cattle.io
+  kubevirtCompatibility: supported
+  kubevirtInstalled: false
+  kubevirtVersion: 1.9.0
+  cdiInstalled: false
+  cdiVersion: 1.63.0
+runtime:
+  publicEgress: deny
+  cpuBudget: 8
+  memoryMiB: 18432
+  imageImporter: unverified
+components:
+  cdi:
+    mode: disabled
+    endpoint: https://cdi-api.cdi.svc:443
+    enabledIn:
+      - virtualization
+      - full
+    disabledReason: not selected by profile core
+    compatibility: unverified
+  deepflow:
+    mode: disabled
+    versionCandidate: 7.2.0
+    enabledIn:
+      - deepflow
+      - full
+    disabledReason: not selected by profile core
+  keycloak:
+    mode: bundled
+    endpoint: https://ops-keycloak.ops-system.svc.cluster.local:8443
+    evidence:
+      - read-only discovery found no existing instance
+  kubevirt:
+    mode: disabled
+    endpoint: https://virt-api.kubevirt.svc:443
+    enabledIn:
+      - virtualization
+      - full
+    disabledReason: not selected by profile core
+    compatibility: unverified
+  openbao:
+    mode: bundled
+    endpoint: https://ops-openbao.ops-system.svc.cluster.local:8200
+    evidence:
+      - read-only discovery found no compatible existing instance
+  postgresql:
+    mode: bundled
+    endpoint: postgresql://ops-postgresql.ops-system.svc.cluster.local:5432
+    evidence:
+      - read-only discovery found no existing instance
+  seaweedfs:
+    mode: bundled
+    endpoint: https://ops-seaweedfs-s3.ops-system.svc.cluster.local:8333
+    evidence:
+      - read-only discovery found no existing instance
+  victoriaLogs:
+    mode: bundled
+    detectExisting: true
+    evidence:
+      - read-only discovery found no compatible existing instance
+  victoriaMetrics:
+    mode: bundled
+    detectExisting: true
+    evidence:
+      - read-only discovery found no compatible existing instance
+  vmalert:
+    mode: bundled
+    endpoint: http://ops-vmalert.ops-system.svc.cluster.local:8880
+    detectExisting: true
+    evidence:
+      - read-only discovery found no compatible existing instance
+model:
+  api: openai-compatible
+  endpoint: http://host.orb.internal:11434/v1
+  providerForDevelopment: ollama-0.34.2
+  model: llama3.1:8b-16k
+  bundleWeights: false
+profiles:
+  core:
+    - postgresql
+    - keycloak
+    - seaweedfs
+    - openbao
+    - platform
+  deepflow:
+    - core
+    - deepflow
+  full:
+    - core
+    - deepflow
+    - kubevirt
+    - cdi
+  virtualization:
+    - core
+    - kubevirt
+    - cdi
+discovery:
+  observedAt: "2026-11-20T01:24:17.24298Z"
+  context: orbstack
+  clusterUid: b6fb49c6-61eb-450f-a1c4-a794958b5c62
+  serverVersion: v1.36.5+orb1

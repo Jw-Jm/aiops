@@ -1,0 +1,33 @@
+Starting release-native-canary.py
+Native canary started only after cold offline import; real Pod is Ready.
+Starting initialize-dependencies.py
+Empty database verified; migrations 1→76 and a new native tenant initialized without previous records.
+Fresh archive backend has no previous buckets or objects.
+Private workload identity, native MFA key, archive and graph leases initialized.
+Fresh OpenBao, database, archive, workload identity and graph leases initialized.
+Starting run-stages.py
+Fresh installation stage passed: bootstrap-api
+Starting native-api.py
+Native administrator password rotated and MFA enrolled through formal APIs.
+Starting register-business.py
+Actual cluster, source identities and scoped operator role registered through formal APIs.
+Starting persist-source-references.py
+Three declared source references stored and verified in OpenBao; no secret values recorded.
+Starting publish-policy.py
+Signed read-only policy published and activated.
+Fresh identities, sources and read-only policy initialized.
+Starting run-stages.py
+Fresh installation stage passed: business
+Business services started.
+Starting publish-recipes.py
+Signed recipe active: pod-probe-failure
+Signed recipe active: pod-crashloop-failure
+Signed recipe active: node-failure
+Signed recipe active: pvc-csi-failure
+Signed recipe active: pod-image-pull-failure
+Signed recipe active: pod-oom-failure
+Signed recipe active: service-no-endpoints
+Signed recipe active: deployment-rollout-stuck
+Signed recipe active: pod-scheduling-failure
+All nine Kubernetes fault recipes published and activated for the exact local cluster.
+Fresh offline installation business initialization complete.

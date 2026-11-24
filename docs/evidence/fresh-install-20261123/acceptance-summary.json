@@ -1,0 +1,113 @@
+{
+  "status": "passed-with-recorded-limitations",
+  "date": "2026-11-23",
+  "architecture": "linux/arm64",
+  "bundleID": "ops-current-arm64",
+  "payloadDigest": "sha256:c491eeaa41943aa10371d698d92f4d6394ea7bf1016bb74d7be5d0125757631e",
+  "scope": "Fresh empty-environment offline base installation with bundled continuous collection; model pending",
+  "freshInstall": {
+    "status": "passed",
+    "at": "2026-11-23T12:33:12.144400+00:00",
+    "residualEnvironmentCleared": true,
+    "cleanGateBeforeNewInitialization": true,
+    "namespaceUID": "f71b7666-c16a-4afc-88f8-6a153ba8c7ca",
+    "installationID": "066f5722-98eb-43f0-aa74-b002ea40dbd4",
+    "sixNewVolumes": [
+      {
+        "claimUID": "29fd7f65-c627-48c4-a6e4-3c541bc20f20",
+        "volumeUID": "4ddd1208-7559-47d4-9d19-12fcb762d4d3"
+      },
+      {
+        "claimUID": "65d2d74c-8935-4aeb-9994-850a1cb4d3bd",
+        "volumeUID": "8b9f14a7-b7b1-4394-bd79-ee581e90d24a"
+      },
+      {
+        "claimUID": "e239c9c8-cef9-4dd7-8b37-102eb8961c0a",
+        "volumeUID": "fac7738e-5743-4a57-9508-fb71f8780714"
+      },
+      {
+        "claimUID": "e59f4530-7ec2-4637-9e84-298277f8449b",
+        "volumeUID": "34abe420-97b3-4d76-8265-601781583a13"
+      },
+      {
+        "claimUID": "83fc80da-806b-4462-a7fc-630be65a949f",
+        "volumeUID": "23ceafc3-5fd6-4a56-b75a-597c642b2881"
+      },
+      {
+        "claimUID": "bf314359-d130-440a-9bb5-9bd189679d78",
+        "volumeUID": "6fb4b2b1-b301-490f-bad7-a5312d8c6160"
+      }
+    ],
+    "oldPhysicalDirectoriesAbsent": true,
+    "oldPrivateRootAbsent": true,
+    "beforeTenant": {
+      "tenants": 0,
+      "audits": 0,
+      "findings": 0,
+      "incidents": 0,
+      "version": 76
+    },
+    "afterInitialization": {
+      "tenants": 1,
+      "oldTenant": 0,
+      "oldAdmin": 0,
+      "newTenant": 1,
+      "accounts": 1,
+      "migrationVersion": 76
+    },
+    "archiveInitiallyEmpty": true,
+    "openbaoInitiallyUninitialized": true,
+    "runningPods": 12,
+    "services": 11,
+    "PVCs": 6,
+    "allContainersReady": true,
+    "noTemporaryOrDisabledService": true,
+    "repeatInitializationRefused": true,
+    "model": "pending"
+  },
+  "recipes": [
+    {
+      "file": "registry-deployment-rollout-stuck-activation.json",
+      "sha256": "sha256:7df7cbc5ae8d56801c810ad9a1eedc2839d66822a94f66f218546d4169ca01aa"
+    },
+    {
+      "file": "registry-node-failure-activation.json",
+      "sha256": "sha256:80dd662654cb4d695d14a8eb7da06d5e32a65f9f082408b55686b8c6180161cf"
+    },
+    {
+      "file": "registry-pod-crashloop-failure-activation.json",
+      "sha256": "sha256:cd0aa720d72c3d939633a42164e3682eb318a1b5b97a82748bbdde69dc683a1a"
+    },
+    {
+      "file": "registry-pod-image-pull-failure-activation.json",
+      "sha256": "sha256:54c6bcf67a1d5e60d3108ced84677c19f2c240f3f651195272e0d8128711a559"
+    },
+    {
+      "file": "registry-pod-oom-failure-activation.json",
+      "sha256": "sha256:661664441b2fbaf27934aa41ecd991e4f5280c6eff17dcc8a6ef10b0b5bbc507"
+    },
+    {
+      "file": "registry-pod-probe-failure-activation.json",
+      "sha256": "sha256:4ebc62a9b313c13bd3ef3dd24e09d7d4a98355ca21b7e81f47e4337c8991a34f"
+    },
+    {
+      "file": "registry-pod-scheduling-failure-activation.json",
+      "sha256": "sha256:71930a3e269aa87f5910ba886b2db7cb7f6dbceee0abd594ccd5634d2edcb666"
+    },
+    {
+      "file": "registry-pvc-csi-failure-activation.json",
+      "sha256": "sha256:b83fc420e99197f6b86290e0c95c1899b222fe6a7a298337b1099322a038d813"
+    },
+    {
+      "file": "registry-service-no-endpoints-activation.json",
+      "sha256": "sha256:61a642c6cfce328a7990a12409eae73905e65f34a4814da10263b0fd603cd931"
+    }
+  ],
+  "limitations": [
+    "AMD64 full current package incomplete and native acceptance deferred",
+    "Model assistant and model investigation unverified; investigation configured-awaiting-successful-job and two correlation incidents stay unresolved until a model job succeeds",
+    "OrbStack Kubernetes required; no Kubernetes-free acceptance",
+    "Experimental nftables NetworkPolicy backend; no production network qualification",
+    "KubeVirt/CDI deferred per ADR-0008"
+  ]
+}

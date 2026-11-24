@@ -1,0 +1,425 @@
+{
+  "observedAt": "2026-11-22T10:36:03.031310+00:00",
+  "context": "orbstack",
+  "namespace": "ops-system",
+  "resourceCounts": {
+    "pods": 10,
+    "persistentvolumeclaims": 5,
+    "services": 9,
+    "secrets": 20,
+    "configmaps": 12,
+    "leases": 1,
+    "serviceaccounts": 6,
+    "persistentvolumes": 5
+  },
+  "resources": {
+    "pods": [
+      {
+        "name": "ops-api-5dd8f6b9dc-bc7jg",
+        "uid": "5beb6a23-59a1-49e1-8286-bf27af004500",
+        "resourceVersion": "319599",
+        "phase": "Running",
+        "ready": false
+      },
+      {
+        "name": "ops-openbao-0",
+        "uid": "58d7ca23-439b-477e-a855-7bc01b707b85",
+        "resourceVersion": "319226",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "name": "ops-postgresql-0",
+        "uid": "78e7b220-fef5-4d1d-96e1-625329e0c453",
+        "resourceVersion": "319195",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "name": "ops-seaweedfs-0",
+        "uid": "2dda5733-26dc-4e0c-bac4-f761b2d2ad7c",
+        "resourceVersion": "319339",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "name": "ops-victoria-logs-0",
+        "uid": "abdb8dad-d20f-4ea6-9525-a3b92439a00c",
+        "resourceVersion": "319252",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "name": "ops-victoria-metrics-0",
+        "uid": "a068e35a-74ff-4c36-80dd-50eb81e50ea4",
+        "resourceVersion": "319289",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "name": "ops-vmalert-7d659c997c-7gxr2",
+        "uid": "0f84490a-e981-4366-be43-2b9d4df94411",
+        "resourceVersion": "319262",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "name": "ops-web-5d57888644-jqb6g",
+        "uid": "ed601c01-1a11-447c-8a8c-5af415373346",
+        "resourceVersion": "319271",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "name": "ops-worker-78bf64d7f8-k8wg7",
+        "uid": "4c14bc75-f9a9-4a0f-bb5e-4662cf0c4bee",
+        "resourceVersion": "319585",
+        "phase": "Running",
+        "ready": true
+      },
+      {
+        "name": "ops-worker-78bf64d7f8-xskf8",
+        "uid": "e384ee47-c64c-4d6a-8dc8-8649d467f2b6",
+        "resourceVersion": "319567",
+        "phase": "Running",
+        "ready": true
+      }
+    ],
+    "persistentvolumeclaims": [
+      {
+        "name": "data-ops-openbao-0",
+        "uid": "b6c56d96-3e0d-4285-ab67-4052d23660fa",
+        "resourceVersion": "304082",
+        "volume": "pvc-b6c56d96-3e0d-4285-ab67-4052d23660fa"
+      },
+      {
+        "name": "data-ops-postgresql-0",
+        "uid": "9f195734-7c03-4bd0-9ff5-0baf4e186689",
+        "resourceVersion": "304052",
+        "volume": "pvc-9f195734-7c03-4bd0-9ff5-0baf4e186689"
+      },
+      {
+        "name": "data-ops-seaweedfs-0",
+        "uid": "0d0007c3-538b-42be-97a6-2481cfaa2eaa",
+        "resourceVersion": "304058",
+        "volume": "pvc-0d0007c3-538b-42be-97a6-2481cfaa2eaa"
+      },
+      {
+        "name": "server-volume-ops-victoria-logs-0",
+        "uid": "e31abdc4-c1a6-46ec-a198-5f3ca9253eec",
+        "resourceVersion": "304209",
+        "volume": "pvc-e31abdc4-c1a6-46ec-a198-5f3ca9253eec"
+      },
+      {
+        "name": "server-volume-ops-victoria-metrics-0",
+        "uid": "3410220b-bcc5-4616-bf29-174e58e733dc",
+        "resourceVersion": "304152",
+        "volume": "pvc-3410220b-bcc5-4616-bf29-174e58e733dc"
+      }
+    ],
+    "services": [
+      {
+        "name": "ops-api",
+        "uid": "65bd7df4-64ef-4d73-8602-5973d0496e62",
+        "resourceVersion": "315996"
+      },
+      {
+        "name": "ops-openbao",
+        "uid": "e809b966-accd-4e20-b6f2-5a21d5df1acb",
+        "resourceVersion": "315769"
+      },
+      {
+        "name": "ops-postgresql",
+        "uid": "91fd06ee-331c-4fd5-b24d-320e600b4b71",
+        "resourceVersion": "315771"
+      },
+      {
+        "name": "ops-seaweedfs-s3",
+        "uid": "ac857417-25bf-4f81-a09b-8bf24bf7ba72",
+        "resourceVersion": "315768"
+      },
+      {
+        "name": "ops-victoria-logs",
+        "uid": "61af3e73-f5ce-4b5d-a322-9a4e5eee3c79",
+        "resourceVersion": "315882"
+      },
+      {
+        "name": "ops-victoria-metrics",
+        "uid": "fd41503c-f140-4899-8d21-900ce4845141",
+        "resourceVersion": "315851"
+      },
+      {
+        "name": "ops-vmalert",
+        "uid": "3cb722e6-0eea-4b5d-8315-1b989312b94b",
+        "resourceVersion": "315914"
+      },
+      {
+        "name": "ops-web",
+        "uid": "f8d73506-d3ca-491f-ab83-def04854b849",
+        "resourceVersion": "316067"
+      },
+      {
+        "name": "ops-worker",
+        "uid": "fca988b9-16e6-420e-9e22-fb8b0f488972",
+        "resourceVersion": "316000"
+      }
+    ],
+    "secrets": [
+      {
+        "name": "ops-openbao-bootstrap-tls",
+        "uid": "4210da75-152b-4ac8-aabc-141617d8e1d8",
+        "resourceVersion": "303899"
+      },
+      {
+        "name": "ops-platform-runtime",
+        "uid": "83fabc19-13ad-402d-a680-dd49229d3b6f",
+        "resourceVersion": "304594"
+      },
+      {
+        "name": "ops-postgresql-auth",
+        "uid": "f377c308-81f9-47b1-8de9-1dc364456406",
+        "resourceVersion": "303897"
+      },
+      {
+        "name": "ops-seaweedfs-auth",
+        "uid": "ccb2f488-ffe0-48c9-ad2e-42c33f4266c7",
+        "resourceVersion": "303898"
+      },
+      {
+        "name": "ops-seaweedfs-iam",
+        "uid": "02c36ecd-7ae7-427b-8e39-e3c91b1040b5",
+        "resourceVersion": "303901"
+      },
+      {
+        "name": "ops-seaweedfs-tls",
+        "uid": "5919a7b1-6af1-41bd-bc7a-2e8c795feef7",
+        "resourceVersion": "303900"
+      },
+      {
+        "name": "ops-sp04-api-identity",
+        "uid": "4fc3fd8c-9a12-44bc-9f6c-35565fdf1f82",
+        "resourceVersion": "304335"
+      },
+      {
+        "name": "ops-sp04-source-credentials",
+        "uid": "61d9657a-88ee-4782-bb87-762b5f9b8c86",
+        "resourceVersion": "303905"
+      },
+      {
+        "name": "ops-sp04-worker-identity",
+        "uid": "60ba961f-27a8-4c70-baa9-7659a4c4ab1b",
+        "resourceVersion": "304336"
+      },
+      {
+        "name": "ops-sp06-investigator-identity",
+        "uid": "a634f0b8-339b-465a-8f08-2269688ec759",
+        "resourceVersion": "304337"
+      },
+      {
+        "name": "ops-victoria-logs-security",
+        "uid": "f3e9d86c-cf20-44a5-9687-a3a8e1c9333b",
+        "resourceVersion": "303904"
+      },
+      {
+        "name": "ops-victoria-metrics-security",
+        "uid": "bbde35b4-1809-4d53-8b39-f1ecb0b5f973",
+        "resourceVersion": "303903"
+      },
+      {
+        "name": "ops-web-tls",
+        "uid": "4aad2e79-62fa-4968-b98c-9d15cec18518",
+        "resourceVersion": "304338"
+      },
+      {
+        "name": "sh.helm.release.v1.ops-dependencies.v1",
+        "uid": "9734c81b-6e73-4b65-bc8a-5c8ae804ea5e",
+        "resourceVersion": "315849"
+      },
+      {
+        "name": "sh.helm.release.v1.ops-platform.v1",
+        "uid": "adbf69f3-f131-4df4-9bb6-fdafb35cbb0c",
+        "resourceVersion": "316030"
+      },
+      {
+        "name": "sh.helm.release.v1.ops-platform.v2",
+        "uid": "78220047-4bfa-4110-abfa-d05158988b84",
+        "resourceVersion": "316143"
+      },
+      {
+        "name": "sh.helm.release.v1.ops-platform.v3",
+        "uid": "01099ee2-d378-4a4b-90fd-096bf2e493e5",
+        "resourceVersion": "316144"
+      },
+      {
+        "name": "sh.helm.release.v1.victoria-logs.v1",
+        "uid": "20e77c97-62d9-4efa-a386-a8d499aae92e",
+        "resourceVersion": "315910"
+      },
+      {
+        "name": "sh.helm.release.v1.victoria-metrics.v1",
+        "uid": "a4a48510-e9bd-4184-b0d9-a38de1862ca9",
+        "resourceVersion": "315880"
+      },
+      {
+        "name": "sh.helm.release.v1.vmalert.v1",
+        "uid": "9aa2c151-d146-4774-a85e-4f792bf76f66",
+        "resourceVersion": "315951"
+      }
+    ],
+    "configmaps": [
+      {
+        "name": "kube-root-ca.crt",
+        "uid": "75887fe4-8c10-4935-9010-4c94337df51b",
+        "resourceVersion": "303894"
+      },
+      {
+        "name": "ops-api-bootstrap-checkpoint",
+        "uid": "0b2a1a7e-2f97-4a9a-be59-afb3f4a51fa2",
+        "resourceVersion": "316035"
+      },
+      {
+        "name": "ops-core-profile",
+        "uid": "cfe723aa-70be-40df-b202-45d9d6f3f77b",
+        "resourceVersion": "315984"
+      },
+      {
+        "name": "ops-graph-lease-bootstrap-checkpoint",
+        "uid": "88efbd34-7709-486b-a972-dcda5ce4ecf5",
+        "resourceVersion": "304342"
+      },
+      {
+        "name": "ops-installation-checkpoint",
+        "uid": "58c42a1f-39ca-4346-9866-d991c3f2b04f",
+        "resourceVersion": "315953"
+      },
+      {
+        "name": "ops-openbao-config",
+        "uid": "4dd0f347-f1b6-4c6e-8c98-3f44d7076231",
+        "resourceVersion": "315763"
+      },
+      {
+        "name": "ops-platform-bootstrap",
+        "uid": "23487d46-7ef1-4ec4-98a8-96c97b802caa",
+        "resourceVersion": "303896"
+      },
+      {
+        "name": "ops-seaweedfs-master-config",
+        "uid": "5841edbf-a3ac-446e-8871-280dc1c36af4",
+        "resourceVersion": "315762"
+      },
+      {
+        "name": "ops-sp04-runtime",
+        "uid": "5f4c1faa-8d5f-4e96-9fdf-ad033760deed",
+        "resourceVersion": "315985"
+      },
+      {
+        "name": "ops-sp06-runtime",
+        "uid": "61638f05-311e-4266-aab0-703a5a0e1aae",
+        "resourceVersion": "315986"
+      },
+      {
+        "name": "ops-vmalert-alert-rules-config",
+        "uid": "849d2487-67c8-44f8-a7b3-e64bf5d2bb0f",
+        "resourceVersion": "315912"
+      },
+      {
+        "name": "ops-web-runtime",
+        "uid": "cb861c28-6276-45c7-922b-41ea91aec238",
+        "resourceVersion": "316064"
+      }
+    ],
+    "leases": [
+      {
+        "name": "ops-graph-current",
+        "uid": "6bc57aca-d956-4c77-a5ed-8dfd95780a9a",
+        "resourceVersion": "319600"
+      }
+    ],
+    "serviceaccounts": [
+      {
+        "name": "default",
+        "uid": "6c69ce39-9430-461a-831b-e1d50a34f22d",
+        "resourceVersion": "303895"
+      },
+      {
+        "name": "ops-api",
+        "uid": "12360713-756c-4088-ac9b-8552ff9a0460",
+        "resourceVersion": "315980"
+      },
+      {
+        "name": "ops-investigator",
+        "uid": "f80cf31e-dfb3-40ef-9d53-542d6f1ffaa4",
+        "resourceVersion": "315981"
+      },
+      {
+        "name": "ops-openbao-tokenreview",
+        "uid": "0522c3f4-0c0e-4881-b66f-b58c186613c1",
+        "resourceVersion": "315761"
+      },
+      {
+        "name": "ops-web",
+        "uid": "674b780c-35bb-4abd-bac1-6ea2f941e25e",
+        "resourceVersion": "315982"
+      },
+      {
+        "name": "ops-worker",
+        "uid": "e2d67a65-d622-4c16-958b-4842a36635fa",
+        "resourceVersion": "315983"
+      }
+    ],
+    "persistentvolumes": [
+      {
+        "name": "pvc-0d0007c3-538b-42be-97a6-2481cfaa2eaa",
+        "uid": "9cc545cb-3bf7-497f-a617-60d16afa1b10",
+        "resourceVersion": "304769",
+        "claim": "data-ops-seaweedfs-0",
+        "claimUID": "0d0007c3-538b-42be-97a6-2481cfaa2eaa",
+        "reclaimPolicy": "Retain",
+        "storageClass": "local-path",
+        "localStoragePath": "/var/lib/rancher/k3s/storage/pvc-0d0007c3-538b-42be-97a6-2481cfaa2eaa_ops-system_data-ops-seaweedfs-0"
+      },
+      {
+        "name": "pvc-3410220b-bcc5-4616-bf29-174e58e733dc",
+        "uid": "9448c018-9797-41ec-ad92-354347424af5",
+        "resourceVersion": "304771",
+        "claim": "server-volume-ops-victoria-metrics-0",
+        "claimUID": "3410220b-bcc5-4616-bf29-174e58e733dc",
+        "reclaimPolicy": "Retain",
+        "storageClass": "local-path",
+        "localStoragePath": "/var/lib/rancher/k3s/storage/pvc-3410220b-bcc5-4616-bf29-174e58e733dc_ops-system_server-volume-ops-victoria-metrics-0"
+      },
+      {
+        "name": "pvc-9f195734-7c03-4bd0-9ff5-0baf4e186689",
+        "uid": "e1ef0568-b2a8-42f0-8ea2-241cf053c63a",
+        "resourceVersion": "304768",
+        "claim": "data-ops-postgresql-0",
+        "claimUID": "9f195734-7c03-4bd0-9ff5-0baf4e186689",
+        "reclaimPolicy": "Retain",
+        "storageClass": "local-path",
+        "localStoragePath": "/var/lib/rancher/k3s/storage/pvc-9f195734-7c03-4bd0-9ff5-0baf4e186689_ops-system_data-ops-postgresql-0"
+      },
+      {
+        "name": "pvc-b6c56d96-3e0d-4285-ab67-4052d23660fa",
+        "uid": "6821cd11-63f9-4a4b-9237-7cca4eef4961",
+        "resourceVersion": "304767",
+        "claim": "data-ops-openbao-0",
+        "claimUID": "b6c56d96-3e0d-4285-ab67-4052d23660fa",
+        "reclaimPolicy": "Retain",
+        "storageClass": "local-path",
+        "localStoragePath": "/var/lib/rancher/k3s/storage/pvc-b6c56d96-3e0d-4285-ab67-4052d23660fa_ops-system_data-ops-openbao-0"
+      },
+      {
+        "name": "pvc-e31abdc4-c1a6-46ec-a198-5f3ca9253eec",
+        "uid": "cd0a8879-0057-4057-9424-4251d3bd69ba",
+        "resourceVersion": "304770",
+        "claim": "server-volume-ops-victoria-logs-0",
+        "claimUID": "e31abdc4-c1a6-46ec-a198-5f3ca9253eec",
+        "reclaimPolicy": "Retain",
+        "storageClass": "local-path",
+        "localStoragePath": "/var/lib/rancher/k3s/storage/pvc-e31abdc4-c1a6-46ec-a198-5f3ca9253eec_ops-system_server-volume-ops-victoria-logs-0"
+      }
+    ]
+  },
+  "secretContentsRecorded": false,
+  "mutationsApplied": false
+}

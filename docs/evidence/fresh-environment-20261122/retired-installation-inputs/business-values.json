@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "namespace": "ops-system",
+  "workloadIdentity": {
+    "enabled": true,
+    "mode": "openbao-kubernetes"
+  },
+  "sp04": {
+    "enabled": true,
+    "graphPort": 8082,
+    "workerReplicas": 2,
+    "apiIdentitySecret": "ops-sp04-api-identity",
+    "workerIdentitySecret": "ops-sp04-worker-identity",
+    "sourceCredentialsSecret": "ops-sp04-source-credentials",
+    "allowedWorkerCIDRs": [
+      "192.168.194.0/25"
+    ],
+    "archiveBackendLogicalID": "current-archive-ops-system",
+    "clusters": [
+      {
+        "Tenant": "00092ac6-6a9d-4e00-a538-d5e6c19faf62",
+        "ClusterUID": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "SourceID": "01a1f6c9-9c50-71ca-a522-5ea9f650510c",
+        "BackendLogicalID": "current-kubernetes-b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "Endpoint": "https://192.168.139.2:26443",
+        "CAFile": "/var/run/secrets/ops-platform/kubernetes/ca.pem",
+        "TokenFile": "/var/run/secrets/ops-platform/kubernetes/token",
+        "LeaseNamespace": "ops-system",
+        "LeaseName": "ops-graph-current",
+        "SourceRevision": 1,
+        "QPS": 10,
+        "Burst": 25,
+        "Namespaces": [
+          "kube-system",
+          "ops-system"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "Name": "victoriametrics",
+        "Binding": {
+          "Tenant": "00092ac6-6a9d-4e00-a538-d5e6c19faf62",
+          "SourceID": "01a1f6ca-11d3-71b9-a119-60446f0c7985",
+          "SourceType": "victoriametrics",
+          "Revision": 1,
+          "BackendLogicalID": "current-victoriametrics-ops-system",
+          "Endpoint": "https://ops-victoria-metrics.ops-system.svc.cluster.local:8428",
+          "SourceRetentionSeconds": 86400,
+          "ScopeMapping": {
+            "scopes": {
+              "cluster": [
+                "b6fb49c6-61eb-450f-a1c4-a794958b5c62"
+              ],
+              "namespace": [
+                "kube-system"
+              ]
+            },
+            "requiredLabels": {
+              "tenant": "00092ac6-6a9d-4e00-a538-d5e6c19faf62"
+            }
+          }
+        },
+        "CAFile": "/etc/sp04/sources/victoriametrics-ca.pem",
+        "CredentialFile": "/etc/sp04/sources/victoriametrics-credential",
+        "ScopeProbe": {
+          "resourceCanonicalId": "k8s+v1://00092ac6-6a9d-4e00-a538-d5e6c19faf62/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/c263ab21-1add-4084-a212-2c8db88ccfe3",
+          "namespace": "kube-system",
+          "queryTemplate": "pod-phase/v1",
+          "from": "2026-11-20T02:27:00.592944+00:00",
+          "to": "2026-11-20T02:29:01.592944+00:00",
+          "limit": 1
+        }
+      },
+      {
+        "Name": "victorialogs",
+        "Binding": {
+          "Tenant": "00092ac6-6a9d-4e00-a538-d5e6c19faf62",
+          "SourceID": "01a1f6ca-86f6-785c-b928-c4f105d92d18",
+          "SourceType": "victorialogs",
+          "Revision": 1,
+          "BackendLogicalID": "current-victorialogs-ops-system",
+          "Endpoint": "https://ops-victoria-logs.ops-system.svc.cluster.local:9428",
+          "SourceRetentionSeconds": 86400,
+          "ScopeMapping": {
+            "scopes": {
+              "cluster": [
+                "b6fb49c6-61eb-450f-a1c4-a794958b5c62"
+              ],
+              "namespace": [
+                "kube-system"
+              ]
+            },
+            "requiredLabels": {
+              "tenant": "00092ac6-6a9d-4e00-a538-d5e6c19faf62"
+            }
+          }
+        },
+        "CAFile": "/etc/sp04/sources/victorialogs-ca.pem",
+        "CredentialFile": "/etc/sp04/sources/victorialogs-credential",
+        "ScopeProbe": {
+          "resourceCanonicalId": "k8s+v1://00092ac6-6a9d-4e00-a538-d5e6c19faf62/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/c263ab21-1add-4084-a212-2c8db88ccfe3",
+          "namespace": "kube-system",
+          "queryTemplate": "resource-logs/v1",
+          "from": "2026-11-20T01:13:24.749975+00:00",
+          "to": "2026-11-20T01:15:24.749975+00:00",
+          "limit": 1
+        }
+      }
+    ],
+    "kubernetesAPI": {
+      "cidrs": [
+        "192.168.139.2/32"
+      ],
+      "port": 26443,
+      "localCollector": true
+    },
+    "leaseNames": [
+      "ops-graph-current"
+    ]
+  },
+  "sp05": {
+    "enabled": true,
+    "ingestionBindings": [],
+    "analyzer": {
+      "enabled": true,
+      "sha256": "6f9152ff31d2692a14e880ae73c2fe35dbc2938560d2c55227f4b0c67409af53"
+    }
+  },
+  "sp06": {
+    "enabled": true,
+    "gatewayPort": 8083,
+    "policyName": "current-read-only",
+    "identitySecret": "ops-sp06-investigator-identity",
+    "tenants": [
+      "00092ac6-6a9d-4e00-a538-d5e6c19faf62"
+    ],
+    "budget": {
+      "durationSeconds": 600,
+      "toolCalls": 40,
+      "rawQueries": 10,
+      "resultBytes": 41943040,
+      "graphNodes": 8000,
+      "evidenceItems": 4000,
+      "modelRequests": 8,
+      "inputTokens": 32768,
+      "outputTokens": 8192,
+      "modelCostMicros": 0,
+      "allowedDataClasses": [
+        "D0",
+        "D1"
+      ]
+    },
+    "modelState": "pending"
+  },
+  "humanAuth": {
+    "mode": "native",
+    "tenantId": "00092ac6-6a9d-4e00-a538-d5e6c19faf62",
+    "publicOrigin": "https://localhost:30443",
+    "mfaTransitKey": "ops-native-mfa"
+  },
+  "sp08": {
+    "enabled": true,
+    "publicOrigin": "https://localhost:30443",
+    "tlsSecretName": "ops-web-tls",
+    "service": {
+      "type": "NodePort",
+      "port": 8443,
+      "nodePort": 30443
+    },
+    "ingressCIDRs": [
+      "192.168.139.0/24",
+      "127.0.0.1/32"
+    ]
+  }
+}

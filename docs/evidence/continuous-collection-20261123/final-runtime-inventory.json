@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "namespace": "ops-system",
+  "pods": 12,
+  "services": 11,
+  "PVCs": 6,
+  "allContainersReady": true,
+  "noAcceptancePod": true,
+  "sourceBindingFilesVerified": 11732,
+  "sourceBindingMatches": true,
+  "workloads": [
+    {
+      "name": "ops-api-7ff5c6979c-cndbw",
+      "images": [
+        "ops.local/task27/platform-api@sha256:780f5d5bdb012af3b2d92f5ca68ba101f3bfa28cb4e0b2a3232e4d27233e37f9"
+      ]
+    },
+    {
+      "name": "ops-kube-state-metrics-57b5955d4b-vmw28",
+      "images": [
+        "ops.local/ops-current/kube-state-metrics@sha256:e17a48f49d2bc487f2af524d628ae2d78a233389a83c56824209740856c8f3ba",
+        "ops.local/task27/platform-worker@sha256:a2ee7347dcee87843f647ca6f01f2934b77ab13e05685d52c4df6f6500f6d736"
+      ]
+    },
+    {
+      "name": "ops-log-collector-0",
+      "images": [
+        "ops.local/ops-current/vlagent@sha256:ea5ae66a633169dcfe953c8f66a9eb48e0e8bdaa2721c9775fdcd4686ec50dd8"
+      ]
+    },
+    {
+      "name": "ops-openbao-0",
+      "images": [
+        "ghcr.io/openbao/openbao@sha256:4ca9310dd2a50c746d4227f44058088ee0470a8470031ee3f09cc8b1a69dd7f6"
+      ]
+    },
+    {
+      "name": "ops-postgresql-0",
+      "images": [
+        "docker.io/library/postgres@sha256:75731e2765e7d0c8bb7dea960ef3bdcde68d16314991ab2057a2a74ea0fff257"
+      ]
+    },
+    {
+      "name": "ops-seaweedfs-0",
+      "images": [
+        "docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e"
+      ]
+    },
+    {
+      "name": "ops-victoria-logs-0",
+      "images": [
+        "victoriametrics/victoria-logs@sha256:47b820890d64c4575a2a0a46415dcd8a4fd59a0f1fcd6a377693d7aea639442e"
+      ]
+    },
+    {
+      "name": "ops-victoria-metrics-0",
+      "images": [
+        "victoriametrics/victoria-metrics@sha256:b10c78f4bd9b52554b7f863ff416e480d931b1811f591049d166eea1fb247638"
+      ]
+    },
+    {
+      "name": "ops-vmalert-7d659c997c-x2fwv",
+      "images": [
+        "docker.io/victoriametrics/vmalert@sha256:48e01bd36d098b9c8a1537d38235e0194013e38853196b446cb0eb1f17057311"
+      ]
+    },
+    {
+      "name": "ops-web-558cfd57c5-8mr47",
+      "images": [
+        "ops.local/platform-web@sha256:7a54f5ebb761b92cf114c0c751865667f09f718bc9833a65484b6035eb0b4e27"
+      ]
+    },
+    {
+      "name": "ops-worker-74769d98b8-6jgvv",
+      "images": [
+        "ops.local/task27/platform-worker@sha256:a2ee7347dcee87843f647ca6f01f2934b77ab13e05685d52c4df6f6500f6d736"
+      ]
+    },
+    {
+      "name": "ops-worker-74769d98b8-rbrh9",
+      "images": [
+        "ops.local/task27/platform-worker@sha256:a2ee7347dcee87843f647ca6f01f2934b77ab13e05685d52c4df6f6500f6d736"
+      ]
+    }
+  ],
+  "serviceNames": [
+    "ops-api",
+    "ops-kube-state-metrics",
+    "ops-log-collector",
+    "ops-openbao",
+    "ops-postgresql",
+    "ops-seaweedfs-s3",
+    "ops-victoria-logs",
+    "ops-victoria-metrics",
+    "ops-vmalert",
+    "ops-web",
+    "ops-worker"
+  ],
+  "scope": "Platform namespace only; infrastructure prerequisites excluded"
+}

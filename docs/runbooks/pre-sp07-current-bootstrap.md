@@ -1,8 +1,36 @@
 # 当前非虚拟化安装与首次 Tenant 初始化
 
-2026-10-08 开发环境最新更新：源码修复集 `95ae3dad9d80897f814eed5fb411e50f0c9044d9` 已合入 main 并推送，新签名包为 `pre-sp07-dev-20261008-r13`；现有 `ops-pre-sp07-core-r9-20261008` 安装完成 API/Worker 滚动更新，实际镜像、保护核验与必要冒烟见 [R13 发布记录](../evidence/pre-sp07-20261008/development-release-r13-r310.md)。以下旧现场记录继续作为历史证据保留，当前运行版本以 R13 为准。此次只更新既有开发安装，不重跑首次初始化或改写原安装 checkpoint，不宣称正式通用升级或全冷安装通过。开发 OpenBao 重启后仍须按本安装原有恢复材料通过正式 status/unseal/status 入口解封，再验证实际业务；本次没有采用自动解封或重新初始化。
+全新重装统一使用 `opsctl bootstrap environment`。干净目标按原参数初始化；已有平台先用 `opsctl environment reset --context <目标> --namespace <专用命名空间> --previous-namespace-uid <旧UID> --previous-installation-id <旧安装ID>` 输出只读清单。清理归属明确后，在同一个 `bootstrap environment --config <新配置> --secrets-file <仓库外新凭据>` 入口增加 `--reset-existing` 和这两个旧身份参数，销毁旧平台、复查 `CLEAN`、创建新的安装身份。默认仍拒绝残留，不会隐式删除数据。`environment reset --execute` 仅执行清理，不创建新环境。
+
+自动销毁仅支持与受管 StatefulSet/PVC 精确对应的本机 `local-path` 数据卷；未知归属、外部/共享存储和无法读取的资源会在删除前拒绝。清理还核对专用命名空间所有资源的归属及关联集群权限，删除带 UID 前置条件；不会强制剥除 finalizer。失败或中断必须先检查返回报告及实际状态，不能直接重新初始化或伪造 `CLEAN`。本机验收另以只读主机挂载确认旧数据目录确实消失，然后退役仓库外旧密钥、口令和恢复材料；环境检查本身不检查仓库外文件。
+
+2026-11-23 当前包已纳入持续采集，详见 [当前发布记录](../release/current-release.md) 和 [原生采集证据](../evidence/continuous-collection-20261123/README.md)。本次为现有环境的配置扩展，新包全新环境、空镜像缓存三阶段安装仍待验收；下文 11 月 22 日全新安装结论只属于当时载荷。
+
+启用持续采集时，业务输入显式配置 `collection.enabled=true`、`nodeName`、本节点私网 `nodeAddress`、真实 kubelet 公共 `kubeletCA` 与 `containerRuntime`（docker/containerd）。Resolved Profile 同时将 `vlagent`、`kube-state-metrics` 设为 `bundled`，使用当前 Catalog 精确锁；VictoriaMetrics/VictoriaLogs 仍使用已有受管存储。采集范围是安装命名空间，须在唯一 SP04 集群声明范围内。两个采集组件必须成对启用；关闭采集不得保留启用状态的采集 Profile。
+
+本机 Docker 日志链需只读挂载 `/var/log/containers`、`/var/log/pods`、`/var/lib/docker/containers`；日志采集器只读 Pod/Namespace 元数据权限覆盖集群，文件打开前过滤目标命名空间并排除自身。检查点和限额队列使用独立受管卷。指标转换复用 Worker 镜像的独立受限模式，不启动第三种采集服务或新存储。重启后如 OpenBao sealed，使用仓库外既有恢复材料走正式解封入口；不得重新初始化或以空配置替代。
+
+2026-11-22 重装约定：重装按全新环境处理，旧平台数据不作为重装输入。初始化前先执行只读检查（当前统一 ARM64 签名包已包含此命令）：
+
+```sh
+opsctl environment check --context orbstack --namespace ops-system
+```
+
+结果为 `CLEAN`（检查范围内干净，退出码 0）、`RESIDUAL`（存在旧环境或关联资源，退出码 1）或 `UNKNOWN`（权限、连接或响应异常，退出码 1）。检查目标命名空间、仍引用它的 PV、跨命名空间的权限绑定及通过 Helm 注解关联的 Role/集群权限资源。已有命名空间即使目前为空或安装正常，也不属于新的干净环境；仅保留镜像缓存不视为旧业务环境。
+
+`bootstrap environment` 会自动执行同一检查，发现残留或无法判断时在创建任何资源前停止。检查不删除资源，不读取 Secret 内容；未挂载的主机目录及外部数据库/对象存储内容不在检查范围。当前源码可用 `mise exec -- go run ./cmd/opsctl environment check --context orbstack --namespace ops-system` 执行。2026-11-20 的保留数据重装记录仅是历史验证，不满足新的全新环境重装标准。
+
+当前全新安装已完成 ARM64 基础验收，见 [2026-11-22 证据](../evidence/fresh-install-20261122/README.md)。本轮不恢复旧数据，模型待配置。`sp04.clusters[].Namespaces` 必须包含 同一集群配置的 `LeaseNamespace`；本机明确配置为 `kube-system`、`ops-system`，后者承载 Graph Lease。业务来源登记及操作员授权必须覆盖相同的明确范围，不能靠编辑 checkpoint 或放宽校验绕过。
+
+## 历史阶段记录（不代表当前运行版本）
+
+以下保留旧阶段入口和当时状态，当前包、安装方式和验收边界以 [当前发布记录](../release/current-release.md) 为准；本机当前采用原生登录，未安装 Keycloak。
+
+2026-10-08 开发环境当时更新：源码修复集 `95ae3dad9d80897f814eed5fb411e50f0c9044d9` 已合入 main 并推送，新签名包为 `pre-sp07-dev-20261008-r13`；现有 `ops-pre-sp07-core-r9-20261008` 安装完成 API/Worker 滚动更新，实际镜像、保护核验与必要冒烟见 [R13 发布记录](../evidence/pre-sp07-20261008/development-release-r13-r310.md)。以下旧现场记录继续作为历史证据保留，当前运行版本以 R13 为准。此次只更新既有开发安装，不重跑首次初始化或改写原安装 checkpoint，不宣称正式通用升级或全冷安装通过。开发 OpenBao 重启后仍须按本安装原有恢复材料通过正式 status/unseal/status 入口解封，再验证实际业务；本次没有采用自动解封或重新初始化。
 
 状态：实现中。以下说明已实现入口，不是全依赖空环境安装的验收证明。正式验收结果和缺口以 [本轮账本](../evidence/pre-sp07-20261004/task-ledger.json)为准。
+
+原生登录冷安装：在 `dependencies` 前选定规范小写、非零 Tenant UUID，保持 `humanAuth.tenantId`、`sp06.tenants`、来源及归档 IAM 的租户一致。空库迁移后，仓库外的 `bootstrap first-tenant-native --input` JSON 使用可选 `tenantId` 明确提供同一 UUID，再提供原有 databaseUrl、tenantSlug、tenantDisplayName、adminLoginName、adminDisplayName 及独立 `--password-file`。入口使用专属迁移职责 LOGIN，原子创建租户、管理员及审计；已有 ID 或 slug 均拒绝接管。不提供 tenantId 时仍生成新 UUID，适用于尚未固定安装范围的独立初始化。不得在依赖安装后修改 checkpoint 来适配随机租户。此入口支持不等于当前完整冷安装验收通过。
 
 使用锁定且认证的本轮 Bundle、仓库外独立验签公钥和本轮发现的 resolved Profile。旧 r10 仅保留为验证过的历史基线。模型为独立内网前置，Bundle 不声明包含模型权重。
 

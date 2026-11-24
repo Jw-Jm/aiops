@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "exitCode": 1,
+  "environment": {
+    "state": "RESIDUAL",
+    "context": "orbstack",
+    "namespace": "ops-system",
+    "scope": "kubernetes-installation; external data and host files are not inspected",
+    "findings": [
+      {
+        "kind": "ClusterRole",
+        "name": "ops-system-ops-platform-sp04-cluster-read",
+        "reason": "resource still belongs to a release in target namespace"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "name": "ops-system-ops-dependencies-openbao-tokenreview",
+        "reason": "permission binding still refers to target namespace"
+      },
+      {
+        "kind": "ClusterRoleBinding",
+        "name": "ops-system-ops-platform-sp04-cluster-read",
+        "reason": "permission binding still refers to target namespace"
+      },
+      {
+        "kind": "Namespace",
+        "name": "ops-system",
+        "reason": "target namespace already exists; not a new environment"
+      },
+      {
+        "kind": "PersistentVolume",
+        "name": "pvc-03ce974f-5743-43dd-9457-b8425cf96778",
+        "reason": "volume still refers to target namespace; historical data may remain"
+      },
+      {
+        "kind": "PersistentVolume",
+        "name": "pvc-0d7c205e-d33b-4f30-97d8-933b3b8b12dc",
+        "reason": "volume still refers to target namespace; historical data may remain"
+      },
+      {
+        "kind": "PersistentVolume",
+        "name": "pvc-2f5a78da-3df6-4a6e-b420-e57fec79257a",
+        "reason": "volume still refers to target namespace; historical data may remain"
+      },
+      {
+        "kind": "PersistentVolume",
+        "name": "pvc-839f6a75-75cb-433e-aadf-29ee33045522",
+        "reason": "volume still refers to target namespace; historical data may remain"
+      },
+      {
+        "kind": "PersistentVolume",
+        "name": "pvc-a04359ea-e589-4fb6-881a-e3dbcf5a7ff2",
+        "reason": "volume still refers to target namespace; historical data may remain"
+      },
+      {
+        "kind": "Role",
+        "namespace": "kube-system",
+        "name": "ops-platform-sp04-collect",
+        "reason": "resource still belongs to a release in target namespace"
+      },
+      {
+        "kind": "Role",
+        "namespace": "ops-system",
+        "name": "ops-platform-sp04-collect",
+        "reason": "resource still belongs to a release in target namespace"
+      },
+      {
+        "kind": "Role",
+        "namespace": "ops-system",
+        "name": "ops-sp04-lease",
+        "reason": "resource still belongs to a release in target namespace"
+      },
+      {
+        "kind": "RoleBinding",
+        "namespace": "kube-system",
+        "name": "ops-platform-sp04-collect",
+        "reason": "permission binding still refers to target namespace"
+      },
+      {
+        "kind": "RoleBinding",
+        "namespace": "ops-system",
+        "name": "ops-platform-sp04-collect",
+        "reason": "permission binding still refers to target namespace"
+      },
+      {
+        "kind": "RoleBinding",
+        "namespace": "ops-system",
+        "name": "ops-sp04-lease",
+        "reason": "permission binding still refers to target namespace"
+      }
+    ]
+  },
+  "originalLiveNamespaceUIDPreserved": true
+}
