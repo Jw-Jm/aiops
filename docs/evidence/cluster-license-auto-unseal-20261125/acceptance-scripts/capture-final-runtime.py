@@ -11,7 +11,11 @@ for p in pods:
  assert all(c['imagePullPolicy']=='Never' for c in p['spec']['containers'])
  assert any(p['metadata']['name'].startswith(n+'-')for n in expected),(p['metadata']['name'],'unexpected workload')
 assert all(p['spec']['claimRef']['namespace']=='ops-system' and p['spec']['persistentVolumeReclaimPolicy']=='Delete'for p in pv)
-acceptance=json.loads((e/'restart-acceptance-orbstack.json').read_text());last=acceptance['cases'][-1];assert last['case']=='OrbStack stop-start 2' and last['observedStableSeconds']>=300;start=last['restartCounts'];assert {p['metadata']['uid']for p in pods}==set(start)
+acceptance=json.loads((e/'restart-acceptance-orbstack.json').read_text());last=acceptance['cases'][-1]
+if (e/'restart-acceptance-host.json').exists():
+ host=json.loads((e/'restart-acceptance-host.json').read_text())
+ if host.get('hostKernelBootTimeAfter')==subprocess.check_output(['sysctl','-n','kern.boottime']).decode().strip():acceptance=host;last=host['cases'][-1]
+assert last['case']in ['OrbStack stop-start 2','Actual host reboot']and last['observedStableSeconds']>=300;start=last['restartCounts'];assert {p['metadata']['uid']for p in pods}==set(start)
 restarts={}
 for p in pods:
  uid=p['metadata']['uid'];counts={c['name']:c['restartCount']for c in p['status']['containerStatuses']};restarts[uid]=counts

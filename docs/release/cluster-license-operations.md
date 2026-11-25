@@ -50,6 +50,8 @@ opsctl license restore --context CUSTOMER_CONTEXT --namespace ops-system \
 
 ConfigMap 完全缺失时省略 `--previous-license-uid`。审计配置位于仓库外、权限 0600，包含 `schemaVersion: license-audit-input/v1`、`databaseUrl` 和实际安装租户的 `tenantId`；数据库地址须对执行工具可达。不得将口令放入命令行或公开回执。租户须与受管 API 部署一致。
 
+恢复审计的 `entityId` 使用真实集群 UUID，原 `licenseId` 按授权合同保留为字符串，不要求它是 UUID。
+
 回执 `businessAudit=RECORDED` 表示真实事务已提交，并包含可查询的 `auditRecordId`。离线恢复省略审计输入，或业务审计暂不可用时，回执明确为 `PENDING_RECONCILIATION`，运维必须保管回执、恢复后补齐审计；不能把它当作审计完成。恢复不清理业务数据，不生成新许可证。
 
 ## 静态密钥恢复
@@ -72,4 +74,4 @@ opsctl openbao restore-seal --profile /private/customer/resolved-profile.yaml \
 
 客户部署材料不得包含发行方私钥。Kubernetes/宿主机最高管理权限属于静态密钥信任边界；本方案不防完整集群克隆，离线客户不能即时获知撤销。缺失静态密钥及有效备份时，旧加密数据不可恢复。
 
-授权覆盖全部已交付功能，不绕过用户权限、MFA、模型配置和组件准入。当前 ARM64 实测，AMD64 原生验收延期，模型待配置，KubeVirt/CDI 继续延期。实际宿主机重启和用户安排的独立复审须单独完成后才能宣布整个方案通过。
+授权覆盖全部已交付功能，不绕过用户权限、MFA、模型配置和组件准入。当前 ARM64 实测，AMD64 原生验收延期，模型待配置，KubeVirt/CDI 继续延期。R04 实际宿主机重启及五分钟稳定观察已通过；用户指定助手已完成两项整改的定向复审，本方案 ARM64 范围通过。

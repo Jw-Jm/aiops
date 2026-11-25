@@ -112,13 +112,8 @@ func SealConfigHCL(keyID, keyPath string) (string, error) {
 // existing backup (a second install must never silently replace another
 // installation's recovery material). The file is 0600 by explicit chmod so a
 // permissive umask cannot leak it.
-func WriteBackup(path string, f RecoveryFile) error {
+func WriteBackup(path string, f RecoveryFile) (err error) {
 	if err := validate(&f); err != nil {
-		return err
-	}
-	if _, err := os.Stat(path); err == nil {
-		return errf(CodeExists, "refusing to overwrite existing backup %s", path)
-	} else if !errors.Is(err, fs.ErrNotExist) {
 		return err
 	}
 	b, err := json.MarshalIndent(f, "", "  ")
@@ -126,10 +121,29 @@ func WriteBackup(path string, f RecoveryFile) error {
 		return err
 	}
 	b = append(b, '\n')
-	if err := os.WriteFile(path, b, 0o600); err != nil {
+	file, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+	if errors.Is(err, fs.ErrExist) {
+		return errf(CodeExists, "refusing to overwrite existing backup %s", path)
+	}
+	if err != nil {
 		return err
 	}
-	return os.Chmod(path, 0o600)
+	defer func() {
+		_ = file.Close()
+		if err != nil {
+			_ = os.Remove(path)
+		}
+	}()
+	if err = file.Chmod(0o600); err != nil {
+		return err
+	}
+	if _, err = file.Write(b); err != nil {
+		return err
+	}
+	if err = file.Sync(); err != nil {
+		return err
+	}
+	return file.Close()
 }
 
 // LoadBackup reads and fully re-validates a backup file, including the

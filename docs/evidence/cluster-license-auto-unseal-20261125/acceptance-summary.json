@@ -1,10 +1,10 @@
 {
   "schemaVersion": "cluster-license-acceptance/v1",
-  "generatedAt": "2026-11-25T00:58:51.864667+00:00",
-  "overallStatus": "incomplete",
+  "generatedAt": "2026-11-25T06:34:55.523403+00:00",
+  "overallStatus": "complete",
   "platformVersion": "1.1.0",
   "bundleId": "ops-current-arm64",
-  "payloadDigest": "sha256:f1870c692d8f1af9180face903f16c3012d6fea8770697014b7e5b0d99f0b720",
+  "payloadDigest": "sha256:f0eb2cf8d3e60688fde56fedd67e55e15dd9588e52a898445d9da6e50ac04dbb",
   "architecture": "linux/arm64",
   "clusterUID": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
   "namespaceUID": "5564c329-919d-463f-9c2e-ce34356dc5e0",
@@ -29,16 +29,13 @@
       "id": "I02",
       "title": "重启稳定",
       "expected": "业务 Pod、OpenBao、OrbStack 重启前后集群 UID 一致；同一许可无需重新输入或签发。",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
         "restart-acceptance-pods.json",
         "restart-acceptance-rolling.json",
         "restart-acceptance-orbstack.json"
       ],
-      "missingEvidence": [
-        "restart-acceptance-rolling.json",
-        "restart-acceptance-orbstack.json"
-      ],
+      "missingEvidence": [],
       "note": ""
     },
     {
@@ -100,7 +97,7 @@
         "final-code-tests.log"
       ],
       "missingEvidence": [],
-      "note": ""
+      "note": "授权有效不放宽角色与观测资格；R04 总览截图为最新观测并保留范围限制；历史连续性提示不代表当前截图状态。"
     },
     {
       "id": "L03",
@@ -191,16 +188,14 @@
       "id": "L10",
       "title": "持久与恢复",
       "expected": "重启自动加载许可；删除/损坏许可仅进入受控管理模式，恢复同一原文件后业务恢复且有真实回执，不删除或重建业务数据。",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
+        "d08-native-audit-restoration.json",
         "license-management-faults.json",
-        "online-license-restore-audit.json",
-        "restart-acceptance-orbstack.json"
+        "d08-native-audit-test.log"
       ],
-      "missingEvidence": [
-        "restart-acceptance-orbstack.json"
-      ],
-      "note": ""
+      "missingEvidence": [],
+      "note": "D08 缺陷已修复并完成定向复审：原生 ARM64 断网回归及真实审计恢复通过，详见 d08-fix-verification.json。"
     },
     {
       "id": "S01",
@@ -220,11 +215,12 @@
       "expected": "重复执行不覆盖 Secret、不重复 init、不重建恢复材料；未知密钥 ID、已有其他安装 Secret 或数据身份冲突时停止。",
       "status": "passed",
       "evidence": [
-        "repeat-initialization-refused.json",
-        "final-code-tests.log"
+        "d08-fix-verification.json",
+        "d08-native-seal-test.log",
+        "repeat-initialization-refused.json"
       ],
       "missingEvidence": [],
-      "note": ""
+      "note": "D08 缺陷已修复并完成定向复审：原生 ARM64 断网回归及真实审计恢复通过，详见 d08-fix-verification.json。"
     },
     {
       "id": "S03",
@@ -243,7 +239,8 @@
       "expected": "精确检查发行载荷、SBOM、源码归档、命令参数、安装回执、页面和日志；不含签发私钥、静态密钥、root token、口令或恢复分片。许可证签名和开源软件许可证清单保持区分。",
       "status": "passed",
       "evidence": [
-        "release-secret-scan.json"
+        "release-secret-scan.json",
+        "d08-release-delta-verification.json"
       ],
       "missingEvidence": [],
       "note": ""
@@ -311,66 +308,61 @@
       "id": "R01",
       "title": "OpenBao Pod 重建",
       "expected": "重建一次 OpenBao Pod，无人工分片输入；自动解封后 API/Worker 的身份获取、加解密和业务检查恢复。",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
         "restart-acceptance-pods.json",
         "post-restart-protected-read.json"
       ],
-      "missingEvidence": [
-        "post-restart-protected-read.json"
-      ],
+      "missingEvidence": [],
       "note": ""
     },
     {
       "id": "R02",
       "title": "业务滚动重启",
       "expected": "依次滚动 API、Worker、Web，许可持续有效、数据不初始化、服务和页面恢复；不使用手工重新激活或端口转发。",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
         "restart-acceptance-rolling.json",
         "browser-acceptance.json"
       ],
-      "missingEvidence": [
-        "restart-acceptance-rolling.json"
-      ],
+      "missingEvidence": [],
       "note": ""
     },
     {
       "id": "R03",
       "title": "OrbStack 停启",
       "expected": "完整停止并启动 OrbStack 两轮，每轮无需操作 OpenBao、重新导入许可或手工拉镜像。记录每轮集群 UID、Secret UID/密钥 ID、安装 ID 和许可摘要的稳定性。",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
         "restart-acceptance-orbstack.json"
       ],
-      "missingEvidence": [
-        "restart-acceptance-orbstack.json"
-      ],
+      "missingEvidence": [],
       "note": ""
     },
     {
       "id": "R04",
       "title": "宿主机重启",
       "expected": "实际重启本机一次后复验；宿主机具备启动 OrbStack 的既定前置后，平台自恢复。整机重启需在实施窗口协调，未执行必须标记缺口，不能用 Pod 重启替代。是否自动启动 OrbStack 属于宿主机启动策略，不把尚未启动的容器运行环境计作平台服务故障。",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "host-reboot-verification.json",
+        "restart-acceptance-host.json",
+        "host-reboot-initial-observation.json"
+      ],
       "missingEvidence": [],
-      "note": "待协调实际宿主机重启窗口，不能由 OrbStack 或 Pod 重启替代。"
+      "note": "实际宿主机重启后原环境恢复，并连续观察五分钟；启动至首次完整业务就绪的保守上界见 host-reboot-initial-observation.json。"
     },
     {
       "id": "R05",
       "title": "恢复时限",
       "expected": "本机目标：从 Kubernetes API 可访问且节点 Ready 起，5 分钟内平台服务和业务健康恢复；此后连续观察 5 分钟，无新增非预期重启、长期 CrashLoop 或再次密封。重启期间的真实中断与启动重试如实保留。",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
         "restart-acceptance-pods.json",
         "restart-acceptance-rolling.json",
         "restart-acceptance-orbstack.json"
       ],
-      "missingEvidence": [
-        "restart-acceptance-rolling.json",
-        "restart-acceptance-orbstack.json"
-      ],
+      "missingEvidence": [],
       "note": ""
     },
     {
@@ -382,36 +374,31 @@
         "browser-acceptance.json"
       ],
       "missingEvidence": [],
-      "note": ""
+      "note": "实际浏览器登录与精确证书 SPKI 固定信任通过，并独立以站点 CA 验证 HTTPS；不宣称配置了系统全局 CA 信任。"
     },
     {
       "id": "R07",
       "title": "数据与采集连续性",
       "expected": "原租户、账户、授权、数据源、Registry 激活和重启前对象仍可读取；重启后原生指标/日志产生新样本、存储水位推进，平台真实查询恢复。采集空档如实显示，不补造样本。",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
         "post-restart-data-continuity.json",
         "post-restart-protected-read.json"
       ],
-      "missingEvidence": [
-        "post-restart-data-continuity.json",
-        "post-restart-protected-read.json"
-      ],
+      "missingEvidence": [],
       "note": ""
     },
     {
       "id": "R08",
       "title": "保护与依赖故障",
       "expected": "精确归档对象版本、密文摘要和 COMPLIANCE 保留不变；模拟 OpenBao 暂不可用时报告依赖未就绪，恢复后业务重连，不误报空库或触发数据重置。",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
         "openbao-dependency-outage.json",
         "fault-exact-object-retention.json",
         "post-restart-protected-read.json"
       ],
-      "missingEvidence": [
-        "post-restart-protected-read.json"
-      ],
+      "missingEvidence": [],
       "note": ""
     },
     {
@@ -468,13 +455,11 @@
       "expected": "独立公钥验签、逐文件摘要、准确 SBOM/原始 notices/对应源码、ARM64 断网空缓存重建通过；包含所有受影响 Chart、工具与程序，源码绑定与交付物一致。",
       "status": "passed",
       "evidence": [
-        "native-bundle-verification.json",
-        "final-native-bundle-verification.json",
-        "source-binding-verification.json",
-        "final-source-binding-recheck.json",
+        "d08-native-bundle-verification.json",
+        "d08-fix-verification.json",
         "offline-rebuild.json",
-        "final-code-tests.log",
-        "generated-reproducibility.log"
+        "d08-regression-tests.log",
+        "d08-release-delta-verification.json"
       ],
       "missingEvidence": [],
       "note": ""
@@ -483,63 +468,60 @@
       "id": "D06",
       "title": "离线实测",
       "expected": "空启用镜像缓存、有效公网阻断及内部 DNS 正向控制通过；安装/重启无客户侧云 KMS、授权服务器访问或运行期拉镜像依赖。新 Pod 网络规则传播窗口和此前失败记录保留，不夸大为生产网络资格。",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
         "offline-network-controls.json",
         "fresh-install-acceptance.json",
         "restart-acceptance-orbstack.json"
       ],
-      "missingEvidence": [
-        "restart-acceptance-orbstack.json"
-      ],
+      "missingEvidence": [],
       "note": ""
     },
     {
       "id": "D07",
       "title": "唯一发行与服务清单",
       "expected": "最终仅保留当前一套可安装发行物；新合同不增加长期运行的授权/解封/代理服务。以当前 12 Pod、11 Service、6 PVC 为核对基线，任何变化必须逐项说明；临时第二实例、负向测试集群及探针清理后不计入交付服务。历史证据可保留，旧可安装载荷不能同时冒充当前版本。",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
         "final-runtime.json",
         "second-instance-cleanup.json",
-        "final-isolated-test-cleanup.json"
+        "final-isolated-test-cleanup.json",
+        "release-residue-inventory.json"
       ],
-      "missingEvidence": [
-        "final-runtime.json"
-      ],
+      "missingEvidence": [],
       "note": ""
     },
     {
       "id": "D08",
       "title": "文档与结论一致",
       "expected": "README、运行手册、发行记录和证据指向同一最终摘要、实际镜像数量、实际访问方式和验收结果；全部关键门禁通过且完成独立复审后才标记完成。AMD64、模型和延期能力如实标记，不用“全功能授权”改写运行验收结论。",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "d08-review.json",
+        "d08-fix-verification.json",
+        "d08-regression-tests.log"
+      ],
       "missingEvidence": [],
-      "note": "独立复审由用户自行安排，尚未收到结论；整体验收仍未完成。"
+      "note": "D08 缺陷已修复并完成定向复审：原生 ARM64 断网回归及真实审计恢复通过，详见 d08-fix-verification.json。"
     }
   ],
-  "passed": 28,
-  "pending": [
-    "I02",
-    "L10",
-    "R01",
-    "R02",
-    "R03",
-    "R04",
-    "R05",
-    "R07",
-    "R08",
-    "D06",
-    "D07",
-    "D08"
-  ],
+  "passed": 40,
+  "pending": [],
   "deferred": [
     "AMD64 full current release and native acceptance",
     "model answer/investigation quality while model pending",
     "KubeVirt/CDI per ADR-0008",
     "existing SP07 runtime boundary"
   ],
-  "independentReview": "user-arranged; result not supplied",
-  "issuerBackup": "protected local copy checked; off-host custody not verified"
+  "independentReview": "User-designated assistant completed the original review and targeted remediation review; no separate external reviewer invoked",
+  "issuerBackup": "protected local copy checked; off-host custody not verified",
+  "review": {
+    "verdict": "passed_after_fixes",
+    "originalFindings": "d08-review.json",
+    "resolution": "d08-fix-verification.json"
+  },
+  "previouslyObservedPassCountBeforeD08": 39,
+  "acceptanceBasis": "Component-scoped revalidation: only opsctl and its corresponding source changed; earlier installation/restart observations retain their original payload digests and apply through identical images/charts and unchanged installer paths. No new whole-environment reinstall or host reboot was performed for this tool-only fix.",
+  "runtimeEvidenceOriginalPayloadDigest": "sha256:f1870c692d8f1af9180face903f16c3012d6fea8770697014b7e5b0d99f0b720",
+  "evidenceReuseProof": "d08-release-delta-verification.json"
 }

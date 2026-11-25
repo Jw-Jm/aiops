@@ -1,0 +1,259 @@
+{
+  "status": "passed",
+  "capturedAt": "2026-11-25T05:05:17.485001+00:00",
+  "pods": [
+    {
+      "name": "ops-api-bbb996467-fsksm",
+      "uid": "3e1048af-9ec9-4e60-a22b-2230a9488bac",
+      "ready": true,
+      "containers": [
+        {
+          "name": "api",
+          "image": "ops.local/task27/platform-api@sha256:02a8cfc6e131a23ea3494803da2e0947854c6f82a9340b19d52c81ebb9cb06a7",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "api": 13
+      }
+    },
+    {
+      "name": "ops-kube-state-metrics-6f47dc64cf-2f7tf",
+      "uid": "eaa40f95-6311-43e5-857e-9b5567ec3744",
+      "ready": true,
+      "containers": [
+        {
+          "name": "collector",
+          "image": "ops.local/ops-current/kube-state-metrics@sha256:e17a48f49d2bc487f2af524d628ae2d78a233389a83c56824209740856c8f3ba",
+          "pullPolicy": "Never"
+        },
+        {
+          "name": "native-stats",
+          "image": "ops.local/task27/platform-worker@sha256:4eb6b51ff2be1a1b43e6957cb06daf09919316a2f6636661b646820becdf9c5a",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "collector": 7,
+        "native-stats": 7
+      }
+    },
+    {
+      "name": "ops-log-collector-0",
+      "uid": "dccc79ec-e58c-4b55-a866-2be07169ac5a",
+      "ready": true,
+      "containers": [
+        {
+          "name": "collector",
+          "image": "ops.local/ops-current/vlagent@sha256:ea5ae66a633169dcfe953c8f66a9eb48e0e8bdaa2721c9775fdcd4686ec50dd8",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "collector": 7
+      }
+    },
+    {
+      "name": "ops-openbao-0",
+      "uid": "8147734e-4ef1-400b-9641-01f965ae5096",
+      "ready": true,
+      "containers": [
+        {
+          "name": "openbao",
+          "image": "ghcr.io/openbao/openbao@sha256:4ca9310dd2a50c746d4227f44058088ee0470a8470031ee3f09cc8b1a69dd7f6",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "openbao": 6
+      }
+    },
+    {
+      "name": "ops-postgresql-0",
+      "uid": "21d35faa-6bb7-47ba-bc3c-956803148849",
+      "ready": true,
+      "containers": [
+        {
+          "name": "postgresql",
+          "image": "docker.io/library/postgres@sha256:75731e2765e7d0c8bb7dea960ef3bdcde68d16314991ab2057a2a74ea0fff257",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "postgresql": 7
+      }
+    },
+    {
+      "name": "ops-seaweedfs-0",
+      "uid": "354739d2-5bbe-43af-bf21-09c0d2af5f5f",
+      "ready": true,
+      "containers": [
+        {
+          "name": "seaweedfs",
+          "image": "docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "seaweedfs": 7
+      }
+    },
+    {
+      "name": "ops-victoria-logs-0",
+      "uid": "46e1ebc9-3bed-4aaa-a087-7a015aa6c651",
+      "ready": true,
+      "containers": [
+        {
+          "name": "vlogs",
+          "image": "victoriametrics/victoria-logs@sha256:47b820890d64c4575a2a0a46415dcd8a4fd59a0f1fcd6a377693d7aea639442e",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "vlogs": 7
+      }
+    },
+    {
+      "name": "ops-victoria-metrics-0",
+      "uid": "7a38d3e1-f2c4-4505-b76d-572805e42e07",
+      "ready": true,
+      "containers": [
+        {
+          "name": "vmsingle",
+          "image": "victoriametrics/victoria-metrics@sha256:b10c78f4bd9b52554b7f863ff416e480d931b1811f591049d166eea1fb247638",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "vmsingle": 7
+      }
+    },
+    {
+      "name": "ops-vmalert-7d659c997c-86vhh",
+      "uid": "75ceb4ee-fa5e-4735-b955-d1b378d2657f",
+      "ready": true,
+      "containers": [
+        {
+          "name": "vmalert",
+          "image": "docker.io/victoriametrics/vmalert@sha256:48e01bd36d098b9c8a1537d38235e0194013e38853196b446cb0eb1f17057311",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "vmalert": 7
+      }
+    },
+    {
+      "name": "ops-web-6559586554-bzfpr",
+      "uid": "c559668b-4962-4fdc-aa94-583208290a2c",
+      "ready": true,
+      "containers": [
+        {
+          "name": "web",
+          "image": "ops.local/task27/platform-web@sha256:55a8a13f5b5763f2152a653ecd218bb5bb03b71c2175b46be456826360621e7c",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "web": 8
+      }
+    },
+    {
+      "name": "ops-worker-7f6d7c4596-2nfnc",
+      "uid": "91225d6e-6438-45c0-8b54-af6f0360da80",
+      "ready": true,
+      "containers": [
+        {
+          "name": "worker",
+          "image": "ops.local/task27/platform-worker@sha256:4eb6b51ff2be1a1b43e6957cb06daf09919316a2f6636661b646820becdf9c5a",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "worker": 13
+      }
+    },
+    {
+      "name": "ops-worker-7f6d7c4596-hvs2c",
+      "uid": "35f28cf1-ef61-430e-824e-51d8573b96ac",
+      "ready": true,
+      "containers": [
+        {
+          "name": "worker",
+          "image": "ops.local/task27/platform-worker@sha256:4eb6b51ff2be1a1b43e6957cb06daf09919316a2f6636661b646820becdf9c5a",
+          "pullPolicy": "Never"
+        }
+      ],
+      "restartCounts": {
+        "worker": 13
+      }
+    }
+  ],
+  "services": [
+    "ops-api",
+    "ops-kube-state-metrics",
+    "ops-log-collector",
+    "ops-openbao",
+    "ops-postgresql",
+    "ops-seaweedfs-s3",
+    "ops-victoria-logs",
+    "ops-victoria-metrics",
+    "ops-vmalert",
+    "ops-web",
+    "ops-worker"
+  ],
+  "volumes": [
+    {
+      "name": "pvc-1d22cbc7-be9e-4ae2-b73c-0b0576a3c253",
+      "uid": "c37f2dd3-e638-4111-85a5-9ead3be9a8d2",
+      "claim": "data-ops-postgresql-0",
+      "reclaimPolicy": "Delete"
+    },
+    {
+      "name": "pvc-1e7b543c-cb81-4633-b75b-7d786d0bfcb3",
+      "uid": "6f17aede-9c48-4b2b-a686-6816843e3576",
+      "claim": "server-volume-ops-victoria-logs-0",
+      "reclaimPolicy": "Delete"
+    },
+    {
+      "name": "pvc-52457330-b30b-4610-b9ea-f78621b03572",
+      "uid": "94e5316b-e0c0-4b55-970c-eea4125fdd27",
+      "claim": "queue-ops-log-collector-0",
+      "reclaimPolicy": "Delete"
+    },
+    {
+      "name": "pvc-7a803bc5-6edf-4110-b94f-c0942c6dcfde",
+      "uid": "e530374f-144f-4967-bbf2-aba86e07de7a",
+      "claim": "server-volume-ops-victoria-metrics-0",
+      "reclaimPolicy": "Delete"
+    },
+    {
+      "name": "pvc-7b5899ad-9d76-4083-87ce-8f266048c733",
+      "uid": "1077162a-2596-4743-b8c0-43309439806f",
+      "claim": "data-ops-openbao-0",
+      "reclaimPolicy": "Delete"
+    },
+    {
+      "name": "pvc-f6274989-8ead-43b8-955d-08197052d9a9",
+      "uid": "13572f80-424c-47a8-bee0-fc8e3d705142",
+      "claim": "data-ops-seaweedfs-0",
+      "reclaimPolicy": "Delete"
+    }
+  ],
+  "namespaces": [
+    "default",
+    "kube-node-lease",
+    "kube-public",
+    "kube-system",
+    "ops-dev-network",
+    "ops-system"
+  ],
+  "modelState": "pending",
+  "extraPlatformWorkloads": false,
+  "testCanaryRemoved": true,
+  "startupRestarts": "Actual counters retained; earlier uncontrolled infrastructure restarts and expected startup retries are recorded separately in startup-restart-observations.json",
+  "stableObservationCase": "Actual host reboot",
+  "stableObservationSeconds": 306.7,
+  "payloadDigest": "sha256:f1870c692d8f1af9180face903f16c3012d6fea8770697014b7e5b0d99f0b720",
+  "compositionNote": "12 pods / 11 services / 6 volumes include the bundled continuous-collection components (kube-state-metrics, log-collector with persistent queue volume) that this run added relative to the 2026-11-22 base-install composition"
+}

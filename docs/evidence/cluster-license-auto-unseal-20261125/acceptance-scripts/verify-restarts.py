@@ -54,4 +54,6 @@ if mode in ['all','orbstack']:
    time.sleep(2)
   else:raise AssertionError('Kubernetes did not recover after OrbStack start')
   recover('OrbStack stop-start '+str(cycle),time.monotonic())
+if mode=='host':
+ expected=json.loads((e/'host-reboot-baseline.json').read_text());boot=subprocess.check_output(['sysctl','-n','kern.boottime']).decode().strip();assert boot!=expected['hostKernelBootTime'],'Actual host boot time has not changed; R04 cannot pass';assert expected['payloadDigest']==result['payloadDigest'];baseline=expected['installationBaseline'];result['baseline']=baseline;result['hostKernelBootTimeBefore']=expected['hostKernelBootTime'];result['hostKernelBootTimeAfter']=boot;result['recoveryTimingBasis']='verification start after reconnect; host boot-to-Kubernetes availability was not continuously observed';recover('Actual host reboot',time.monotonic())
 print('Requested native restart acceptance finished.',flush=True)

@@ -104,19 +104,34 @@ func appendLicenseRestoreAudit(ctx context.Context, kubeContext string, input li
 	if err != nil {
 		return "", err
 	}
-	payload := map[string]any{}
-	for _, key := range []string{"operation", "clusterUID", "licenseId", "namespaceUID", "installationId", "objectUID", "businessDataReset"} {
-		payload[key] = receipt[key]
+	entry, err := licenseRestoreAuditEntry(input.TenantID, id, actor.Status.UserInfo.Username, receipt)
+	if err != nil {
+		return "", err
 	}
 	err = persistence.WithTenantTx(bounded, pool, input.TenantID, func(tx pgx.Tx) error {
 		if _, err := tx.Exec(bounded, "SET LOCAL ROLE api_runtime_role"); err != nil {
 			return err
 		}
-		_, err := audit.Append(bounded, tx, audit.Entry{TenantID: input.TenantID, RecordID: id, EventType: "product.license_restored", EntityKind: "cluster_license", EntityID: uuid.MustParse(receipt["licenseId"].(string)), Subject: "kubernetes-operator:" + actor.Status.UserInfo.Username, Payload: payload})
+		_, err := audit.Append(bounded, tx, entry)
 		return err
 	})
 	if err != nil {
 		return "", errors.New("audit append unavailable")
 	}
 	return id.String(), nil
+}
+
+func licenseRestoreAuditEntry(tenant, recordID uuid.UUID, actor string, receipt map[string]any) (audit.Entry, error) {
+	cluster, ok := receipt["clusterUID"].(string)
+	entityID, err := uuid.Parse(cluster)
+	if !ok || err != nil || entityID == uuid.Nil {
+		return audit.Entry{}, errors.New("audit cluster identity invalid")
+	}
+	payload := map[string]any{}
+	for _, key := range []string{"operation", "clusterUID", "licenseId", "namespaceUID", "installationId", "objectUID", "businessDataReset"} {
+		payload[key] = receipt[key]
+	}
+	// The license ID is contract-defined text; the licensed cluster supplies
+	// the stable UUID required by the audit entity column.
+	return audit.Entry{TenantID: tenant, RecordID: recordID, EventType: "product.license_restored", EntityKind: "cluster_license", EntityID: entityID, Subject: "kubernetes-operator:" + actor, Payload: payload}, nil
 }

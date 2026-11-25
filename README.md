@@ -6,7 +6,7 @@
 
 当前唯一 ARM64 包为 `artifacts/current-release/arm64`，版本 `1.1.0`；准确载荷摘要、实际访问方式与验收边界见[当前发行记录](docs/release/current-release.md)。一个真实部署集群使用一个永久全功能授权，客户侧离线验签；OpenBao 静态密钥正常启动自动解封，无新增常驻授权或解封服务。原集群全新重装复用授权，重新初始化所有账户、数据和密钥。
 
-[完整方案与标准](docs/plans/cluster-license-and-auto-unseal-20261124.md)、[签发及恢复运行手册](docs/release/cluster-license-operations.md)、[40 项实测证据](docs/evidence/cluster-license-auto-unseal-20261125/README.md)。宿主机重启及用户自行安排的独立复审完成前，不宣布整体验收通过；AMD64 原生验收延期，模型待配置。
+[完整方案与标准](docs/plans/cluster-license-and-auto-unseal-20261124.md)、[签发及恢复运行手册](docs/release/cluster-license-operations.md)、[40 项实测证据](docs/evidence/cluster-license-auto-unseal-20261125/README.md)。实际宿主机重启已通过，当前 40/40 项通过，S02、L10 已完成修复复验；D08 两项发现已完成整改及定向复审，本方案 ARM64 范围通过；AMD64 原生验收延期，模型待配置。
 
 ## 当前开发范围
 

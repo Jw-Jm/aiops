@@ -1,0 +1,11 @@
+package main
+import("crypto/ed25519";"crypto/rand";"encoding/base64";"encoding/json";"fmt";"os";"path/filepath";"sync";"time";"github.com/google/uuid";"ops-platform/internal/license";"ops-platform/internal/sealrecovery")
+func main(){
+ root,err:=os.MkdirTemp("","ops-d08-backup-");if err!=nil{panic(err)};defer os.RemoveAll(root)
+ fields:=[]sealrecovery.RecoveryFile{}
+ for _,v:=range[]byte{1,2}{key:=make([]byte,32);for i:=range key{key[i]=v};id,_:=sealrecovery.KeyIDFor(key);fields=append(fields,sealrecovery.RecoveryFile{SchemaVersion:sealrecovery.SchemaVersion,ClusterUID:"11111111-1111-4111-8111-111111111111",InstallationID:"22222222-2222-4222-8222-222222222222",KeyID:id,Key:base64.StdEncoding.EncodeToString(key),CreatedAt:time.Now().UTC().Format(time.RFC3339)})}
+ attempts:=0;doubleSuccess:=false
+ for ;attempts<300;attempts++{p:=filepath.Join(root,fmt.Sprint(attempts)+".json");start:=make(chan struct{});errors:=make(chan error,2);var wg sync.WaitGroup;for _,f:=range fields{wg.Add(1);go func(f sealrecovery.RecoveryFile){defer wg.Done();<-start;errors<-sealrecovery.WriteBackup(p,f)}(f)};close(start);wg.Wait();close(errors);ok:=0;for e:=range errors{if e==nil{ok++}};if ok==2{doubleSuccess=true;attempts++;break}}
+ pub,priv,_:=ed25519.GenerateKey(rand.Reader);trust,_:=license.NewTrustSet(license.TrustEntry{Issuer:"test-issuer",KeyID:"test-key",PublicKey:pub});payload:=license.Payload{SchemaVersion:license.SchemaVersion,Product:license.Product,LicenseID:"LIC-2026-0001",Issuer:"test-issuer",ClusterUID:"11111111-1111-4111-8111-111111111111",Entitlement:license.EntitlementAll,Validity:license.ValidityPerpetual,IssuedAt:time.Now().UTC().Format(time.RFC3339)};token,_:=license.SignToken(priv,"test-key",payload);status,parsed,evalErr:=license.Evaluate(trust,token,payload.ClusterUID,true);if evalErr!=nil{panic(evalErr)};panicObserved:=false;func(){defer func(){if recover()!=nil{panicObserved=true}}();_ = uuid.MustParse(parsed.LicenseID)}()
+ out:=map[string]any{"parallelBackupAttempts":attempts,"twoWritersBothReturnedSuccessForSameBackup":doubleSuccess,"nonUUIDLicenseAcceptedState":status,"sameIDPanicsInAuditEntityIDConversion":panicObserved,"productionEnvironmentMutated":false,"customerSecretsRead":false};b,_:=json.MarshalIndent(out,"","  ");fmt.Println(string(b));if !doubleSuccess||!panicObserved{os.Exit(1)}
+}

@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/google/uuid"
@@ -80,6 +81,52 @@ func TestWriteLoadRoundtrip(t *testing.T) {
 	var cerr *Error
 	if !errors.As(err, &cerr) || cerr.Code != CodeExists {
 		t.Fatalf("overwrite: want %s, got %v", CodeExists, err)
+	}
+}
+
+func TestWriteBackupConcurrentCreatorsPreserveWinner(t *testing.T) {
+	const writers = 16
+	for round := 0; round < 8; round++ {
+		backupPath := filepath.Join(t.TempDir(), "backup.json")
+		type result struct {
+			file RecoveryFile
+			err  error
+		}
+		start := make(chan struct{})
+		results := make(chan result, writers)
+		var ready sync.WaitGroup
+		ready.Add(writers)
+		for i := 0; i < writers; i++ {
+			file := validFile(t)
+			go func() {
+				ready.Done()
+				<-start
+				results <- result{file: file, err: WriteBackup(backupPath, file)}
+			}()
+		}
+		ready.Wait()
+		close(start)
+		var winner RecoveryFile
+		successes := 0
+		for i := 0; i < writers; i++ {
+			r := <-results
+			if r.err == nil {
+				successes++
+				winner = r.file
+			} else {
+				var refusal *Error
+				if !errors.As(r.err, &refusal) || refusal.Code != CodeExists {
+					t.Fatalf("concurrent writer: %v", r.err)
+				}
+			}
+		}
+		if successes != 1 {
+			t.Fatalf("got %d successful writers, want exactly one", successes)
+		}
+		stored, err := LoadBackup(backupPath)
+		if err != nil || stored != winner {
+			t.Fatalf("backup differs from the successful writer: %v", err)
+		}
 	}
 }
 

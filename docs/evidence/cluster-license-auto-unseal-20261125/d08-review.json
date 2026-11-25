@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "cluster-license-d08-review/v1",
+  "recordedAt": "2026-11-25T05:18:34.888296+00:00",
+  "verdict": "changes_requested",
+  "reviewer": "Codex assistant designated by user in this conversation; no separate external reviewer or Bugbot was invoked",
+  "method": "Read-only review of changed code, connected callers, selected tests, immutable release source binding and acceptance evidence; isolated synthetic reproductions only",
+  "head": "620e772212d6a405f4c134b9a34bf57db745af4d",
+  "base": "1d04d57b",
+  "payloadDigest": "sha256:f1870c692d8f1af9180face903f16c3012d6fea8770697014b7e5b0d99f0b720",
+  "sourceBindingFilesVerified": 11762,
+  "existingEvidenceFilesVerified": 76,
+  "findings": [
+    {
+      "id": "D08-F01",
+      "priority": "P1",
+      "title": "Static seal backup can be overwritten by parallel installers",
+      "file": "internal/sealrecovery/recovery.go",
+      "line": 129,
+      "relatedCriteria": [
+        "S02"
+      ],
+      "trigger": "Two dependencies-stage invocations for the same installation and missing backup both pass os.Stat before either creates the file.",
+      "actual": "Both WriteBackup calls return success; os.WriteFile truncates the same path. The final backup can contain a different key from the successful Kubernetes Secret creator.",
+      "impact": "A successful installation can retain a mismatched external recovery backup. Loss of the Kubernetes seal Secret can then make existing encrypted data unrecoverable from that backup.",
+      "minimumFix": "Create the backup atomically with O_CREATE|O_EXCL, preserve the first successful writer, handle write/sync/close errors, and add a two-writer regression.",
+      "validation": "Both calls succeeded on the first isolated concurrent attempt; live Kubernetes Secret creation was not invoked."
+    },
+    {
+      "id": "D08-F02",
+      "priority": "P2",
+      "title": "Accepted non-UUID license IDs panic during audited restoration",
+      "file": "cmd/opsctl/license_restore_audit.go",
+      "line": 115,
+      "relatedCriteria": [
+        "L10"
+      ],
+      "trigger": "A trusted signed license has a contract-valid ID such as LIC-2026-0001; restore is invoked with valid online audit configuration and an available database.",
+      "actual": "The parser accepts the ID, but the audit Entry calls uuid.MustParse. The ConfigMap write has already occurred, and panic bypasses the normal RECORDED/PENDING_RECONCILIATION receipt.",
+      "impact": "A valid-license restoration can change the installation and then terminate without the required recovery/audit receipt.",
+      "minimumFix": "Use an appropriate UUID entity identity while retaining the business license ID as text, or return a handled audit error; do not panic on IDs accepted by the license contract. Add a regression using an accepted non-UUID ID.",
+      "validation": "Isolated SignToken/Evaluate returned ACTIVE for LIC-2026-0001 and the exact audit UUID conversion panicked; the live audited restore path was not invoked. Current issue CLI normally generates UUIDs, so the affected input is another contract-valid signed license."
+    }
+  ],
+  "tests": [
+    {
+      "command": "mise exec -- go test ./internal/license ./internal/licensegate ./internal/sealrecovery ./cmd/opsctl ./internal/app -run 'Test(Sign|Evaluate|Payload|Structural|Trust|Gate|KubernetesIdentity|License|AutoUnseal|SealRestore)' -count=1",
+      "exitCode": 0,
+      "note": "The regex selected no tests in sealrecovery; that package was run separately."
+    },
+    {
+      "command": "mise exec -- go test ./internal/sealrecovery -count=1",
+      "exitCode": 0
+    },
+    {
+      "command": "mise exec -- go run ./artifacts/d08-review/repro.go",
+      "exitCode": 0,
+      "result": "Both defects reproduced on synthetic inputs."
+    }
+  ],
+  "runtimeMutations": false,
+  "productionCodeModified": false,
+  "existingR04EvidencePreserved": true,
+  "scopeLimitations": [
+    "No AMD64 native acceptance",
+    "No model quality acceptance while model pending",
+    "KubeVirt/CDI and SP07 scope remain deferred",
+    "License-ID panic validated by contract acceptance plus the exact UUID conversion and source call-chain, not by changing the live license"
+  ]
+}

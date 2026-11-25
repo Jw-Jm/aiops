@@ -51,3 +51,25 @@ printf '%s' '{"metadata":{"uid":"deployment","annotations":{"meta.helm.sh/releas
 		t.Fatal("foreign installation accepted")
 	}
 }
+
+func TestLicenseRestoreAuditPreservesContractLicenseID(t *testing.T) {
+	cluster := uuid.New()
+	tenant, record := uuid.New(), uuid.New()
+	for _, licenseID := range []string{"LIC-2026-0001", "lic-20261124-a", uuid.NewString()} {
+		entry, err := licenseRestoreAuditEntry(tenant, record, "operator", map[string]any{
+			"clusterUID": cluster.String(), "licenseId": licenseID,
+			"objectUID": uuid.NewString(), "operation": "license.restore", "businessDataReset": false,
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if entry.EntityID != cluster || entry.Payload["licenseId"] != licenseID || entry.TenantID != tenant || entry.RecordID != record || entry.EventType != "product.license_restored" {
+			t.Fatal("audit entry changed the license identity or tenant binding")
+		}
+	}
+	for _, invalid := range []any{nil, 123, "not-a-uuid", uuid.Nil.String()} {
+		if _, err := licenseRestoreAuditEntry(tenant, record, "operator", map[string]any{"clusterUID": invalid, "licenseId": "LIC-2026-0001"}); err == nil {
+			t.Fatal("invalid audit cluster identity accepted")
+		}
+	}
+}
