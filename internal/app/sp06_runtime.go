@@ -295,7 +295,13 @@ func StartSP06API(ctx context.Context, pool *pgxpool.Pool, sp04 *httpapi.SP04Han
 	if err != nil {
 		return nil, err
 	}
-	server := &http.Server{Handler: mux, ReadHeaderTimeout: 5 * time.Second, IdleTimeout: time.Minute}
+	server := &http.Server{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !runtimeLicenseAllowed(ctx) {
+			http.Error(w, "LICENSE_REQUIRED", http.StatusForbidden)
+			return
+		}
+		mux.ServeHTTP(w, r)
+	}), ReadHeaderTimeout: 5 * time.Second, IdleTimeout: time.Minute}
 	sp04.Investigation = handlers
 	// An assistant block that is present but disabled carries no frozen Profile,
 	// so the handler wiring must key on the enabled flag and the Profile itself
@@ -480,7 +486,7 @@ func StartSP06Worker(ctx context.Context, pool *pgxpool.Pool) (func(), error) {
 						slog.Error("resource history cleanup unavailable")
 					}
 				}
-				if c.Assistant != nil && c.Assistant.Enabled {
+				if c.Assistant != nil && c.Assistant.Enabled && runtimeLicenseAllowed(workerCtx) {
 					err := persistence.WithTenantTx(workerCtx, pool, tenant, func(tx pgx.Tx) error {
 						_, err := tx.Exec(workerCtx, `INSERT INTO investigation.assistant_worker_capabilities(tenant_id,worker_id,model_profile_version,catalog_version,expires_at) VALUES($1,$2,$3,'assistant-tools/v2',clock_timestamp()+interval '15 seconds') ON CONFLICT(tenant_id,worker_id) DO UPDATE SET model_profile_version=EXCLUDED.model_profile_version,catalog_version=EXCLUDED.catalog_version,expires_at=EXCLUDED.expires_at`, tenant, "sp06-dispatcher:"+c.InvestigatorEndpoint, c.Assistant.ModelProfileVersion)
 						return err
@@ -492,6 +498,9 @@ func StartSP06Worker(ctx context.Context, pool *pgxpool.Pool) (func(), error) {
 				}
 				if err := dispatcher.Repository.ExpirePass(workerCtx, tenant); err != nil {
 					slog.Error("investigation expiration failed", "tenant", tenant, "errorType", fmt.Sprintf("%T", err))
+				}
+				if !runtimeLicenseAllowed(workerCtx) {
+					continue
 				}
 				select {
 				case slots <- struct{}{}:

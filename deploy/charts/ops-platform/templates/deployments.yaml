@@ -180,6 +180,10 @@ spec:
             capabilities:
               drop: ["ALL"]
           volumeMounts:
+            {{ if has $name (list "api" "worker") }}
+            - {name: product-license, mountPath: /etc/ops-license, readOnly: true}
+            - {name: license-identity, mountPath: /var/run/secrets/ops-platform/license, readOnly: true}
+            {{ end }}
             {{ if and $.Values.sp07.enabled (has $name (list "api" "worker")) }}
             - {name: sp07-runtime, mountPath: /etc/sp07/runtime, readOnly: true}
             - {name: sp07-kubernetes, mountPath: /var/run/secrets/ops-platform/execution, readOnly: true}
@@ -217,6 +221,16 @@ spec:
               mountPath: /tmp
 {{ include "ops-platform.workloadIdentityMount" (dict "enabled" $.Values.workloadIdentity.enabled "name" $name) | indent 12 }}
       volumes:
+        {{ if has $name (list "api" "worker") }}
+        - name: product-license
+          configMap: {name: ops-platform-license, optional: true}
+        - name: license-identity
+          projected:
+            defaultMode: 0440
+            sources:
+              - serviceAccountToken: {path: token, expirationSeconds: 600}
+              - configMap: {name: kube-root-ca.crt, items: [{key: ca.crt, path: ca.pem}]}
+        {{ end }}
         {{ if and $.Values.sp07.enabled (has $name (list "api" "worker")) }}
         - name: sp07-runtime
           configMap: {name: ops-sp07-runtime}

@@ -68,6 +68,14 @@ func startSP05Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 			defer ticker.Stop()
 			round := 0
 			for ctx.Err() == nil {
+				if !runtimeLicenseAllowed(ctx) {
+					select {
+					case <-ctx.Done():
+						return
+					case <-ticker.C:
+					}
+					continue
+				}
 				pass, cancel := context.WithTimeout(ctx, 15*time.Second)
 				tenant := uuid.MustParse(cluster.Tenant)
 				relayErr := (finding.Service{Pool: pool}).RelayPass(pass, tenant, incident.Consume, 50)

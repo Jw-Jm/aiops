@@ -62,8 +62,25 @@ func TestCollectionScopeTrustAndOfflineChart(t *testing.T) {
 	if strings.Contains(string(out), "resources: [secrets]") || strings.Contains(string(out), "insecureSkipVerify") {
 		t.Fatal("unbounded credentials or insecure TLS")
 	}
-	vm := map[string]any{"server": map[string]any{}}
+	vm, err := victoriaChartValues("victoria-metrics", profile.ResolvedComponent{Image: "docker.io/victoriametrics/victoria-metrics@sha256:b10c78f4bd9b52554b7f863ff416e480d931b1811f591049d166eea1fb247638", Version: "v1.116.0"}, profile.ResolvedProfile{})
+	if err != nil {
+		t.Fatal(err)
+	}
 	collectionScrapeValues(b, vm)
+	vmFile := filepath.Join(t.TempDir(), "metrics-values.json")
+	vmRaw, _ := json.Marshal(vm)
+	if err = os.WriteFile(vmFile, vmRaw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	for _, namespace := range []string{"ops-system", "ops-license-second"} {
+		rendered, err := exec.Command("helm", "template", "victoria-metrics", "../../deploy/addons/victoria/charts/victoria-metrics-single-0.18.0.tgz", "--namespace", namespace, "--values", vmFile).CombinedOutput()
+		if err != nil {
+			t.Fatalf("metrics chart: %v %s", err, rendered)
+		}
+		if strings.Contains(string(rendered), "kind: ClusterRole") {
+			t.Fatal("fixed native scrape must not create colliding cluster-wide discovery roles")
+		}
+	}
 	encoded, _ := json.Marshal(vm)
 	for _, needle := range []string{"container_cpu_usage_seconds_total", "kube_pod_container_status_restarts_total", "uid", "ops-system", "native-uid-stats"} {
 		if !strings.Contains(string(encoded), needle) {

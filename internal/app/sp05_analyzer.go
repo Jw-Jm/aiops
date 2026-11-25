@@ -24,6 +24,14 @@ func startSP05Analyzer(ctx context.Context, archive *evidence.ArchiveService, cl
 		defer group.Done()
 		round := 0
 		for ctx.Err() == nil {
+			if !runtimeLicenseAllowed(ctx) {
+				select {
+				case <-ctx.Done():
+					return
+				case <-time.After(time.Second):
+				}
+				continue
+			}
 			pass, cancel := context.WithTimeout(ctx, 25*time.Second)
 			err := sp05AnalyzerPass(pass, archive, cluster, h, config, round)
 			round++

@@ -69,6 +69,7 @@ import type {
   GetObservationQueryResultsParams,
   GetOverviewParams,
   GetPolicyBundlesParams,
+  GetProductLicenseStatus200,
   GetRCARevisionsParams,
   GetRecipesParams,
   GetResourceByCanonicalIDParams,
@@ -544,6 +545,56 @@ const res = await fetch(getCancelObservationQueryUrl(queryId,params),
 
   const data: cancelObservationQueryResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as cancelObservationQueryResponse
+}
+
+
+
+export type getProductLicenseStatusResponse200 = {
+  data: GetProductLicenseStatus200
+  status: 200
+}
+
+export type getProductLicenseStatusResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getProductLicenseStatusResponseSuccess = (getProductLicenseStatusResponse200) & {
+  headers: Headers;
+};
+export type getProductLicenseStatusResponseError = (getProductLicenseStatusResponseDefault) & {
+  headers: Headers;
+};
+
+export type getProductLicenseStatusResponse = (getProductLicenseStatusResponseSuccess | getProductLicenseStatusResponseError)
+
+export const getGetProductLicenseStatusUrl = () => {
+
+
+
+
+  return `/api/v1/license/status`
+}
+
+/**
+ * @summary Read non-sensitive product licensing state
+ */
+export const getProductLicenseStatus = async ( options?: RequestInit): Promise<getProductLicenseStatusResponse> => {
+
+  const res = await fetch(getGetProductLicenseStatusUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getProductLicenseStatusResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getProductLicenseStatusResponse
 }
 
 

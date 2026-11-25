@@ -152,3 +152,17 @@ func TestGateMissingLicenseReportsMissing(t *testing.T) {
 		t.Fatalf("want MISSING, got %s", s.Status)
 	}
 }
+
+func TestGateIdentityOutageDoesNotHideRemovedLicense(t *testing.T) {
+	trust, priv := fixture(t)
+	identity := &fakeIdentity{uid: "11111111-1111-4111-8111-111111111111"}
+	token := tokenFor(t, priv, identity.uid)
+	gate := NewGate(trust, func() string { return token }, identity)
+	gate.Refresh(t.Context())
+	token = ""
+	identity.err = errors.New("temporary outage")
+	gate.Refresh(t.Context())
+	if gate.Snapshot().Status != license.StatusMissing {
+		t.Fatal("cached identity masked removed license")
+	}
+}

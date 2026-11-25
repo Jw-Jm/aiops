@@ -358,6 +358,7 @@ const (
 	ErrorEnvelopeCodeIDEMPOTENCYKEYREUSED            ErrorEnvelopeCode = "IDEMPOTENCY_KEY_REUSED"
 	ErrorEnvelopeCodeINTERNAL                        ErrorEnvelopeCode = "INTERNAL"
 	ErrorEnvelopeCodeINVALIDARGUMENT                 ErrorEnvelopeCode = "INVALID_ARGUMENT"
+	ErrorEnvelopeCodeLICENSEREQUIRED                 ErrorEnvelopeCode = "LICENSE_REQUIRED"
 	ErrorEnvelopeCodeNOTFOUND                        ErrorEnvelopeCode = "NOT_FOUND"
 	ErrorEnvelopeCodeOPENBAOSEALED                   ErrorEnvelopeCode = "OPENBAO_SEALED"
 	ErrorEnvelopeCodeOUTPUTTRUNCATED                 ErrorEnvelopeCode = "OUTPUT_TRUNCATED"
@@ -420,6 +421,8 @@ func (e ErrorEnvelopeCode) Valid() bool {
 	case ErrorEnvelopeCodeINTERNAL:
 		return true
 	case ErrorEnvelopeCodeINVALIDARGUMENT:
+		return true
+	case ErrorEnvelopeCodeLICENSEREQUIRED:
 		return true
 	case ErrorEnvelopeCodeNOTFOUND:
 		return true
@@ -1830,6 +1833,48 @@ const (
 func (e PlatformCapabilitiesV1SchemaVersion) Valid() bool {
 	switch e {
 	case PlatformCapabilitiesv1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProductLicenseStatusSchemaVersion.
+const (
+	ClusterLicenseStatusv1 ProductLicenseStatusSchemaVersion = "cluster-license-status/v1"
+)
+
+// Valid indicates whether the value is a known member of the ProductLicenseStatusSchemaVersion enum.
+func (e ProductLicenseStatusSchemaVersion) Valid() bool {
+	switch e {
+	case ClusterLicenseStatusv1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProductLicenseStatusStatus.
+const (
+	ACTIVE              ProductLicenseStatusStatus = "ACTIVE"
+	CLUSTERMISMATCH     ProductLicenseStatusStatus = "CLUSTER_MISMATCH"
+	IDENTITYUNAVAILABLE ProductLicenseStatusStatus = "IDENTITY_UNAVAILABLE"
+	INVALID             ProductLicenseStatusStatus = "INVALID"
+	MISSING             ProductLicenseStatusStatus = "MISSING"
+)
+
+// Valid indicates whether the value is a known member of the ProductLicenseStatusStatus enum.
+func (e ProductLicenseStatusStatus) Valid() bool {
+	switch e {
+	case ACTIVE:
+		return true
+	case CLUSTERMISMATCH:
+		return true
+	case IDENTITYUNAVAILABLE:
+		return true
+	case INVALID:
+		return true
+	case MISSING:
 		return true
 	default:
 		return false
@@ -5291,6 +5336,19 @@ type PolicyBundlePublishRequest struct {
 	Signature        []byte     `json:"signature"`
 	SignerKeyId      string     `json:"signerKeyId"`
 }
+
+// ProductLicenseStatus defines model for ProductLicenseStatus.
+type ProductLicenseStatus struct {
+	Active        bool                              `json:"active"`
+	SchemaVersion ProductLicenseStatusSchemaVersion `json:"schemaVersion"`
+	Status        ProductLicenseStatusStatus        `json:"status"`
+}
+
+// ProductLicenseStatusSchemaVersion defines model for ProductLicenseStatus.SchemaVersion.
+type ProductLicenseStatusSchemaVersion string
+
+// ProductLicenseStatusStatus defines model for ProductLicenseStatus.Status.
+type ProductLicenseStatusStatus string
 
 // PublishExecutionProfileRequest defines model for PublishExecutionProfileRequest.
 type PublishExecutionProfileRequest struct {
@@ -11123,6 +11181,9 @@ type ServerInterface interface {
 	// GetIncidentCaseDraftVersion Read immutable draft version 1 after reauthorizing its full origin incident.
 	// (GET /api/v1/knowledge/documents/{documentId}/versions/{version})
 	GetIncidentCaseDraftVersion(w http.ResponseWriter, r *http.Request, documentId openapi_types.UUID, version GetIncidentCaseDraftVersionParamsVersion)
+	// GetProductLicenseStatus Read non-sensitive product licensing state
+	// (GET /api/v1/license/status)
+	GetProductLicenseStatus(w http.ResponseWriter, r *http.Request)
 
 	// (GET /api/v1/metrics/capabilities)
 	GetMetricCapabilities(w http.ResponseWriter, r *http.Request, params GetMetricCapabilitiesParams)
@@ -11859,6 +11920,12 @@ func (_ Unimplemented) CreateIncidentCaseDraft(w http.ResponseWriter, r *http.Re
 // GetIncidentCaseDraftVersion Read immutable draft version 1 after reauthorizing its full origin incident.
 // (GET /api/v1/knowledge/documents/{documentId}/versions/{version})
 func (_ Unimplemented) GetIncidentCaseDraftVersion(w http.ResponseWriter, r *http.Request, documentId openapi_types.UUID, version GetIncidentCaseDraftVersionParamsVersion) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetProductLicenseStatus Read non-sensitive product licensing state
+// (GET /api/v1/license/status)
+func (_ Unimplemented) GetProductLicenseStatus(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -17453,6 +17520,20 @@ func (siw *ServerInterfaceWrapper) GetIncidentCaseDraftVersion(w http.ResponseWr
 	handler.ServeHTTP(w, r)
 }
 
+// GetProductLicenseStatus operation middleware
+func (siw *ServerInterfaceWrapper) GetProductLicenseStatus(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetProductLicenseStatus(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetMetricCapabilities operation middleware
 func (siw *ServerInterfaceWrapper) GetMetricCapabilities(w http.ResponseWriter, r *http.Request) {
 
@@ -18434,6 +18515,9 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/api/v1/observability/queries/{queryId}:cancel", wrapper.CancelObservationQuery)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/license/status", wrapper.GetProductLicenseStatus)
 	})
 	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/api/v1/assistant/legal-holds", wrapper.SetAssistantLegalHold)
@@ -23688,6 +23772,46 @@ func (response GetIncidentCaseDraftVersiondefaultJSONResponse) VisitGetIncidentC
 	return err
 }
 
+type GetProductLicenseStatusRequestObject struct {
+}
+
+type GetProductLicenseStatusResponseObject interface {
+	VisitGetProductLicenseStatusResponse(w http.ResponseWriter) error
+}
+
+type GetProductLicenseStatus200JSONResponse struct {
+	Data ProductLicenseStatus `json:"data"`
+}
+
+func (response GetProductLicenseStatus200JSONResponse) VisitGetProductLicenseStatusResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetProductLicenseStatusdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetProductLicenseStatusdefaultJSONResponse) VisitGetProductLicenseStatusResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetMetricCapabilitiesRequestObject struct {
 	Params GetMetricCapabilitiesParams
 }
@@ -24614,6 +24738,9 @@ type StrictServerInterface interface {
 	// GetIncidentCaseDraftVersion Read immutable draft version 1 after reauthorizing its full origin incident.
 	// (GET /api/v1/knowledge/documents/{documentId}/versions/{version})
 	GetIncidentCaseDraftVersion(ctx context.Context, request GetIncidentCaseDraftVersionRequestObject) (GetIncidentCaseDraftVersionResponseObject, error)
+	// GetProductLicenseStatus Read non-sensitive product licensing state
+	// (GET /api/v1/license/status)
+	GetProductLicenseStatus(ctx context.Context, request GetProductLicenseStatusRequestObject) (GetProductLicenseStatusResponseObject, error)
 
 	// (GET /api/v1/metrics/capabilities)
 	GetMetricCapabilities(ctx context.Context, request GetMetricCapabilitiesRequestObject) (GetMetricCapabilitiesResponseObject, error)
@@ -28179,6 +28306,30 @@ func (sh *strictHandler) GetIncidentCaseDraftVersion(w http.ResponseWriter, r *h
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetIncidentCaseDraftVersionResponseObject); ok {
 		if err := validResponse.VisitGetIncidentCaseDraftVersionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetProductLicenseStatus operation middleware
+func (sh *strictHandler) GetProductLicenseStatus(w http.ResponseWriter, r *http.Request) {
+	var request GetProductLicenseStatusRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetProductLicenseStatus(ctx, request.(GetProductLicenseStatusRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetProductLicenseStatus")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetProductLicenseStatusResponseObject); ok {
+		if err := validResponse.VisitGetProductLicenseStatusResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

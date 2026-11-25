@@ -92,6 +92,8 @@ func (application *APIApp) Serve(ctx context.Context, listener net.Listener, run
 	if err := application.config.validateRuntimeProfile(false); err != nil {
 		return err
 	}
+	ctx, licenseGate, stopLicense := startRuntimeLicense(ctx)
+	defer stopLicense()
 	pool, err := OpenRuntimePool(ctx, application.config.DatabaseURL, "api_runtime_role")
 	if err != nil {
 		return err
@@ -163,7 +165,7 @@ func (application *APIApp) Serve(ctx context.Context, listener net.Listener, run
 	if err != nil {
 		return err
 	}
-	server := &http.Server{Handler: handler, ReadHeaderTimeout: 5 * time.Second, IdleTimeout: time.Minute}
+	server := &http.Server{Handler: licensedHandler(licenseGate, handler), ReadHeaderTimeout: 5 * time.Second, IdleTimeout: time.Minute}
 	errorsCh := make(chan error, 1)
 	go func() { errorsCh <- server.Serve(listener) }()
 	select {

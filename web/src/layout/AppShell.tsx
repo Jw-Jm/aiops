@@ -23,7 +23,7 @@ import {
 import { V12Drawer, ConfirmDialog } from "../components/v12/Layer";
 import { Field } from "../components/v12/primitives";
 import { checked, requestOptions } from "../api/client";
-import { getClusters } from "../api/generated/platform";
+import { getProductLicenseStatus, getClusters } from "../api/generated/platform";
 import { list, record, text } from "../components/data";
 import type { AuthorizedClusterV1 } from "../api/generated/models";
 
@@ -246,6 +246,15 @@ function ClusterControls({
       />
     </>
   );
+}
+
+function ProductLicenseNotice() {
+  const q = useQuery({queryKey:["product-license"],queryFn: async () => {
+    const response=await checked(getProductLicenseStatus(requestOptions()), false);
+    return response.data;
+  },refetchInterval:30_000,retry:false});
+  if (q.data?.active) return <Tag color="green">全功能授权有效</Tag>;
+  return <Alert type="warning" showIcon title="产品授权待恢复" description={q.isError ? "暂时无法核验集群授权，请检查平台连接。" : `当前状态：${q.data?.status ?? "正在核验"}。请由运维人员导入该集群的有效授权文件；无需重新初始化平台数据。`} />;
 }
 
 function Shell() {
@@ -478,6 +487,7 @@ function Shell() {
           />
         ) : null}
         <main id="main" tabIndex={-1} className="main v12-main">
+          <ProductLicenseNotice />
           {scope.urlTransition || scope.urlUnauthorizedTransition ? (
             <div className="v12-empty" role="status">
               正在切换授权范围；不会用旧集群读取新对象。

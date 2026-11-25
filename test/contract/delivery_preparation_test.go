@@ -167,7 +167,7 @@ func TestDeliveryPreparationSourceBaseline(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(webRecipe), "ld-musl-x86_64.so.1") || baseline.ConfigurationLimits["webImageRecipeArchitecture"] != "amd64" || baseline.ConfigurationLimits["mixedRevisionRuntimeVerified"] != false {
+	if !strings.Contains(string(webRecipe), "COPY runtime-files.json /usr/share/ops/runtime-files.json") || baseline.ConfigurationLimits["webImageRecipeArchitecture"] != "arm64" || baseline.ConfigurationLimits["mixedRevisionRuntimeVerified"] != false {
 		t.Fatal("architecture/runtime compatibility boundary changed; update delivery preparation")
 	}
 	for _, path := range baseline.Runbooks {

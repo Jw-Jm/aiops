@@ -96,6 +96,8 @@ func collectionScrapeValues(b BusinessValues, values map[string]any) {
 		map[string]any{"job_name": "native-pod-state", "static_configs": []any{map[string]any{"targets": []string{"ops-kube-state-metrics." + b.Namespace() + ".svc.cluster.local:8080"}}}, "metric_relabel_configs": ksm}}}
 	server := object(values, "server")
 	server["scrape"] = map[string]any{"enabled": true, "config": config}
+	// Fixed targets need no Kubernetes discovery or shared cluster-wide role.
+	values["rbac"] = map[string]any{"create": false}
 	values["serviceAccount"] = map[string]any{"create": false, "name": "default", "automountToken": false}
 
 }

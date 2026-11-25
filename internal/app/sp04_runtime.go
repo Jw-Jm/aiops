@@ -759,6 +759,10 @@ func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 	}
 	startObservationQueries(runContext, pool, c, analysisAdapters, handlers, &group)
 	dispatch := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !runtimeLicenseAllowed(runContext) && r.URL.Path != "/internal/v1/audit:verify" && r.URL.Path != "/internal/v1/evidence:read" {
+			http.Error(w, "LICENSE_REQUIRED", http.StatusForbidden)
+			return
+		}
 		if r.URL.Path == "/internal/v1/observability:request" {
 			serveObservationRequest(w, r, trust, key, pool, analysisAdapters, handlers, logClusters)
 			return

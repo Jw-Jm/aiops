@@ -81,6 +81,15 @@ func (g *Gate) Refresh(ctx context.Context) {
 			g.evaluated = license.StatusIdentityUnavailable
 			g.payload = nil
 			g.detail = "cluster identity read failed: " + err.Error()
+		} else {
+			status, p, rejection := license.Evaluate(g.trust, g.token(), g.uid, true)
+			if status != license.StatusActive {
+				g.evaluated = status
+				g.payload = p
+				if rejection != nil {
+					g.detail = rejection.Detail
+				}
+			}
 		}
 		return
 	}

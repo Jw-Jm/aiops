@@ -789,6 +789,7 @@ func validateDockerfileRuntime(contents string) error {
 	stages := map[string]bool{}
 	stageIndex := -1
 	qualified, copiedQualified := false, false
+	localRuntime, localManifest := false, false
 	finalUser := ""
 	for _, line := range strings.Split(contents, "\n") {
 		fields := strings.Fields(strings.TrimSpace(line))
@@ -806,6 +807,7 @@ func validateDockerfileRuntime(contents string) error {
 			}
 			qualified = immutableImage.MatchString(image) || stages[image]
 			copiedQualified = false
+			localRuntime, localManifest = false, false
 			stageIndex++
 			stages[strconv.Itoa(stageIndex)] = qualified
 			if len(fields) == 4 && strings.EqualFold(fields[2], "AS") {
@@ -813,6 +815,12 @@ func validateDockerfileRuntime(contents string) error {
 			}
 			finalUser = ""
 		case "COPY":
+			if strings.TrimSpace(line) == "COPY runtime-root/ /" {
+				localRuntime = true
+			}
+			if strings.TrimSpace(line) == "COPY runtime-files.json /usr/share/ops/runtime-files.json" {
+				localManifest = true
+			}
 			for _, arg := range fields[1:] {
 				if !strings.HasPrefix(arg, "--from=") {
 					continue
@@ -830,7 +838,7 @@ func validateDockerfileRuntime(contents string) error {
 			finalUser = fields[1]
 		}
 	}
-	if stageIndex < 0 || (!qualified && !copiedQualified) {
+	if stageIndex < 0 || (!qualified && !copiedQualified && !(localRuntime && localManifest)) {
 		return errors.New("runtime has no locked material source")
 	}
 	if !regexp.MustCompile("^(101:101|1000:1000|10001:10001|65532:65532)$").MatchString(finalUser) {
@@ -847,6 +855,8 @@ func TestDockerfileRuntimeRejectsUnpinnedSourcesAndFinalRoot(t *testing.T) {
 		"mutable-external-copy":            "FROM " + pinned + " AS base\nFROM scratch\nCOPY --from=registry.example.invalid/other:latest /bin /bin\nUSER 101:101",
 		"root-after-nonroot":               "FROM " + pinned + "\nUSER 101:101\nUSER 0",
 		"missing-final-user":               "FROM " + pinned + " AS base\nUSER 101:101\nFROM scratch\nCOPY --from=base /bin /bin",
+		"local-runtime-without-provenance": "FROM scratch\nCOPY runtime-root/ /\nUSER 101:101",
+		"local-runtime-only-in-prior-stage": "FROM scratch AS old\nCOPY runtime-root/ /\nCOPY runtime-files.json /usr/share/ops/runtime-files.json\nFROM scratch\nUSER 101:101",
 	} {
 		t.Run(name, func(t *testing.T) {
 			if validateDockerfileRuntime(source) == nil {
@@ -858,4 +868,6 @@ func TestDockerfileRuntimeRejectsUnpinnedSourcesAndFinalRoot(t *testing.T) {
 	if err := validateDockerfileRuntime(valid); err != nil {
 		t.Fatal(err)
 	}
+	local := "FROM scratch\nCOPY runtime-root/ /\nCOPY runtime-files.json /usr/share/ops/runtime-files.json\nUSER 101:101"
+	if err := validateDockerfileRuntime(local); err != nil { t.Fatal(err) }
 }

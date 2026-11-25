@@ -1,11 +1,11 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
-	"bytes"
 	"errors"
 	"flag"
 	"fmt"
@@ -34,6 +34,12 @@ func main() {
 }
 
 func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
+	if len(args) > 1 && args[0] == "openbao" && args[1] == "restore-seal" {
+		return runRestoreSeal(ctx, args[2:], stdout, stderr)
+	}
+	if len(args) > 0 && args[0] == "license" {
+		return runLicense(ctx, args[1:], stdout, stderr)
+	}
 	if len(args) > 1 && args[0] == "environment" && args[1] == "reset" {
 		return runEnvironmentReset(ctx, args[2:], stdout, stderr)
 	}

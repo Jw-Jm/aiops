@@ -44,7 +44,7 @@ func TestPendingModelChartKeepsSP07WithoutInvestigatorOrModelEgress(t *testing.T
 				t.Fatalf("chart rendering: %v %s", err, out)
 			}
 			decoder := yaml.NewDecoder(bytes.NewReader(out))
-			hasAPI, hasWorker, hasSP07 := false, false, false
+			hasAPI, hasWorker, hasSP07, hasLicenseEgress := false, false, false, false
 			for {
 				var document map[string]any
 				err := decoder.Decode(&document)
@@ -55,6 +55,30 @@ func TestPendingModelChartKeepsSP07WithoutInvestigatorOrModelEgress(t *testing.T
 					t.Fatal(err)
 				}
 				name := textValue(object(document, "metadata"), "name")
+				if name == "ops-license-kubernetes-egress" && document["kind"] == "NetworkPolicy" {
+					hasLicenseEgress = true
+					policy := object(document, "spec")
+					selector, _ := json.Marshal(object(policy, "podSelector"))
+					if !bytes.Contains(selector, []byte(`"api"`)) || !bytes.Contains(selector, []byte(`"worker"`)) || bytes.Contains(selector, []byte(`"investigator"`)) {
+						t.Fatal("license identity egress must select only API and Worker")
+					}
+				}
+				if document["kind"] == "Deployment" && (name == "ops-api" || name == "ops-worker") {
+					pod := object(object(object(document, "spec"), "template"), "spec")
+					found := false
+					for _, raw := range pod["volumes"].([]any) {
+						volume := raw.(map[string]any)
+						if volume["name"] == "product-license" {
+							found = true
+							if object(volume, "configMap")["optional"] != true {
+								t.Fatal("missing license must project an empty directory so management login and license restoration survive restart")
+							}
+						}
+					}
+					if !found {
+						t.Fatal("runtime license volume missing")
+					}
+				}
 				if (document["kind"] == "Deployment" || document["kind"] == "Service") && name == "ops-investigator" {
 					t.Fatal("pending investigator resource rendered")
 				}
@@ -79,6 +103,9 @@ func TestPendingModelChartKeepsSP07WithoutInvestigatorOrModelEgress(t *testing.T
 			}
 			if stage == "business" && (!hasAPI || !hasWorker || !hasSP07) {
 				t.Fatal("independent API/Worker/SP07 missing")
+			}
+			if stage != "dependencies" && !hasLicenseEgress {
+				t.Fatal("API identity lookup requires control-plane egress before source registration")
 			}
 			if bytes.Contains(out, []byte("127.0.0.1:11434")) || bytes.Contains(out, []byte("ops-sp06-model-key")) {
 				t.Fatal("Helm model defaults survived")

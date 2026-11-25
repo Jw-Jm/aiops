@@ -117,6 +117,9 @@ func startObservationQueries(ctx context.Context, pool *pgxpool.Pool, c *SP04Con
 				case <-ctx.Done():
 					return
 				case <-ticker.C:
+					if !runtimeLicenseAllowed(ctx) {
+						continue
+					}
 					// One bounded read at a time per configured cluster; the persisted lease
 					// fences other Workers and survives process restarts.
 					if err := service.RunOne(ctx, uuid.MustParse(cluster.Tenant), cluster.ClusterUID); err != nil && !errors.Is(err, observationquery.ErrNotFound) && ctx.Err() == nil {

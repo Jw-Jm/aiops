@@ -20,6 +20,9 @@ func runBootstrapEnvironment(ctx context.Context, args []string, stdout, stderr 
 	flags := flag.NewFlagSet("opsctl bootstrap environment", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	configPath := flags.String("config", "", "explicit public environment bootstrap JSON")
+	bundlePath := flags.String("bundle", "", "current signed bundle; verified before destructive reset")
+	trustPath := flags.String("key", "", "independent bundle trust public key")
+	licensePath := flags.String("license-file", "", "external signed license for the actual deployment cluster")
 	secretPath := flags.String("secrets-file", "", "repository-external private dependency inputs")
 	resetExisting := flags.Bool("reset-existing", false, "destroy the explicitly identified local installation and all its data before fresh initialization")
 	previousUID := flags.String("previous-namespace-uid", "", "exact namespace UID approved for destruction")
@@ -56,6 +59,35 @@ func runBootstrapEnvironment(ctx context.Context, args []string, stdout, stderr 
 	if err := config.Validate(secrets); err != nil {
 		return err
 	}
+	if *licensePath == "" {
+		return errors.New("bootstrap requires --license-file before any environment mutation")
+	}
+	if *bundlePath == "" || *trustPath == "" {
+		return errors.New("bootstrap requires --bundle and --key before any environment mutation")
+	}
+	if err := ensureTrustKeyIsExternal(*bundlePath, *trustPath); err != nil {
+		return err
+	}
+	if err := run(ctx, []string{"bundle", "verify", "--manifest", filepath.Join(*bundlePath, "bundle.lock.json"), "--signature", filepath.Join(*bundlePath, "bundle.lock.sig"), "--payload", filepath.Join(*bundlePath, "payload.tar.zst"), "--key", *trustPath}, io.Discard, stderr); err != nil {
+		return err
+	}
+	manifestRaw, manifestErr := readBoundedFile(filepath.Join(*bundlePath, "bundle.lock.json"), maxCLIManifestBytes)
+	if manifestErr != nil {
+		return manifestErr
+	}
+	var release struct {
+		PlatformVersion string `json:"platformVersion"`
+	}
+	if json.Unmarshal(manifestRaw, &release) != nil || release.PlatformVersion != "1.1.0" {
+		return errors.New("LICENSE_RELEASE_REQUIRED: destructive bootstrap requires the licensed 1.1.0 bundle")
+	}
+	licenseToken, err := readLicenseToken(*licensePath)
+	if err != nil {
+		return err
+	}
+	if _, err := verifyLicenseToken(ctx, config.Context, licenseToken); err != nil {
+		return err
+	}
 	if !*resetExisting && (*previousUID != "" || *previousID != "") {
 		return errors.New("previous installation identity requires --reset-existing")
 	}
@@ -83,6 +115,10 @@ func runBootstrapEnvironment(ctx context.Context, args []string, stdout, stderr 
 	fmt.Fprintln(stderr, "Environment check: CLEAN; initializing a new environment.")
 	receipt, err := bootstrap.CreateEnvironment(ctx, environmentKubectl{context: config.Context}, config, secrets)
 	receipt.PreviousEnvironmentReset = reset
+	if err == nil {
+		_, err = (environmentKubectl{context: config.Context}).Create(ctx, map[string]any{"apiVersion": "v1", "kind": "ConfigMap", "metadata": map[string]any{"name": "ops-platform-license", "namespace": config.Namespace, "labels": map[string]string{"ops.platform.io/managed-by": "opsctl-bootstrap", "ops.platform.io/installation-id": receipt.InstallationID}}, "data": map[string]string{"license": licenseToken}})
+	}
+
 	if receipt.NamespaceUID != "" {
 		if outputErr := json.NewEncoder(stdout).Encode(receipt); outputErr != nil {
 			return outputErr
