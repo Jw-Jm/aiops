@@ -1,5 +1,7 @@
 # 统一安装配置功能记录
 
+2026-11-25 发行说明：本文件保留原日期的范围与证据；当前唯一 ARM64 包、集群授权和自动解封实测结果见[当前发行记录](current-release.md)及[本轮证据](../evidence/cluster-license-auto-unseal-20261125/README.md)。历史 Web 架构、人工解封、临时转发和候选包描述不代表当前发行；AMD64 原生验收仍延期。
+
 日期：2026-10-19。状态：功能开发完成，运行未验收；复用 `opsctl`、签名 Bundle、现有 Chart 及 `dependencies → bootstrap-api → business` 三阶段。没有新增安装器、迁移或发行许可。
 
 ## 业务输入

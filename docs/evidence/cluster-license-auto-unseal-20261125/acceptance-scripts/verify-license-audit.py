@@ -1,0 +1,12 @@
+from pathlib import Path
+import os,json,subprocess,socket,time,urllib.parse
+os.umask(0o077)
+r=Path.cwd()/'artifacts/current-release';e=r/'license-acceptance/evidence';p=Path.home()/'.local/share/ops-platform/current-release-20261124';k=['kubectl','--context','orbstack'];ns=json.loads(subprocess.check_output(k+['get','ns','ops-system','-o','json']));cm=json.loads(subprocess.check_output(k+['-n','ops-system','get','cm','ops-platform-license','-o','json']));tenant=json.loads((r/'license-acceptance/business-values.json').read_text())['humanAuth']['tenantId'];url=json.loads((p/'runtime-secret.json').read_text())['apiDatabaseURL'];u=urllib.parse.urlsplit(url);url=urllib.parse.urlunsplit((u.scheme,u.netloc.rsplit('@',1)[0]+'@127.0.0.1:15433',u.path,u.query,u.fragment));config=p/'license-audit-input.json';config.write_text(json.dumps({'schemaVersion':'license-audit-input/v1','databaseUrl':url,'tenantId':tenant}));config.chmod(0o600)
+pf=subprocess.Popen(k+['-n','ops-system','port-forward','svc/ops-postgresql','15433:5432'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+try:
+ for _ in range(100):
+  try:s=socket.create_connection(('127.0.0.1',15433),1);s.close();break
+  except OSError:time.sleep(.1)
+ result=subprocess.run([str(r/'tools/opsctl'),'license','restore','--context','orbstack','--namespace','ops-system','--namespace-uid',ns['metadata']['uid'],'--installation-id',ns['metadata']['labels']['ops.platform.io/installation-id'],'--previous-license-uid',cm['metadata']['uid'],'--file',str(p.parent/'issuer/cluster.lic'),'--audit-config',str(config)],capture_output=True);assert result.returncode==0,result.stderr.decode();receipt=json.loads(result.stdout);(e/'online-license-restore-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');assert receipt['businessAudit']=='RECORDED',receipt
+ sql="SELECT json_build_object('recordId',record_id,'tenantId',tenant_id,'eventType',event_type,'subject',subject,'record',record) FROM audit.records WHERE record_id='"+receipt['auditRecordId']+"'";audit=json.loads(subprocess.check_output(k+['-n','ops-system','exec','ops-postgresql-0','--','psql','-U','ops_bootstrap','-d','ops','-At','-c',sql]));assert audit['eventType']=='product.license_restored'and audit['tenantId']==tenant and audit['record']['objectUID']==cm['metadata']['uid'];(e/'online-license-restore-audit.json').write_text(json.dumps(audit,indent=2)+'\n');print('License restoration committed a real tenant-bound business audit record under the Kubernetes operator identity.')
+finally:pf.terminate();pf.wait(timeout=10)

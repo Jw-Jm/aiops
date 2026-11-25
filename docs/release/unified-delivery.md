@@ -1,5 +1,7 @@
 # 统一版本交付准备
 
+2026-11-25 发行说明：本文件保留原日期的范围与证据；当前唯一 ARM64 包、集群授权和自动解封实测结果见[当前发行记录](current-release.md)及[本轮证据](../evidence/cluster-license-auto-unseal-20261125/README.md)。历史 Web 架构、人工解封、临时转发和候选包描述不代表当前发行；AMD64 原生验收仍延期。
+
 日期：2026-10-18。状态：**准备基线已整理，尚未发行准入**。机器可读记录为 [delivery-baseline.json](delivery-baseline.json)，本地核对入口为 `make check-delivery`，复用生成物、运行/迁移工具源码材料检查并核对本基线。本文件不授权部署、升级、签名发布或恢复延期能力，不替代 Bundle 清单和真实运行回执。
 
 ## 版本集合与兼容边界

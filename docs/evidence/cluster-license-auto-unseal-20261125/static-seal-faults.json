@@ -1,0 +1,52 @@
+{
+  "architecture": "arm64",
+  "image": "ghcr.io/openbao/openbao@sha256:4ca9310dd2a50c746d4227f44058088ee0470a8470031ee3f09cc8b1a69dd7f6",
+  "unsealAPICalls": 0,
+  "events": [
+    {
+      "case": "static-initialization",
+      "recoveryShares": 3,
+      "threshold": 2,
+      "sealed": false
+    },
+    {
+      "case": "normal-restart",
+      "initialized": true,
+      "sealed": false,
+      "retainedDataVerified": true
+    },
+    {
+      "case": "missing-key",
+      "automaticUnsealRejected": true,
+      "reinitialized": false
+    },
+    {
+      "case": "missing-key-backup-restored",
+      "initialized": true,
+      "sealed": false,
+      "retainedDataVerified": true
+    },
+    {
+      "case": "wrong-key",
+      "automaticUnsealRejected": true,
+      "reinitialized": false
+    },
+    {
+      "case": "wrong-key-backup-restored",
+      "initialized": true,
+      "sealed": false,
+      "retainedDataVerified": true
+    },
+    {
+      "case": "administrator-seal",
+      "remainsSealedWithoutRestart": true
+    },
+    {
+      "case": "explicit-process-restart-after-admin-seal",
+      "initialized": true,
+      "sealed": false,
+      "retainedDataVerified": true
+    }
+  ],
+  "customerEnvironmentModified": false
+}

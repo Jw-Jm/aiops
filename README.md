@@ -2,6 +2,12 @@
 
 `platform/` is the platform's standalone Go monorepo. The repository keeps the API and worker as separate processes over one Go module.
 
+## 当前离线发行与集群授权
+
+当前唯一 ARM64 包为 `artifacts/current-release/arm64`，版本 `1.1.0`；准确载荷摘要、实际访问方式与验收边界见[当前发行记录](docs/release/current-release.md)。一个真实部署集群使用一个永久全功能授权，客户侧离线验签；OpenBao 静态密钥正常启动自动解封，无新增常驻授权或解封服务。原集群全新重装复用授权，重新初始化所有账户、数据和密钥。
+
+[完整方案与标准](docs/plans/cluster-license-and-auto-unseal-20261124.md)、[签发及恢复运行手册](docs/release/cluster-license-operations.md)、[40 项实测证据](docs/evidence/cluster-license-auto-unseal-20261125/README.md)。宿主机重启及用户自行安排的独立复审完成前，不宣布整体验收通过；AMD64 原生验收延期，模型待配置。
+
 ## 当前开发范围
 
 **KubeVirt 与 CDI 的开发、部署和运行验收延期。本轮先完成 SP-02 非虚拟化部分。** 编码前必须阅读 [AGENTS.md](AGENTS.md) 和 [ADR-0008](docs/adr/0008-defer-kubevirt-cdi-development.md)。

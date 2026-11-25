@@ -1,0 +1,46 @@
+{
+  "before": {
+    "namespaceUID": "99d3a1f0-deee-4d1d-b35d-a6eec721604e",
+    "installationId": "57f3c192-c5d9-47da-94a6-7290351caaca",
+    "claims": [
+      "3f572fa7-0625-4afb-847b-8a1012e30158",
+      "68c7f098-e426-4e22-b9be-c5b61f2df138",
+      "995a1ef9-e4ad-4777-808b-46f437ce36ed",
+      "9b9de36e-5602-4935-9bc8-0972ace946b0",
+      "9cc9799c-9b45-48fc-bc81-6454c7cb3db7",
+      "ebec3eaf-31fd-437e-935b-7bdc26d8d362"
+    ]
+  },
+  "after": {
+    "namespaceUID": "99d3a1f0-deee-4d1d-b35d-a6eec721604e",
+    "installationId": "57f3c192-c5d9-47da-94a6-7290351caaca",
+    "claims": [
+      "3f572fa7-0625-4afb-847b-8a1012e30158",
+      "68c7f098-e426-4e22-b9be-c5b61f2df138",
+      "995a1ef9-e4ad-4777-808b-46f437ce36ed",
+      "9b9de36e-5602-4935-9bc8-0972ace946b0",
+      "9cc9799c-9b45-48fc-bc81-6454c7cb3db7",
+      "ebec3eaf-31fd-437e-935b-7bdc26d8d362"
+    ]
+  },
+  "cases": [
+    {
+      "case": "tampered",
+      "rejected": true,
+      "oldNamespaceAndClaimsUnchanged": true,
+      "error": "LICENSE_SIGNATURE_INVALID: signature segment: segment encoding is not canonical unpadded base64url"
+    },
+    {
+      "case": "cluster-mismatch",
+      "rejected": true,
+      "oldNamespaceAndClaimsUnchanged": true,
+      "error": "LICENSE_CLUSTER_MISMATCH: license is bound to cluster 18a4ac05-f7a4-4d30-a223-40183ac2ac18, running cluster is b6fb49c6-61eb-450f-a1c4-a794958b5c62"
+    },
+    {
+      "case": "untrusted-bundle-signature",
+      "rejected": true,
+      "oldNamespaceAndClaimsUnchanged": true
+    }
+  ],
+  "randomUIDFixtureIsNotSecondClusterAcceptance": true
+}

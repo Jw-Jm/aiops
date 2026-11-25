@@ -1,0 +1,12 @@
+OpenBao Pod reconstruction business recovered in 1.09s; starting five-minute stability observation.
+Traceback (most recent call last):
+  File "/Users/mssc/Documents/Code/ops/platform/artifacts/current-release/license-acceptance/evidence/verify-restarts.py", line 36, in <module>
+    old=json.loads(native(['-n','ops-system','get','pod','ops-openbao-0','-o','json']));start=time.monotonic();subprocess.run(k+['delete','--raw=/api/v1/namespaces/ops-system/pods/ops-openbao-0','-f','-'],input=json.dumps({'apiVersion':'v1','kind':'DeleteOptions','preconditions':{'uid':old['metadata']['uid']}}).encode(),check=True,capture_output=True);recover('OpenBao Pod reconstruction',start)
+                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/Documents/Code/ops/platform/artifacts/current-release/license-acceptance/evidence/verify-restarts.py", line 30, in recover
+    item=api.call('GET','/api/v1/evidence/'+fact['evidenceId']+'?clusterUid='+cluster)['data'];assert item['archiveRef']==fact['archiveRef'] and item['contentDigest']==fact['contentDigest'] and item['replayState']=='archived_verified'
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/Documents/Code/ops/platform/artifacts/current-release/license-acceptance/evidence/native-api-direct.py", line 20, in call
+    assert status==expected,f'{method} {path}: {status} {data.get("code",data.get("message","request rejected"))}'
+           ^^^^^^^^^^^^^^^^
+AssertionError: GET /api/v1/evidence/9703c3de-7734-5bd5-9112-1cc1c8ccbac8?clusterUid=b6fb49c6-61eb-450f-a1c4-a794958b5c62: 503 SOURCE_DEGRADED

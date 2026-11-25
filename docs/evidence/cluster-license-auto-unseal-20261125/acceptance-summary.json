@@ -1,0 +1,545 @@
+{
+  "schemaVersion": "cluster-license-acceptance/v1",
+  "generatedAt": "2026-11-25T00:58:51.864667+00:00",
+  "overallStatus": "incomplete",
+  "platformVersion": "1.1.0",
+  "bundleId": "ops-current-arm64",
+  "payloadDigest": "sha256:f1870c692d8f1af9180face903f16c3012d6fea8770697014b7e5b0d99f0b720",
+  "architecture": "linux/arm64",
+  "clusterUID": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+  "namespaceUID": "5564c329-919d-463f-9c2e-ce34356dc5e0",
+  "installationId": "59e247b8-7cd5-4752-b76f-294b9da815d3",
+  "licenseTokenSHA256": "sha256:6c9e025c53845bd77de8246d869845463f69093062bdc02aae1324756ea4f8da",
+  "licenseHashNormalization": "strip surrounding whitespace; issuer registry receipt hashes original file including trailing newline",
+  "cases": [
+    {
+      "id": "I01",
+      "title": "实际身份",
+      "expected": "在安装器和运行进程中读取 `kube-system` UID，均与 Kubernetes 原生结果一致；命名空间名称、Profile 字段或许可证载荷不能覆盖真实读值。",
+      "status": "passed",
+      "evidence": [
+        "fresh-install-acceptance.json",
+        "second-cluster-refusal.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "I02",
+      "title": "重启稳定",
+      "expected": "业务 Pod、OpenBao、OrbStack 重启前后集群 UID 一致；同一许可无需重新输入或签发。",
+      "status": "pending",
+      "evidence": [
+        "restart-acceptance-pods.json",
+        "restart-acceptance-rolling.json",
+        "restart-acceptance-orbstack.json"
+      ],
+      "missingEvidence": [
+        "restart-acceptance-rolling.json",
+        "restart-acceptance-orbstack.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "I03",
+      "title": "单集群多实例",
+      "expected": "隔离命名空间的第二实例加载同一授权成功，安装身份、账户、数据库和自动解封密钥与第一实例不同；验收后只清理该临时实例。",
+      "status": "passed",
+      "evidence": [
+        "same-cluster-instance.json",
+        "second-instance-cleanup.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "I04",
+      "title": "换集群拒绝",
+      "expected": "同一许可证导入另一个真实 ARM64 集群被拒绝，错误明确为集群不匹配；不对目标做破坏性写入。",
+      "status": "passed",
+      "evidence": [
+        "second-cluster-refusal.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "I05",
+      "title": "身份不可用",
+      "expected": "首次读取无权限/失败返回身份不可确认并拒绝激活；运行时在规定缓存窗口后进入管理模式，不无限沿用旧身份，读到不同 UID 时立即拒绝。",
+      "status": "passed",
+      "evidence": [
+        "identity-faults.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "L01",
+      "title": "真实签发与离线验签",
+      "expected": "发行方离线工具使用专用私钥签名，客户使用内置公钥离线验证；签发失败无成功产物，重复申请返回同一已登记授权。",
+      "status": "passed",
+      "evidence": [
+        "issuer-registry-reuse.json",
+        "native-bundle-verification.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "L02",
+      "title": "全功能权限",
+      "expected": "合法授权对当前全部已交付模块生效；无套餐/资源额度/架构限制。模型待配置和延期组件仍如实显示未配置/延期，普通用户不会获得管理员能力。",
+      "status": "passed",
+      "evidence": [
+        "final-native-business.json",
+        "browser-acceptance.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "L03",
+      "title": "防篡改",
+      "expected": "分别改集群 UID、产品、全功能字段、许可 ID、签名或编码，全部拒绝，不能仅验证“能够解析”。",
+      "status": "passed",
+      "evidence": [
+        "preflight-refusals.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": "实机安装错误前置 + 签名/载荷变异单元测试。"
+    },
+    {
+      "id": "L04",
+      "title": "严格解析",
+      "expected": "未知公钥、算法混淆、未知 schema、重复字段、非法/超长输入分别失败；不能接受客户端自带公钥或访问其指定 URL。",
+      "status": "passed",
+      "evidence": [
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": "严格解析变异由单元测试验证；不是将所有变异注入客户运行环境。"
+    },
+    {
+      "id": "L05",
+      "title": "入口一致",
+      "expected": "未授权时直接调用业务 API、后台任务、旧版路径均不能绕过许可；健康、登录、安全保护和受控恢复入口按第 3.3 节工作。",
+      "status": "passed",
+      "evidence": [
+        "license-management-faults.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": "实机 API 管理降级与恢复；后台入口由源码门禁和测试共同核查。"
+    },
+    {
+      "id": "L06",
+      "title": "无循环依赖",
+      "expected": "许可证验签不调用客户 OpenBao；OpenBao 解封不依赖许可证激活，许可错误不会使恢复入口或密钥服务被主动关闭。",
+      "status": "passed",
+      "evidence": [
+        "license-management-faults.json",
+        "openbao-after-initialization.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "L07",
+      "title": "原集群重装",
+      "expected": "清理原平台数据后，用同一许可证和同一当前发行物重新安装成功；新账户/新数据/新静态密钥与旧实例不同，旧业务记录不存在。",
+      "status": "passed",
+      "evidence": [
+        "fresh-install-acceptance.json",
+        "old-private-material-retired.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "L08",
+      "title": "更新兼容",
+      "expected": "同产品、同集群在同一授权合同和受信公钥下更新发行物无需换码；代码未把安装实例 ID、包摘要或 CPU 架构误加入绑定。",
+      "status": "passed",
+      "evidence": [
+        "issuer-registry-reuse.json",
+        "fresh-install-acceptance.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": "原许可证跨不同构建载荷复用已实测；未声称未来升级或 AMD64 已运行验收。"
+    },
+    {
+      "id": "L09",
+      "title": "签发权隔离",
+      "expected": "检查发行包、客户源码配置、Secret、挂载和日志，无发行方签名私钥或签发 token。客户本地 OpenBao 自签授权不能通过发行方公钥验证。",
+      "status": "passed",
+      "evidence": [
+        "release-secret-scan.json",
+        "static-secret-access-isolation.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "L10",
+      "title": "持久与恢复",
+      "expected": "重启自动加载许可；删除/损坏许可仅进入受控管理模式，恢复同一原文件后业务恢复且有真实回执，不删除或重建业务数据。",
+      "status": "pending",
+      "evidence": [
+        "license-management-faults.json",
+        "online-license-restore-audit.json",
+        "restart-acceptance-orbstack.json"
+      ],
+      "missingEvidence": [
+        "restart-acceptance-orbstack.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "S01",
+      "title": "正式静态初始化",
+      "expected": "锁定版本实际使用静态 seal、独立随机 32 字节密钥和 recovery 参数初始化；保存原生 `initialized=true/sealed=false` 状态，不能只读取 Chart 声明。",
+      "status": "passed",
+      "evidence": [
+        "openbao-after-initialization.json",
+        "static-seal-faults.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "S02",
+      "title": "初装幂等",
+      "expected": "重复执行不覆盖 Secret、不重复 init、不重建恢复材料；未知密钥 ID、已有其他安装 Secret 或数据身份冲突时停止。",
+      "status": "passed",
+      "evidence": [
+        "repeat-initialization-refused.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "S03",
+      "title": "挂载和权限",
+      "expected": "仅 OpenBao 挂载密钥；当前非 root UID 可读，API/Worker/Web/采集器及默认账户均不能通过挂载或 K8s API 读取它。不能因测试方便授予 namespace 内任意 Pod 创建能力。",
+      "status": "passed",
+      "evidence": [
+        "static-secret-access-isolation.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "S04",
+      "title": "包与日志无秘密",
+      "expected": "精确检查发行载荷、SBOM、源码归档、命令参数、安装回执、页面和日志；不含签发私钥、静态密钥、root token、口令或恢复分片。许可证签名和开源软件许可证清单保持区分。",
+      "status": "passed",
+      "evidence": [
+        "release-secret-scan.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "S05",
+      "title": "密钥丢失",
+      "expected": "在隔离测试中缺失密钥，解封失败且不生成替代密钥，不清空旧数据，不虚报业务健康。",
+      "status": "passed",
+      "evidence": [
+        "static-seal-faults.json"
+      ],
+      "missingEvidence": [],
+      "note": "隔离原生 ARM64 OpenBao，未破坏客户当前密钥。"
+    },
+    {
+      "id": "S06",
+      "title": "错误密钥",
+      "expected": "注入不同 32 字节密钥，明确拒绝；恢复原匹配密钥后自动恢复原数据、Transit/PKI 身份和保护对象，未重新初始化。",
+      "status": "passed",
+      "evidence": [
+        "static-seal-faults.json"
+      ],
+      "missingEvidence": [],
+      "note": "隔离原生 ARM64 OpenBao 错误密钥测试；备份恢复由最终包第二实例 CLI 再验证。"
+    },
+    {
+      "id": "S07",
+      "title": "备份恢复",
+      "expected": "仅具备 recovery 分片不能替代静态密钥；使用匹配的备份和数据恢复成功，秘密不出现在公开证据中。",
+      "status": "passed",
+      "evidence": [
+        "static-seal-backup-restoration.json",
+        "static-seal-faults.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "S08",
+      "title": "实例隔离",
+      "expected": "同集群第二安装的密钥与第一安装不同；清理该实例后原实例仍正常，发行方密钥和原始产品许可文件不被删除。",
+      "status": "passed",
+      "evidence": [
+        "same-cluster-instance.json",
+        "second-instance-cleanup.json",
+        "final-isolated-test-cleanup.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "S09",
+      "title": "主动封存",
+      "expected": "管理员主动密封后无定时脚本/自动重启强制解除；正常启动没有后台保存 Shamir 分片并循环调用 unseal 的实现。",
+      "status": "passed",
+      "evidence": [
+        "static-seal-faults.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "R01",
+      "title": "OpenBao Pod 重建",
+      "expected": "重建一次 OpenBao Pod，无人工分片输入；自动解封后 API/Worker 的身份获取、加解密和业务检查恢复。",
+      "status": "pending",
+      "evidence": [
+        "restart-acceptance-pods.json",
+        "post-restart-protected-read.json"
+      ],
+      "missingEvidence": [
+        "post-restart-protected-read.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "R02",
+      "title": "业务滚动重启",
+      "expected": "依次滚动 API、Worker、Web，许可持续有效、数据不初始化、服务和页面恢复；不使用手工重新激活或端口转发。",
+      "status": "pending",
+      "evidence": [
+        "restart-acceptance-rolling.json",
+        "browser-acceptance.json"
+      ],
+      "missingEvidence": [
+        "restart-acceptance-rolling.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "R03",
+      "title": "OrbStack 停启",
+      "expected": "完整停止并启动 OrbStack 两轮，每轮无需操作 OpenBao、重新导入许可或手工拉镜像。记录每轮集群 UID、Secret UID/密钥 ID、安装 ID 和许可摘要的稳定性。",
+      "status": "pending",
+      "evidence": [
+        "restart-acceptance-orbstack.json"
+      ],
+      "missingEvidence": [
+        "restart-acceptance-orbstack.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "R04",
+      "title": "宿主机重启",
+      "expected": "实际重启本机一次后复验；宿主机具备启动 OrbStack 的既定前置后，平台自恢复。整机重启需在实施窗口协调，未执行必须标记缺口，不能用 Pod 重启替代。是否自动启动 OrbStack 属于宿主机启动策略，不把尚未启动的容器运行环境计作平台服务故障。",
+      "status": "pending",
+      "evidence": [],
+      "missingEvidence": [],
+      "note": "待协调实际宿主机重启窗口，不能由 OrbStack 或 Pod 重启替代。"
+    },
+    {
+      "id": "R05",
+      "title": "恢复时限",
+      "expected": "本机目标：从 Kubernetes API 可访问且节点 Ready 起，5 分钟内平台服务和业务健康恢复；此后连续观察 5 分钟，无新增非预期重启、长期 CrashLoop 或再次密封。重启期间的真实中断与启动重试如实保留。",
+      "status": "pending",
+      "evidence": [
+        "restart-acceptance-pods.json",
+        "restart-acceptance-rolling.json",
+        "restart-acceptance-orbstack.json"
+      ],
+      "missingEvidence": [
+        "restart-acceptance-rolling.json",
+        "restart-acceptance-orbstack.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "R06",
+      "title": "实际入口与登录",
+      "expected": "从部署时确定的 HTTPS 地址直接打开页面完成真实浏览器登录，TLS/Origin 正确；无需重新启动任何转发或修改地址配置。更换页面地址不要求重新签发许可。",
+      "status": "passed",
+      "evidence": [
+        "browser-acceptance.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "R07",
+      "title": "数据与采集连续性",
+      "expected": "原租户、账户、授权、数据源、Registry 激活和重启前对象仍可读取；重启后原生指标/日志产生新样本、存储水位推进，平台真实查询恢复。采集空档如实显示，不补造样本。",
+      "status": "pending",
+      "evidence": [
+        "post-restart-data-continuity.json",
+        "post-restart-protected-read.json"
+      ],
+      "missingEvidence": [
+        "post-restart-data-continuity.json",
+        "post-restart-protected-read.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "R08",
+      "title": "保护与依赖故障",
+      "expected": "精确归档对象版本、密文摘要和 COMPLIANCE 保留不变；模拟 OpenBao 暂不可用时报告依赖未就绪，恢复后业务重连，不误报空库或触发数据重置。",
+      "status": "pending",
+      "evidence": [
+        "openbao-dependency-outage.json",
+        "fault-exact-object-retention.json",
+        "post-restart-protected-read.json"
+      ],
+      "missingEvidence": [
+        "post-restart-protected-read.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D01",
+      "title": "干净路径",
+      "expected": "原生空目标检查为 `CLEAN`，同一最终包和合法许可完成三阶段离线安装、空库/空归档检查和首次激活；新装完成后复验正常重复初始化被拒绝。",
+      "status": "passed",
+      "evidence": [
+        "fresh-install-acceptance.json",
+        "repeat-initialization-refused.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "D02",
+      "title": "残留路径",
+      "expected": "有本平台残留时生成真实清单，按明确安装身份清理，确认旧卷实际目录和旧私有材料退役，再复查 `CLEAN` 并用同一最终包全新安装；不恢复历史业务数据。该路径与 D01 分别留证。",
+      "status": "passed",
+      "evidence": [
+        "old-data-removal.json",
+        "old-private-material-retired.json",
+        "fresh-install-acceptance.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "D03",
+      "title": "错误前置零破坏",
+      "expected": "许可证错误、集群不匹配、发行签名错误或资源归属不明，均在删除旧环境前停止，旧命名空间/卷/凭据身份不变。",
+      "status": "passed",
+      "evidence": [
+        "preflight-refusals.json"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "D04",
+      "title": "外部或共享资源",
+      "expected": "混入其他系统对象、外部/共享存储或权限不足时拒绝自动清理，不强制删 finalizer，不将 `UNKNOWN` 改成 `CLEAN`；清理临时测试资源有精确 UID 证据。",
+      "status": "passed",
+      "evidence": [
+        "foreign-resource-refusal.json",
+        "final-code-tests.log"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "D05",
+      "title": "物料闭包",
+      "expected": "独立公钥验签、逐文件摘要、准确 SBOM/原始 notices/对应源码、ARM64 断网空缓存重建通过；包含所有受影响 Chart、工具与程序，源码绑定与交付物一致。",
+      "status": "passed",
+      "evidence": [
+        "native-bundle-verification.json",
+        "final-native-bundle-verification.json",
+        "source-binding-verification.json",
+        "final-source-binding-recheck.json",
+        "offline-rebuild.json",
+        "final-code-tests.log",
+        "generated-reproducibility.log"
+      ],
+      "missingEvidence": [],
+      "note": ""
+    },
+    {
+      "id": "D06",
+      "title": "离线实测",
+      "expected": "空启用镜像缓存、有效公网阻断及内部 DNS 正向控制通过；安装/重启无客户侧云 KMS、授权服务器访问或运行期拉镜像依赖。新 Pod 网络规则传播窗口和此前失败记录保留，不夸大为生产网络资格。",
+      "status": "pending",
+      "evidence": [
+        "offline-network-controls.json",
+        "fresh-install-acceptance.json",
+        "restart-acceptance-orbstack.json"
+      ],
+      "missingEvidence": [
+        "restart-acceptance-orbstack.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D07",
+      "title": "唯一发行与服务清单",
+      "expected": "最终仅保留当前一套可安装发行物；新合同不增加长期运行的授权/解封/代理服务。以当前 12 Pod、11 Service、6 PVC 为核对基线，任何变化必须逐项说明；临时第二实例、负向测试集群及探针清理后不计入交付服务。历史证据可保留，旧可安装载荷不能同时冒充当前版本。",
+      "status": "pending",
+      "evidence": [
+        "final-runtime.json",
+        "second-instance-cleanup.json",
+        "final-isolated-test-cleanup.json"
+      ],
+      "missingEvidence": [
+        "final-runtime.json"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D08",
+      "title": "文档与结论一致",
+      "expected": "README、运行手册、发行记录和证据指向同一最终摘要、实际镜像数量、实际访问方式和验收结果；全部关键门禁通过且完成独立复审后才标记完成。AMD64、模型和延期能力如实标记，不用“全功能授权”改写运行验收结论。",
+      "status": "pending",
+      "evidence": [],
+      "missingEvidence": [],
+      "note": "独立复审由用户自行安排，尚未收到结论；整体验收仍未完成。"
+    }
+  ],
+  "passed": 28,
+  "pending": [
+    "I02",
+    "L10",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R07",
+    "R08",
+    "D06",
+    "D07",
+    "D08"
+  ],
+  "deferred": [
+    "AMD64 full current release and native acceptance",
+    "model answer/investigation quality while model pending",
+    "KubeVirt/CDI per ADR-0008",
+    "existing SP07 runtime boundary"
+  ],
+  "independentReview": "user-arranged; result not supplied",
+  "issuerBackup": "protected local copy checked; off-host custody not verified"
+}

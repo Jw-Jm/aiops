@@ -1,0 +1,306 @@
+{
+  "status": "passed",
+  "canonicalId": "k8s+v1://2703e3fc-533a-45c4-ad8d-96a4f66071fb/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Pod/21d35faa-6bb7-47ba-bc3c-956803148849",
+  "queries": [
+    {
+      "datasetId": "metrics.pod-cpu",
+      "intent": {
+        "schemaVersion": "query-intent/v1",
+        "datasetId": "metrics.pod-cpu",
+        "operation": "trend",
+        "metrics": [
+          "cpu_cores"
+        ],
+        "dimensions": [
+          "time"
+        ],
+        "filters": [],
+        "sort": [],
+        "limit": 20,
+        "stepSeconds": 60,
+        "timeRange": {
+          "from": "2026-11-24T23:42:28+00:00",
+          "to": "2026-11-24T23:45:28+00:00",
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "result": {
+        "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+        "datasetId": "metrics.pod-cpu",
+        "degradedSources": [],
+        "dimension": "time",
+        "exact": false,
+        "freshness": "fresh",
+        "planDigest": "sha256:7d4587c85d61cd7e18b154bd190c2b5323469025c633a5bc9250079e3047e0ea",
+        "rows": [
+          {
+            "dimension": "2026-11-24T23:42:28Z",
+            "value": 0.0176723
+          },
+          {
+            "dimension": "2026-11-24T23:43:28Z",
+            "value": 0.07086618571428571
+          },
+          {
+            "dimension": "2026-11-24T23:44:28Z",
+            "value": 0.056667723076923075
+          },
+          {
+            "dimension": "2026-11-24T23:45:28Z",
+            "value": 0.05117195789473684
+          }
+        ],
+        "schemaVersion": "query-result/v1",
+        "scopeDigest": "sha256:f26c843f319f11ecf81641d9af96ad735b10c54220c274910fcc614d00cfc4b6",
+        "snapshotReadAt": "2026-11-24T23:45:50.940123109Z",
+        "sourceManifest": {
+          "sourceId": "01a20e50-dfca-78a8-80e9-f447836d386d",
+          "revision": 1,
+          "bindingDigest": "sha256:152f4df8ec20b642bb7e4cdaf2f828442bbc20a4ed76b19948f489cd34021b10",
+          "qualificationDigest": "sha256:4f22cc55ab9bcb0fcfcd69528271f5ad76815b1a9ff721dfccd805ff496d446e",
+          "queryHash": "sha256:23963d4e128df0287ef4b25a3160cb7ef368ecd63c5a3fbd91c7ca5317625587",
+          "templateVersion": "metrics.pod-cpu-trend/v1",
+          "coverageFrom": "2026-11-24T23:42:28Z",
+          "coverageTo": "2026-11-24T23:45:28Z"
+        },
+        "status": "partial",
+        "stepSeconds": 60,
+        "timeRange": {
+          "from": "2026-11-24T23:42:28Z",
+          "to": "2026-11-24T23:45:28Z",
+          "timezone": "Asia/Shanghai"
+        },
+        "truncated": false,
+        "unit": "cores",
+        "warnings": [
+          "collection_coverage_unknown"
+        ]
+      }
+    },
+    {
+      "datasetId": "metrics.pod-memory",
+      "intent": {
+        "schemaVersion": "query-intent/v1",
+        "datasetId": "metrics.pod-memory",
+        "operation": "trend",
+        "metrics": [
+          "memory_bytes"
+        ],
+        "dimensions": [
+          "time"
+        ],
+        "filters": [],
+        "sort": [],
+        "limit": 20,
+        "stepSeconds": 60,
+        "timeRange": {
+          "from": "2026-11-24T23:42:28+00:00",
+          "to": "2026-11-24T23:45:28+00:00",
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "result": {
+        "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+        "datasetId": "metrics.pod-memory",
+        "degradedSources": [],
+        "dimension": "time",
+        "exact": false,
+        "freshness": "fresh",
+        "planDigest": "sha256:4b5525794247864f777f8c8de30248ac5b0155a68f7cffa7e4157c2c3a1a9c7c",
+        "rows": [
+          {
+            "dimension": "2026-11-24T23:42:28Z",
+            "value": 125558784
+          },
+          {
+            "dimension": "2026-11-24T23:43:28Z",
+            "value": 175591424
+          },
+          {
+            "dimension": "2026-11-24T23:44:28Z",
+            "value": 174809088
+          },
+          {
+            "dimension": "2026-11-24T23:45:28Z",
+            "value": 203112448
+          }
+        ],
+        "schemaVersion": "query-result/v1",
+        "scopeDigest": "sha256:f26c843f319f11ecf81641d9af96ad735b10c54220c274910fcc614d00cfc4b6",
+        "snapshotReadAt": "2026-11-24T23:45:51.340585609Z",
+        "sourceManifest": {
+          "sourceId": "01a20e50-dfca-78a8-80e9-f447836d386d",
+          "revision": 1,
+          "bindingDigest": "sha256:152f4df8ec20b642bb7e4cdaf2f828442bbc20a4ed76b19948f489cd34021b10",
+          "qualificationDigest": "sha256:bf93716bcb6fff7775797173bb0f10907a5346880fb91f8727d6465e7de7034e",
+          "queryHash": "sha256:e0aeefac4aab01d1a70fd329303dac138547b0b440663e502b820652456de6c7",
+          "templateVersion": "metrics.pod-memory-trend/v1",
+          "coverageFrom": "2026-11-24T23:42:28Z",
+          "coverageTo": "2026-11-24T23:45:28Z"
+        },
+        "status": "partial",
+        "stepSeconds": 60,
+        "timeRange": {
+          "from": "2026-11-24T23:42:28Z",
+          "to": "2026-11-24T23:45:28Z",
+          "timezone": "Asia/Shanghai"
+        },
+        "truncated": false,
+        "unit": "bytes",
+        "warnings": [
+          "collection_coverage_unknown"
+        ]
+      }
+    },
+    {
+      "datasetId": "metrics.pod-restarts",
+      "intent": {
+        "schemaVersion": "query-intent/v1",
+        "datasetId": "metrics.pod-restarts",
+        "operation": "trend",
+        "metrics": [
+          "restart_increase"
+        ],
+        "dimensions": [
+          "time"
+        ],
+        "filters": [],
+        "sort": [],
+        "limit": 20,
+        "stepSeconds": 60,
+        "timeRange": {
+          "from": "2026-11-24T23:42:28+00:00",
+          "to": "2026-11-24T23:45:28+00:00",
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "result": {
+        "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+        "datasetId": "metrics.pod-restarts",
+        "degradedSources": [],
+        "dimension": "time",
+        "exact": false,
+        "freshness": "fresh",
+        "planDigest": "sha256:815a7841163e9177bdfecfa138338f106596d8765eda49984ece26209431b85e",
+        "rows": [
+          {
+            "dimension": "2026-11-24T23:42:28Z",
+            "value": 1
+          },
+          {
+            "dimension": "2026-11-24T23:43:28Z",
+            "value": 0
+          },
+          {
+            "dimension": "2026-11-24T23:44:28Z",
+            "value": 0
+          },
+          {
+            "dimension": "2026-11-24T23:45:28Z",
+            "value": 0
+          }
+        ],
+        "schemaVersion": "query-result/v1",
+        "scopeDigest": "sha256:f26c843f319f11ecf81641d9af96ad735b10c54220c274910fcc614d00cfc4b6",
+        "snapshotReadAt": "2026-11-24T23:45:51.751253068Z",
+        "sourceManifest": {
+          "sourceId": "01a20e50-dfca-78a8-80e9-f447836d386d",
+          "revision": 1,
+          "bindingDigest": "sha256:152f4df8ec20b642bb7e4cdaf2f828442bbc20a4ed76b19948f489cd34021b10",
+          "qualificationDigest": "sha256:f5771b70ed6cad0c440f221eec3c54926703793641b9ef799763ce87603529f9",
+          "queryHash": "sha256:80af76037ebd27b3280776df705111903e8fe70729ba47d90e8761f78d576c8e",
+          "templateVersion": "metrics.pod-restarts-trend/v1",
+          "coverageFrom": "2026-11-24T23:42:28Z",
+          "coverageTo": "2026-11-24T23:45:28Z"
+        },
+        "status": "partial",
+        "stepSeconds": 60,
+        "timeRange": {
+          "from": "2026-11-24T23:42:28Z",
+          "to": "2026-11-24T23:45:28Z",
+          "timezone": "Asia/Shanghai"
+        },
+        "truncated": false,
+        "unit": "restarts",
+        "warnings": [
+          "collection_coverage_unknown"
+        ]
+      }
+    },
+    {
+      "datasetId": "metrics.pod-phase",
+      "intent": {
+        "schemaVersion": "query-intent/v1",
+        "datasetId": "metrics.pod-phase",
+        "operation": "trend",
+        "metrics": [
+          "phase_count"
+        ],
+        "dimensions": [
+          "time"
+        ],
+        "filters": [],
+        "sort": [],
+        "limit": 20,
+        "stepSeconds": 60,
+        "timeRange": {
+          "from": "2026-11-24T23:42:28+00:00",
+          "to": "2026-11-24T23:45:28+00:00",
+          "timezone": "Asia/Shanghai"
+        }
+      },
+      "result": {
+        "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+        "datasetId": "metrics.pod-phase",
+        "degradedSources": [],
+        "dimension": "time",
+        "exact": false,
+        "freshness": "fresh",
+        "planDigest": "sha256:4821a315bb3d4fc34961cf36d838f82c51e2642ec1fa2da66adde36efd3bba2b",
+        "rows": [
+          {
+            "dimension": "2026-11-24T23:42:28Z",
+            "value": 1
+          },
+          {
+            "dimension": "2026-11-24T23:43:28Z",
+            "value": 1
+          },
+          {
+            "dimension": "2026-11-24T23:44:28Z",
+            "value": 1
+          },
+          {
+            "dimension": "2026-11-24T23:45:28Z",
+            "value": 1
+          }
+        ],
+        "schemaVersion": "query-result/v1",
+        "scopeDigest": "sha256:f26c843f319f11ecf81641d9af96ad735b10c54220c274910fcc614d00cfc4b6",
+        "snapshotReadAt": "2026-11-24T23:45:52.34841211Z",
+        "sourceManifest": {
+          "sourceId": "01a20e50-dfca-78a8-80e9-f447836d386d",
+          "revision": 1,
+          "bindingDigest": "sha256:152f4df8ec20b642bb7e4cdaf2f828442bbc20a4ed76b19948f489cd34021b10",
+          "qualificationDigest": "sha256:cc3d3620fcd88afe160c355a492e04a39c54cae5f7a63e3296100869ea09d649",
+          "queryHash": "sha256:234da976326ec4905783c7c3a02dc411095d009ebe87346a065f0f9eeec5e663",
+          "templateVersion": "metrics.pod-phase-trend/v1",
+          "coverageFrom": "2026-11-24T23:42:28Z",
+          "coverageTo": "2026-11-24T23:45:28Z"
+        },
+        "status": "partial",
+        "stepSeconds": 60,
+        "timeRange": {
+          "from": "2026-11-24T23:42:28Z",
+          "to": "2026-11-24T23:45:28Z",
+          "timezone": "Asia/Shanghai"
+        },
+        "truncated": false,
+        "unit": "resources",
+        "warnings": [
+          "collection_coverage_unknown"
+        ]
+      }
+    }
+  ]
+}
