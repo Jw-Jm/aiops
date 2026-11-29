@@ -48,6 +48,8 @@ func nativeHTTPWriteIntent(r *http.Request, tx pgx.Tx, action string) (auth.Nati
 		expected = "registry_administration"
 	case strings.Contains(action, "execution-profile"):
 		expected = "execution_profile_administration"
+	case strings.Contains(action, "model-connection"):
+		expected = "model_administration"
 	case strings.Contains(action, "role-binding") || strings.HasPrefix(action, "native-user-") || action == "create-tenant":
 		expected = "user_administration"
 	}

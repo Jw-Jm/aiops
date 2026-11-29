@@ -24,9 +24,11 @@ import (
 	"ops-platform/internal/assistant"
 	"ops-platform/internal/auth"
 	"ops-platform/internal/configregistry"
+	platformcrypto "ops-platform/internal/crypto"
 	"ops-platform/internal/httpapi"
 	"ops-platform/internal/integrations/openbao"
 	"ops-platform/internal/investigation"
+	"ops-platform/internal/modelconnection"
 	"ops-platform/internal/modelprofile"
 	"ops-platform/internal/source"
 )
@@ -40,7 +42,11 @@ func assistantRealRuntime(t *testing.T, evaluation bool, run func(context.Contex
 	}
 	image := os.Getenv("OPS_ASSISTANT_TEST_INVESTIGATOR_IMAGE")
 	python := os.Getenv("OPS_ASSISTANT_TEST_PYTHON_SOURCE")
-	if image == "" || python == "" {
+	nativePython := os.Getenv("OPS_ASSISTANT_TEST_PYTHON_EXECUTABLE")
+	if nativePython != "" && os.Getenv("OPS_ASSISTANT_DISPATCHER_BINARY") != "" {
+		t.Fatal("native smoke/evaluation does not implement process recovery; use the owned container runner")
+	}
+	if (image == "" && nativePython == "") || python == "" {
 		t.Fatal("owned investigator image and updated source required")
 	}
 	deadline := 6 * time.Minute
@@ -56,6 +62,7 @@ func assistantRealRuntime(t *testing.T, evaluation bool, run func(context.Contex
 		seed = []sp05Seed{{Tenant: cfg.TenantID, Source: cfg.SourceID, ClusterUID: cfg.ClusterUID, Namespace: cfg.Namespace, Backend: "assistant-live-kubernetes"}}
 	}
 	ctx, db, workerPool, b := sp05DatabaseTimed(t, deadline, seed...)
+	ctx = assistantLicensedFixture(t, ctx)
 	ctx, cancel := context.WithTimeout(ctx, deadline)
 	defer cancel()
 	pub, priv, _ := ed25519.GenerateKey(rand.Reader)
@@ -82,7 +89,12 @@ func assistantRealRuntime(t *testing.T, evaluation bool, run func(context.Contex
 	}
 	dir := t.TempDir()
 	files := sp06Certificates(t, dir)
-	if os.Getenv("OPS_ASSISTANT_RUNTIME_ACCEPTANCE") == "1" {
+	// The evaluation deadline (22 minutes) and the runtime acceptance path both
+	// outlive the five-minute workload CRL freshness window: the history
+	// integrity window alone runs twelve minutes before the first model
+	// dispatch, so the modelled periodic fetch must run for those paths too.
+	// Signature, expiry and revocation checks stay active.
+	if evaluation || os.Getenv("OPS_ASSISTANT_RUNTIME_ACCEPTANCE") == "1" {
 		refreshAssistantFixtureCRL(ctx, files["crl.pem"])
 	}
 	tokenFile := filepath.Join(dir, "bao.token")
@@ -134,6 +146,27 @@ func assistantRealRuntime(t *testing.T, evaluation bool, run func(context.Contex
 	if os.Getenv("OPS_ASSISTANT_RUNTIME_ACCEPTANCE") == "1" {
 		sp04 = assistantNativeGraphRuntime(t, ctx, db, workerPool, apiPool, b, bao)
 	}
+	if evaluation && os.Getenv("OPS_ASSISTANT_READ_CLOSURE") == "1" {
+		sp04 = assistantReadSourceRuntime(t, ctx, db, workerPool, apiPool, &b, bao)
+	}
+	// Current jobs require a frozen connection credential even in this isolated
+	// fixture. Use real Transit; the external gateway token is not the API key.
+	protector, err := platformcrypto.NewTransitProtector(bao, "evidence-archive")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sp04.ModelCredentialSealer = modelconnection.SealerFromProtector(protector)
+	connectionID := uuid.New()
+	envelope, err := sp04.ModelCredentialSealer.Seal(ctx, b.TenantID, connectionID, []byte(modelKey))
+	if err != nil {
+		t.Fatal(err)
+	}
+	envelopeJSON, _ := json.Marshal(envelope)
+	if _, err = db.ExecContext(ctx, `INSERT INTO platform.model_connections
+ (tenant_id,connection_id,base_url,model_id,context_value,context_source,credential_envelope,enabled,connection_state,admission_state,admission_profile_reference,admission_evidence_digest,admission_evaluated_at,created_by,updated_by)
+ VALUES($1,$2,$3,$4,$5,'administrator_entered',$6,true,'passed','admitted',$7,$8,clock_timestamp(),'isolated-assistant-fixture','isolated-assistant-fixture')`, b.TenantID, connectionID, material.BaseURL, material.ModelID, material.ContextWindow, envelopeJSON, profile, material.AdmissionEvidenceDigest); err != nil {
+		t.Fatal(err)
+	}
 	stopAPI, err := app.StartSP06API(ctx, apiPool, sp04, trust)
 	if err != nil {
 		t.Fatal(err)
@@ -155,6 +188,10 @@ func assistantRealRuntime(t *testing.T, evaluation bool, run func(context.Contex
 	write(investigatorFile, map[string]any{"listenAddress": investigatorAddress, "jobAPI": strings.TrimSuffix(mcpEndpoint, "/mcp"), "mcpEndpoint": mcpEndpoint, "apiServerName": "ops-api.sp06-test.svc.cluster.local", "caFile": files["ca.pem"], "crlFile": files["crl.pem"], "certificateFile": files["ops-investigator.pem"], "privateKeyFile": files["ops-investigator.key"], "workerIdentity": "spiffe://ops.local/ns/sp06-test/sa/ops-worker", "modelAPIKeyFile": keyFile, "assistantModelProfileVersion": profile, "assistantModelProfile": material, "model": map[string]any{"base_url": material.BaseURL, "api_key_ref": "secret://model/api-key", "model": "qwen2.5:1.5b", "timeout": 120, "token_budget": 2048}})
 	name := "ops-assistant-smoke-" + uuid.NewString()
 	process := exec.CommandContext(ctx, "docker", "run", "--rm", "--name", name, "--label", "ops.task=assistant-20261012", "--network", "host", "--user", "0", "-v", dir+":"+dir+":ro", "-v", python+":/assistant-src:ro", "-e", "PYTHONPATH=/assistant-src", "-e", "SP06_INVESTIGATOR_FILE="+investigatorFile, "--entrypoint", "python", image, "-m", "investigator.worker")
+	if nativePython != "" {
+		process = exec.CommandContext(ctx, nativePython, "-m", "investigator.worker")
+		process.Env = append(os.Environ(), "PYTHONPATH="+python, "SP06_INVESTIGATOR_FILE="+investigatorFile)
+	}
 	var output bytes.Buffer
 	process.Stdout = &output
 	process.Stderr = &output
@@ -162,7 +199,11 @@ func assistantRealRuntime(t *testing.T, evaluation bool, run func(context.Contex
 		t.Fatal(err)
 	}
 	defer func() {
-		_ = exec.Command("docker", "stop", "--time", "2", name).Run()
+		if nativePython != "" {
+			_ = process.Process.Kill()
+		} else {
+			_ = exec.Command("docker", "stop", "--time", "2", name).Run()
+		}
 		_ = process.Wait()
 		t.Log("investigator diagnostics", output.String())
 	}()

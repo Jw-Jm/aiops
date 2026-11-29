@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "investigation-read-closure/v1",
+  "asOf": "2026-11-27",
+  "architecture": "arm64",
+  "mechanismVerdict": "PASS",
+  "releaseDeploymentChanged": false,
+  "actualKubernetesReadAndFollowup": "PASS",
+  "actualModelTurns": 2,
+  "actualEntityReferenceScope": "exact same Service canonicalId across both turns",
+  "nativeAuthorizationMatrixPassed": 7,
+  "nativeAuthorityAndLeaseTestsPassed": 5,
+  "sourceFixtureDisclosure": "Frozen five-case Kubernetes objects are explicit protocol fixtures; metrics/logs are controlled labelled data in real Victoria stores. Additional two-turn Service proof uses the real OrbStack API and real Service UID. S3 archive is a protocol fixture; PostgreSQL, OpenBao Transit, mTLS, MCP, source worker and DeepSeek calls are real.",
+  "fiveCaseCollection": "completed",
+  "qualityVerdict": "FAIL",
+  "qualityCasesPassed": 2,
+  "qualityCasesCompared": 5,
+  "automaticMetrics": {
+    "intent": {
+      "passed": 1,
+      "total": 1
+    },
+    "deterministic": {
+      "passed": 1,
+      "total": 1
+    },
+    "query": {
+      "passed": 1,
+      "total": 1
+    },
+    "references": {
+      "passed": 16,
+      "total": 16
+    },
+    "multiturn": {
+      "passed": 2,
+      "total": 2
+    },
+    "clarification": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "humanReviewPending": [
+    "zh-002",
+    "zh-003",
+    "zh-004"
+  ],
+  "sourceWithdrawal": "503, no successful empty response",
+  "readOnlyBusinessState": "Incident record counts unchanged in all five cases",
+  "ownedContainersRemoved": true,
+  "ownedKubernetesResourcesRemoved": true,
+  "broadGraphRaceScaleTest": "20K graph test exceeded default 10 minute timeout; preserved as failure, not passed. All other graph race tests passed.",
+  "amd64": "deferred",
+  "productionAdmission": "NOT_ADMITTED",
+  "checks": {
+    "serviceRace": "PASS",
+    "graphRaceExcept20KScale": "PASS",
+    "relatedPythonTests": 59,
+    "contracts": "PASS",
+    "uiPlan": "PASS",
+    "ledgerBuildAndCheck": "PASS",
+    "gitWhitespace": "PASS",
+    "exactCredentialScan": "PASS",
+    "ownedResourceCleanup": "PASS"
+  }
+}

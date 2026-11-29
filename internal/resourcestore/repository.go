@@ -15,6 +15,8 @@ import (
 )
 
 type Repository struct {
+	CollectorID      uuid.UUID
+	CoverageKind     string
 	Pool             persistence.TxBeginner
 	ExpectedRevision int64
 	BackendLogicalID string

@@ -214,6 +214,11 @@ func (v *Victoria) Compile(intent QueryIntent, binding Binding) (VictoriaPlan, e
 	if node && !scope.ClusterScoped {
 		return p, ErrDenied
 	}
+	// Node series have no namespace. Carrying unrelated namespaced grants into
+	// this closed dataset would falsely reject an otherwise authorized Node UID.
+	if node {
+		scope.Namespaces = []string{}
+	}
 	if !node && len(scope.Namespaces) == 0 {
 		return p, ErrDenied
 	}
@@ -352,7 +357,7 @@ func (v *Victoria) Compile(intent QueryIntent, binding Binding) (VictoriaPlan, e
 			} else if average {
 				query = "sum" + group + "(avg_over_time(" + metric + "[" + strconv.FormatInt(seconds, 10) + "s]))"
 			} else {
-				query = "sum" + group + "(" + metric + " == 1)"
+				query = "sum" + group + "(" + metric + " == bool 1)"
 			}
 		case "metrics.node-ready":
 			metric := "kube_node_status_condition" + strings.TrimSuffix(selector, "}") + `,condition="Ready",status="true"}`
@@ -361,7 +366,7 @@ func (v *Victoria) Compile(intent QueryIntent, binding Binding) (VictoriaPlan, e
 			} else if average {
 				query = "sum(avg_over_time(" + metric + "[" + strconv.FormatInt(seconds, 10) + "s]))"
 			} else {
-				query = "sum(" + metric + " == 1)"
+				query = "sum(" + metric + " == bool 1)"
 			}
 		default:
 			return p, ErrUnsupported

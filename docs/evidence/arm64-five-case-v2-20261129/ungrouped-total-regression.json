@@ -1,0 +1,64 @@
+{
+  "kind": "offline original-failure argument regression; mocks do not count as native reads",
+  "questionUnchanged": true,
+  "originalIntent": {
+    "timeRange": {
+      "from": "2026-11-29T09:57:08Z",
+      "to": "2026-11-29T10:27:08Z",
+      "timezone": "Asia/Shanghai"
+    },
+    "schemaVersion": "query-intent/v1",
+    "datasetId": "incidents.records",
+    "operation": "aggregate",
+    "metrics": [
+      "incident_count"
+    ],
+    "dimensions": [
+      "namespace"
+    ],
+    "filters": [
+      {
+        "field": "namespace",
+        "operator": "eq",
+        "value": "eval-query-r1"
+      }
+    ],
+    "sort": [
+      {
+        "field": "incident_count",
+        "direction": "desc"
+      }
+    ],
+    "limit": 50
+  },
+  "normalizedIntent": {
+    "timeRange": {
+      "from": "2026-11-29T09:57:08Z",
+      "to": "2026-11-29T10:27:08Z",
+      "timezone": "Asia/Shanghai"
+    },
+    "schemaVersion": "query-intent/v1",
+    "datasetId": "incidents.records",
+    "operation": "aggregate",
+    "metrics": [
+      "incident_count"
+    ],
+    "dimensions": [],
+    "filters": [
+      {
+        "field": "namespace",
+        "operator": "eq",
+        "value": "eval-query-r1"
+      }
+    ],
+    "sort": [
+      {
+        "field": "incident_count",
+        "direction": "desc"
+      }
+    ],
+    "limit": 50
+  },
+  "normalizedBeforeAllocationAndMCP": true,
+  "originalArgumentsUnchanged": true
+}

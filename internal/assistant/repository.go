@@ -15,14 +15,26 @@ import (
 	"ops-platform/internal/graph"
 	"ops-platform/internal/investigation"
 	"ops-platform/internal/investigation/tools"
+	"ops-platform/internal/modelconnection"
 	"ops-platform/internal/persistence"
 )
 
 type Admission struct {
-	PolicyVersion       string
-	ModelProfileVersion string
-	Budget              investigation.Budget
+	ModelConnectionRequired bool
+	PolicyVersion           string
+	ModelProfileVersion     string
+	Budget                  investigation.Budget
 }
+
+type evidenceOnlyAdmissionKey struct{}
+
+// EvidenceOnlyAdmission is set only after Submit validates the frozen request.
+// A natural-language message cannot enable this zero-model execution mode.
+func EvidenceOnlyAdmission(ctx context.Context) bool {
+	value, _ := ctx.Value(evidenceOnlyAdmissionKey{}).(bool)
+	return value
+}
+
 type Repository struct {
 	FaultChainEnabled bool
 	Pool              persistence.TxBeginner
@@ -433,7 +445,11 @@ func (r Repository) Submit(ctx context.Context, tenant, id uuid.UUID, subject, k
 	if q.FaultChainRequest != nil && (!r.FaultChainEnabled || c.Mode != "troubleshoot" || c.AuthorizationDomain != "operational" || !q.FaultChainRequest.Valid(c.Binding.ExecutionScope, c.Binding.Timezone, time.Now())) {
 		return out, investigation.ErrInvalid
 	}
-	admission, err := r.Admit(ctx, c, taskKind(c))
+	admissionContext := ctx
+	if q.FaultChainRequest != nil {
+		admissionContext = context.WithValue(ctx, evidenceOnlyAdmissionKey{}, true)
+	}
+	admission, err := r.Admit(admissionContext, c, taskKind(c))
 	if err != nil {
 		return out, err
 	}
@@ -660,6 +676,11 @@ func (r Repository) Submit(ctx context.Context, tenant, id uuid.UUID, subject, k
 		mid := uuid.Must(uuid.NewV7())
 		if err = investigation.CreateAssistantJobTx(ctx, tx, j); err != nil {
 			return err
+		}
+		if admission.ModelConnectionRequired {
+			if err = modelconnection.FreezeForJob(ctx, tx, tenant, j.JobID, admission.ModelProfileVersion); err != nil {
+				return investigation.ErrDenied
+			}
 		}
 		if err = tx.QueryRow(ctx, `INSERT INTO investigation.assistant_turns(tenant_id,turn_id,conversation_id,job_id,parent_turn_id,user_message_id,input,input_digest,context_digest,state,base_conversation_revision) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,'queued',$10) RETURNING created_at`, tenant, out.TurnID, id, out.JobID, q.ParentTurnID, mid, inputRaw, j.Assistant.InputDigest, j.Assistant.ContextDigest, c.Revision).Scan(&out.CreatedAt); err != nil {
 			return err

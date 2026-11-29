@@ -1,0 +1,329 @@
+{
+  "asOf": "2026-11-29",
+  "baselineCommit": "26c173315b0ee0eef67eeb2e281184d636a3d0ec",
+  "internalContractExtensions": [
+    {
+      "id": "INT-MODEL-CREDENTIAL-001",
+      "title": "调查运行端读取任务冻结模型凭据",
+      "method": "GET",
+      "path": "/internal/v1/investigations/{jobId}/model-credential",
+      "source": "api/internal/investigation-model-v1.yaml",
+      "owner": "internal/httpapi/investigation_handlers.go",
+      "workstreamIds": [
+        "L05",
+        "L10"
+      ],
+      "status": "implemented_isolated_mtls_verified",
+      "evidence": "docs/evidence/model-management-closeout-20261126/README.md"
+    }
+  ],
+  "rules": [
+    "根目录00～10是最终方案依据；后续专项单独标明，不用页面计划替换正式需求。",
+    "任务、需求、接口、页面切片和专项验收是不同粒度，禁止相加计算完成率。",
+    "implemented只表示历史清单找到主机制，不代表需求全量完成或当前发布包已验收。",
+    "tasks.csv是初始任务定义；任务进度取task-progress.csv；切片六维状态取acceptance.csv。",
+    "主题关联只用于导航，不是逐项等价映射或完成证明。",
+    "旧证据保留原版本、环境、窗口和结论；关联新证据不自动提升需求或切片状态。",
+    "本轮40项通过只覆盖授权、自动解封及ARM64交付方案；按原材料差异证明复用安装重启证据。",
+    "一集群一授权环境；同集群重装可复用许可。重装清空业务历史，正常重启保留数据并自动恢复。",
+    "只维护一套发布版本和流程；按架构产出物料，不另维护开发安装包。AMD64完整物料及原生验收延期。",
+    "KubeVirt/CDI、网络Trace补全、PyRCA运行启用和生产HA/灾备沿用原延期或禁用裁决，不自动恢复。",
+    "当前依赖OrbStack Kubernetes；无Kubernetes部署没有验收，也不是现有交付承诺。",
+    "责任项指技术模块，不虚构人员、截止时间、质量分数或整体完成百分比。"
+  ],
+  "workstreams": [
+    {
+      "id": "L01",
+      "title": "需求总账与正式发布门禁",
+      "order": 1,
+      "state": "in_progress",
+      "modules": [],
+      "tasks": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P8-04"
+      ],
+      "remaining": "保持正式需求、任务、接口、切片、版本与证据对应；补齐Contract owner、开源复用逐项物料映射及发布兼容门禁。",
+      "acceptance": "所有来源有入口、所有记录有稳定编号；零孤立引用；完成结论绑定实际范围和制品。"
+    },
+    {
+      "id": "L02",
+      "title": "全量页面1:1与公共交互",
+      "order": 2,
+      "state": "in_progress",
+      "modules": [
+        "workbench"
+      ],
+      "tasks": [
+        "P1-01",
+        "P1-02",
+        "P1-03",
+        "P1-04",
+        "P8-01"
+      ],
+      "remaining": "458切片逐态完成视觉、交互和适用后端维度；覆盖长页、内部滚动、弹窗抽屉、空错态、缓存及流恢复。",
+      "acceptance": "同画布字体缩放逐片比较；批准偏差单列；不能以局部像素通过代替整项通过。"
+    },
+    {
+      "id": "L03",
+      "title": "账号权限与历史主体",
+      "order": 2,
+      "state": "in_progress",
+      "modules": [
+        "authorization",
+        "audit",
+        "runtime-security"
+      ],
+      "tasks": [
+        "P2-01",
+        "P2-02",
+        "P2-03",
+        "P2-04",
+        "P2-05"
+      ],
+      "remaining": "复用已验登录/MFA/授权和冷启动成果，补全当前制品下的角色、并发、撤权迟到、历史读取及逐态视觉组合验收。",
+      "acceptance": "operator与platform_admin独立；跨租户范围拒绝；撤权立即生效；历史身份映射和审计可核验。"
+    },
+    {
+      "id": "L04",
+      "title": "集群、来源与组件接入",
+      "order": 3,
+      "state": "in_progress",
+      "modules": [
+        "registration",
+        "registry"
+      ],
+      "tasks": [
+        "P7-01",
+        "P7-02",
+        "P7-06"
+      ],
+      "remaining": "核实并补齐数据源新建、凭据轮换、集群编辑、来源资格、只读组件检查、关联已有服务及受控补装和采样复验。",
+      "acceptance": "登记不等于授权或可用；缺失/未知/无权限/不兼容分开；不接管第三方服务。"
+    },
+    {
+      "id": "L05",
+      "title": "模型服务管理与版本路由",
+      "order": 3,
+      "state": "in_progress",
+      "modules": [
+        "model"
+      ],
+      "tasks": [
+        "P5-03"
+      ],
+      "remaining": "11-29第六轮修复总数问数擅自分组：明确总数约束为空dimensions，原Schema校验后在Step分配前规范化，保留过滤/窗口/数量排序/limit；显式分组、趋势和平均值不改写。冻结调查器170项Python、评分器27项通过。ARM64原生双测试、6轮同制品答复、Worker恢复与7项授权矩阵通过；原五例按未变更expected-behavior/v2经Codex agent复核最终5/5 PASS，诊断partial及真实缺口保留。复核记录一处非阻断日志操作名称措辞不精确，不计作额外读取。不是独立人工签署或生产准入，旧4/5及更早失败完整保留。详见 docs/evidence/arm64-five-case-v2-20261129/README.md。 其余真实场景、全片视觉及正式客户模型/当前签名包交付仍按原总账推进，模块保持in_progress。",
+      "acceptance": "区分保存、连接、准入、业务成功；新任务冻结连接修订及凭据，旧任务不变；视觉差异不能以交互通过代替，真实模型未配置不冒充通过。"
+    },
+    {
+      "id": "L06",
+      "title": "资源总览、拓扑与观测工作台",
+      "order": 3,
+      "state": "in_progress",
+      "modules": [
+        "overview",
+        "resources",
+        "identity",
+        "relations",
+        "network",
+        "health",
+        "victoria",
+        "kubeapi"
+      ],
+      "tasks": [
+        "P3-01",
+        "P3-02",
+        "P3-03",
+        "P3-04",
+        "P4-01"
+      ],
+      "remaining": "复用真实资源、指标和持续日志成果；补全工作台状态、各Kind、两真实集群、轮转/长断连/磁盘压力及网络来源适用场景。",
+      "acceptance": "UID/来源/范围/窗口可追踪；精确零与缺观测分开；真实数据与全态视觉分别通过。"
+    },
+    {
+      "id": "L07",
+      "title": "硬件资源与诊断",
+      "order": 4,
+      "state": "review_and_acceptance_pending",
+      "modules": [
+        "hardware"
+      ],
+      "tasks": [
+        "P4-01"
+      ],
+      "remaining": "核对FR-012独立BMC资源语义；按真实硬件验证资源、告警、证据、关联和页面，缺什么再补什么。",
+      "acceptance": "不能以Redfish能读或Fixture通过代替硬件产品和真实故障验收。"
+    },
+    {
+      "id": "L08",
+      "title": "业务服务与责任归属",
+      "order": 4,
+      "state": "not_started_in_task_ledger",
+      "modules": [],
+      "tasks": [
+        "P4-02"
+      ],
+      "remaining": "业务服务、稳定资源关联、责任成员与查看编辑。",
+      "acceptance": "与K8s Service区别；同名重建不误绑；成员选择受权限约束。"
+    },
+    {
+      "id": "L09",
+      "title": "告警、故障协作与确定性诊断",
+      "order": 4,
+      "state": "in_progress",
+      "modules": [
+        "findings",
+        "incidents",
+        "evidence",
+        "graph",
+        "rca",
+        "impact",
+        "accuracy",
+        "pvc-scenario"
+      ],
+      "tasks": [
+        "P4-03",
+        "P4-04",
+        "P4-05"
+      ],
+      "remaining": "复用九类Kubernetes配方和真实故障协作；补全状态/合拆/影响阅读适用动作、冻结证据、反例及回放准确性门禁。",
+      "acceptance": "不能误确认；来源缺失/冲突如实降级；RCA、模型解释与恢复事实分开。"
+    },
+    {
+      "id": "L10",
+      "title": "助手、调查与回答质量",
+      "order": 5,
+      "state": "in_progress",
+      "modules": [
+        "investigation",
+        "tools",
+        "model-safety"
+      ],
+      "tasks": [
+        "P4-05",
+        "P5-01",
+        "P5-02",
+        "P8-02"
+      ],
+      "remaining": "11-29第六轮修复总数问数擅自分组：明确总数约束为空dimensions，原Schema校验后在Step分配前规范化，保留过滤/窗口/数量排序/limit；显式分组、趋势和平均值不改写。冻结调查器170项Python、评分器27项通过。ARM64原生双测试、6轮同制品答复、Worker恢复与7项授权矩阵通过；原五例按未变更expected-behavior/v2经Codex agent复核最终5/5 PASS，诊断partial及真实缺口保留。复核记录一处非阻断日志操作名称措辞不精确，不计作额外读取。不是独立人工签署或生产准入，旧4/5及更早失败完整保留。详见 docs/evidence/arm64-five-case-v2-20261129/README.md。 其余真实场景、全片视觉及正式客户模型/当前签名包交付仍按原总账推进，模块保持in_progress。",
+      "acceptance": "同制品真实作业和持久引用；执行状态、证据覆盖、回答质量分别验收。用例允许的诚实partial可通过，但无取证、越权、虚构事实/因果、串UID/窗口或错误复核不得通过；复核人及human/agent类型明确，不能冒充独立人工签署，不复用旧局部通过替代。"
+    },
+    {
+      "id": "L11",
+      "title": "人工处置、未知态与恢复验证",
+      "order": 5,
+      "state": "partial",
+      "modules": [
+        "plans",
+        "commands",
+        "postcheck"
+      ],
+      "tasks": [
+        "P6-01"
+      ],
+      "remaining": "复用修改/回退/未知结果证据；补完整页面和目标矩阵、业务网络/DNS/认证/数据读写恢复判据；单独核实Deployment副本预检。",
+      "acceptance": "本人实际命令及确认；未知结果不重发；退出码不能代替恢复；不支持目标保留inconclusive。"
+    },
+    {
+      "id": "L12",
+      "title": "受控作业模板",
+      "order": 6,
+      "state": "not_started_in_task_ledger",
+      "modules": [],
+      "tasks": [
+        "P6-02"
+      ],
+      "remaining": "模板保存、版本、参数校验与预览。",
+      "acceptance": "不自由拼接Shell；不自动填入/执行命令；目标、版本、权限和确认重新核对。"
+    },
+    {
+      "id": "L13",
+      "title": "用户巡检与持久调度",
+      "order": 6,
+      "state": "not_delivered",
+      "modules": [],
+      "tasks": [
+        "P6-03",
+        "P6-04"
+      ],
+      "remaining": "巡检创建/范围/检查项/进度/取消/重跑/固定报告；周期时区、启停及历史。",
+      "acceptance": "双Worker和重启不重复派发；默认不追赶堆积；停用不假取消已运行任务。"
+    },
+    {
+      "id": "L14",
+      "title": "告警静默与通知",
+      "order": 6,
+      "state": "not_started_in_task_ledger",
+      "modules": [],
+      "tasks": [
+        "P7-03"
+      ],
+      "remaining": "静默规则、通知渠道/路由、受控测试、投递回执及重试。",
+      "acceptance": "静默不改告警事实；秘密不回显；未知投递诚实标识；隔离接收端验证。"
+    },
+    {
+      "id": "L15",
+      "title": "知识库、检索与AI固定引用",
+      "order": 6,
+      "state": "not_delivered",
+      "modules": [],
+      "tasks": [
+        "P7-04",
+        "P7-05"
+      ],
+      "remaining": "故障转案例、手册导入、草稿发布归档、版本/索引任务、中文检索、原文及固定引用。",
+      "acceptance": "导入不执行脚本；固定版本不可变；索引可重试；新检索和旧引用分别校验权限。"
+    },
+    {
+      "id": "L16",
+      "title": "全平台质量、安全与运维",
+      "order": 7,
+      "state": "acceptance_pending",
+      "modules": [
+        "persistence",
+        "performance",
+        "reliability",
+        "degradation",
+        "operations"
+      ],
+      "tasks": [
+        "P8-02",
+        "P8-03"
+      ],
+      "remaining": "全链路、准确性盲测、容量/长期运行/故障注入、安全回归、升级兼容；关键告警与Runbook关联和恢复演练。",
+      "acceptance": "范围与版本绑定；保留失败和未运行；重装清空业务历史，升级兼容与普通重启另验。"
+    },
+    {
+      "id": "L17",
+      "title": "统一发布、授权与ARM64离线部署",
+      "order": 7,
+      "state": "scoped_pass_with_remaining_product_release",
+      "modules": [
+        "supplychain"
+      ],
+      "tasks": [
+        "P2-05",
+        "P7-06",
+        "P8-04"
+      ],
+      "remaining": "保留本轮40/40方案通过；后续新增功能必须进入唯一发布包并重新验证受影响边界；最终核对清理、残留与多余服务。",
+      "acceptance": "当前方案通过不等于完整产品通过；新包证据绑定实际摘要，不改写历史安装/重启回执。"
+    },
+    {
+      "id": "L18",
+      "title": "延期、禁用与后续交付",
+      "order": 8,
+      "state": "deferred_or_disabled",
+      "modules": [
+        "virtualization",
+        "disaster-recovery",
+        "pyrca"
+      ],
+      "tasks": [],
+      "remaining": "AMD64完整当前包及原生验收；KubeVirt/CDI、网络Trace补全、PyRCA运行启用、生产HA/灾备。内部Registry为后续增强，不是当前core前置。",
+      "acceptance": "逐项保留恢复条件；未经明确恢复不实施；不得借全功能授权将延期项标通过。"
+    }
+  ]
+}

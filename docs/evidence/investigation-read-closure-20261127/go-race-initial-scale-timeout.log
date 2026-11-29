@@ -1,0 +1,54 @@
+ok  	ops-platform/internal/httpapi	4.704s
+ok  	ops-platform/internal/app	17.620s
+panic: test timed out after 10m0s
+	running tests:
+		TestUpstreamConformanceAnd20KPlatformGeneration (9m54s)
+
+goroutine 169 [running]:
+testing.(*M).startAlarm.func1()
+	/Users/mssc/.local/share/mise/installs/go/1.27.1/src/testing/testing.go:2959 +0x490
+created by time.goFunc
+	/Users/mssc/.local/share/mise/installs/go/1.27.1/src/time/sleep.go:182 +0x44
+
+goroutine 1 [chan receive, 9 minutes]:
+testing.(*T).Run(0xc000225d48, {0x1017af506, 0x2f}, 0x10259a9f8)
+	/Users/mssc/.local/share/mise/installs/go/1.27.1/src/testing/testing.go:2266 +0x7dc
+testing.runTests.func1(0xc000225d48)
+	/Users/mssc/.local/share/mise/installs/go/1.27.1/src/testing/testing.go:2742 +0x78
+testing.tRunner(0xc000225d48, 0xc00093fa28)
+	/Users/mssc/.local/share/mise/installs/go/1.27.1/src/testing/testing.go:2193 +0x168
+testing.runTests({0x1017834c7, 0xc}, {0x1017946e8, 0x1b}, 0xc000012a08, {0x102a729f0, 0x2f, 0x2f}, {0x0?, 0xc0002dc880?, ...})
+	/Users/mssc/.local/share/mise/installs/go/1.27.1/src/testing/testing.go:2740 +0x7a4
+testing.(*M).Run(0xc00012ec80)
+	/Users/mssc/.local/share/mise/installs/go/1.27.1/src/testing/testing.go:2600 +0xb3c
+main.main()
+	_testmain.go:138 +0x104
+
+goroutine 200 [runnable]:
+internal/runtime/maps.(*Map).getWithoutKeySmallFastStr(0xc0077ede90?, 0x1023e2058?, {0x10177f075?, 0x8?})
+	/Users/mssc/.local/share/mise/installs/go/1.27.1/src/internal/runtime/maps/runtime_faststr.go:16 +0x218
+k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.NestedFieldNoCopy(0xc0077ede90, {0xc0031bd818, 0x2, 0x2})
+	/Users/mssc/go/pkg/mod/k8s.io/apimachinery@v0.35.2/pkg/apis/meta/v1/unstructured/helpers.go:62 +0xe0
+k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.(*Unstructured).GetOwnerReferences(0xc000583b28)
+	/Users/mssc/go/pkg/mod/k8s.io/apimachinery@v0.35.2/pkg/apis/meta/v1/unstructured/unstructured.go:184 +0x8c
+github.com/aalpar/ariadne.resolveOwnerRefs(0xc0026166b8, {0x102593828, 0xc004d794f0})
+	/Users/mssc/go/pkg/mod/github.com/aalpar/ariadne@v0.1.3-0.20260310221605-fa2232ce45c4/structural.go:307 +0x370
+github.com/aalpar/ariadne.(*structuralResolver).Resolve(0xc00516f360, 0xc0026166b8, {0x102593828, 0xc004d794f0})
+	/Users/mssc/go/pkg/mod/github.com/aalpar/ariadne@v0.1.3-0.20260310221605-fa2232ce45c4/structural.go:270 +0x78
+github.com/aalpar/ariadne.(*Graph).Load(0xc0007e7490, {0xc00ebc0000, 0x4e1c, 0x5c00})
+	/Users/mssc/go/pkg/mod/github.com/aalpar/ariadne@v0.1.3-0.20260310221605-fa2232ce45c4/graph.go:385 +0x9bc
+ops-platform/internal/graph.(*Graph).Replace(_, {_, _}, _, {0x0, {{0x10177a887, 0x4}, {0x101779ef6, 0x2}, {0x1017826a4, ...}, ...}, ...})
+	/Users/mssc/Documents/Code/ops/platform/internal/graph/ariadne_adapter.go:314 +0x1ff0
+ops-platform/internal/graph.TestUpstreamConformanceAnd20KPlatformGeneration(0xc0006dc6c8)
+	/Users/mssc/Documents/Code/ops/platform/internal/graph/upstream_conformance_test.go:119 +0x16a4
+testing.tRunner(0xc0006dc6c8, 0x10259a9f8)
+	/Users/mssc/.local/share/mise/installs/go/1.27.1/src/testing/testing.go:2193 +0x168
+created by testing.(*T).Run in goroutine 1
+	/Users/mssc/.local/share/mise/installs/go/1.27.1/src/testing/testing.go:2258 +0x7c0
+FAIL	ops-platform/internal/graph	603.021s
+ok  	ops-platform/internal/analytics	3.601s
+ok  	ops-platform/internal/assistant	(cached)
+ok  	ops-platform/internal/investigation	5.088s
+ok  	ops-platform/internal/investigation/mcp	3.355s
+ok  	ops-platform/internal/investigation/tools	3.569s
+FAIL

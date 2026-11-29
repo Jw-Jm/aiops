@@ -16,4 +16,5 @@ export const NativeWriteRecheckV1WriteOperation = {
   cluster_administration: 'cluster_administration',
   registry_administration: 'registry_administration',
   execution_profile_administration: 'execution_profile_administration',
+  model_administration: 'model_administration',
 } as const;

@@ -1,0 +1,290 @@
+=== RUN   TestAssistantChineseEvaluation
+2026/11/27 16:44:01 OK   00001_roles_and_schemas.sql (6.79ms)
+2026/11/27 16:44:01 goose: successfully migrated database to version: 1
+2026/11/27 16:44:01 OK   00002_platform_meta.sql (12.66ms)
+2026/11/27 16:44:01 OK   00003_finding.sql (5.31ms)
+2026/11/27 16:44:01 OK   00004_incident.sql (2.94ms)
+2026/11/27 16:44:01 OK   00005_investigation.sql (3.52ms)
+2026/11/27 16:44:01 OK   00006_action_command.sql (3.16ms)
+2026/11/27 16:44:01 OK   00007_audit.sql (5.98ms)
+2026/11/27 16:44:01 OK   00008_rls.sql (7.25ms)
+2026/11/27 16:44:01 OK   00009_idempotency_ledger.sql (4.22ms)
+2026/11/27 16:44:01 OK   00010_tenant_provisioning.sql (1.88ms)
+2026/11/27 16:44:01 OK   00011_source_registration_history.sql (4.2ms)
+2026/11/27 16:44:01 OK   00012_config_registry_lifecycle.sql (5.52ms)
+2026/11/27 16:44:01 OK   00013_audit_signed_segments.sql (7.12ms)
+2026/11/27 16:44:01 OK   00014_audit_segment_predecessors.sql (3.22ms)
+2026/11/27 16:44:01 OK   00015_source_schema_scope.sql (1.09ms)
+2026/11/27 16:44:01 OK   00016_cluster_registration_metadata.sql (2.13ms)
+2026/11/27 16:44:01 OK   00017_source_data_scope.sql (1.34ms)
+2026/11/27 16:44:01 OK   00018_sp04_resources_evidence.sql (8.95ms)
+2026/11/27 16:44:01 OK   00019_sp04_archive_ciphertext_bytes.sql (1.07ms)
+2026/11/27 16:44:01 OK   00020_sp04_request_ledger.sql (2.3ms)
+2026/11/27 16:44:01 OK   00021_sp04_archive_protection.sql (1.16ms)
+2026/11/27 16:44:01 OK   00022_sp04_legal_hold_dependencies.sql (1.01ms)
+2026/11/27 16:44:01 OK   00023_sp04_archive_query_intent.sql (975.71µs)
+2026/11/27 16:44:01 OK   00024_sp05_finding_incident.sql (11.07ms)
+2026/11/27 16:44:01 OK   00025_sp05_incident_event_time.sql (806.04µs)
+2026/11/27 16:44:01 OK   00026_sp05_source_binding_lock.sql (1.05ms)
+2026/11/27 16:44:01 OK   00027_sp05_rca_and_poll.sql (3.79ms)
+2026/11/27 16:44:01 OK   00028_sp05_operator_lock.sql (1.24ms)
+2026/11/27 16:44:01 OK   00029_sp05_evidence_links.sql (3.55ms)
+2026/11/27 16:44:01 OK   00030_sp05_recipe_fence.sql (1.12ms)
+2026/11/27 16:44:01 OK   00031_sp05_rca_postcheck.sql (980.21µs)
+2026/11/27 16:44:01 OK   00032_sp05_transport_audit.sql (1.04ms)
+2026/11/27 16:44:01 OK   00033_sp05_poll_resolution_clock.sql (1.33ms)
+2026/11/27 16:44:01 OK   00034_sp06_investigation_ledger.sql (12.29ms)
+2026/11/27 16:44:01 OK   00035_sp06_admission_data_classes.sql (1.71ms)
+2026/11/27 16:44:01 OK   00036_sp07_command_binding.sql (14.31ms)
+2026/11/27 16:44:01 OK   00037_sp07_worker_authority.sql (1.99ms)
+2026/11/27 16:44:01 OK   00038_sp08_safe_step_input_summary.sql (1.09ms)
+2026/11/27 16:44:01 OK   00039_assistant_conversations.sql (10.94ms)
+2026/11/27 16:44:01 OK   00040_assistant_job_v3.sql (6.48ms)
+2026/11/27 16:44:01 OK   00041_assistant_binding.sql (1.93ms)
+2026/11/27 16:44:01 OK   00042_assistant_retention.sql (3.88ms)
+2026/11/27 16:44:01 OK   00043_resource_observations.sql (6.18ms)
+2026/11/27 16:44:01 OK   00044_native_identity.sql (13.77ms)
+2026/11/27 16:44:01 OK   00045_native_http_sessions.sql (10.31ms)
+2026/11/27 16:44:01 OK   00046_native_login_window_reset.sql (1.36ms)
+2026/11/27 16:44:01 OK   00047_native_authorization.sql (1.48ms)
+2026/11/27 16:44:01 OK   00048_native_authorization_found_fix.sql (993.46µs)
+2026/11/27 16:44:01 OK   00049_native_authorization_policy_restore.sql (737.63µs)
+2026/11/27 16:44:01 OK   00050_native_authorization_session_binding.sql (2.28ms)
+2026/11/27 16:44:01 OK   00051_native_mfa_stepup.sql (18.1ms)
+2026/11/27 16:44:01 OK   00052_native_mfa_lifecycle.sql (5.18ms)
+2026/11/27 16:44:01 OK   00053_native_stepup_resolution.sql (1.65ms)
+2026/11/27 16:44:01 OK   00054_resource_projection_revision.sql (1.15ms)
+2026/11/27 16:44:01 OK   00055_native_user_administration.sql (2.82ms)
+2026/11/27 16:44:01 OK   00056_native_subject_inventory.sql (4.25ms)
+2026/11/27 16:44:01 OK   00057_native_grant_scope_limits.sql (1.61ms)
+2026/11/27 16:44:01 OK   00058_native_historical_read.sql (1.05ms)
+2026/11/27 16:44:01 OK   00059_native_operator_job_authority.sql (1.77ms)
+2026/11/27 16:44:01 OK   00060_native_first_tenant.sql (631.71µs)
+2026/11/27 16:44:01 OK   00061_native_job_authority_locks.sql (1.6ms)
+2026/11/27 16:44:01 OK   00062_action_native_authority.sql (816.75µs)
+2026/11/27 16:44:01 OK   00063_native_authority_share_locks.sql (1.51ms)
+2026/11/27 16:44:01 OK   00064_native_mfa_reset_credential.sql (865.04µs)
+2026/11/27 16:44:01 OK   00065_native_stepup_budget.sql (6.85ms)
+2026/11/27 16:44:01 OK   00066_native_internal_session_scope.sql (1.03ms)
+2026/11/27 16:44:01 OK   00067_native_internal_task_authority.sql (1.5ms)
+2026/11/27 16:44:01 OK   00068_native_incident_job_authority.sql (2.65ms)
+2026/11/27 16:44:01 OK   00069_action_command_step_up_proof.sql (2.3ms)
+2026/11/27 16:44:01 OK   00070_native_stepup_budget_window.sql (787.67µs)
+2026/11/27 16:44:01 OK   00071_observation_queries.sql (4.15ms)
+2026/11/27 16:44:01 OK   00072_observation_native_pod_logs.sql (701.13µs)
+2026/11/27 16:44:01 OK   00073_incident_collaboration.sql (3.43ms)
+2026/11/27 16:44:01 OK   00074_investigation_admission.sql (1.55ms)
+2026/11/27 16:44:01 OK   00075_native_assistant_legal_hold.sql (1.05ms)
+2026/11/27 16:44:01 OK   00076_incident_case_drafts.sql (1.92ms)
+2026/11/27 16:44:01 OK   00077_model_connections.sql (5.56ms)
+2026/11/27 16:44:01 OK   00078_model_job_credentials.sql (5.24ms)
+2026/11/27 16:44:01 OK   00079_model_job_context_limit.sql (875.5µs)
+2026/11/27 16:44:01 OK   00080_resource_history_coverage.sql (2.57ms)
+2026/11/27 16:44:01 goose: successfully migrated database to version: 80
+    assistant_real_model_test.go:113: external acceptance: deepseek-flash via api.deepseek.com; fixture profile, paid upstream; 1M context with 8192 output and 120s deadline
+    archive_iam_test.go:43: owned TLS/IAM fixture image=docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e id=7d9939bd712f8789c01f01754cc2b8f4879f2ae37593cfad1dc2c44e1d3e90f5 bucket=read-closure-50157ba8 tenants=1
+{"time":"2026-11-27T16:44:05.894326+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"sp05-cluster","digestPrefix":"9c98b4a3","issuedAt":"2026-11-27T08:44:01Z","expiresAt":"2026-11-27T09:44:01Z","fileModifiedAt":"2026-11-27T08:44:01.93930594Z"}
+{"time":"2026-11-27T16:44:05.914734+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":20,"epoch":0}
+{"time":"2026-11-27T16:44:05.914805+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T16:44:05.915221+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"b6fb49c6-61eb-450f-a1c4-a794958b5c62","digestPrefix":"bc63861b","issuedAt":"2026-11-27T08:44:02Z","expiresAt":"2026-11-27T09:14:02Z","fileModifiedAt":"2026-11-27T08:44:02.215831661Z"}
+{"time":"2026-11-27T16:44:05.925393+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":10,"epoch":0}
+{"time":"2026-11-27T16:44:05.92545+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T16:44:08.054172+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":159,"epoch":0}
+{"time":"2026-11-27T16:44:08.054283+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T16:44:08.056971+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":140,"epoch":0}
+{"time":"2026-11-27T16:44:08.057052+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumes":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+    assistant_real_model_test.go:150: read closure native signed resource read ready projected 5
+{"time":"2026-11-27T16:44:28.1773+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T16:44:38.158835+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T16:44:38.168266+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T16:44:48.167079+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":208}
+{"time":"2026-11-27T16:44:48.177009+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T16:44:58.181414+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":214}
+{"time":"2026-11-27T16:45:08.175272+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T16:45:18.174149+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T16:45:28.17895+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T16:45:38.173002+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T16:46:08.179235+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T16:46:18.156883+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T16:46:18.166479+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T16:46:28.171404+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T16:46:38.17112+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T16:46:48.172975+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T16:46:58.179876+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T16:47:08.170266+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T16:47:28.17769+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":206}
+{"time":"2026-11-27T16:47:48.170544+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T16:47:58.167315+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T16:48:08.170156+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T16:48:18.158359+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T16:48:18.174322+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":208}
+{"time":"2026-11-27T16:48:28.173917+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T16:48:38.17598+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T16:48:48.158321+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T16:48:56.245885+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":331}
+{"time":"2026-11-27T16:48:56.246947+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":289}
+{"time":"2026-11-27T16:48:56.247794+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":325,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T16:48:56.247794+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":348,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T16:48:58.157267+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T16:48:58.172724+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T16:49:08.17566+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T16:49:18.174855+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T16:49:56.840591+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T16:49:56.846506+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T16:50:06.848502+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T16:50:06.851572+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T16:50:16.840619+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T16:50:27.567204+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"route_mirror_read","reason":"route_mirror_unavailable","elapsedMs":3002,"epoch":1}
+{"time":"2026-11-27T16:50:27.590344+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_read","reason":"lease_transport_unavailable","elapsedMs":2998,"epoch":1}
+{"time":"2026-11-27T16:50:30.569065+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"route_mirror_read","reason":"route_mirror_unavailable","elapsedMs":3001,"epoch":1}
+{"time":"2026-11-27T16:50:30.592197+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_read","reason":"lease_transport_unavailable","elapsedMs":3001,"epoch":1}
+{"time":"2026-11-27T16:50:30.592361+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"connectivity_unverified","/v1/events":"connectivity_unverified","/v1/nodes":"connectivity_unverified","/v1/persistentvolumeclaims":"connectivity_unverified","/v1/persistentvolumes":"connectivity_unverified","/v1/pods":"connectivity_unverified","/v1/services":"connectivity_unverified","apps/v1/daemonsets":"connectivity_unverified","apps/v1/deployments":"connectivity_unverified","discovery.k8s.io/v1/endpointslices":"connectivity_unverified","storage.k8s.io/v1/volumeattachments":"connectivity_unverified"}}
+    assistant_read_source_runtime_test.go:300: Post "http://127.0.0.1:18428/api/v1/import/prometheus": context deadline exceeded
+{"time":"2026-11-27T16:50:31.962832+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"route_mirror_read","reason":"route_mirror_unavailable","elapsedMs":1393,"epoch":1}
+{"time":"2026-11-27T16:50:31.96291+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_read","reason":"lease_transport_unavailable","elapsedMs":1370,"epoch":1}
+{"time":"2026-11-27T16:50:31.963019+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/nodes":"source_scope_unverified"}}
+{"time":"2026-11-27T16:50:31.963583+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"connectivity_unverified","/v1/events":"connectivity_unverified","/v1/nodes":"connectivity_unverified","/v1/persistentvolumeclaims":"connectivity_unverified","/v1/persistentvolumes":"connectivity_unverified","/v1/pods":"connectivity_unverified","/v1/services":"connectivity_unverified","apps/v1/daemonsets":"connectivity_unverified","apps/v1/deployments":"connectivity_unverified","apps/v1/replicasets":"connectivity_unverified","apps/v1/statefulsets":"connectivity_unverified","batch/v1/jobs":"connectivity_unverified","discovery.k8s.io/v1/endpointslices":"connectivity_unverified","storage.k8s.io/v1/csidrivers":"connectivity_unverified","storage.k8s.io/v1/csinodes":"connectivity_unverified","storage.k8s.io/v1/storageclasses":"connectivity_unverified","storage.k8s.io/v1/volumeattachments":"connectivity_unverified"}}
+    archive_iam_test.go:191: retained owned Archive fixture id=7d9939bd712f8789c01f01754cc2b8f4879f2ae37593cfad1dc2c44e1d3e90f5 label=e24e919b-7ea6-488e-a329-4029220b6c7f bucket=read-closure-50157ba8 private-material-directory=/Users/mssc/Library/Caches/ops-protected-integration/archive-iam-2046808612; process stopped, no storage/identity deletion
+    migrations_test.go:530: retained owned integration database=sp03_mig_77e8cf2fc4374483bae8ff3cbccbb8a8 test=TestAssistantChineseEvaluation reason=audit.records; no automatic protected cleanup
+--- FAIL: TestAssistantChineseEvaluation (384.55s)
+=== RUN   TestAssistantActualFaultEvidence
+2026/11/27 16:57:42 OK   00001_roles_and_schemas.sql (5.77ms)
+2026/11/27 16:57:42 goose: successfully migrated database to version: 1
+2026/11/27 16:57:42 OK   00002_platform_meta.sql (10.65ms)
+2026/11/27 16:57:42 OK   00003_finding.sql (3.78ms)
+2026/11/27 16:57:42 OK   00004_incident.sql (2.27ms)
+2026/11/27 16:57:42 OK   00005_investigation.sql (2.72ms)
+2026/11/27 16:57:42 OK   00006_action_command.sql (2.31ms)
+2026/11/27 16:57:42 OK   00007_audit.sql (4.6ms)
+2026/11/27 16:57:42 OK   00008_rls.sql (4.74ms)
+2026/11/27 16:57:42 OK   00009_idempotency_ledger.sql (3.36ms)
+2026/11/27 16:57:42 OK   00010_tenant_provisioning.sql (1.64ms)
+2026/11/27 16:57:42 OK   00011_source_registration_history.sql (2.91ms)
+2026/11/27 16:57:42 OK   00012_config_registry_lifecycle.sql (4.6ms)
+2026/11/27 16:57:42 OK   00013_audit_signed_segments.sql (6.34ms)
+2026/11/27 16:57:42 OK   00014_audit_segment_predecessors.sql (2.29ms)
+2026/11/27 16:57:42 OK   00015_source_schema_scope.sql (892.92µs)
+2026/11/27 16:57:42 OK   00016_cluster_registration_metadata.sql (1.67ms)
+2026/11/27 16:57:42 OK   00017_source_data_scope.sql (1.21ms)
+2026/11/27 16:57:42 OK   00018_sp04_resources_evidence.sql (7.12ms)
+2026/11/27 16:57:42 OK   00019_sp04_archive_ciphertext_bytes.sql (742.67µs)
+2026/11/27 16:57:42 OK   00020_sp04_request_ledger.sql (1.61ms)
+2026/11/27 16:57:42 OK   00021_sp04_archive_protection.sql (839.79µs)
+2026/11/27 16:57:42 OK   00022_sp04_legal_hold_dependencies.sql (752.83µs)
+2026/11/27 16:57:42 OK   00023_sp04_archive_query_intent.sql (725.5µs)
+2026/11/27 16:57:42 OK   00024_sp05_finding_incident.sql (8.69ms)
+2026/11/27 16:57:42 OK   00025_sp05_incident_event_time.sql (834.17µs)
+2026/11/27 16:57:42 OK   00026_sp05_source_binding_lock.sql (1.03ms)
+2026/11/27 16:57:42 OK   00027_sp05_rca_and_poll.sql (3.35ms)
+2026/11/27 16:57:42 OK   00028_sp05_operator_lock.sql (987.38µs)
+2026/11/27 16:57:42 OK   00029_sp05_evidence_links.sql (2.31ms)
+2026/11/27 16:57:42 OK   00030_sp05_recipe_fence.sql (955.38µs)
+2026/11/27 16:57:42 OK   00031_sp05_rca_postcheck.sql (674.83µs)
+2026/11/27 16:57:42 OK   00032_sp05_transport_audit.sql (832.63µs)
+2026/11/27 16:57:42 OK   00033_sp05_poll_resolution_clock.sql (1.06ms)
+2026/11/27 16:57:42 OK   00034_sp06_investigation_ledger.sql (10.62ms)
+2026/11/27 16:57:42 OK   00035_sp06_admission_data_classes.sql (964.29µs)
+2026/11/27 16:57:42 OK   00036_sp07_command_binding.sql (11ms)
+2026/11/27 16:57:42 OK   00037_sp07_worker_authority.sql (1.23ms)
+2026/11/27 16:57:42 OK   00038_sp08_safe_step_input_summary.sql (800.92µs)
+2026/11/27 16:57:42 OK   00039_assistant_conversations.sql (8.9ms)
+2026/11/27 16:57:42 OK   00040_assistant_job_v3.sql (5.12ms)
+2026/11/27 16:57:42 OK   00041_assistant_binding.sql (1.74ms)
+2026/11/27 16:57:42 OK   00042_assistant_retention.sql (3.51ms)
+2026/11/27 16:57:42 OK   00043_resource_observations.sql (5.54ms)
+2026/11/27 16:57:42 OK   00044_native_identity.sql (12.5ms)
+2026/11/27 16:57:42 OK   00045_native_http_sessions.sql (9.12ms)
+2026/11/27 16:57:42 OK   00046_native_login_window_reset.sql (1.28ms)
+2026/11/27 16:57:42 OK   00047_native_authorization.sql (1.27ms)
+2026/11/27 16:57:42 OK   00048_native_authorization_found_fix.sql (875.54µs)
+2026/11/27 16:57:42 OK   00049_native_authorization_policy_restore.sql (609.38µs)
+2026/11/27 16:57:42 OK   00050_native_authorization_session_binding.sql (2.11ms)
+2026/11/27 16:57:42 OK   00051_native_mfa_stepup.sql (15.76ms)
+2026/11/27 16:57:42 OK   00052_native_mfa_lifecycle.sql (4.99ms)
+2026/11/27 16:57:42 OK   00053_native_stepup_resolution.sql (1.45ms)
+2026/11/27 16:57:42 OK   00054_resource_projection_revision.sql (1.12ms)
+2026/11/27 16:57:42 OK   00055_native_user_administration.sql (2.84ms)
+2026/11/27 16:57:42 OK   00056_native_subject_inventory.sql (3.7ms)
+2026/11/27 16:57:42 OK   00057_native_grant_scope_limits.sql (1.49ms)
+2026/11/27 16:57:42 OK   00058_native_historical_read.sql (944.04µs)
+2026/11/27 16:57:42 OK   00059_native_operator_job_authority.sql (1.71ms)
+2026/11/27 16:57:42 OK   00060_native_first_tenant.sql (628.54µs)
+2026/11/27 16:57:42 OK   00061_native_job_authority_locks.sql (1.61ms)
+2026/11/27 16:57:42 OK   00062_action_native_authority.sql (867.04µs)
+2026/11/27 16:57:42 OK   00063_native_authority_share_locks.sql (1.66ms)
+2026/11/27 16:57:42 OK   00064_native_mfa_reset_credential.sql (875.29µs)
+2026/11/27 16:57:42 OK   00065_native_stepup_budget.sql (6.12ms)
+2026/11/27 16:57:42 OK   00066_native_internal_session_scope.sql (1.08ms)
+2026/11/27 16:57:42 OK   00067_native_internal_task_authority.sql (1.47ms)
+2026/11/27 16:57:42 OK   00068_native_incident_job_authority.sql (2.56ms)
+2026/11/27 16:57:42 OK   00069_action_command_step_up_proof.sql (2.36ms)
+2026/11/27 16:57:42 OK   00070_native_stepup_budget_window.sql (739.38µs)
+2026/11/27 16:57:42 OK   00071_observation_queries.sql (3.32ms)
+2026/11/27 16:57:42 OK   00072_observation_native_pod_logs.sql (772.21µs)
+2026/11/27 16:57:42 OK   00073_incident_collaboration.sql (3.4ms)
+2026/11/27 16:57:42 OK   00074_investigation_admission.sql (1.59ms)
+2026/11/27 16:57:42 OK   00075_native_assistant_legal_hold.sql (1.16ms)
+2026/11/27 16:57:42 OK   00076_incident_case_drafts.sql (2.05ms)
+2026/11/27 16:57:42 OK   00077_model_connections.sql (5.33ms)
+2026/11/27 16:57:42 OK   00078_model_job_credentials.sql (2.28ms)
+2026/11/27 16:57:42 OK   00079_model_job_context_limit.sql (4.05ms)
+2026/11/27 16:57:42 OK   00080_resource_history_coverage.sql (2.47ms)
+2026/11/27 16:57:42 goose: successfully migrated database to version: 80
+    assistant_real_model_test.go:113: external acceptance: deepseek-flash via api.deepseek.com; fixture profile, paid upstream; 1M context with 8192 output and 120s deadline
+    archive_iam_test.go:43: owned TLS/IAM fixture image=docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e id=a470336a4cb61026c96a2550973e052e897e45059824eb2dfdf33c2e6c2056fb bucket=assistant-native-8778fdad tenants=1
+{"time":"2026-11-27T16:57:48.277935+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"03339dee-c992-4c3b-b9da-cc1a34b1227e","digestPrefix":"95a53deb","issuedAt":"2026-11-27T08:57:42Z","expiresAt":"2026-11-27T09:27:42Z","fileModifiedAt":"2026-11-27T08:57:42.86216027Z"}
+{"time":"2026-11-27T16:57:48.309814+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":28,"epoch":0}
+{"time":"2026-11-27T16:57:48.309937+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T16:57:50.403636+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":121,"epoch":0}
+{"time":"2026-11-27T16:57:50.403851+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/services":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+    assistant_real_model_test.go:147: actual native Graph informer + Kubernetes Lease route ready; archive dependency fixture explicitly excluded
+2026/11/27 16:58:14 ERROR investigator dispatch failed reason=MODEL_FAILURE
+    assistant_fault_evidence_live_test.go:159: actual Pod investigation: state=failed metric=false logs=false failed=[] err=<nil>
+    assistant_real_model_test.go:208: investigator diagnostics WARNING:root:model completion failed kind=MODEL_FAILURE exception=BadGatewayError
+        ERROR:root:LLM call failed on model=openai/deepseek-flash (streaming iteration 1): ModelCallError: MODEL_FAILURE
+        Traceback (most recent call last):
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py", line 1216, in call_stream
+            full_response = self.llm.completion(
+                            ^^^^^^^^^^^^^^^^^^^^
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py", line 137, in completion
+            raise ModelCallError(kind) from None
+        investigator.budget.ModelCallError: MODEL_FAILURE
+        investigator-model-failure MODEL_FAILURE 
+        investigator-failure ModelCallError None
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/worker.py 95
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/holmes_adapter.py 153
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/sentry_sdk/tracing_utils.py 1154
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 657
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 1216
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 137
+        investigator-failure BadGatewayError 502
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 128
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/llm.py 768
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1775
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1596
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 4614
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 2473
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 607
+        investigator-failure OpenAIError 502
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2781
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2753
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 863
+        investigator-failure InternalServerError 502
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py 344
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 503
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 478
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_legacy_response.py 369
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py 298
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py 1296
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1375
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1148
+        investigator-failure HTTPStatusError 502
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1128
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/httpx/_models.py 829
+        
+    archive_iam_test.go:191: retained owned Archive fixture id=a470336a4cb61026c96a2550973e052e897e45059824eb2dfdf33c2e6c2056fb label=a06690a8-43a9-47af-9256-e4afc6149b4e bucket=assistant-native-8778fdad private-material-directory=/Users/mssc/Library/Caches/ops-protected-integration/archive-iam-3685266747; process stopped, no storage/identity deletion
+    migrations_test.go:530: retained owned integration database=sp03_mig_faf816baabf74e00bf346c83be95d4c9 test=TestAssistantActualFaultEvidence reason=audit.records; no automatic protected cleanup
+--- FAIL: TestAssistantActualFaultEvidence (43.62s)
+FAIL
+FAIL	ops-platform/test/integration	429.520s
+FAIL

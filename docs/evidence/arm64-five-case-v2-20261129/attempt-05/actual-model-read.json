@@ -1,0 +1,124 @@
+{
+  "actualKubernetesAPI": true,
+  "canonicalId": "k8s+v1://8b9acbe1-8714-4b11-b5fe-f857935783b7/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/85575429-0194-4d01-baff-274afa67df96",
+  "graphRevision": {
+    "ownerEpoch": 2,
+    "graphGeneration": 1
+  },
+  "namespace": "sp04-chain-6aa031ed",
+  "nativeAuthorization": true,
+  "schemaVersion": "actual-investigation-read/v1",
+  "turns": [
+    {
+      "answer": {
+        "asOf": "2026-11-29T10:28:00.838493Z",
+        "partial": false,
+        "summary": "已读取绑定 Service 的当前快照：namespace 为 sp04-chain-6aa031ed，name 为 read-service，canonicalId 为 k8s+v1://8b9acbe1-8714-4b11-b5fe-f857935783b7/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/85575429-0194-4d01-baff-274afa67df96。该快照为 fresh，采集于 2026-11-29T18:27:56.894828+08:00，资源健康标记为 unknown，未推断任何故障原因。",
+        "factRefs": [],
+        "warnings": [
+          "快照仅证明 lastObservedAt=2026-11-29T10:26:52.063869Z 时的状态，不代表更早时间点"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://8b9acbe1-8714-4b11-b5fe-f857935783b7/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/85575429-0194-4d01-baff-274afa67df96"
+        ],
+        "hypotheses": [
+          {
+            "key": "service-health-unknown",
+            "summary": "该 Service 当前健康标记为 unknown，可能因缺少可判定的健康依据，而非已确认异常。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "调用 get_resource_health 获取确定性健康与 findings"
+            ],
+            "missingEvidence": [
+              "Service 健康判定所需的观测或 findings"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "如需 Service 规格细节，可对同一 canonicalId 调用 query_kubernetes 读取允许字段",
+          "如需健康判定依据，可调用 get_resource_health 查看确定性健康与 findings",
+          "如需依赖关系，可对同一 canonicalId 调用 get_dependencies 并指定 depth"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "Service 的 selector、ports、clusterIP、type 等属性未在本次快照中返回，属未知",
+          "health 为 unknown，缺少可判定的健康依据",
+          "本次 depth=1 未返回任何依赖/影响边，关系信息为空"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a226d8-d5b0-7e50-a2d0-24feed5cbe66",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a226d8-d5b0-7e4c-8eab-842782ce3494"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-29T10:28:07.605966Z",
+        "partial": false,
+        "summary": "对同一 Service（sp04-chain-6aa031ed/read-service）重新读取了资源上下文与确定性健康，两次读取均成功、freshness=fresh、partial=false、degradedSources 为空，来源注册 8978ffbb-43d4-4e44-a124-b953454e1fd1（revision 1）仍可用。但 health 仍为 unknown，且无 findings、无关系边，因此只能确认“证据可读且新鲜”，不能确认健康或故障原因。",
+        "factRefs": [],
+        "warnings": [
+          "快照仅证明 lastObservedAt=2026-11-29T10:26:52.063869Z 时的状态，不代表更早时间点",
+          "来源可用不等于健康正常；unknown 与空关系均不能推断正常或零"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://8b9acbe1-8714-4b11-b5fe-f857935783b7/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/85575429-0194-4d01-baff-274afa67df96"
+        ],
+        "hypotheses": [
+          {
+            "key": "service-health-unknown-no-findings",
+            "summary": "该 Service 健康标记为 unknown 且无 findings 与关系边，更可能是缺少可判定依据，而非已确认异常。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取允许的 Service 规格字段以补充可判定依据"
+            ],
+            "missingEvidence": [
+              "Service 健康判定所需的观测或 findings",
+              "依赖/影响关系证据"
+            ]
+          },
+          {
+            "key": "source-available-but-telemetry-unqualified",
+            "summary": "图来源仍可用且新鲜，但 sourceCapabilities 为空，说明本范围没有合格的外部遥测操作，不能据此判断网络或日志层面正常。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "确认该范围遥测来源资格后再读取，避免把缺失当作零"
+            ],
+            "missingEvidence": [
+              "该 UID 与窗口的指标/日志来源资格与覆盖证明"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "对同一 canonicalId 调用 query_kubernetes 读取允许字段，确认 Service 规格是否可读",
+          "对同一 canonicalId 调用 get_dependencies（depth=1）复核关系是否仍为空",
+          "如需遥测证据，先确认该范围是否已配置并验证指标/日志来源，再按覆盖窗口读取"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "health=unknown，缺少可判定的健康依据（无 findings、rankedEvidence 为空）",
+          "depth=1 未返回任何依赖/影响边（edgeCount=0），关系信息为空",
+          "Service 的 selector、ports、clusterIP、type 等规格属性未在快照中返回，属未知",
+          "sourceCapabilities 为空列表，表示该冻结范围内无外部指标/日志/网络操作被授权，未做遥测读取"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a226d8-ef8a-7eed-b85d-ef4786c3dd28",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a226d8-ef8a-7eec-b865-46000d78a310"
+    }
+  ]
+}

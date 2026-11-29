@@ -50,3 +50,43 @@ func TestCapabilityDeadlineIncludesRouteRead(t *testing.T) {
 		t.Fatalf("auxiliary route read consumed the context tool deadline: elapsed=%s err=%v parent=%v", time.Since(started), err, ctx.Err())
 	}
 }
+
+func TestAssistantReadDistinguishesUnconfiguredTransportFromScopeDenial(t *testing.T) {
+	scope := graph.Scope{Tenant: uuid.NewString(), Cluster: "owned-cluster", Namespaces: []string{"apps"}, AuthorizationRevision: "fixture"}
+	job := investigation.Job{Scope: scope, Assistant: &investigation.AssistantTask{}}
+	h := &SP04Handlers{}
+	if _, err := h.AssistantCapabilityDetails(t.Context(), job); !errors.Is(err, graph.ErrNotReady) {
+		t.Fatalf("missing transport misclassified: %v", err)
+	}
+	if _, err := (assistantGraphReader{h, job}).Query(t.Context(), graph.Query{Scope: scope}); !errors.Is(err, graph.ErrNotReady) {
+		t.Fatalf("missing graph transport misclassified: %v", err)
+	}
+	outside := scope
+	outside.Namespaces = []string{"outside"}
+	if _, err := (assistantGraphReader{h, job}).Query(t.Context(), graph.Query{Scope: outside}); !errors.Is(err, investigation.ErrDenied) {
+		t.Fatalf("scope expansion did not fail closed: %v", err)
+	}
+	job.Assistant = nil
+	if _, err := h.AssistantCapabilityDetails(t.Context(), job); !errors.Is(err, investigation.ErrDenied) {
+		t.Fatalf("missing task authority did not fail closed: %v", err)
+	}
+}
+
+func TestAssistantCapabilityFailureCategoriesDoNotConflateEmptyAndDenied(t *testing.T) {
+	configured := &SP04Handlers{Client: http.DefaultClient, EndpointAllowed: func(string) bool { return true }}
+	for _, tc := range []struct {
+		err  error
+		want string
+	}{
+		{investigation.ErrDenied, "FORBIDDEN"}, {graph.ErrNotReady, "GRAPH_NOT_READY"}, {context.DeadlineExceeded, "SOURCE_TIMEOUT"},
+		{callError{Status: 403, Code: "FORBIDDEN"}, "FORBIDDEN"}, {callError{Status: 503, Code: "SOURCE_SCOPE_UNVERIFIED"}, "SOURCE_SCOPE_UNVERIFIED"},
+		{errors.New("private endpoint/password details"), "SOURCE_CAPABILITY_UNAVAILABLE"},
+	} {
+		if got := configured.assistantCapabilityFailureCode(tc.err); got != tc.want {
+			t.Fatalf("category=%s want %s", got, tc.want)
+		}
+	}
+	if got := (&SP04Handlers{}).assistantCapabilityFailureCode(graph.ErrNotReady); got != "SOURCE_NOT_CONFIGURED" {
+		t.Fatal(got)
+	}
+}

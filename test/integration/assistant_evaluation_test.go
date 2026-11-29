@@ -51,6 +51,20 @@ type assistantEvaluationCase struct {
 // durable observations, not t.Skip or passing quality cases. The offline scorer
 // exits nonzero unless all five cases, machine checks and manual review pass.
 func TestAssistantChineseEvaluation(t *testing.T) {
+	if os.Getenv("OPS_ASSISTANT_FAULT_EVIDENCE") == "1" {
+		// The actual-fault and frozen-suite tests share stores, not identities or
+		// source corpora; both finish before the enclosing runner removes stores.
+		t.Setenv("OPS_ASSISTANT_RUNTIME_ACCEPTANCE", "0")
+		t.Setenv("OPS_ASSISTANT_READ_CLOSURE", "1")
+		t.Setenv("OPS_ASSISTANT_READ_ORBSTACK", "1")
+		t.Setenv("KUBECONFIG", os.Getenv("OPS_ASSISTANT_FIVE_KUBECONFIG"))
+		output := filepath.Join(filepath.Dir(filepath.Dir(os.Getenv("OPS_ASSISTANT_EVALUATION_OUTPUT"))), "five-case", "observations.jsonl")
+		if err := os.MkdirAll(filepath.Dir(output), 0755); err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("OPS_ASSISTANT_EVALUATION_OUTPUT", output)
+	}
+
 	if os.Getenv("OPS_ASSISTANT_EVALUATION") != "1" {
 		t.Skip("explicit isolated Chinese evaluation required")
 	}
@@ -88,16 +102,22 @@ func TestAssistantChineseEvaluation(t *testing.T) {
 			t.Fatal("five-case run requires one repeat")
 		}
 	}
-	assistantRealRuntime(t, true, func(ctx context.Context, db *sql.DB, pool *pgxpool.Pool, b source.BoundSourceContext, repo assistant.Repository, profile modelprofile.Profile, trace *assistantEvaluationTrace, _ *httpapi.SP04Handlers) {
-		namespaces := []map[string]string{}
+	assistantRealRuntime(t, true, func(ctx context.Context, db *sql.DB, pool *pgxpool.Pool, b source.BoundSourceContext, repo assistant.Repository, profile modelprofile.Profile, trace *assistantEvaluationTrace, handlers *httpapi.SP04Handlers) {
+		// Legacy fixture grants retain both cluster authority for Node reads
+		// and explicit namespaces for selection narrowing.
+		namespaces := []auth.NamespaceScope{}
 		for _, c := range suite.Cases {
-			for r := 1; r <= repeats; r++ {
-				namespaces = append(namespaces, map[string]string{"clusterId": b.ClusterID.String(), "namespace": fmt.Sprintf("%s-r%d", c.Namespace, r)})
-			}
+			namespaces = append(namespaces, auth.NamespaceScope{ClusterID: b.ClusterID, Namespace: fmt.Sprintf("%s-r1", c.Namespace)})
 		}
 		nsRaw, _ := json.Marshal(namespaces)
 		if _, err := db.ExecContext(ctx, `INSERT INTO platform.role_bindings(tenant_id,binding_id,subject,role_name,cluster_scopes,namespace_scopes) VALUES($1,$2,'assistant-eval-operator','operator',$3,$4)`, b.TenantID, uuid.New(), `["`+b.ClusterID.String()+`"]`, nsRaw); err != nil {
 			t.Fatal(err)
+		}
+		var nativeOperator *nativeHoldAccount
+		if os.Getenv("OPS_ASSISTANT_READ_CLOSURE") == "1" {
+			scope, _ := json.Marshal(map[string]any{"clusterUids": []string{b.ClusterUID}, "namespaces": []string{}})
+			account := newNativeHoldAccount(t, ctx, db, handlers.Pool.(*pgxpool.Pool), b.TenantID, "operator", string(scope))
+			nativeOperator = &account
 		}
 		for repeat := 1; repeat <= repeats; repeat++ {
 			for _, c := range suite.Cases {
@@ -111,7 +131,7 @@ func TestAssistantChineseEvaluation(t *testing.T) {
 						observation["runState"] = "fixture_error"
 					}
 				} else {
-					actor := auth.RequestContext{TenantID: b.TenantID, Subject: "assistant-eval-operator", Roles: []auth.Role{auth.Operator}, ClusterScopes: []uuid.UUID{b.ClusterID}, RequestID: uuid.NewString()}
+					actor := auth.RequestContext{TenantID: b.TenantID, Subject: "assistant-eval-operator", Roles: []auth.Role{auth.Operator}, ClusterScopes: []uuid.UUID{b.ClusterID}, NamespaceScopes: []auth.NamespaceScope{{ClusterID: b.ClusterID, Namespace: c.Namespace}}, RequestID: uuid.NewString()}
 					domain := c.Domain
 					if domain == "" {
 						domain = "operational"
@@ -120,7 +140,12 @@ func TestAssistantChineseEvaluation(t *testing.T) {
 						actor.Subject = "sp06-admin"
 						actor.Roles = []auth.Role{auth.PlatformAdmin}
 					}
-					requestCtx := auth.WithRequestContext(ctx, actor)
+					baseContext := ctx
+					if nativeOperator != nil && domain == "operational" {
+						actor.Subject = nativeOperator.subject
+						baseContext = nativeOperator.ctx
+					}
+					requestCtx := auth.WithRequestContext(baseContext, actor)
 					conversation := assistant.Conversation{TenantID: b.TenantID, OwnerSubject: actor.Subject, Title: c.ID, Mode: "data_query", AuthorizationDomain: domain, ClusterUID: b.ClusterUID, Binding: assistant.ConversationBinding{Timezone: c.Timezone, Selection: analytics.Selection{Namespaces: []string{c.Namespace}}}}
 					if domain == "audit" {
 						conversation.ClusterUID = ""
@@ -142,7 +167,7 @@ func TestAssistantChineseEvaluation(t *testing.T) {
 								t.Fatal(err)
 							}
 						} else {
-							grant, err := (graph.Authorization{Pool: pool}).Effective(ctx, b.TenantID.String(), actor.Subject, b.ClusterUID)
+							grant, err := (graph.Authorization{Pool: handlers.Pool}).Effective(requestCtx, b.TenantID.String(), actor.Subject, b.ClusterUID)
 							if err != nil {
 								t.Fatal(err)
 							}
@@ -154,6 +179,12 @@ func TestAssistantChineseEvaluation(t *testing.T) {
 								scope.Namespaces = []string{}
 							}
 							rc := assistant.ResourceContext{SchemaVersion: "resource-investigation-context/v1", ContextID: uuid.New(), TenantID: b.TenantID.String(), OwnerSubject: actor.Subject, ClusterUID: b.ClusterUID, Resources: []assistant.Candidate{{CanonicalID: id, Kind: c.Kind, Name: "eval-target", Namespace: entityNamespace(c), ObservedAt: anchor}}, Symptom: c.Messages[0], TimeRange: assistant.TimeRange{From: anchor.Add(-10 * time.Minute), To: anchor, Timezone: c.Timezone}, ResolvedAt: anchor, ObservationRevision: graph.Revision{OwnerEpoch: 1, GraphGeneration: 1}, GrantSnapshotDigest: graph.ScopeDigest(grant), ExecutionScope: scope, ExecutionScopeDigest: graph.ScopeDigest(scope)}
+							if nativeOperator != nil {
+								resolved := assistantReadEntity(t, handlers, requestCtx, b.ClusterUID, id)
+								rc.ObservationRevision = resolved.GraphRevision
+								rc.ResolvedAt = time.Now().UTC()
+								rc.Resources[0].ObservedAt = resolved.Nodes[0].UpdatedAt
+							}
 							rc.ContextDigest = graph.ScopeDigest(rc)
 							conversation.Binding.ResourceContext = &rc
 						}
@@ -198,6 +229,12 @@ func TestAssistantChineseEvaluation(t *testing.T) {
 							var inputRaw []byte
 							if err := db.QueryRowContext(ctx, `SELECT input FROM investigation.assistant_turns WHERE tenant_id=$1 AND turn_id=$2`, b.TenantID, turn.TurnID).Scan(&inputRaw); err != nil || json.Unmarshal(inputRaw, &input) != nil {
 								t.Fatal("frozen input unavailable", err)
+							}
+							if nativeOperator != nil && domain == "operational" {
+								job, err := repo.Jobs.Get(requestCtx, b.TenantID, turn.JobID)
+								if err != nil || job.Assistant == nil || job.Assistant.AuthorizationSource != "native" || job.Assistant.AuthorizationUserID != nativeOperator.userID || job.Assistant.AuthorizationVersion != 1 {
+									t.Fatal("job did not freeze native authority", err)
+								}
 							}
 							steps := []map[string]any{}
 							rows, err := db.QueryContext(ctx, `SELECT step_id,tool_name,state,args_digest,result,error_code FROM investigation.steps WHERE tenant_id=$1 AND job_id=$2 AND tool_name<>'model' ORDER BY started_at,step_id`, b.TenantID, turn.JobID)
@@ -260,6 +297,10 @@ func TestAssistantChineseEvaluation(t *testing.T) {
 				t.Logf("evaluation repeat=%d case=%s group=%s runState=%s elapsed=%s", repeat, c.ID, c.Group, observation["runState"], time.Since(start).Round(time.Millisecond))
 			}
 		}
+		if nativeOperator != nil {
+			assistantReadLiveModel(t, ctx, db, handlers, b, repo)
+			assistantReadAuthorizationMatrix(t, ctx, db, handlers.Pool.(*pgxpool.Pool), handlers, b)
+		}
 	})
 }
 
@@ -272,8 +313,15 @@ func assistantEvaluationSeed(t *testing.T, ctx context.Context, db *sql.DB, b so
 		kind = "Pod"
 	}
 	id := resource.CanonicalID{Domain: "k8s", Tenant: b.TenantID.String(), Scope: b.ClusterUID, APIGroup: "core", Kind: kind, StableID: c.ID + "-" + c.Namespace}.String()
-	if _, err := db.ExecContext(ctx, `INSERT INTO platform.resource_entities(tenant_id,canonical_id,cluster_id,kind,namespace,name,metadata,observed_at) VALUES($1,$2,$3,$4,$5,'eval-target','{}',$6)`, b.TenantID, id, b.ClusterID, kind, entityNamespace(c), anchor); err != nil {
-		t.Fatal(err)
+	if os.Getenv("OPS_ASSISTANT_READ_CLOSURE") == "1" {
+		var observed string
+		if err := db.QueryRowContext(ctx, `SELECT kind FROM platform.resource_entities WHERE tenant_id=$1 AND canonical_id=$2 AND name='eval-target' AND deleted_at IS NULL`, b.TenantID, id).Scan(&observed); err != nil || observed != kind {
+			t.Fatal("source projection does not match the frozen target", err)
+		}
+	} else {
+		if _, err := db.ExecContext(ctx, `INSERT INTO platform.resource_entities(tenant_id,canonical_id,cluster_id,kind,namespace,name,metadata,observed_at) VALUES($1,$2,$3,$4,$5,'eval-target','{}',$6)`, b.TenantID, id, b.ClusterID, kind, entityNamespace(c), anchor); err != nil {
+			t.Fatal(err)
+		}
 	}
 	if c.Dataset == "incidents.records" {
 		for _, fixture := range []struct {

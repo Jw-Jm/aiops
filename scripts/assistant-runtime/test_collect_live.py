@@ -18,6 +18,16 @@ class CollectionTest(unittest.TestCase):
         self.assertEqual(len(result),2)
         self.assertEqual(result[0][1:],('actual-uid','owned','app',12.5,1700000000000))
         self.assertEqual(result[1][4],4096)
+    def test_log_transport_messages_are_not_evidence_or_timestamps(self):
+        from datetime import datetime, timezone
+        now=datetime(2026,11,27,5,0,tzinfo=timezone.utc)
+        self.assertIsNone(collector.log_record('unable to retrieve container logs', {}, now))
+        self.assertIsNone(collector.log_record('2026-11-27T05:00:01Z future', {}, now))
+        self.assertIsNone(collector.log_record('2026-11-27T05:00:00 naive', {}, now))
+        row=collector.log_record('2026-11-27T04:59:59Z {"level":"error","exitCode":17}', {'uid':'actual'}, now)
+        self.assertEqual(row['level'],'error')
+        self.assertEqual(row['uid'],'actual')
+
     def test_sink_cannot_be_changed_to_external_endpoint(self):
         with self.assertRaises(ValueError):collector.send('https://outside.example','/write','','text/plain')
 

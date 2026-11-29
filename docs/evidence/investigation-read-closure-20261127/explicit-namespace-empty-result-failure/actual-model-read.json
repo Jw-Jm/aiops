@@ -1,0 +1,95 @@
+{
+  "actualKubernetesAPI": true,
+  "canonicalId": "k8s+v1://5d6acc69-8adc-433c-aca3-84c36d0f32de/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/dcfd963e-1b3b-49b6-9192-1301b70e9b1a",
+  "graphRevision": {
+    "ownerEpoch": 1,
+    "graphGeneration": 1
+  },
+  "namespace": "sp04-chain-3a7c1d35",
+  "nativeAuthorization": true,
+  "schemaVersion": "actual-investigation-read/v1",
+  "turns": [
+    {
+      "answer": {
+        "asOf": "2026-11-27T05:39:40.631558Z",
+        "partial": false,
+        "summary": "绑定 Service 的当前快照已读取：namespace 为 sp04-chain-3a7c1d35，name 为 read-service，canonicalId 为 k8s+v1://5d6acc69-8adc-433c-aca3-84c36d0f32de/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/dcfd963e-1b3b-49b6-9192-1301b70e9b1a。该快照为 fresh、未截断，但健康状态为 unknown，且没有依赖边，因此不推断故障原因。",
+        "factRefs": [],
+        "warnings": [
+          "快照仅含身份与观测时间，不含配置细节；未知属性不代表正常"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://5d6acc69-8adc-433c-aca3-84c36d0f32de/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/dcfd963e-1b3b-49b6-9192-1301b70e9b1a"
+        ],
+        "hypotheses": [],
+        "nextChecks": [
+          "如需配置细节，可对同一 canonicalId 执行 query_kubernetes 只读读取",
+          "如需关系视图，可执行 get_dependencies 或 get_impact_scope"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "Service 的 selector、端口、ClusterIP、Endpoints 等属性未在快照中提供，标为未知",
+          "健康状态为 unknown，缺少可判定的健康规则证据",
+          "无依赖/影响边（edgeCount=0），无法说明上下游关系"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a21b84-27e2-7dc3-97c4-39364b3e283c",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a21b84-27e2-7dbf-b27f-7ea1f5e0f08d"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-27T05:39:45.976673Z",
+        "partial": false,
+        "summary": "同一对象 read-service（namespace sp04-chain-3a7c1d35）的当前证据与来源仍可用：两次只读读取均成功、freshness 为 fresh、partial=false、degradedSources 为空，观测来源 ac3cc603-084f-4518-9952-dadd2f7c5cae（revision 1）仍在册。但健康状态仍为 unknown，且无依赖边，因此只能确认来源可用，不能推断故障原因或正常。",
+        "factRefs": [],
+        "warnings": [
+          "来源可用且快照未截断，但未知属性不代表正常"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://5d6acc69-8adc-433c-aca3-84c36d0f32de/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/dcfd963e-1b3b-49b6-9192-1301b70e9b1a"
+        ],
+        "hypotheses": [
+          {
+            "key": "source-availability",
+            "summary": "观测来源 ac3cc603-084f-4518-9952-dadd2f7c5cae 仍以 revision 1 在册，两次读取结果一致且 fresh，说明当前证据链可用；但这只证明来源可用，不证明 Service 功能正常。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "对同一 canonicalId 执行 query_kubernetes 读取配置字段"
+            ],
+            "missingEvidence": [
+              "缺少 Service 配置与 Endpoints 明细以判断实际可用性"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "如需配置细节，可对同一 canonicalId 执行 query_kubernetes 只读读取",
+          "如需关系视图，可执行 get_dependencies 或 get_impact_scope"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "Service 的 selector、端口、ClusterIP、Endpoints 等属性仍未提供，标为未知",
+          "健康状态为 unknown，缺少可判定的健康规则证据",
+          "edgeCount=0，无依赖/影响边，无法说明上下游关系",
+          "sourceCapabilities 为空列表，本冻结范围内无外部指标/日志/网络操作被资格化"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a21b84-3c37-736b-a4fb-622c6f207153",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a21b84-3c37-7367-9357-d6cca758cbe9"
+    }
+  ]
+}

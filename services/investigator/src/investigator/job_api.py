@@ -24,6 +24,23 @@ class JobAPI:
         if reserve is not None: body["reserve"]=reserve
         return self.request("/calls:allocate",body)
 
+    def model_credential(self, profile_reference):
+        # Runtime-only mTLS route; never expose its response to tools, model
+        # messages, step settlement or exception diagnostics.
+        result=self.request("/model-credential")
+        if result.get("profileReference") != profile_reference:
+            raise RuntimeError("MODEL_CREDENTIAL_REJECTED")
+        if result.get("source")=="deployment" and result.get("apiKey")=="":
+            self.model_context_window=None
+            return None
+        if result.get("source")!="connection" or not isinstance(result.get("apiKey"),str) or not result["apiKey"].strip():
+            raise RuntimeError("MODEL_CREDENTIAL_REJECTED")
+        limit=result.get("contextWindow")
+        if type(limit) is not int or not 1024<=limit<=1000000:
+            raise RuntimeError("MODEL_CREDENTIAL_REJECTED")
+        self.model_context_window=limit
+        return result["apiKey"]
+
     def settle(self, step_id, result, consumed=None, error_code=""):
         return self.request("/steps/"+step_id+":complete",{"result":result,"consumed":consumed,"errorCode":error_code})
 

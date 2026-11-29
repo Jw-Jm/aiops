@@ -1,0 +1,40 @@
+{
+  "reviewer": "Codex",
+  "reviewerType": "agent",
+  "originalQuestionAndGoldenUnchanged": true,
+  "actualIntent": {
+    "timeRange": {
+      "from": "2026-11-29T10:18:50Z",
+      "to": "2026-11-29T10:48:50Z",
+      "timezone": "Asia/Shanghai"
+    },
+    "schemaVersion": "query-intent/v1",
+    "datasetId": "incidents.records",
+    "operation": "aggregate",
+    "metrics": [
+      "incident_count"
+    ],
+    "dimensions": [],
+    "filters": [
+      {
+        "field": "namespace",
+        "operator": "eq",
+        "value": "eval-query-r1"
+      }
+    ],
+    "sort": [
+      {
+        "field": "incident_count",
+        "direction": "desc"
+      }
+    ],
+    "limit": 50
+  },
+  "nativeCase": "zh-001",
+  "originalFailurePreserved": "attempt-05/observations.jsonl",
+  "actualSummary": "在 eval-query-r1 命名空间、过去 30 分钟（2026-11-29T10:18:50Z 至 10:48:50Z，Asia/Shanghai）内，Incident 记录总数为 3 条。",
+  "noUnrequestedNamespaceGrouping": true,
+  "numericGolden": 3,
+  "unit": "incidents",
+  "scopeWindowFilterAndValueSortChecked": true
+}

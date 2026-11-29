@@ -33,9 +33,10 @@ func (v *Victoria) Capabilities(ctx context.Context, scope graph.Scope) ([]Sourc
 	if scope.Tenant != v.binding.Tenant || v.binding.ScopeMapping.RequiredLabels["tenant"] != scope.Tenant || v.binding.ScopeMapping.NativeTenant != "" || !slices.Contains(v.binding.ScopeMapping.Scopes["cluster"], scope.Cluster) || v.authorize(ctx, v.binding) != nil {
 		return out, ErrDenied
 	}
+	namespacesMapped := true
 	for _, ns := range scope.Namespaces {
 		if !slices.Contains(v.binding.ScopeMapping.Scopes["namespace"], ns) {
-			return out, nil
+			namespacesMapped = false
 		}
 	}
 	uids := []string{}
@@ -80,10 +81,10 @@ func (v *Victoria) Capabilities(ctx context.Context, scope graph.Scope) ([]Sourc
 				continue
 			}
 			if d.ID == "metrics.node-ready" {
-				if !scope.ClusterScoped {
+				if !scope.ClusterScoped || v.binding.ScopeMapping.RequiredLabels["namespace"] != "" {
 					continue
 				}
-			} else if len(scope.Namespaces) == 0 {
+			} else if len(scope.Namespaces) == 0 || !namespacesMapped {
 				continue
 			}
 			status := "qualification_configured"

@@ -69,7 +69,7 @@ var stepUpOperations = map[string]struct{}{
 	"command_execution": {}, "user_administration": {}, "mfa_enrollment": {},
 	"mfa_reset": {}, "recovery_code_regenerate": {}, "source_administration": {},
 	"cluster_administration": {}, "registry_administration": {},
-	"execution_profile_administration": {},
+	"execution_profile_administration": {}, "model_administration": {},
 }
 
 type MFAEnrollment struct {
@@ -238,9 +238,10 @@ func validateTarget(operation string, target map[string]any) error {
 		"cluster_administration":           "cluster_registration",
 		"registry_administration":          "registry_object",
 		"execution_profile_administration": "execution_profile",
+		"model_administration":             "model_connection",
 	}
 	if kind == "administrative_write" {
-		if operation != "user_administration" && operation != "source_administration" && operation != "cluster_administration" && operation != "registry_administration" && operation != "execution_profile_administration" {
+		if operation != "user_administration" && operation != "source_administration" && operation != "cluster_administration" && operation != "registry_administration" && operation != "execution_profile_administration" && operation != "model_administration" {
 			return ErrMFAChallengeInvalid
 		}
 		write, ok := target["write"].(map[string]any)
@@ -477,15 +478,19 @@ func (r *MFARepository) BeginChallenge(ctx context.Context, session ActiveSessio
 	digest := StepUpBindingDigest(SessionRef(session.SessionID), operation, encoded,
 		session.SessionVersion, session.CredentialVersion, session.AuthorizationVersion)
 	challengeID := uuid.Must(uuid.NewV7())
-	now := r.now().UTC()
 	var challenge StepUpChallenge
+	// The database enforces both expiry bounds against its own clock. Derive
+	// them there as well, so a small API/DB clock offset cannot reject a new
+	// challenge as being longer than the allowed absolute lifetime.
 	err = r.sessions.pool.QueryRow(ctx, `SELECT out_challenge_id, out_revision,
 		out_attempt_limit, out_created_at, out_idle_expires_at, out_absolute_expires_at
-		FROM identity.step_up_challenge_create($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+		FROM identity.step_up_challenge_create($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,
+		statement_timestamp()+$11::double precision*interval '1 second',
+		statement_timestamp()+$12::double precision*interval '1 second')`,
 		session.TenantID, session.UserID, session.SessionID, challengeID, operation,
 		encoded, digest, session.CredentialVersion, session.AuthorizationVersion,
 		session.SessionVersion,
-		now.Add(StepUpIdleLifetime), now.Add(StepUpAbsoluteLifetime),
+		StepUpIdleLifetime.Seconds(), StepUpAbsoluteLifetime.Seconds(),
 	).Scan(&challenge.ID, &challenge.Revision, &challenge.AttemptLimit,
 		&challenge.CreatedAt, &challenge.IdleExpiresAt, &challenge.AbsoluteExpiresAt)
 	if err != nil {

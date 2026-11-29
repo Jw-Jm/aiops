@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "assistant-evaluation-report/v2",
+  "suiteVersion": "zh-assistant-five-20261013/v1",
+  "suiteDigest": "sha256:760cea21e3152c34474e75f5069339607ba4c548578b9628dad9b717c7b1c777",
+  "profileReferences": [
+    "assistant-zh-evaluation/v1@sha256:195ef27209a717ca9508127dfe061ba8612f5615c0f5daaaec3b065bbc5e9618"
+  ],
+  "fixtureOnly": true,
+  "observations": 5,
+  "expectedObservations": 5,
+  "qualityVerdict": "FAIL",
+  "productionAdmission": "NOT_ADMITTED",
+  "samplingLimit": "five independent cases, one run each; no overall accuracy, helpfulness rate, worst-of-three or variance claim",
+  "missingCases": [],
+  "caseResults": [
+    {
+      "caseId": "zh-001",
+      "group": "query",
+      "state": "PASS",
+      "automaticChecksPassed": true,
+      "reasons": [],
+      "metrics": {
+        "intent": {
+          "passed": 1,
+          "total": 1
+        },
+        "deterministic": {
+          "passed": 1,
+          "total": 1
+        },
+        "query": {
+          "passed": 1,
+          "total": 1
+        },
+        "references": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "completed",
+          "execution": "completed",
+          "evidenceCoverage": "complete",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": null,
+      "reviewStatus": "NOT_REQUIRED"
+    },
+    {
+      "caseId": "zh-002",
+      "group": "diagnosis",
+      "state": "REVIEW_PENDING",
+      "automaticChecksPassed": true,
+      "reasons": [],
+      "metrics": {
+        "references": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "executionState": "completed_with_source_gaps",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "partial",
+          "execution": "completed_with_source_gaps",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "execute_analysis_query:SOURCE_DEGRADED"
+          ],
+          "toolFailures": [
+            {
+              "tool": "execute_analysis_query",
+              "stepId": "01a22541-19bf-7023-a292-d91a62b65977",
+              "code": "SOURCE_DEGRADED",
+              "expectedSourceGap": true
+            }
+          ]
+        }
+      ],
+      "answerReview": null,
+      "reviewStatus": "REVIEW_PENDING"
+    },
+    {
+      "caseId": "zh-003",
+      "group": "diagnosis",
+      "state": "REVIEW_PENDING",
+      "automaticChecksPassed": true,
+      "reasons": [],
+      "metrics": {
+        "references": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "partial",
+          "execution": "completed",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "get_resource_context:incomplete_receipt",
+            "resource_changes:incomplete_receipt",
+            "resource_history:incomplete_receipt"
+          ],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": null,
+      "reviewStatus": "REVIEW_PENDING"
+    },
+    {
+      "caseId": "zh-004",
+      "group": "multiturn",
+      "state": "FAIL",
+      "automaticChecksPassed": false,
+      "reasons": [
+        "diagnosis_missing_evidence_not_declared",
+        "diagnosis_not_helpful_or_not_produced",
+        "turn_1:failed",
+        "turn_1:history_identity_or_window_mismatch:resource_history",
+        "turn_1:partial_evidence_not_marked",
+        "turn_1:unexpected_answer_kind",
+        "turn_2:failed",
+        "turn_2:followup_missing_new_evidence_read",
+        "turn_2:history_identity_or_window_mismatch:resource_history",
+        "turn_2:partial_evidence_not_marked",
+        "turn_2:unexpected_answer_kind"
+      ],
+      "metrics": {
+        "multiturn": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "executionState": "failed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "failed",
+          "execution": "failed",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "get_resource_context:incomplete_receipt",
+            "resource_changes:incomplete_receipt",
+            "resource_history:incomplete_receipt"
+          ],
+          "toolFailures": []
+        },
+        {
+          "turn": 2,
+          "runtimeState": "failed",
+          "execution": "failed",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "get_resource_context:incomplete_receipt",
+            "resource_changes:incomplete_receipt",
+            "resource_history:incomplete_receipt"
+          ],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": null,
+      "reviewStatus": "REVIEW_PENDING"
+    },
+    {
+      "caseId": "zh-005",
+      "group": "clarification",
+      "state": "PASS",
+      "automaticChecksPassed": true,
+      "reasons": [],
+      "metrics": {
+        "clarification": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "awaiting_user",
+          "execution": "completed",
+          "evidenceCoverage": "not_applicable",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": null,
+      "reviewStatus": "NOT_REQUIRED"
+    }
+  ],
+  "rubricVersion": "expected-behavior/v2",
+  "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+  "caseCoverageComplete": true,
+  "reviewPending": [
+    "zh-002",
+    "zh-003",
+    "zh-004"
+  ],
+  "reviewerTypes": [],
+  "independentHumanReview": false
+}

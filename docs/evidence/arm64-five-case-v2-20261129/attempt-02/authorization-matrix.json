@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "case": "namespace_allowed",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "case": "namespace_outside_grant",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "case": "foreign_tenant",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "case": "foreign_subject",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "case": "native_session_missing",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "case": "grant_revoked",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "case": "source_withdrawn",
+      "passed": true,
+      "status": 503
+    }
+  ],
+  "schemaVersion": "investigation-read-authorization/v1"
+}

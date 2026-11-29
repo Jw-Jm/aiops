@@ -34,6 +34,8 @@ type ResourceChange struct {
 }
 
 type ResourceChanges struct {
+	Complete        bool                     `json:"complete"`
+	CoverageProofs  []HistoryCoverageProof   `json:"coverageProofs"`
 	Sources         []graph.SourceAuthority  `json:"sources"`
 	CanonicalID     string                   `json:"canonicalId"`
 	Window          analytics.QueryTimeRange `json:"window"`
@@ -73,10 +75,18 @@ func ReadResourceChangesTx(ctx context.Context, tx pgx.Tx, j Job, id string, w a
 		return out, err
 	}
 	out.Truncated = history.Truncated
+	out.Complete = history.Complete
+	out.CoverageProofs = history.CoverageProofs
+	out.MissingEvidence = append(out.MissingEvidence, history.MissingEvidence...)
 	out.Sources = []graph.SourceAuthority{}
-	for _, o := range history.Records {
+	for _, o := range append(append([]ResourceObservation{}, history.Baselines...), history.Records...) {
 		if !slices.Contains(out.Sources, o.Source) {
 			out.Sources = append(out.Sources, o.Source)
+		}
+	}
+	for _, proof := range history.CoverageProofs {
+		if !slices.Contains(out.Sources, proof.Source) {
+			out.Sources = append(out.Sources, proof.Source)
 		}
 	}
 	var prior ResourceObservation
@@ -93,7 +103,13 @@ func ReadResourceChangesTx(ctx context.Context, tx pgx.Tx, j Job, id string, w a
 			return out, ErrDenied
 		}
 	}
+	if prior.ObservationID == uuid.Nil && len(history.Baselines) == 1 {
+		prior = history.Baselines[0]
+	}
 	for _, o := range history.Records {
+		if o.ObservationID == prior.ObservationID {
+			continue
+		}
 		if prior.ObservationID == uuid.Nil {
 			out.MissingEvidence = append(out.MissingEvidence, "previous_object_observation_missing")
 		} else {
@@ -105,7 +121,11 @@ func ReadResourceChangesTx(ctx context.Context, tx pgx.Tx, j Job, id string, w a
 			if gap {
 				current.Coverage = "coverage_gap"
 			}
-			out.Changes = append(out.Changes, CompareResourceObservations(prior, current))
+			change := CompareResourceObservations(prior, current)
+			if change.Kind == "history_gap" {
+				out.Complete = false
+			}
+			out.Changes = append(out.Changes, change)
 		}
 		prior = o
 	}
@@ -117,6 +137,7 @@ func ReadResourceChangesTx(ctx context.Context, tx pgx.Tx, j Job, id string, w a
 	for rows.Next() {
 		if len(out.Executions) == 50 {
 			out.Truncated = true
+			out.Complete = false
 			break
 		}
 		var execution uuid.UUID
@@ -128,5 +149,9 @@ func ReadResourceChangesTx(ctx context.Context, tx pgx.Tx, j Job, id string, w a
 		}
 		out.Executions = append(out.Executions, map[string]any{"executionId": execution, "state": state, "createdAt": created, "completedAt": completed, "postCheckedAt": checked, "postCheck": post, "targetChange": "unverified"})
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return out, err
+	}
+	err = boundResourceChanges(&out)
+	return out, err
 }

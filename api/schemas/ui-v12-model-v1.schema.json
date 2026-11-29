@@ -171,6 +171,10 @@
               "type": "null"
             }
           ]
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Selection state for new sessions. Absent keeps the stored value on update; creation ignores it because a connection becomes enabled only after its test passes."
         }
       },
       "required": [
@@ -228,7 +232,8 @@
                 "authentication_failed",
                 "model_missing",
                 "protocol_unsupported",
-                "timeout"
+                "timeout",
+                "context_exceeded"
               ]
             },
             {
@@ -325,13 +330,35 @@
         },
         "evaluatedAt": {
           "$ref": "#/$defs/optionalTimestamp"
+        },
+        "taskKinds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "data_query",
+                  "resource_troubleshooting",
+                  "incident_followup"
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Task kinds of the frozen admitted material; null unless admitted. A connection test cannot set it."
         }
       },
       "required": [
         "state",
         "evidenceDigest",
         "profileReference",
-        "evaluatedAt"
+        "evaluatedAt",
+        "taskKinds"
       ],
       "allOf": [
         {
@@ -411,6 +438,21 @@
         },
         "updatedAt": {
           "$ref": "#/$defs/timestamp"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Selected for new sessions. Disabling never rewrites jobs that already froze an earlier version."
+        },
+        "lastTest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/connectionTestResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Server projection of the most recent stored test receipt."
         }
       },
       "required": [
@@ -422,7 +464,9 @@
         "credential",
         "connection",
         "admission",
-        "updatedAt"
+        "updatedAt",
+        "enabled",
+        "lastTest"
       ]
     },
     "connectionTestRequest": {

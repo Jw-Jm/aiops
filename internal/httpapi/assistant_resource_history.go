@@ -3,7 +3,9 @@ package httpapi
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"slices"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
@@ -65,7 +67,7 @@ func (a AssistantTools) resourceHistory(ctx context.Context, j investigation.Job
 			}
 			h, err := investigation.ReadResourceHistoryTx(ctx, tx, j, p.CanonicalID, *window)
 			out.Data = h
-			out.Partial = true
+			out.Partial = !h.Complete
 			return err
 		case "resource_changes":
 			if window == nil {
@@ -101,7 +103,7 @@ func (a AssistantTools) resourceHistory(ctx context.Context, j investigation.Job
 				out.EvidenceRefs = append(out.EvidenceRefs, id.String())
 			}
 			out.Data = h
-			out.Partial = true
+			out.Partial = !h.Complete
 			return nil
 		case "resource_findings":
 			records := []map[string]any{}
@@ -167,8 +169,23 @@ func (a AssistantTools) resourceHistory(ctx context.Context, j investigation.Job
 				}
 				records = append(records, map[string]any{"findingId": f.FindingID, "occurrenceId": f.OccurrenceID, "aggregateRevision": f.AggregateRevision, "state": f.State, "severity": f.Severity, "ruleId": f.RuleID, "startsAt": f.StartsAt, "observedAt": f.ObservedAt, "timeReliable": f.TimeReliable, "sourceId": f.SourceRegistrationID, "sourceRevision": f.SourceRevision, "evidenceRefs": f.EvidenceRefs, "digest": f.Digest})
 			}
-			out.Data = map[string]any{"canonicalId": p.CanonicalID, "findings": records, "sources": sources, "limit": 50, "truncated": truncated, "window": window, "missingEvidence": []string{"historical_finding_revisions_before_outbox_unavailable"}}
-			out.Partial = truncated || window != nil
+			var origin *time.Time
+			missing := []string{}
+			if window != nil {
+				var started time.Time
+				err := tx.QueryRow(ctx, `SELECT recording_started_at FROM platform.history_recording_origins WHERE tenant_id=$1`, j.TenantID).Scan(&started)
+				if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+					return err
+				}
+				if err == nil {
+					origin = &started
+				}
+				if origin == nil || window.From.Before(*origin) {
+					missing = append(missing, "historical_finding_revisions_before_recording_origin_unavailable")
+				}
+			}
+			out.Data = map[string]any{"canonicalId": p.CanonicalID, "findings": records, "sources": sources, "limit": 50, "truncated": truncated, "window": window, "recordingStartedAt": origin, "coverageClock": "stored_outbox_observed_at", "coverageBoundary": "stored_revisions_only_not_external_detector_coverage", "missingEvidence": missing}
+			out.Partial = truncated || len(missing) > 0
 		}
 		return nil
 	})

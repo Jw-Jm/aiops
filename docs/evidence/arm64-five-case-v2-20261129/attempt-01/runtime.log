@@ -1,0 +1,335 @@
+=== RUN   TestAssistantChineseEvaluation
+2026/11/29 10:11:58 OK   00001_roles_and_schemas.sql (5.92ms)
+2026/11/29 10:11:58 goose: successfully migrated database to version: 1
+2026/11/29 10:11:58 OK   00002_platform_meta.sql (11.15ms)
+2026/11/29 10:11:58 OK   00003_finding.sql (3.98ms)
+2026/11/29 10:11:58 OK   00004_incident.sql (2.31ms)
+2026/11/29 10:11:58 OK   00005_investigation.sql (2.81ms)
+2026/11/29 10:11:58 OK   00006_action_command.sql (2.4ms)
+2026/11/29 10:11:58 OK   00007_audit.sql (4.67ms)
+2026/11/29 10:11:58 OK   00008_rls.sql (5.13ms)
+2026/11/29 10:11:58 OK   00009_idempotency_ledger.sql (3.92ms)
+2026/11/29 10:11:58 OK   00010_tenant_provisioning.sql (1.94ms)
+2026/11/29 10:11:58 OK   00011_source_registration_history.sql (3.86ms)
+2026/11/29 10:11:58 OK   00012_config_registry_lifecycle.sql (7ms)
+2026/11/29 10:11:58 OK   00013_audit_signed_segments.sql (8.13ms)
+2026/11/29 10:11:58 OK   00014_audit_segment_predecessors.sql (2.62ms)
+2026/11/29 10:11:58 OK   00015_source_schema_scope.sql (827.58µs)
+2026/11/29 10:11:58 OK   00016_cluster_registration_metadata.sql (1.49ms)
+2026/11/29 10:11:58 OK   00017_source_data_scope.sql (1.02ms)
+2026/11/29 10:11:58 OK   00018_sp04_resources_evidence.sql (7.41ms)
+2026/11/29 10:11:58 OK   00019_sp04_archive_ciphertext_bytes.sql (782.88µs)
+2026/11/29 10:11:58 OK   00020_sp04_request_ledger.sql (1.67ms)
+2026/11/29 10:11:58 OK   00021_sp04_archive_protection.sql (888.25µs)
+2026/11/29 10:11:58 OK   00022_sp04_legal_hold_dependencies.sql (729µs)
+2026/11/29 10:11:58 OK   00023_sp04_archive_query_intent.sql (702.79µs)
+2026/11/29 10:11:58 OK   00024_sp05_finding_incident.sql (10.14ms)
+2026/11/29 10:11:58 OK   00025_sp05_incident_event_time.sql (871.96µs)
+2026/11/29 10:11:58 OK   00026_sp05_source_binding_lock.sql (1.17ms)
+2026/11/29 10:11:58 OK   00027_sp05_rca_and_poll.sql (4.03ms)
+2026/11/29 10:11:58 OK   00028_sp05_operator_lock.sql (1.03ms)
+2026/11/29 10:11:58 OK   00029_sp05_evidence_links.sql (2.42ms)
+2026/11/29 10:11:58 OK   00030_sp05_recipe_fence.sql (833.83µs)
+2026/11/29 10:11:58 OK   00031_sp05_rca_postcheck.sql (663.92µs)
+2026/11/29 10:11:58 OK   00032_sp05_transport_audit.sql (793.67µs)
+2026/11/29 10:11:58 OK   00033_sp05_poll_resolution_clock.sql (1.05ms)
+2026/11/29 10:11:58 OK   00034_sp06_investigation_ledger.sql (10.22ms)
+2026/11/29 10:11:58 OK   00035_sp06_admission_data_classes.sql (806.92µs)
+2026/11/29 10:11:58 OK   00036_sp07_command_binding.sql (11.42ms)
+2026/11/29 10:11:58 OK   00037_sp07_worker_authority.sql (990.33µs)
+2026/11/29 10:11:58 OK   00038_sp08_safe_step_input_summary.sql (765.54µs)
+2026/11/29 10:11:58 OK   00039_assistant_conversations.sql (9.85ms)
+2026/11/29 10:11:58 OK   00040_assistant_job_v3.sql (5.53ms)
+2026/11/29 10:11:58 OK   00041_assistant_binding.sql (1.78ms)
+2026/11/29 10:11:58 OK   00042_assistant_retention.sql (3.63ms)
+2026/11/29 10:11:58 OK   00043_resource_observations.sql (5.25ms)
+2026/11/29 10:11:58 OK   00044_native_identity.sql (12.66ms)
+2026/11/29 10:11:58 OK   00045_native_http_sessions.sql (8.49ms)
+2026/11/29 10:11:58 OK   00046_native_login_window_reset.sql (1.15ms)
+2026/11/29 10:11:58 OK   00047_native_authorization.sql (1.34ms)
+2026/11/29 10:11:58 OK   00048_native_authorization_found_fix.sql (932.29µs)
+2026/11/29 10:11:58 OK   00049_native_authorization_policy_restore.sql (647.71µs)
+2026/11/29 10:11:58 OK   00050_native_authorization_session_binding.sql (1.44ms)
+2026/11/29 10:11:58 OK   00051_native_mfa_stepup.sql (15ms)
+2026/11/29 10:11:58 OK   00052_native_mfa_lifecycle.sql (4.77ms)
+2026/11/29 10:11:58 OK   00053_native_stepup_resolution.sql (1.3ms)
+2026/11/29 10:11:58 OK   00054_resource_projection_revision.sql (1.11ms)
+2026/11/29 10:11:58 OK   00055_native_user_administration.sql (2.7ms)
+2026/11/29 10:11:58 OK   00056_native_subject_inventory.sql (3.5ms)
+2026/11/29 10:11:58 OK   00057_native_grant_scope_limits.sql (1.44ms)
+2026/11/29 10:11:58 OK   00058_native_historical_read.sql (799.42µs)
+2026/11/29 10:11:58 OK   00059_native_operator_job_authority.sql (1.45ms)
+2026/11/29 10:11:58 OK   00060_native_first_tenant.sql (511.96µs)
+2026/11/29 10:11:58 OK   00061_native_job_authority_locks.sql (1.31ms)
+2026/11/29 10:11:58 OK   00062_action_native_authority.sql (738µs)
+2026/11/29 10:11:58 OK   00063_native_authority_share_locks.sql (1.38ms)
+2026/11/29 10:11:58 OK   00064_native_mfa_reset_credential.sql (790.96µs)
+2026/11/29 10:11:58 OK   00065_native_stepup_budget.sql (5.86ms)
+2026/11/29 10:11:58 OK   00066_native_internal_session_scope.sql (1.08ms)
+2026/11/29 10:11:58 OK   00067_native_internal_task_authority.sql (1.11ms)
+2026/11/29 10:11:58 OK   00068_native_incident_job_authority.sql (2.24ms)
+2026/11/29 10:11:58 OK   00069_action_command_step_up_proof.sql (2.12ms)
+2026/11/29 10:11:58 OK   00070_native_stepup_budget_window.sql (681.08µs)
+2026/11/29 10:11:58 OK   00071_observation_queries.sql (3.14ms)
+2026/11/29 10:11:58 OK   00072_observation_native_pod_logs.sql (602.08µs)
+2026/11/29 10:11:58 OK   00073_incident_collaboration.sql (2.97ms)
+2026/11/29 10:11:58 OK   00074_investigation_admission.sql (1.57ms)
+2026/11/29 10:11:58 OK   00075_native_assistant_legal_hold.sql (870.08µs)
+2026/11/29 10:11:58 OK   00076_incident_case_drafts.sql (1.89ms)
+2026/11/29 10:11:58 OK   00077_model_connections.sql (5.01ms)
+2026/11/29 10:11:58 OK   00078_model_job_credentials.sql (2.13ms)
+2026/11/29 10:11:58 OK   00079_model_job_context_limit.sql (721.13µs)
+2026/11/29 10:11:58 OK   00080_resource_history_coverage.sql (2.44ms)
+2026/11/29 10:11:58 goose: successfully migrated database to version: 80
+    assistant_real_model_test.go:113: external acceptance: deepseek-flash via api.deepseek.com; fixture profile, paid upstream; 1M context with 8192 output and 120s deadline
+    archive_iam_test.go:43: owned TLS/IAM fixture image=docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e id=a60fe5401f65a72ed648fdac3c376578bf9334b85c971f8146ac10ba34e91230 bucket=read-closure-95e64250 tenants=1
+{"time":"2026-11-29T10:12:03.733751+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"sp05-cluster","digestPrefix":"16476cbc","issuedAt":"2026-11-29T02:11:59Z","expiresAt":"2026-11-29T03:11:59Z","fileModifiedAt":"2026-11-29T02:11:59.046383186Z"}
+{"time":"2026-11-29T10:12:03.754398+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":20,"epoch":0}
+{"time":"2026-11-29T10:12:03.754525+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-29T10:12:03.75554+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"b6fb49c6-61eb-450f-a1c4-a794958b5c62","digestPrefix":"176c1f3f","issuedAt":"2026-11-29T02:11:59Z","expiresAt":"2026-11-29T02:41:59Z","fileModifiedAt":"2026-11-29T02:11:59.404967069Z"}
+{"time":"2026-11-29T10:12:03.766203+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":10,"epoch":0}
+{"time":"2026-11-29T10:12:03.766323+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-29T10:12:05.852583+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":117,"epoch":0}
+{"time":"2026-11-29T10:12:05.852655+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-29T10:12:05.874247+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":118,"epoch":0}
+{"time":"2026-11-29T10:12:05.874299+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+    assistant_real_model_test.go:150: read closure native signed resource read ready projected 5
+{"time":"2026-11-29T10:12:26.002135+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:12:36.002162+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:12:56.00333+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:13:06.002949+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:13:16.002662+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:13:26.002252+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:13:36.001391+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:13:46.002228+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:13:56.002472+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:14:06.001566+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:14:16.002764+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:14:26.003398+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:14:36.003086+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:14:46.003245+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:14:56.002916+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:15:06.003067+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:15:16.00385+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:15:26.005137+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-29T10:15:36.004503+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:15:46.003514+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:16:16.004086+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:16:26.006525+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-29T10:16:36.004758+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-29T10:16:46.004337+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-29T10:16:56.004706+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:17:06.005226+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-29T10:17:16.006252+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-29T10:17:26.004896+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-29T10:17:36.006124+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-29T10:17:56.002223+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:18:26.003374+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:18:46.002021+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:18:56.002798+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:19:06.002798+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:19:16.003175+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:19:26.003096+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:19:36.003747+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:20:06.00326+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:20:16.002889+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:20:26.003441+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:20:36.003146+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:20:56.004233+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-29T10:21:16.002875+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:21:26.001966+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:21:56.00469+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:22:06.003813+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:22:16.002691+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:22:26.0017+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:22:36.002643+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:22:46.003292+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:22:56.002941+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:23:06.00239+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:23:16.00358+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:23:36.002779+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:23:56.003751+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:24:06.00383+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-29T10:24:08.144991+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"sp05-cluster","digestPrefix":"16476cbc","issuedAt":"2026-11-29T02:11:59Z","expiresAt":"2026-11-29T03:11:59Z","fileModifiedAt":"2026-11-29T02:11:59.046383186Z"}
+{"time":"2026-11-29T10:24:08.14899+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":3,"epoch":0}
+{"time":"2026-11-29T10:24:08.149062+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-29T10:24:08.149766+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"b6fb49c6-61eb-450f-a1c4-a794958b5c62","digestPrefix":"176c1f3f","issuedAt":"2026-11-29T02:11:59Z","expiresAt":"2026-11-29T02:41:59Z","fileModifiedAt":"2026-11-29T02:11:59.404967069Z"}
+{"time":"2026-11-29T10:24:08.154287+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":4,"epoch":0}
+{"time":"2026-11-29T10:24:08.154359+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-29T10:24:08.161808+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:08.161855+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:08.371684+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:08.372064+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:08.580558+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:08.580717+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:08.790042+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:08.790162+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:09.002233+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:09.002326+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:09.208589+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:09.208673+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:09.417658+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:09.417791+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:09.626658+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:09.626808+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:09.833714+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:09.833809+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:10.039588+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:10.039688+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:10.251071+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":true}
+{"time":"2026-11-29T10:24:10.251207+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:10.26385+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":117,"epoch":0}
+{"time":"2026-11-29T10:24:10.264011+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-29T10:24:10.264338+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":113,"epoch":0}
+{"time":"2026-11-29T10:24:10.264408+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-29T10:24:10.459415+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:10.459489+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:10.670324+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:10.670406+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:10.875639+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:10.875688+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:11.081237+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:11.081324+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:11.287154+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:11.287249+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:11.494185+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:11.494461+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:11.700052+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:11.700153+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:11.906354+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:11.906451+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:12.112961+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:12.113+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:12.149516+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":3,"epoch":0}
+{"time":"2026-11-29T10:24:12.152433+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":2,"epoch":0}
+{"time":"2026-11-29T10:24:12.318725+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:12.31878+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:12.524579+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:12.524646+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:12.73348+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:12.733567+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:12.939434+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:12.939538+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:13.144919+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:13.145001+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:13.351928+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:13.352038+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:13.565022+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-29T10:24:13.565163+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-29T10:24:14.146958+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":1,"epoch":0}
+{"time":"2026-11-29T10:24:14.152014+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":1,"epoch":0}
+{"time":"2026-11-29T10:24:16.148596+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":2,"epoch":0}
+{"time":"2026-11-29T10:24:16.151785+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":1,"epoch":0}
+{"time":"2026-11-29T10:24:18.148198+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":2,"epoch":0}
+{"time":"2026-11-29T10:24:18.152001+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":1,"epoch":0}
+{"time":"2026-11-29T10:24:20.166896+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":20,"epoch":0}
+{"time":"2026-11-29T10:24:20.171254+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":20,"epoch":0}
+{"time":"2026-11-29T10:24:22.147022+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":1,"epoch":0}
+{"time":"2026-11-29T10:24:22.155479+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":5,"epoch":0}
+    assistant_real_model_test.go:150: history collector mature, epoch changed; actual checkpoint window retained
+{"time":"2026-11-29T10:24:30.367514+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-001 group=query runState=completed elapsed=7.119s
+{"time":"2026-11-29T10:24:40.372567+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-002 group=diagnosis runState=completed elapsed=11.939s
+{"time":"2026-11-29T10:24:50.36764+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:24:50.373604+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-003 group=diagnosis runState=completed elapsed=6.599s
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-004 group=multiturn runState=completed elapsed=16.71s
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-005 group=clarification runState=completed elapsed=775ms
+{"time":"2026-11-29T10:25:22.478945+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-29T10:25:22.480293+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":330,"lastStage":"route_mirror_write"}
+    assistant_evaluation_test.go:301: actual Kubernetes native model read and follow-up passed
+    assistant_evaluation_test.go:302: native read authorization matrix passed 7
+    assistant_real_model_test.go:208: investigator diagnostics 
+    archive_iam_test.go:191: retained owned Archive fixture id=a60fe5401f65a72ed648fdac3c376578bf9334b85c971f8146ac10ba34e91230 label=6d03616c-c415-463d-b6a0-8718c4035457 bucket=read-closure-95e64250 private-material-directory=/Users/mssc/Library/Caches/ops-protected-integration/archive-iam-725329363; process stopped, no storage/identity deletion
+    migrations_test.go:530: retained owned integration database=sp03_mig_3d996edc37a74b2e8931baf1271c1ec2 test=TestAssistantChineseEvaluation reason=audit.records; no automatic protected cleanup
+--- PASS: TestAssistantChineseEvaluation (818.70s)
+=== RUN   TestAssistantRealModelMCP
+2026/11/29 10:25:37 OK   00001_roles_and_schemas.sql (6.11ms)
+2026/11/29 10:25:37 goose: successfully migrated database to version: 1
+2026/11/29 10:25:37 OK   00002_platform_meta.sql (10.8ms)
+2026/11/29 10:25:37 OK   00003_finding.sql (3.91ms)
+2026/11/29 10:25:37 OK   00004_incident.sql (2.32ms)
+2026/11/29 10:25:37 OK   00005_investigation.sql (4.06ms)
+2026/11/29 10:25:37 OK   00006_action_command.sql (2.88ms)
+2026/11/29 10:25:37 OK   00007_audit.sql (5.17ms)
+2026/11/29 10:25:37 OK   00008_rls.sql (4.67ms)
+2026/11/29 10:25:37 OK   00009_idempotency_ledger.sql (3.14ms)
+2026/11/29 10:25:37 OK   00010_tenant_provisioning.sql (1.47ms)
+2026/11/29 10:25:37 OK   00011_source_registration_history.sql (2.63ms)
+2026/11/29 10:25:37 OK   00012_config_registry_lifecycle.sql (4.56ms)
+2026/11/29 10:25:37 OK   00013_audit_signed_segments.sql (5.69ms)
+2026/11/29 10:25:37 OK   00014_audit_segment_predecessors.sql (2.49ms)
+2026/11/29 10:25:37 OK   00015_source_schema_scope.sql (870.04µs)
+2026/11/29 10:25:37 OK   00016_cluster_registration_metadata.sql (1.55ms)
+2026/11/29 10:25:37 OK   00017_source_data_scope.sql (1.18ms)
+2026/11/29 10:25:37 OK   00018_sp04_resources_evidence.sql (7.15ms)
+2026/11/29 10:25:37 OK   00019_sp04_archive_ciphertext_bytes.sql (693.58µs)
+2026/11/29 10:25:37 OK   00020_sp04_request_ledger.sql (1.59ms)
+2026/11/29 10:25:37 OK   00021_sp04_archive_protection.sql (771.5µs)
+2026/11/29 10:25:37 OK   00022_sp04_legal_hold_dependencies.sql (595.88µs)
+2026/11/29 10:25:37 OK   00023_sp04_archive_query_intent.sql (675.58µs)
+2026/11/29 10:25:37 OK   00024_sp05_finding_incident.sql (8.69ms)
+2026/11/29 10:25:37 OK   00025_sp05_incident_event_time.sql (739.92µs)
+2026/11/29 10:25:37 OK   00026_sp05_source_binding_lock.sql (977.04µs)
+2026/11/29 10:25:37 OK   00027_sp05_rca_and_poll.sql (3.31ms)
+2026/11/29 10:25:37 OK   00028_sp05_operator_lock.sql (984µs)
+2026/11/29 10:25:37 OK   00029_sp05_evidence_links.sql (2.25ms)
+2026/11/29 10:25:37 OK   00030_sp05_recipe_fence.sql (930.75µs)
+2026/11/29 10:25:37 OK   00031_sp05_rca_postcheck.sql (666.46µs)
+2026/11/29 10:25:37 OK   00032_sp05_transport_audit.sql (749.79µs)
+2026/11/29 10:25:37 OK   00033_sp05_poll_resolution_clock.sql (951.79µs)
+2026/11/29 10:25:37 OK   00034_sp06_investigation_ledger.sql (10.47ms)
+2026/11/29 10:25:37 OK   00035_sp06_admission_data_classes.sql (885.96µs)
+2026/11/29 10:25:37 OK   00036_sp07_command_binding.sql (11.34ms)
+2026/11/29 10:25:37 OK   00037_sp07_worker_authority.sql (1.61ms)
+2026/11/29 10:25:37 OK   00038_sp08_safe_step_input_summary.sql (785.29µs)
+2026/11/29 10:25:37 OK   00039_assistant_conversations.sql (9.32ms)
+2026/11/29 10:25:37 OK   00040_assistant_job_v3.sql (5.82ms)
+2026/11/29 10:25:37 OK   00041_assistant_binding.sql (1.86ms)
+2026/11/29 10:25:37 OK   00042_assistant_retention.sql (3.75ms)
+2026/11/29 10:25:37 OK   00043_resource_observations.sql (5.88ms)
+2026/11/29 10:25:37 OK   00044_native_identity.sql (12.88ms)
+2026/11/29 10:25:37 OK   00045_native_http_sessions.sql (8.59ms)
+2026/11/29 10:25:37 OK   00046_native_login_window_reset.sql (1.29ms)
+2026/11/29 10:25:37 OK   00047_native_authorization.sql (1.33ms)
+2026/11/29 10:25:37 OK   00048_native_authorization_found_fix.sql (930.67µs)
+2026/11/29 10:25:37 OK   00049_native_authorization_policy_restore.sql (645.38µs)
+2026/11/29 10:25:37 OK   00050_native_authorization_session_binding.sql (1.69ms)
+2026/11/29 10:25:37 OK   00051_native_mfa_stepup.sql (14.24ms)
+2026/11/29 10:25:37 OK   00052_native_mfa_lifecycle.sql (4.41ms)
+2026/11/29 10:25:37 OK   00053_native_stepup_resolution.sql (1.44ms)
+2026/11/29 10:25:37 OK   00054_resource_projection_revision.sql (1.17ms)
+2026/11/29 10:25:37 OK   00055_native_user_administration.sql (2.45ms)
+2026/11/29 10:25:37 OK   00056_native_subject_inventory.sql (3.37ms)
+2026/11/29 10:25:37 OK   00057_native_grant_scope_limits.sql (1.28ms)
+2026/11/29 10:25:37 OK   00058_native_historical_read.sql (731.96µs)
+2026/11/29 10:25:37 OK   00059_native_operator_job_authority.sql (1.45ms)
+2026/11/29 10:25:37 OK   00060_native_first_tenant.sql (520.88µs)
+2026/11/29 10:25:37 OK   00061_native_job_authority_locks.sql (1.26ms)
+2026/11/29 10:25:37 OK   00062_action_native_authority.sql (721.83µs)
+2026/11/29 10:25:37 OK   00063_native_authority_share_locks.sql (1.35ms)
+2026/11/29 10:25:37 OK   00064_native_mfa_reset_credential.sql (840.38µs)
+2026/11/29 10:25:37 OK   00065_native_stepup_budget.sql (6.26ms)
+2026/11/29 10:25:37 OK   00066_native_internal_session_scope.sql (940.67µs)
+2026/11/29 10:25:37 OK   00067_native_internal_task_authority.sql (1.08ms)
+2026/11/29 10:25:37 OK   00068_native_incident_job_authority.sql (2.27ms)
+2026/11/29 10:25:37 OK   00069_action_command_step_up_proof.sql (2.01ms)
+2026/11/29 10:25:37 OK   00070_native_stepup_budget_window.sql (662.08µs)
+2026/11/29 10:25:37 OK   00071_observation_queries.sql (3.13ms)
+2026/11/29 10:25:37 OK   00072_observation_native_pod_logs.sql (598.67µs)
+2026/11/29 10:25:37 OK   00073_incident_collaboration.sql (3.16ms)
+2026/11/29 10:25:37 OK   00074_investigation_admission.sql (1.45ms)
+2026/11/29 10:25:37 OK   00075_native_assistant_legal_hold.sql (719.21µs)
+2026/11/29 10:25:37 OK   00076_incident_case_drafts.sql (1.45ms)
+2026/11/29 10:25:37 OK   00077_model_connections.sql (4.24ms)
+2026/11/29 10:25:37 OK   00078_model_job_credentials.sql (1.84ms)
+2026/11/29 10:25:37 OK   00079_model_job_context_limit.sql (760.79µs)
+2026/11/29 10:25:37 OK   00080_resource_history_coverage.sql (1.79ms)
+2026/11/29 10:25:37 goose: successfully migrated database to version: 80
+    assistant_real_model_test.go:113: external acceptance: deepseek-flash via api.deepseek.com; fixture profile, paid upstream; 1M context with 8192 output and 120s deadline
+    assistant_real_model_test.go:335: actual model/MCP smoke answerKind=clarification contextReads=1
+    assistant_real_model_test.go:208: investigator diagnostics 
+    migrations_test.go:530: retained owned integration database=sp03_mig_51bce1c2d322494db975e3e1d420dfdd test=TestAssistantRealModelMCP reason=audit.records; no automatic protected cleanup
+--- PASS: TestAssistantRealModelMCP (7.42s)
+PASS

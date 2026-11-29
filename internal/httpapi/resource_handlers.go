@@ -15,6 +15,8 @@ import (
 	"ops-platform/internal/contract"
 	"ops-platform/internal/evidence"
 	"ops-platform/internal/graph"
+	"ops-platform/internal/modelconnection"
+	"ops-platform/internal/modelprofile"
 	"ops-platform/internal/observability"
 	"ops-platform/internal/persistence"
 	"ops-platform/internal/resource"
@@ -34,6 +36,13 @@ type SP04Handlers struct {
 	Client               *http.Client
 	SigningKey           ed25519.PrivateKey
 	EndpointAllowed      func(string) bool
+	// ModelCredentialSealer stores model API keys as object-bound Transit
+	// envelopes; set by the app layer. Nil stays unavailable and fails closed.
+	ModelCredentialSealer modelconnection.CredentialSealer
+	// ModelAdmissionProfile is the deployment-frozen admitted material set by
+	// StartSP06API; nil means no admitted profile exists, so every stored
+	// connection projects admission "unknown" instead of guessing.
+	ModelAdmissionProfile *modelprofile.Profile
 }
 
 func (h *SP04Handlers) ServeHTTP(w http.ResponseWriter, r *http.Request) {

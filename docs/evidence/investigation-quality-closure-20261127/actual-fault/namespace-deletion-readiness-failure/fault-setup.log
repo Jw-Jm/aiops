@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/mssc/Documents/Code/ops/platform/scripts/assistant-runtime/prepare_quality_fault.py", line 24, in <module>
+    kube('create','-f','-',body=namespace)
+  File "/Users/mssc/Documents/Code/ops/platform/scripts/assistant-runtime/prepare_quality_fault.py", line 10, in kube
+    return subprocess.check_output(['kubectl','--request-timeout=10s',*argv],input=json.dumps(body).encode() if body is not None else None,stderr=subprocess.PIPE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['kubectl', '--request-timeout=10s', 'create', '-f', '-']' returned non-zero exit status 1.

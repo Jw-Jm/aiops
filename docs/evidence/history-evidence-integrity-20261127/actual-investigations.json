@@ -1,0 +1,3622 @@
+{
+  "actualModel": "deepseek-flash",
+  "fixtureOnly": false,
+  "nativeAuthorization": true,
+  "schemaVersion": "actual-fault-investigation/v1",
+  "turns": [
+    {
+      "answer": {
+        "asOf": "2026-11-29T01:12:46.257711Z",
+        "partial": true,
+        "summary": "绑定 Pod fault-pod 当前快照（lastObservedAt 2026-11-29T01:12:10Z）显示容器 app 处于 CrashLoopBackOff、Ready=False、restartCount=32，lastState.terminated 记录实际退出码 exitCode=17（reason=Error）；冻结故障窗口 2026-11-27T07:55:19Z–07:56:19Z 内重启增量为 0→1，日志样例仅 1 条 error 记录，内容为 owned_test_exit 与 exitCode 17，但退出码本身不等于已确认根因。",
+        "factRefs": [
+          {
+            "factId": "sha256:3a702004a3ee25f0dc2da218d346926340252137aa3750016cebcc72e8502837",
+            "queryResultId": "01a224dc-7e2f-7635-997b-cf6631f13270"
+          },
+          {
+            "factId": "sha256:809b699b43fc7f1b99ac1f0e31b075fe374533f6917f67439ec4f9d44c3e3dbc",
+            "queryResultId": "01a224dc-7e2f-7635-997b-cf6631f13270"
+          },
+          {
+            "factId": "sha256:88200377ef43fa3cceedd5626a7f6aa554c5b7e5a33280d89a999dfdd77d2461",
+            "queryResultId": "01a224dc-7efa-7e7e-b839-1ae406a93a46"
+          }
+        ],
+        "warnings": [
+          "当前快照仅证明 lastObservedAt 时刻状态，不能回溯证明 2026-11-27 故障窗口内的状态",
+          "重启趋势为每点前一个 step 的增量，不是累计重启数；restartCount=32 来自当前快照",
+          "source_read_partial:get_resource_context",
+          "source_read_partial:resource_history",
+          "source_read_partial:resource_findings",
+          "source_read_partial:resource_changes",
+          "source_read_partial:execute_analysis_query",
+          "query_result_incomplete"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715"
+        ],
+        "hypotheses": [
+          {
+            "key": "app-exit-17-crashloop",
+            "summary": "容器 app 以退出码 17 反复退出并进入 CrashLoopBackOff，日志样例中的 owned_test_exit/exitCode 17 与 lastState.terminated 一致，提示退出由应用进程自身触发；但触发条件与根因未确认。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取更近窗口日志样例定位退出前错误",
+              "核对镜像/启动参数变更"
+            ],
+            "missingEvidence": [
+              "窗口内原生事件与容器启动参数证据",
+              "退出码 17 的应用侧定义与触发条件"
+            ]
+          },
+          {
+            "key": "restart-continuity",
+            "summary": "冻结窗口内重启增量为 0→1，当前快照 restartCount=32，说明重启在窗口内已开始且此后持续累积；窗口起点状态未观测，无法证明此前是否已重启。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取更长但仍在覆盖内的重启趋势"
+            ],
+            "missingEvidence": [
+              "窗口起点 Pod 状态与历史重启序列",
+              "窗口前连续覆盖证明"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "在授权范围内读取该 Pod 更近窗口的 metrics.pod-restarts 趋势，确认重启是否持续增长",
+          "读取该 Pod 更近窗口的 logs.records 样例，寻找退出码 17 前后的应用错误上下文",
+          "核对容器镜像与启动参数变更记录，判断退出码 17 是否由应用自身逻辑触发"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:03339dee-c992-4c3b-b9da-cc1a34b1227e",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "故障窗口内 Pod 原生历史覆盖为 collection_start_unobserved，窗口起点状态未观测",
+          "resource_findings 仅覆盖存储 outbox 修订（recordingStartedAt 2026-11-29T09:12:10+08:00），窗口内无 Finding 修订",
+          "日志样例为脱敏有界样本（status=partial），不能作为日志总数或完整退出原因",
+          "缺少容器启动命令、配置与退出码 17 的应用侧语义证据"
+        ],
+        "queryResultRefs": [
+          "01a224dc-7e2f-7635-997b-cf6631f13270",
+          "01a224dc-7efa-7e7e-b839-1ae406a93a46"
+        ],
+        "resourceSourceSteps": [
+          {
+            "tool": "resource_history",
+            "stepId": "01a224dc-6ac5-757a-8273-ed841a8d688e",
+            "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+            "contentDigest": "sha256:ff7b43a848fb821775481cf1d57d1cbb573d7d32ea79d8ddf5b662ab324dc64c"
+          },
+          {
+            "tool": "resource_findings",
+            "stepId": "01a224dc-6b1b-7962-b2dc-6f2f447d0000",
+            "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+            "contentDigest": "sha256:f1e542f364dbbe51d45c256458eccfd62906901fd3bd7410b7d91e3e9f90fc98"
+          },
+          {
+            "tool": "resource_changes",
+            "stepId": "01a224dc-6b61-7b65-93ae-aee035b86a88",
+            "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+            "contentDigest": "sha256:0f2f0f7c179f16890fea4a0b2684280c08083acc22ee8664a5bca793bf51a608"
+          }
+        ]
+      },
+      "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+      "failedTools": [],
+      "frozenWindow": {
+        "from": "2026-11-27T07:55:19Z",
+        "to": "2026-11-27T07:56:19Z",
+        "timezone": "Asia/Shanghai"
+      },
+      "jobId": "01a224dc-657f-7b46-ab3a-4e797a1552b7",
+      "kind": "Pod",
+      "logRead": true,
+      "metricRead": true,
+      "state": "partial",
+      "steps": [
+        {
+          "errorCode": "",
+          "state": "succeeded",
+          "stepId": "01a224dc-673c-7177-858e-ae3e5a73a651",
+          "toolName": "get_assistant_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "edges": [],
+              "nodes": [
+                {
+                  "kind": "Pod",
+                  "name": "fault-pod",
+                  "scope": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                  "domain": "k8s",
+                  "labels": {
+                    "ops.task": "assistant-live-20261013",
+                    "ops.platform.test": "ops-quality-20261127"
+                  },
+                  "apiGroup": "core",
+                  "stableId": "89c7a0a7-4623-4596-b98b-efb823840715",
+                  "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                  "namespace": "ops-assistant-live-20261127",
+                  "updatedAt": "2026-11-29T01:12:10.303282Z",
+                  "attributes": {
+                    "health": "abnormal",
+                    "status": {
+                      "phase": "Running",
+                      "conditions": [
+                        {
+                          "type": "PodReadyToStartContainers",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T07:49:20Z"
+                        },
+                        {
+                          "type": "Initialized",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T07:49:20Z"
+                        },
+                        {
+                          "type": "Ready",
+                          "reason": "ContainersNotReady",
+                          "status": "False",
+                          "lastTransitionTime": "2026-11-29T01:10:17Z"
+                        },
+                        {
+                          "type": "ContainersReady",
+                          "reason": "ContainersNotReady",
+                          "status": "False",
+                          "lastTransitionTime": "2026-11-29T01:10:17Z"
+                        },
+                        {
+                          "type": "PodScheduled",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T07:49:20Z"
+                        }
+                      ],
+                      "containerStatuses": [
+                        {
+                          "name": "app",
+                          "ready": false,
+                          "state": {
+                            "waiting": {
+                              "reason": "CrashLoopBackOff"
+                            }
+                          },
+                          "imageID": "docker.io/library/import-2026-11-27@sha256:84280f25c35f6ee322944da5627d921ca205ad1b366e8a1f25f6f4a8ff0c316e",
+                          "lastState": {
+                            "terminated": {
+                              "reason": "Error",
+                              "exitCode": 17,
+                              "startedAt": "2026-11-29T01:10:12Z",
+                              "finishedAt": "2026-11-29T01:10:16Z",
+                              "containerID": "containerd://6ee434d53a5b94047d68c2e2c819116180a3f755aeed2bf1ed72b61048dd445a"
+                            }
+                          },
+                          "containerID": "containerd://6ee434d53a5b94047d68c2e2c819116180a3f755aeed2bf1ed72b61048dd445a",
+                          "restartCount": 32
+                        }
+                      ]
+                    },
+                    "resourceDomain": "kubernetes"
+                  },
+                  "sourceRefs": [
+                    "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                  ],
+                  "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+                  "lastObservedAt": "2026-11-29T01:12:10.303282Z",
+                  "firstObservedAt": "2026-11-29T01:12:10.303282Z"
+                }
+              ],
+              "budgets": {
+                "maxDepth": 1,
+                "maxEdges": 400,
+                "maxNodes": 200,
+                "edgeCount": 4,
+                "nodeCount": 5,
+                "truncated": false,
+                "storageMaxDepth": 1
+              },
+              "partial": true,
+              "warnings": [
+                "scope_limited"
+              ],
+              "conflicts": null,
+              "freshness": "fresh",
+              "collectedAt": "2026-11-29T09:12:34.679146+08:00",
+              "graphRevision": {
+                "ownerEpoch": 1,
+                "graphGeneration": 1
+              },
+              "ownerInstance": "d4e954dd-ef60-4a1a-bbf5-57ceff1f5470",
+              "schemaVersion": "resource-graph/v2",
+              "dependencyOnly": [],
+              "rankedEvidence": [],
+              "degradedSources": [],
+              "directlyAffected": [],
+              "indirectlyAffected": [],
+              "observationSources": [
+                {
+                  "revision": 1,
+                  "scopeDigest": "sha256:9902003636676c31e69c74001529883544ca112ed4107f3b5a9be153094a4f4e",
+                  "sourceRegistrationId": "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                }
+              ],
+              "relationReferences": []
+            },
+            "tool": "get_resource_context",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 3088,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 38,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41871148,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-6987-7714-b4b3-b82d55e2615a",
+          "toolName": "get_resource_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "events": [],
+              "window": {
+                "to": "2026-11-27T07:56:19Z",
+                "from": "2026-11-27T07:55:19Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "records": [],
+              "complete": false,
+              "baselines": [],
+              "relations": [],
+              "truncated": false,
+              "eventScope": "registered_source_namespaces_and_frozen_authorization",
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+              "coverageClock": "observed_at",
+              "relationScope": "frozen_authorization/native-history-v1",
+              "coverageProofs": [
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:9902003636676c31e69c74001529883544ca112ed4107f3b5a9be153094a4f4e",
+                    "sourceRegistrationId": "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                  },
+                  "status": "partial",
+                  "window": {
+                    "to": "2026-11-27T07:56:19Z",
+                    "from": "2026-11-27T07:55:19Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "streams": [
+                    {
+                      "gvr": "/v1/pods",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/nodes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/services",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/configmaps",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/persistentvolumeclaims",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/persistentvolumes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/events",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/deployments",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/replicasets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/statefulsets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/daemonsets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "batch/v1/jobs",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/storageclasses",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/csidrivers",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/csinodes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/volumeattachments",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "discovery.k8s.io/v1/endpointslices",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    }
+                  ],
+                  "truncated": false,
+                  "schemaVersion": "history-coverage-proof/v1",
+                  "checkpointDigest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                }
+              ],
+              "missingEvidence": [
+                "window_start_state_unobserved",
+                "history_observations_only_not_complete_coverage",
+                "resource_history_missing",
+                "native_event_history_missing"
+              ],
+              "relationsComplete": true,
+              "coverageTransitions": [],
+              "nativeEventTimeCoverage": "native_occurrence_time_not_attested"
+            },
+            "tool": "resource_history",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 4658,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 37,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41866490,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-6ac5-757a-8273-ed841a8d688e",
+          "toolName": "resource_history"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "limit": 50,
+              "window": {
+                "to": "2026-11-27T07:56:19Z",
+                "from": "2026-11-27T07:55:19Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "sources": [],
+              "findings": [],
+              "truncated": false,
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+              "coverageClock": "stored_outbox_observed_at",
+              "missingEvidence": [
+                "historical_finding_revisions_before_recording_origin_unavailable"
+              ],
+              "coverageBoundary": "stored_revisions_only_not_external_detector_coverage",
+              "recordingStartedAt": "2026-11-29T09:12:10.256916+08:00"
+            },
+            "tool": "resource_findings",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 1068,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 36,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41865422,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-6b1b-7962-b2dc-6f2f447d0000",
+          "toolName": "resource_findings"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "window": {
+                "to": "2026-11-27T07:56:19Z",
+                "from": "2026-11-27T07:55:19Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "changes": [],
+              "sources": [],
+              "complete": false,
+              "truncated": false,
+              "executions": [],
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+              "coverageProofs": [
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:9902003636676c31e69c74001529883544ca112ed4107f3b5a9be153094a4f4e",
+                    "sourceRegistrationId": "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                  },
+                  "status": "partial",
+                  "window": {
+                    "to": "2026-11-27T07:56:19Z",
+                    "from": "2026-11-27T07:55:19Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "streams": [
+                    {
+                      "gvr": "/v1/pods",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/nodes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/services",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/configmaps",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/persistentvolumeclaims",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/persistentvolumes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/events",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/deployments",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/replicasets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/statefulsets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/daemonsets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "batch/v1/jobs",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/storageclasses",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/csidrivers",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/csinodes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/volumeattachments",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "discovery.k8s.io/v1/endpointslices",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    }
+                  ],
+                  "truncated": false,
+                  "schemaVersion": "history-coverage-proof/v1",
+                  "checkpointDigest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                }
+              ],
+              "missingEvidence": [
+                "change_event_time_unverified",
+                "execution_success_not_target_change"
+              ]
+            },
+            "tool": "resource_changes",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 4304,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 35,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41861118,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-6b61-7b65-93ae-aee035b86a88",
+          "toolName": "resource_changes"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "version": "analysis-catalog/v1",
+              "datasets": [
+                {
+                  "id": "logs.records",
+                  "name": "日志完整聚合",
+                  "unit": "logs",
+                  "kinds": [],
+                  "metric": "log_count",
+                  "source": "victorialogs",
+                  "filters": [
+                    "namespace",
+                    "level"
+                  ],
+                  "maxGroups": 50,
+                  "dimensions": [
+                    "namespace",
+                    "level",
+                    "time",
+                    "comparison"
+                  ],
+                  "operations": [
+                    "aggregate",
+                    "trend",
+                    "compare",
+                    "compare_percent",
+                    "samples"
+                  ],
+                  "calculation": "授权 selector 在聚合之前执行；固定服务端模板，受验证覆盖窗口约束。 compare_percent 由平台计算绝对相对变化百分比，以 increase/decrease 标明方向，基线为零不计算。CPU 趋势为固定 5 分钟 rate；重启和日志趋势为每个时间点之前一个 step 的增量/计数，不是累积数量。 samples 最多返回20条脱敏样例；value仅表示本次返回样例数，不是日志总数；样例始终partial。",
+                  "description": "仅在来源、collector、UID 标签和覆盖范围验证通过后开放；缺失不能推断零。",
+                  "zeroMeaning": "空来源返回 no_data；仅完整已验证覆盖可以发布精确零。",
+                  "healthValues": [],
+                  "requiredFilters": [],
+                  "templateVersion": "logs.records/v1",
+                  "historySupported": true,
+                  "clusterScopedKinds": [],
+                  "authorizationDomain": "operational"
+                }
+              ],
+              "schemaVersion": "analysis-catalog/v1"
+            },
+            "tool": "describe_analysis_dataset",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 1753,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 34,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 7984414,
+                "resultBytes": 41696541,
+                "outputTokens": 65466,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-73d8-78ae-a1bc-c69689f2279e",
+          "toolName": "describe_analysis_dataset"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "version": "analysis-catalog/v1",
+              "datasets": [
+                {
+                  "id": "metrics.pod-restarts",
+                  "name": "Pod 重启增量",
+                  "unit": "restarts",
+                  "kinds": [],
+                  "metric": "restart_increase",
+                  "source": "victoriametrics",
+                  "filters": [
+                    "namespace"
+                  ],
+                  "maxGroups": 50,
+                  "dimensions": [
+                    "namespace",
+                    "uid",
+                    "time",
+                    "comparison"
+                  ],
+                  "operations": [
+                    "aggregate",
+                    "trend",
+                    "compare",
+                    "compare_percent"
+                  ],
+                  "calculation": "授权 selector 在聚合之前执行；固定服务端模板，受验证覆盖窗口约束。 compare_percent 由平台计算绝对相对变化百分比，以 increase/decrease 标明方向，基线为零不计算。CPU 趋势为固定 5 分钟 rate；重启和日志趋势为每个时间点之前一个 step 的增量/计数，不是累积数量。",
+                  "description": "仅在来源、collector、UID 标签和覆盖范围验证通过后开放；缺失不能推断零。",
+                  "zeroMeaning": "空来源返回 no_data；仅完整已验证覆盖可以发布精确零。",
+                  "healthValues": [],
+                  "requiredFilters": [],
+                  "templateVersion": "metrics.pod-restarts/v1",
+                  "historySupported": true,
+                  "clusterScopedKinds": [],
+                  "authorizationDomain": "operational"
+                }
+              ],
+              "schemaVersion": "analysis-catalog/v1"
+            },
+            "tool": "describe_analysis_dataset",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 1639,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 33,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 7984414,
+                "resultBytes": 41694902,
+                "outputTokens": 65466,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-73db-7363-b739-31c9eeca361d",
+          "toolName": "describe_analysis_dataset"
+        },
+        {
+          "errorCode": "",
+          "intent": {
+            "stepSeconds": 60,
+            "timeRange": {
+              "from": "2026-11-27T07:55:19Z",
+              "to": "2026-11-27T07:56:19Z",
+              "timezone": "Asia/Shanghai"
+            },
+            "schemaVersion": "query-intent/v1",
+            "datasetId": "metrics.pod-restarts",
+            "operation": "trend",
+            "metrics": [
+              "restart_increase"
+            ],
+            "dimensions": [
+              "time"
+            ],
+            "filters": [],
+            "sort": [],
+            "limit": 2
+          },
+          "result": {
+            "data": {
+              "scope": {
+                "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                "resources": [
+                  "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715"
+                ],
+                "clusterUid": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                "namespaces": [
+                  "ops-assistant-live-20261127"
+                ],
+                "clusterScoped": false,
+                "authorizationRevision": "sha256:1f84e5373be8d53ef5d406eb270847e74ca5bcc5f32ede95539d661f469d017d"
+              },
+              "filters": [],
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+              "queryResultRefs": [
+                "01a224dc-7e2f-7635-997b-cf6631f13270"
+              ],
+              "storedQueryResult": {
+                "facts": [
+                  {
+                    "row": 0,
+                    "unit": "restarts",
+                    "exact": true,
+                    "value": 0,
+                    "column": "value",
+                    "factId": "sha256:3a702004a3ee25f0dc2da218d346926340252137aa3750016cebcc72e8502837",
+                    "schemaVersion": "query-fact/v1"
+                  },
+                  {
+                    "row": 1,
+                    "unit": "restarts",
+                    "exact": true,
+                    "value": 1,
+                    "column": "value",
+                    "factId": "sha256:809b699b43fc7f1b99ac1f0e31b075fe374533f6917f67439ec4f9d44c3e3dbc",
+                    "schemaVersion": "query-fact/v1"
+                  }
+                ],
+                "result": {
+                  "rows": [
+                    {
+                      "value": 0,
+                      "dimension": "2026-11-27T07:55:19Z"
+                    },
+                    {
+                      "value": 1,
+                      "dimension": "2026-11-27T07:56:19Z"
+                    }
+                  ],
+                  "unit": "restarts",
+                  "exact": true,
+                  "status": "complete",
+                  "warnings": [],
+                  "datasetId": "metrics.pod-restarts",
+                  "dimension": "time",
+                  "freshness": "fresh",
+                  "timeRange": {
+                    "to": "2026-11-27T07:56:19Z",
+                    "from": "2026-11-27T07:55:19Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "truncated": false,
+                  "planDigest": "sha256:835058980d0ff66d84f23c4b458020c1259eb250a1af438edb142eed2a95d0d3",
+                  "scopeDigest": "sha256:b6de22ba161e65dd8ab72b26c36c31c37d73ea4dff5fb4b77c82f429d2e549e6",
+                  "stepSeconds": 60,
+                  "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+                  "schemaVersion": "query-result/v1",
+                  "snapshotReadAt": "2026-11-29T01:12:39.62728Z",
+                  "sourceManifest": {
+                    "revision": 1,
+                    "sourceId": "b2ae6bff-64a7-470c-b48c-9e905e000044",
+                    "queryHash": "sha256:4a63b0b495445cff99dc5d74dd9f524e6bd34d3a9b813a73ef3c042b63a62fbf",
+                    "coverageTo": "2026-11-27T07:56:19Z",
+                    "coverageFrom": "2026-11-27T07:55:19Z",
+                    "bindingDigest": "sha256:f85914d82b7777cfec5d60becf6f2c3206068d984d9fd72b889cd5a390c4b25f",
+                    "templateVersion": "metrics.pod-restarts-trend/v1",
+                    "qualificationDigest": "sha256:bc18a28a18ab016a03b3a97669b619b22b57a05f84c68a80cbc97dcdf2aa463f"
+                  },
+                  "degradedSources": []
+                },
+                "contentDigest": "sha256:8f10ab16030279e35094a8036e28de884bda07e1e2b8d9ee957fb886d6bf2ae4",
+                "queryResultId": "01a224dc-7e2f-7635-997b-cf6631f13270"
+              }
+            },
+            "tool": "execute_analysis_query",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2928,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 32,
+                "graphNodes": 8000,
+                "rawQueries": 9,
+                "inputTokens": 7966525,
+                "resultBytes": 41572587,
+                "outputTokens": 64954,
+                "evidenceItems": 4000,
+                "modelRequests": 6,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-7d7c-70cf-bd18-d6accf968017",
+          "toolName": "execute_analysis_query"
+        },
+        {
+          "errorCode": "",
+          "intent": {
+            "timeRange": {
+              "from": "2026-11-27T07:55:19Z",
+              "to": "2026-11-27T07:56:19Z",
+              "timezone": "Asia/Shanghai"
+            },
+            "schemaVersion": "query-intent/v1",
+            "datasetId": "logs.records",
+            "operation": "samples",
+            "metrics": [
+              "log_count"
+            ],
+            "dimensions": [],
+            "filters": [],
+            "sort": [],
+            "limit": 20
+          },
+          "result": {
+            "data": {
+              "scope": {
+                "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                "resources": [
+                  "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715"
+                ],
+                "clusterUid": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                "namespaces": [
+                  "ops-assistant-live-20261127"
+                ],
+                "clusterScoped": false,
+                "authorizationRevision": "sha256:1f84e5373be8d53ef5d406eb270847e74ca5bcc5f32ede95539d661f469d017d"
+              },
+              "filters": [],
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+              "queryResultRefs": [
+                "01a224dc-7efa-7e7e-b839-1ae406a93a46"
+              ],
+              "storedQueryResult": {
+                "facts": [
+                  {
+                    "row": 0,
+                    "unit": "logs",
+                    "exact": false,
+                    "value": 1,
+                    "column": "value",
+                    "factId": "sha256:88200377ef43fa3cceedd5626a7f6aa554c5b7e5a33280d89a999dfdd77d2461",
+                    "schemaVersion": "query-fact/v1"
+                  }
+                ],
+                "result": {
+                  "rows": [
+                    {
+                      "value": 1,
+                      "dimension": ""
+                    }
+                  ],
+                  "unit": "logs",
+                  "exact": false,
+                  "status": "partial",
+                  "samples": [
+                    {
+                      "level": "error",
+                      "message": "{\"event\":\"owned_test_exit\",\"exitCode\":17,\"level\":\"error\"}",
+                      "timestamp": "2026-11-27T07:55:22.34605155Z"
+                    }
+                  ],
+                  "warnings": [
+                    "bounded_sanitized_samples_not_total_count"
+                  ],
+                  "datasetId": "logs.records",
+                  "dimension": "",
+                  "freshness": "fresh",
+                  "timeRange": {
+                    "to": "2026-11-27T07:56:19Z",
+                    "from": "2026-11-27T07:55:19Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "truncated": false,
+                  "planDigest": "sha256:3a6564e6c285cb0883a5adb2921fee6dca0342af221cc20846f9fe62ec23d7f9",
+                  "scopeDigest": "sha256:b6de22ba161e65dd8ab72b26c36c31c37d73ea4dff5fb4b77c82f429d2e549e6",
+                  "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+                  "schemaVersion": "query-result/v1",
+                  "snapshotReadAt": "2026-11-29T01:12:39.827688Z",
+                  "sourceManifest": {
+                    "revision": 1,
+                    "sourceId": "741aef02-92b6-4539-afd3-882221da0038",
+                    "queryHash": "sha256:288d06e6facc8690dee4f23a07335a8aa90e757e59266156fda1fd033427e44c",
+                    "coverageTo": "2026-11-27T07:56:19Z",
+                    "coverageFrom": "2026-11-27T07:55:19Z",
+                    "bindingDigest": "sha256:eddabc1105dac4216f36e0f5509b8bdbea97899af776c1b0d7fc49ac84f3baa1",
+                    "templateVersion": "logs.records-samples/v1",
+                    "qualificationDigest": "sha256:5e6b98e053ad72470e52e397241beecdc98f138dac99e0c3ae77a1693b136e20"
+                  },
+                  "degradedSources": []
+                },
+                "contentDigest": "sha256:b91e65426602167435d341b9d882e444d16d2d275a0fd6d6ff89529fc52fa2b1",
+                "queryResultId": "01a224dc-7efa-7e7e-b839-1ae406a93a46"
+              }
+            },
+            "tool": "execute_analysis_query",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2833,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 31,
+                "graphNodes": 8000,
+                "rawQueries": 8,
+                "inputTokens": 7966525,
+                "resultBytes": 41569754,
+                "outputTokens": 64954,
+                "evidenceItems": 4000,
+                "modelRequests": 6,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-7d80-7e21-b9b4-9f883ec81a4f",
+          "toolName": "execute_analysis_query"
+        }
+      ],
+      "turnId": "01a224dc-657f-7b42-8481-d242e7b2afbe"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-29T01:12:54.842972Z",
+        "partial": true,
+        "summary": "重新读取的当前快照（lastObservedAt 2026-11-29T01:12:10Z）仍显示 fault-pod 容器 app 处于 CrashLoopBackOff、Ready=False、restartCount=32，lastState.terminated 记录实际退出码 exitCode=17（reason=Error）；同一冻结窗口 2026-11-27T07:55:19Z–07:56:19Z 内重启增量为 0→1，日志样例仅 1 条 error（owned_test_exit、exitCode 17），但退出码与日志样本都不构成已确认根因。",
+        "factRefs": [
+          {
+            "factId": "sha256:3a702004a3ee25f0dc2da218d346926340252137aa3750016cebcc72e8502837",
+            "queryResultId": "01a224dc-a691-7ce0-8bcc-4f8719447a8e"
+          },
+          {
+            "factId": "sha256:809b699b43fc7f1b99ac1f0e31b075fe374533f6917f67439ec4f9d44c3e3dbc",
+            "queryResultId": "01a224dc-a691-7ce0-8bcc-4f8719447a8e"
+          },
+          {
+            "factId": "sha256:88200377ef43fa3cceedd5626a7f6aa554c5b7e5a33280d89a999dfdd77d2461",
+            "queryResultId": "01a224dc-a5c6-70a4-885b-5186bda24086"
+          }
+        ],
+        "warnings": [
+          "当前快照仅证明 lastObservedAt 时刻状态，不能回溯证明 2026-11-27 故障窗口内的状态",
+          "重启趋势为每点前一个 step 的增量，不是累计重启数；restartCount=32 来自当前快照",
+          "get_resource_context 返回 partial=true（scope_limited），关系边为空",
+          "source_read_partial:get_resource_context",
+          "source_read_partial:resource_history",
+          "source_read_partial:resource_findings",
+          "source_read_partial:resource_changes",
+          "source_read_partial:execute_analysis_query",
+          "query_result_incomplete"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715"
+        ],
+        "hypotheses": [
+          {
+            "key": "app-exit-17-crashloop",
+            "summary": "容器 app 以退出码 17 反复退出并进入 CrashLoopBackOff；日志样例中的 owned_test_exit/exitCode 17 与 lastState.terminated 一致，提示退出由应用进程自身触发，但触发条件与根因未确认。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取更近窗口日志样例定位退出前错误",
+              "核对镜像/启动参数变更"
+            ],
+            "missingEvidence": [
+              "窗口内原生事件与容器启动参数证据",
+              "退出码 17 的应用侧定义与触发条件"
+            ]
+          },
+          {
+            "key": "restart-continuity",
+            "summary": "冻结窗口内重启增量为 0→1，当前快照 restartCount=32，说明重启在窗口内已开始并持续累积；窗口起点状态未观测，无法证明此前是否已重启。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取更长但仍在覆盖内的重启趋势"
+            ],
+            "missingEvidence": [
+              "窗口起点 Pod 状态与历史重启序列",
+              "窗口前连续覆盖证明"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "在授权范围内读取更近窗口的 metrics.pod-restarts 趋势，确认重启是否持续增长",
+          "读取更近窗口的 logs.records 样例，寻找退出码 17 前后的应用错误上下文",
+          "核对容器镜像与启动参数变更记录，判断退出码 17 是否由应用自身逻辑触发"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:03339dee-c992-4c3b-b9da-cc1a34b1227e",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "冻结窗口内 Pod 原生历史覆盖为 collection_start_unobserved，窗口起点状态未观测",
+          "resource_findings 仅覆盖存储 outbox 修订（recordingStartedAt 2026-11-29T09:12:10+08:00），窗口内无 Finding 修订",
+          "日志样例为脱敏有界样本（status=partial），不能作为日志总数或完整退出原因",
+          "缺少容器启动命令、配置与退出码 17 的应用侧语义证据"
+        ],
+        "queryResultRefs": [
+          "01a224dc-a691-7ce0-8bcc-4f8719447a8e",
+          "01a224dc-a5c6-70a4-885b-5186bda24086"
+        ],
+        "resourceSourceSteps": [
+          {
+            "tool": "resource_history",
+            "stepId": "01a224dc-9b17-780a-953a-f00e9c786d14",
+            "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+            "contentDigest": "sha256:b3ea5398f93594a03ab1b829f1726e70b7860a6802764a922098c78aa627e227"
+          },
+          {
+            "tool": "resource_findings",
+            "stepId": "01a224dc-9b5f-790c-9ac2-9207bed1ede6",
+            "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+            "contentDigest": "sha256:b547e711298ba2ad6fb5e84948b15ab3158c0c56b3c42ab02fd78ca55bbc78c5"
+          },
+          {
+            "tool": "resource_changes",
+            "stepId": "01a224dc-9ba9-7328-8498-55cb7c167655",
+            "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+            "contentDigest": "sha256:4b10c5625fe8090d90ec23fc21aa486447f5e364c981956395f1f83dd385e5d7"
+          }
+        ]
+      },
+      "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+      "failedTools": [],
+      "frozenWindow": {
+        "from": "2026-11-27T07:55:19Z",
+        "to": "2026-11-27T07:56:19Z",
+        "timezone": "Asia/Shanghai"
+      },
+      "jobId": "01a224dc-9806-7291-9e1b-b4fbcf77aeb9",
+      "kind": "Pod",
+      "logRead": true,
+      "metricRead": true,
+      "state": "partial",
+      "steps": [
+        {
+          "errorCode": "",
+          "state": "succeeded",
+          "stepId": "01a224dc-9973-7762-abad-ac0dec6efc87",
+          "toolName": "get_assistant_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "edges": [],
+              "nodes": [
+                {
+                  "kind": "Pod",
+                  "name": "fault-pod",
+                  "scope": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                  "domain": "k8s",
+                  "labels": {
+                    "ops.task": "assistant-live-20261013",
+                    "ops.platform.test": "ops-quality-20261127"
+                  },
+                  "apiGroup": "core",
+                  "stableId": "89c7a0a7-4623-4596-b98b-efb823840715",
+                  "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                  "namespace": "ops-assistant-live-20261127",
+                  "updatedAt": "2026-11-29T01:12:10.303282Z",
+                  "attributes": {
+                    "health": "abnormal",
+                    "status": {
+                      "phase": "Running",
+                      "conditions": [
+                        {
+                          "type": "PodReadyToStartContainers",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T07:49:20Z"
+                        },
+                        {
+                          "type": "Initialized",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T07:49:20Z"
+                        },
+                        {
+                          "type": "Ready",
+                          "reason": "ContainersNotReady",
+                          "status": "False",
+                          "lastTransitionTime": "2026-11-29T01:10:17Z"
+                        },
+                        {
+                          "type": "ContainersReady",
+                          "reason": "ContainersNotReady",
+                          "status": "False",
+                          "lastTransitionTime": "2026-11-29T01:10:17Z"
+                        },
+                        {
+                          "type": "PodScheduled",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T07:49:20Z"
+                        }
+                      ],
+                      "containerStatuses": [
+                        {
+                          "name": "app",
+                          "ready": false,
+                          "state": {
+                            "waiting": {
+                              "reason": "CrashLoopBackOff"
+                            }
+                          },
+                          "imageID": "docker.io/library/import-2026-11-27@sha256:84280f25c35f6ee322944da5627d921ca205ad1b366e8a1f25f6f4a8ff0c316e",
+                          "lastState": {
+                            "terminated": {
+                              "reason": "Error",
+                              "exitCode": 17,
+                              "startedAt": "2026-11-29T01:10:12Z",
+                              "finishedAt": "2026-11-29T01:10:16Z",
+                              "containerID": "containerd://6ee434d53a5b94047d68c2e2c819116180a3f755aeed2bf1ed72b61048dd445a"
+                            }
+                          },
+                          "containerID": "containerd://6ee434d53a5b94047d68c2e2c819116180a3f755aeed2bf1ed72b61048dd445a",
+                          "restartCount": 32
+                        }
+                      ]
+                    },
+                    "resourceDomain": "kubernetes"
+                  },
+                  "sourceRefs": [
+                    "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                  ],
+                  "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+                  "lastObservedAt": "2026-11-29T01:12:10.303282Z",
+                  "firstObservedAt": "2026-11-29T01:12:10.303282Z"
+                }
+              ],
+              "budgets": {
+                "maxDepth": 1,
+                "maxEdges": 400,
+                "maxNodes": 200,
+                "edgeCount": 4,
+                "nodeCount": 5,
+                "truncated": false,
+                "storageMaxDepth": 1
+              },
+              "partial": true,
+              "warnings": [
+                "scope_limited"
+              ],
+              "conflicts": null,
+              "freshness": "fresh",
+              "collectedAt": "2026-11-29T09:12:47.082494+08:00",
+              "graphRevision": {
+                "ownerEpoch": 1,
+                "graphGeneration": 1
+              },
+              "ownerInstance": "d4e954dd-ef60-4a1a-bbf5-57ceff1f5470",
+              "schemaVersion": "resource-graph/v2",
+              "dependencyOnly": [],
+              "rankedEvidence": [],
+              "degradedSources": [],
+              "directlyAffected": [],
+              "indirectlyAffected": [],
+              "observationSources": [
+                {
+                  "revision": 1,
+                  "scopeDigest": "sha256:9902003636676c31e69c74001529883544ca112ed4107f3b5a9be153094a4f4e",
+                  "sourceRegistrationId": "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                }
+              ],
+              "relationReferences": []
+            },
+            "tool": "get_resource_context",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 3088,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 38,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41860922,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-9a5c-7733-aaf6-bd538de68112",
+          "toolName": "get_resource_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "events": [],
+              "window": {
+                "to": "2026-11-27T07:56:19Z",
+                "from": "2026-11-27T07:55:19Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "records": [],
+              "complete": false,
+              "baselines": [],
+              "relations": [],
+              "truncated": false,
+              "eventScope": "registered_source_namespaces_and_frozen_authorization",
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+              "coverageClock": "observed_at",
+              "relationScope": "frozen_authorization/native-history-v1",
+              "coverageProofs": [
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:9902003636676c31e69c74001529883544ca112ed4107f3b5a9be153094a4f4e",
+                    "sourceRegistrationId": "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                  },
+                  "status": "partial",
+                  "window": {
+                    "to": "2026-11-27T07:56:19Z",
+                    "from": "2026-11-27T07:55:19Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "streams": [
+                    {
+                      "gvr": "/v1/pods",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/nodes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/services",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/configmaps",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/persistentvolumeclaims",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/persistentvolumes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/events",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/deployments",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/replicasets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/statefulsets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/daemonsets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "batch/v1/jobs",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/storageclasses",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/csidrivers",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/csinodes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/volumeattachments",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "discovery.k8s.io/v1/endpointslices",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    }
+                  ],
+                  "truncated": false,
+                  "schemaVersion": "history-coverage-proof/v1",
+                  "checkpointDigest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                }
+              ],
+              "missingEvidence": [
+                "window_start_state_unobserved",
+                "history_observations_only_not_complete_coverage",
+                "resource_history_missing",
+                "native_event_history_missing"
+              ],
+              "relationsComplete": true,
+              "coverageTransitions": [],
+              "nativeEventTimeCoverage": "native_occurrence_time_not_attested"
+            },
+            "tool": "resource_history",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 4658,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 37,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41856264,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-9b17-780a-953a-f00e9c786d14",
+          "toolName": "resource_history"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "limit": 50,
+              "window": {
+                "to": "2026-11-27T07:56:19Z",
+                "from": "2026-11-27T07:55:19Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "sources": [],
+              "findings": [],
+              "truncated": false,
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+              "coverageClock": "stored_outbox_observed_at",
+              "missingEvidence": [
+                "historical_finding_revisions_before_recording_origin_unavailable"
+              ],
+              "coverageBoundary": "stored_revisions_only_not_external_detector_coverage",
+              "recordingStartedAt": "2026-11-29T09:12:10.256916+08:00"
+            },
+            "tool": "resource_findings",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 1068,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 36,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41855196,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-9b5f-790c-9ac2-9207bed1ede6",
+          "toolName": "resource_findings"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "window": {
+                "to": "2026-11-27T07:56:19Z",
+                "from": "2026-11-27T07:55:19Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "changes": [],
+              "sources": [],
+              "complete": false,
+              "truncated": false,
+              "executions": [],
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+              "coverageProofs": [
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:9902003636676c31e69c74001529883544ca112ed4107f3b5a9be153094a4f4e",
+                    "sourceRegistrationId": "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                  },
+                  "status": "partial",
+                  "window": {
+                    "to": "2026-11-27T07:56:19Z",
+                    "from": "2026-11-27T07:55:19Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "streams": [
+                    {
+                      "gvr": "/v1/pods",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/nodes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/services",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/configmaps",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/persistentvolumeclaims",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/persistentvolumes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "/v1/events",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/deployments",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/replicasets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/statefulsets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "apps/v1/daemonsets",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "batch/v1/jobs",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/storageclasses",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/csidrivers",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/csinodes",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "storage.k8s.io/v1/volumeattachments",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    },
+                    {
+                      "gvr": "discovery.k8s.io/v1/endpointslices",
+                      "gaps": [
+                        {
+                          "to": "2026-11-27T07:56:19Z",
+                          "from": "2026-11-27T07:55:19Z",
+                          "reason": "collection_start_unobserved"
+                        }
+                      ],
+                      "status": "partial",
+                      "covered": []
+                    }
+                  ],
+                  "truncated": false,
+                  "schemaVersion": "history-coverage-proof/v1",
+                  "checkpointDigest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                }
+              ],
+              "missingEvidence": [
+                "change_event_time_unverified",
+                "execution_success_not_target_change"
+              ]
+            },
+            "tool": "resource_changes",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 4304,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 35,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41850892,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-9ba9-7328-8498-55cb7c167655",
+          "toolName": "resource_changes"
+        },
+        {
+          "errorCode": "",
+          "intent": {
+            "timeRange": {
+              "from": "2026-11-27T07:55:19Z",
+              "to": "2026-11-27T07:56:19Z",
+              "timezone": "Asia/Shanghai"
+            },
+            "schemaVersion": "query-intent/v1",
+            "datasetId": "logs.records",
+            "operation": "samples",
+            "metrics": [
+              "log_count"
+            ],
+            "dimensions": [],
+            "filters": [],
+            "sort": [],
+            "limit": 20
+          },
+          "result": {
+            "data": {
+              "scope": {
+                "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                "resources": [
+                  "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715"
+                ],
+                "clusterUid": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                "namespaces": [
+                  "ops-assistant-live-20261127"
+                ],
+                "clusterScoped": false,
+                "authorizationRevision": "sha256:1f84e5373be8d53ef5d406eb270847e74ca5bcc5f32ede95539d661f469d017d"
+              },
+              "filters": [],
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+              "queryResultRefs": [
+                "01a224dc-a5c6-70a4-885b-5186bda24086"
+              ],
+              "storedQueryResult": {
+                "facts": [
+                  {
+                    "row": 0,
+                    "unit": "logs",
+                    "exact": false,
+                    "value": 1,
+                    "column": "value",
+                    "factId": "sha256:88200377ef43fa3cceedd5626a7f6aa554c5b7e5a33280d89a999dfdd77d2461",
+                    "schemaVersion": "query-fact/v1"
+                  }
+                ],
+                "result": {
+                  "rows": [
+                    {
+                      "value": 1,
+                      "dimension": ""
+                    }
+                  ],
+                  "unit": "logs",
+                  "exact": false,
+                  "status": "partial",
+                  "samples": [
+                    {
+                      "level": "error",
+                      "message": "{\"event\":\"owned_test_exit\",\"exitCode\":17,\"level\":\"error\"}",
+                      "timestamp": "2026-11-27T07:55:22.34605155Z"
+                    }
+                  ],
+                  "warnings": [
+                    "bounded_sanitized_samples_not_total_count"
+                  ],
+                  "datasetId": "logs.records",
+                  "dimension": "",
+                  "freshness": "fresh",
+                  "timeRange": {
+                    "to": "2026-11-27T07:56:19Z",
+                    "from": "2026-11-27T07:55:19Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "truncated": false,
+                  "planDigest": "sha256:3a6564e6c285cb0883a5adb2921fee6dca0342af221cc20846f9fe62ec23d7f9",
+                  "scopeDigest": "sha256:b6de22ba161e65dd8ab72b26c36c31c37d73ea4dff5fb4b77c82f429d2e549e6",
+                  "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+                  "schemaVersion": "query-result/v1",
+                  "snapshotReadAt": "2026-11-29T01:12:49.760532Z",
+                  "sourceManifest": {
+                    "revision": 1,
+                    "sourceId": "741aef02-92b6-4539-afd3-882221da0038",
+                    "queryHash": "sha256:288d06e6facc8690dee4f23a07335a8aa90e757e59266156fda1fd033427e44c",
+                    "coverageTo": "2026-11-27T07:56:19Z",
+                    "coverageFrom": "2026-11-27T07:55:19Z",
+                    "bindingDigest": "sha256:eddabc1105dac4216f36e0f5509b8bdbea97899af776c1b0d7fc49ac84f3baa1",
+                    "templateVersion": "logs.records-samples/v1",
+                    "qualificationDigest": "sha256:5e6b98e053ad72470e52e397241beecdc98f138dac99e0c3ae77a1693b136e20"
+                  },
+                  "degradedSources": []
+                },
+                "contentDigest": "sha256:da88d3632024078a0bf4f6d1efae8c9b3b4f5f37c145f5d7ebfff8108e0b0a2a",
+                "queryResultId": "01a224dc-a5c6-70a4-885b-5186bda24086"
+              }
+            },
+            "tool": "execute_analysis_query",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2833,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 34,
+                "graphNodes": 8000,
+                "rawQueries": 9,
+                "inputTokens": 7974423,
+                "resultBytes": 41671713,
+                "outputTokens": 64893,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-a52a-70da-a077-cb626d45da93",
+          "toolName": "execute_analysis_query"
+        },
+        {
+          "errorCode": "",
+          "intent": {
+            "stepSeconds": 60,
+            "timeRange": {
+              "from": "2026-11-27T07:55:19Z",
+              "to": "2026-11-27T07:56:19Z",
+              "timezone": "Asia/Shanghai"
+            },
+            "schemaVersion": "query-intent/v1",
+            "datasetId": "metrics.pod-restarts",
+            "operation": "trend",
+            "metrics": [
+              "restart_increase"
+            ],
+            "dimensions": [
+              "time"
+            ],
+            "filters": [],
+            "sort": [],
+            "limit": 2
+          },
+          "result": {
+            "data": {
+              "scope": {
+                "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                "resources": [
+                  "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715"
+                ],
+                "clusterUid": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                "namespaces": [
+                  "ops-assistant-live-20261127"
+                ],
+                "clusterScoped": false,
+                "authorizationRevision": "sha256:1f84e5373be8d53ef5d406eb270847e74ca5bcc5f32ede95539d661f469d017d"
+              },
+              "filters": [],
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Pod/89c7a0a7-4623-4596-b98b-efb823840715",
+              "queryResultRefs": [
+                "01a224dc-a691-7ce0-8bcc-4f8719447a8e"
+              ],
+              "storedQueryResult": {
+                "facts": [
+                  {
+                    "row": 0,
+                    "unit": "restarts",
+                    "exact": true,
+                    "value": 0,
+                    "column": "value",
+                    "factId": "sha256:3a702004a3ee25f0dc2da218d346926340252137aa3750016cebcc72e8502837",
+                    "schemaVersion": "query-fact/v1"
+                  },
+                  {
+                    "row": 1,
+                    "unit": "restarts",
+                    "exact": true,
+                    "value": 1,
+                    "column": "value",
+                    "factId": "sha256:809b699b43fc7f1b99ac1f0e31b075fe374533f6917f67439ec4f9d44c3e3dbc",
+                    "schemaVersion": "query-fact/v1"
+                  }
+                ],
+                "result": {
+                  "rows": [
+                    {
+                      "value": 0,
+                      "dimension": "2026-11-27T07:55:19Z"
+                    },
+                    {
+                      "value": 1,
+                      "dimension": "2026-11-27T07:56:19Z"
+                    }
+                  ],
+                  "unit": "restarts",
+                  "exact": true,
+                  "status": "complete",
+                  "warnings": [],
+                  "datasetId": "metrics.pod-restarts",
+                  "dimension": "time",
+                  "freshness": "fresh",
+                  "timeRange": {
+                    "to": "2026-11-27T07:56:19Z",
+                    "from": "2026-11-27T07:55:19Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "truncated": false,
+                  "planDigest": "sha256:835058980d0ff66d84f23c4b458020c1259eb250a1af438edb142eed2a95d0d3",
+                  "scopeDigest": "sha256:b6de22ba161e65dd8ab72b26c36c31c37d73ea4dff5fb4b77c82f429d2e549e6",
+                  "stepSeconds": 60,
+                  "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+                  "schemaVersion": "query-result/v1",
+                  "snapshotReadAt": "2026-11-29T01:12:49.962457Z",
+                  "sourceManifest": {
+                    "revision": 1,
+                    "sourceId": "b2ae6bff-64a7-470c-b48c-9e905e000044",
+                    "queryHash": "sha256:4a63b0b495445cff99dc5d74dd9f524e6bd34d3a9b813a73ef3c042b63a62fbf",
+                    "coverageTo": "2026-11-27T07:56:19Z",
+                    "coverageFrom": "2026-11-27T07:55:19Z",
+                    "bindingDigest": "sha256:f85914d82b7777cfec5d60becf6f2c3206068d984d9fd72b889cd5a390c4b25f",
+                    "templateVersion": "metrics.pod-restarts-trend/v1",
+                    "qualificationDigest": "sha256:bc18a28a18ab016a03b3a97669b619b22b57a05f84c68a80cbc97dcdf2aa463f"
+                  },
+                  "degradedSources": []
+                },
+                "contentDigest": "sha256:1bf68261047ffcc9849ecd45238ba8174ba82887aa47aa8987c7e9871e19f4ed",
+                "queryResultId": "01a224dc-a691-7ce0-8bcc-4f8719447a8e"
+              }
+            },
+            "tool": "execute_analysis_query",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2929,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 33,
+                "graphNodes": 8000,
+                "rawQueries": 8,
+                "inputTokens": 7974423,
+                "resultBytes": 41668784,
+                "outputTokens": 64893,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-a52a-7e01-abcb-1c25daf8d940",
+          "toolName": "execute_analysis_query"
+        }
+      ],
+      "turnId": "01a224dc-9806-7290-8e3b-73c033080819"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-29T01:13:06.792006Z",
+        "partial": false,
+        "summary": "冻结窗口 2026-11-27T07:55:19Z–07:56:19Z 内，metrics.node-ready 的 aggregate 结果为 ready_count=0（resources，exact=true，fresh，覆盖完整），说明该窗口内没有任何 Ready 观测；当前快照（lastObservedAt 2026-11-29T01:12:10Z）中 Ready 条件为 status=Unknown、reason=NodeStatusUnknown，lastTransitionTime 2026-11-27T10:34:46Z，即 kubelet 心跳丢失现象，但原因未确认。",
+        "factRefs": [
+          {
+            "factId": "sha256:05738b107397a79aa7245efff323b25939ab1414ba3e4978a3ca5f5ad2e32cc5",
+            "queryResultId": "01a224dc-c951-7003-9f6a-82f784d4ed8c"
+          }
+        ],
+        "warnings": [
+          "ready_count=0 仅表示该窗口内合格观测总体为空/无 Ready 序列，不能推断节点当时一定 NotReady，也不能推断正常",
+          "缺失日志与网络采样不构成正常证据"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966"
+        ],
+        "hypotheses": [
+          {
+            "key": "kubelet-heartbeat-lost",
+            "summary": "节点 Ready 条件为 Unknown/NodeStatusUnknown，符合 kubelet 心跳上报中断的表现；但心跳丢失本身不是根因，具体原因（kubelet 停止、节点不可达或控制面侧上报链路问题）尚未确认。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取窗口内节点日志样例",
+              "核查节点网络可达性"
+            ],
+            "missingEvidence": [
+              "窗口内 kubelet 日志与节点侧进程/网络状态",
+              "控制面到节点的连通性观测"
+            ]
+          },
+          {
+            "key": "ready-not-proven-in-window",
+            "summary": "冻结窗口内 ready_count=0 且覆盖完整，说明该窗口没有 Ready 观测；这既可能是节点未上报 Ready，也可能是采集侧无序列，需以日志/历史覆盖进一步区分。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取 resource_history 覆盖证明"
+            ],
+            "missingEvidence": [
+              "窗口内指标序列存在性明细与采集器侧错误",
+              "历史覆盖证明"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "在冻结窗口内读取该 Node 的 resource-logs/v1 样例，确认 kubelet 心跳与 NodeStatusUnknown 相关事件",
+          "读取 resource_findings 与 resource_history（history-coverage-proof）确认窗口内观测覆盖与异常记录",
+          "核查节点侧 kubelet 进程/网络连通性（需另行授权的能力），以区分心跳上报中断与节点实际故障"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:03339dee-c992-4c3b-b9da-cc1a34b1227e",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "冻结窗口内无 kubelet/节点日志读取（logs.records 未在本轮执行），无法判断心跳丢失的触发事件",
+          "无网络采样能力（networkCapabilities 为空），不能据此判断网络正常或异常",
+          "无节点历史观测覆盖证明（history-coverage-proof），无法确认 07:55–07:56 窗口前后的状态演变",
+          "当前快照与冻结窗口相隔约 2 天，快照不能回溯证明窗口内的具体原因"
+        ],
+        "queryResultRefs": [
+          "01a224dc-c951-7003-9f6a-82f784d4ed8c"
+        ]
+      },
+      "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966",
+      "failedTools": [],
+      "frozenWindow": {
+        "from": "2026-11-27T07:55:19Z",
+        "to": "2026-11-27T07:56:19Z",
+        "timezone": "Asia/Shanghai"
+      },
+      "jobId": "01a224dc-baff-755b-9c71-6085a847d9df",
+      "kind": "Node",
+      "logRead": false,
+      "metricRead": true,
+      "state": "completed",
+      "steps": [
+        {
+          "errorCode": "",
+          "state": "succeeded",
+          "stepId": "01a224dc-bcbd-7236-b453-b6f346c5bff0",
+          "toolName": "get_assistant_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "version": "analysis-catalog/v1",
+              "datasets": [
+                {
+                  "id": "metrics.node-ready",
+                  "name": "Node Ready 数量",
+                  "unit": "resources",
+                  "kinds": [],
+                  "metric": "ready_count",
+                  "source": "victoriametrics",
+                  "filters": [
+                    "namespace"
+                  ],
+                  "maxGroups": 50,
+                  "dimensions": [
+                    "time",
+                    "comparison"
+                  ],
+                  "operations": [
+                    "aggregate",
+                    "trend",
+                    "compare",
+                    "compare_percent",
+                    "average"
+                  ],
+                  "calculation": "授权 selector 在聚合之前执行；固定服务端模板，受验证覆盖窗口约束。 trend 不按资源分组，固定时间步长，最多 50 点，缺失点不补零；aggregate 仍为窗口末端求值。 趋势窗口开始前额外 5 分钟也须在已验证覆盖内；状态计数使用 bool 比较，仅有观测时才可返回零。 compare 比较两个等长、不重叠窗口末端的授权 gauge 快照；服务端计算增加/减少的绝对变化量，仅双方完整时发布变化，不计算百分比。 compare_percent 由平台计算绝对相对变化百分比，以 increase/decrease 标明方向，基线为零不计算。CPU 趋势为固定 5 分钟 rate；重启和日志趋势为每个时间点之前一个 step 的增量/计数，不是累积数量。 average 按每条授权序列窗口内的实际采样求平均后求和；不补缺失采样、不等同于完整墙钟时间平均。",
+                  "description": "仅在来源、collector、UID 标签和覆盖范围验证通过后开放；缺失不能推断零。 趋势仅返回固定时间网格上的历史求值，使用显式 5 分钟 last_over_time 回看，须单独验证趋势来源。",
+                  "zeroMeaning": "空来源返回 no_data；仅完整已验证覆盖可以发布精确零。",
+                  "healthValues": [],
+                  "requiredFilters": [],
+                  "templateVersion": "metrics.node-ready/v1",
+                  "historySupported": true,
+                  "clusterScopedKinds": [],
+                  "authorizationDomain": "operational"
+                }
+              ],
+              "schemaVersion": "analysis-catalog/v1"
+            },
+            "tool": "describe_analysis_dataset",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 2325,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 38,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 7990028,
+                "resultBytes": 41768065,
+                "outputTokens": 65500,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-c168-7c06-ba33-53f07f61c7dc",
+          "toolName": "describe_analysis_dataset"
+        },
+        {
+          "errorCode": "",
+          "intent": {
+            "timeRange": {
+              "from": "2026-11-27T07:55:19Z",
+              "to": "2026-11-27T07:56:19Z",
+              "timezone": "Asia/Shanghai"
+            },
+            "schemaVersion": "query-intent/v1",
+            "datasetId": "metrics.node-ready",
+            "operation": "aggregate",
+            "metrics": [
+              "ready_count"
+            ],
+            "dimensions": [],
+            "filters": [],
+            "sort": [],
+            "limit": 50
+          },
+          "result": {
+            "data": {
+              "scope": {
+                "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                "resources": [
+                  "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966"
+                ],
+                "clusterUid": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                "namespaces": [],
+                "clusterScoped": true,
+                "authorizationRevision": "sha256:1f84e5373be8d53ef5d406eb270847e74ca5bcc5f32ede95539d661f469d017d"
+              },
+              "filters": [],
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966",
+              "queryResultRefs": [
+                "01a224dc-c951-7003-9f6a-82f784d4ed8c"
+              ],
+              "storedQueryResult": {
+                "facts": [
+                  {
+                    "row": 0,
+                    "unit": "resources",
+                    "exact": true,
+                    "value": 0,
+                    "column": "value",
+                    "factId": "sha256:05738b107397a79aa7245efff323b25939ab1414ba3e4978a3ca5f5ad2e32cc5",
+                    "schemaVersion": "query-fact/v1"
+                  }
+                ],
+                "result": {
+                  "rows": [
+                    {
+                      "value": 0,
+                      "dimension": ""
+                    }
+                  ],
+                  "unit": "resources",
+                  "exact": true,
+                  "status": "complete",
+                  "warnings": [],
+                  "datasetId": "metrics.node-ready",
+                  "dimension": "",
+                  "freshness": "fresh",
+                  "timeRange": {
+                    "to": "2026-11-27T07:56:19Z",
+                    "from": "2026-11-27T07:55:19Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "truncated": false,
+                  "planDigest": "sha256:a06a96e348b9a3209bab613f4345315ea8042a03631e90df68d029f3c447ef20",
+                  "scopeDigest": "sha256:0b76a0c89538ec2a30d34474fd72f99a23e7ae1914f36b5c107d090f91a5dc54",
+                  "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+                  "schemaVersion": "query-result/v1",
+                  "snapshotReadAt": "2026-11-29T01:12:58.854067Z",
+                  "sourceManifest": {
+                    "revision": 1,
+                    "sourceId": "b2ae6bff-64a7-470c-b48c-9e905e000044",
+                    "queryHash": "sha256:dedd3e637a0b1781918f05aeb18c23982a14100cda9af18d655fcdd2460269ff",
+                    "coverageTo": "2026-11-27T07:56:19Z",
+                    "coverageFrom": "2026-11-27T07:55:19Z",
+                    "bindingDigest": "sha256:f85914d82b7777cfec5d60becf6f2c3206068d984d9fd72b889cd5a390c4b25f",
+                    "templateVersion": "metrics.node-ready/v1",
+                    "qualificationDigest": "sha256:79c2842de8166955f366a51736ab1b056120094adfbd3c1963828bb161d1ad3c"
+                  },
+                  "degradedSources": []
+                },
+                "contentDigest": "sha256:471844e0f9f45162a18fbce921706a0c25bdea55da42610d51d7bfacc6521c77",
+                "queryResultId": "01a224dc-c951-7003-9f6a-82f784d4ed8c"
+              }
+            },
+            "tool": "execute_analysis_query",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2622,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 37,
+                "graphNodes": 8000,
+                "rawQueries": 9,
+                "inputTokens": 7978144,
+                "resultBytes": 41669326,
+                "outputTokens": 65269,
+                "evidenceItems": 4000,
+                "modelRequests": 6,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-c891-7b5a-9980-68c8e1711bdb",
+          "toolName": "execute_analysis_query"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "edges": [],
+              "nodes": [
+                {
+                  "kind": "Node",
+                  "name": "ops-evidence-708e59-worker",
+                  "scope": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                  "domain": "k8s",
+                  "labels": {
+                    "kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "arm64",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/hostname": "ops-evidence-708e59-worker",
+                    "beta.kubernetes.io/arch": "arm64"
+                  },
+                  "apiGroup": "core",
+                  "stableId": "328fb1f5-695a-4088-b423-a7037125b966",
+                  "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                  "namespace": null,
+                  "updatedAt": "2026-11-29T01:12:10.497769Z",
+                  "attributes": {
+                    "health": "unknown",
+                    "status": {
+                      "nodeInfo": {
+                        "machineID": "c577d0b990e04d9998e5883ab2aa3a44",
+                        "systemUUID": "c577d0b990e04d9998e5883ab2aa3a44"
+                      },
+                      "addresses": [
+                        {
+                          "type": "InternalIP",
+                          "address": "192.168.97.3"
+                        },
+                        {
+                          "type": "Hostname",
+                          "address": "ops-evidence-708e59-worker"
+                        }
+                      ],
+                      "conditions": [
+                        {
+                          "type": "MemoryPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "DiskPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "PIDPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "Ready",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        }
+                      ]
+                    },
+                    "resourceDomain": "kubernetes"
+                  },
+                  "sourceRefs": [
+                    "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                  ],
+                  "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966",
+                  "lastObservedAt": "2026-11-29T01:12:10.497769Z",
+                  "firstObservedAt": "2026-11-29T01:12:10.497769Z"
+                }
+              ],
+              "budgets": {
+                "maxDepth": 1,
+                "maxEdges": 400,
+                "maxNodes": 200,
+                "edgeCount": 1,
+                "nodeCount": 2,
+                "truncated": false,
+                "storageMaxDepth": 1
+              },
+              "partial": false,
+              "warnings": [],
+              "conflicts": null,
+              "freshness": "fresh",
+              "collectedAt": "2026-11-29T09:13:00.559708+08:00",
+              "graphRevision": {
+                "ownerEpoch": 1,
+                "graphGeneration": 1
+              },
+              "ownerInstance": "d4e954dd-ef60-4a1a-bbf5-57ceff1f5470",
+              "schemaVersion": "resource-graph/v2",
+              "dependencyOnly": [],
+              "rankedEvidence": [],
+              "degradedSources": [],
+              "directlyAffected": [],
+              "indirectlyAffected": [],
+              "observationSources": [
+                {
+                  "revision": 1,
+                  "scopeDigest": "sha256:9902003636676c31e69c74001529883544ca112ed4107f3b5a9be153094a4f4e",
+                  "sourceRegistrationId": "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                }
+              ],
+              "relationReferences": []
+            },
+            "tool": "get_resource_health",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 2782,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 36,
+                "graphNodes": 8000,
+                "rawQueries": 9,
+                "inputTokens": 7958913,
+                "resultBytes": 41530904,
+                "outputTokens": 65044,
+                "evidenceItems": 4000,
+                "modelRequests": 5,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-ceec-72b3-bbef-0761ddf1cf95",
+          "toolName": "get_resource_health"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "edges": [],
+              "nodes": [
+                {
+                  "kind": "Node",
+                  "name": "ops-evidence-708e59-worker",
+                  "scope": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                  "domain": "k8s",
+                  "labels": {
+                    "kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "arm64",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/hostname": "ops-evidence-708e59-worker",
+                    "beta.kubernetes.io/arch": "arm64"
+                  },
+                  "apiGroup": "core",
+                  "stableId": "328fb1f5-695a-4088-b423-a7037125b966",
+                  "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                  "namespace": null,
+                  "updatedAt": "2026-11-29T01:12:10.497769Z",
+                  "attributes": {
+                    "health": "unknown",
+                    "status": {
+                      "nodeInfo": {
+                        "machineID": "c577d0b990e04d9998e5883ab2aa3a44",
+                        "systemUUID": "c577d0b990e04d9998e5883ab2aa3a44"
+                      },
+                      "addresses": [
+                        {
+                          "type": "InternalIP",
+                          "address": "192.168.97.3"
+                        },
+                        {
+                          "type": "Hostname",
+                          "address": "ops-evidence-708e59-worker"
+                        }
+                      ],
+                      "conditions": [
+                        {
+                          "type": "MemoryPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "DiskPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "PIDPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "Ready",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        }
+                      ]
+                    },
+                    "resourceDomain": "kubernetes"
+                  },
+                  "sourceRefs": [
+                    "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                  ],
+                  "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966",
+                  "lastObservedAt": "2026-11-29T01:12:10.497769Z",
+                  "firstObservedAt": "2026-11-29T01:12:10.497769Z"
+                }
+              ],
+              "budgets": {
+                "maxDepth": 1,
+                "maxEdges": 400,
+                "maxNodes": 200,
+                "edgeCount": 1,
+                "nodeCount": 2,
+                "truncated": false,
+                "storageMaxDepth": 1
+              },
+              "partial": false,
+              "warnings": [],
+              "conflicts": null,
+              "freshness": "fresh",
+              "collectedAt": "2026-11-29T09:13:00.804671+08:00",
+              "graphRevision": {
+                "ownerEpoch": 1,
+                "graphGeneration": 1
+              },
+              "ownerInstance": "d4e954dd-ef60-4a1a-bbf5-57ceff1f5470",
+              "schemaVersion": "resource-graph/v2",
+              "dependencyOnly": [],
+              "rankedEvidence": [],
+              "degradedSources": [],
+              "directlyAffected": [],
+              "indirectlyAffected": [],
+              "observationSources": [
+                {
+                  "revision": 1,
+                  "scopeDigest": "sha256:9902003636676c31e69c74001529883544ca112ed4107f3b5a9be153094a4f4e",
+                  "sourceRegistrationId": "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                }
+              ],
+              "relationReferences": []
+            },
+            "tool": "query_kubernetes",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2779,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 35,
+                "graphNodes": 8000,
+                "rawQueries": 8,
+                "inputTokens": 7958913,
+                "resultBytes": 41528125,
+                "outputTokens": 65044,
+                "evidenceItems": 4000,
+                "modelRequests": 5,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-cef1-72c3-9b01-a1449cc560ca",
+          "toolName": "query_kubernetes"
+        }
+      ],
+      "turnId": "01a224dc-baff-7557-a96d-fc23d097c2e7"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-29T01:13:15.268065Z",
+        "partial": false,
+        "summary": "重新读取后，当前快照（lastObservedAt 2026-11-29T01:12:10Z）仍显示该 Node 的 Ready 条件为 status=Unknown、reason=NodeStatusUnknown，lastTransitionTime 为 2026-11-27T10:34:46Z，这是 kubelet 心跳上报中断的已观察现象；同一冻结窗口 2026-11-27T07:55:19Z–07:56:19Z 内 metrics.node-ready 的 aggregate 结果仍为 ready_count=0（exact=true、fresh、覆盖完整），但根因与历史覆盖仍不能确认。",
+        "factRefs": [
+          {
+            "factId": "sha256:f84232d5f4969fa3f2a9cae54e503696dbb026b5a2174a25dfdb2f7999fb1672",
+            "queryResultId": "01a224dc-f680-7af8-8245-89275361c28a"
+          },
+          {
+            "factId": "sha256:05738b107397a79aa7245efff323b25939ab1414ba3e4978a3ca5f5ad2e32cc5",
+            "queryResultId": "01a224dc-c951-7003-9f6a-82f784d4ed8c"
+          }
+        ],
+        "warnings": [
+          "ready_count=0 仅表示该窗口内合格观测总体为空/无 Ready 序列，不能推断节点当时一定 NotReady，也不能推断正常",
+          "缺失日志与网络采样不构成正常证据"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966"
+        ],
+        "hypotheses": [
+          {
+            "key": "kubelet-heartbeat-lost",
+            "summary": "Ready 条件为 Unknown/NodeStatusUnknown，符合 kubelet 心跳上报中断的表现；心跳丢失本身不是根因，具体原因（kubelet 停止、节点不可达或控制面侧上报链路问题）尚未确认。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取窗口内节点日志样例",
+              "核查节点网络可达性"
+            ],
+            "missingEvidence": [
+              "窗口内 kubelet 日志与节点侧进程/网络状态",
+              "控制面到节点的连通性观测"
+            ]
+          },
+          {
+            "key": "ready-not-proven-in-window",
+            "summary": "冻结窗口内 ready_count=0 且覆盖完整，说明该窗口没有 Ready 观测；这既可能是节点未上报 Ready，也可能是采集侧无序列，需以日志与历史覆盖进一步区分。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取 resource_history 覆盖证明"
+            ],
+            "missingEvidence": [
+              "窗口内指标序列存在性明细与采集器侧错误",
+              "历史覆盖证明"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "在冻结窗口内读取该 Node 的 resource-logs/v1 样例，确认心跳与 NodeStatusUnknown 相关事件",
+          "读取 resource_findings 与 resource_history 覆盖证明，确认窗口内观测覆盖",
+          "核查节点侧 kubelet 进程与网络连通性（需另行授权能力）"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:03339dee-c992-4c3b-b9da-cc1a34b1227e",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "冻结窗口内未读取 kubelet/节点日志（logs.records 未执行），心跳丢失的触发事件未知",
+          "无网络采样能力（networkCapabilities 为空），不能据此判断网络正常或异常",
+          "无 history-coverage-proof，无法确认 07:55–07:56 窗口前后的状态演变",
+          "当前快照与冻结窗口相隔约 2 天，快照不能回溯证明窗口内的具体原因"
+        ],
+        "queryResultRefs": [
+          "01a224dc-f680-7af8-8245-89275361c28a",
+          "01a224dc-c951-7003-9f6a-82f784d4ed8c"
+        ]
+      },
+      "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966",
+      "failedTools": [],
+      "frozenWindow": {
+        "from": "2026-11-27T07:55:19Z",
+        "to": "2026-11-27T07:56:19Z",
+        "timezone": "Asia/Shanghai"
+      },
+      "jobId": "01a224dc-e8d4-713c-acf8-f2f5e1e89969",
+      "kind": "Node",
+      "logRead": false,
+      "metricRead": true,
+      "state": "completed",
+      "steps": [
+        {
+          "errorCode": "",
+          "state": "succeeded",
+          "stepId": "01a224dc-eb9b-795a-82b2-afe1172c1d0f",
+          "toolName": "get_assistant_context"
+        },
+        {
+          "errorCode": "",
+          "intent": {
+            "timeRange": {
+              "from": "2026-11-27T07:55:19Z",
+              "to": "2026-11-27T07:56:19Z",
+              "timezone": "Asia/Shanghai"
+            },
+            "schemaVersion": "query-intent/v1",
+            "datasetId": "metrics.node-ready",
+            "operation": "aggregate",
+            "metrics": [
+              "ready_count"
+            ],
+            "dimensions": [],
+            "filters": [],
+            "sort": [],
+            "limit": 10
+          },
+          "result": {
+            "data": {
+              "scope": {
+                "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                "resources": [
+                  "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966"
+                ],
+                "clusterUid": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                "namespaces": [],
+                "clusterScoped": true,
+                "authorizationRevision": "sha256:1f84e5373be8d53ef5d406eb270847e74ca5bcc5f32ede95539d661f469d017d"
+              },
+              "filters": [],
+              "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966",
+              "queryResultRefs": [
+                "01a224dc-f680-7af8-8245-89275361c28a"
+              ],
+              "storedQueryResult": {
+                "facts": [
+                  {
+                    "row": 0,
+                    "unit": "resources",
+                    "exact": true,
+                    "value": 0,
+                    "column": "value",
+                    "factId": "sha256:f84232d5f4969fa3f2a9cae54e503696dbb026b5a2174a25dfdb2f7999fb1672",
+                    "schemaVersion": "query-fact/v1"
+                  }
+                ],
+                "result": {
+                  "rows": [
+                    {
+                      "value": 0,
+                      "dimension": ""
+                    }
+                  ],
+                  "unit": "resources",
+                  "exact": true,
+                  "status": "complete",
+                  "warnings": [],
+                  "datasetId": "metrics.node-ready",
+                  "dimension": "",
+                  "freshness": "fresh",
+                  "timeRange": {
+                    "to": "2026-11-27T07:56:19Z",
+                    "from": "2026-11-27T07:55:19Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "truncated": false,
+                  "planDigest": "sha256:3c1f624e0e7ccdc10701f1df7046a333e883711abee8b2411c37567745709574",
+                  "scopeDigest": "sha256:0b76a0c89538ec2a30d34474fd72f99a23e7ae1914f36b5c107d090f91a5dc54",
+                  "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+                  "schemaVersion": "query-result/v1",
+                  "snapshotReadAt": "2026-11-29T01:13:10.424065Z",
+                  "sourceManifest": {
+                    "revision": 1,
+                    "sourceId": "b2ae6bff-64a7-470c-b48c-9e905e000044",
+                    "queryHash": "sha256:dedd3e637a0b1781918f05aeb18c23982a14100cda9af18d655fcdd2460269ff",
+                    "coverageTo": "2026-11-27T07:56:19Z",
+                    "coverageFrom": "2026-11-27T07:55:19Z",
+                    "bindingDigest": "sha256:f85914d82b7777cfec5d60becf6f2c3206068d984d9fd72b889cd5a390c4b25f",
+                    "templateVersion": "metrics.node-ready/v1",
+                    "qualificationDigest": "sha256:79c2842de8166955f366a51736ab1b056120094adfbd3c1963828bb161d1ad3c"
+                  },
+                  "degradedSources": []
+                },
+                "contentDigest": "sha256:660e6496bbeb2adc157368c33a8d571d5ba01a6d5a9184a1f7fe162d5350acf5",
+                "queryResultId": "01a224dc-f680-7af8-8245-89275361c28a"
+              }
+            },
+            "tool": "execute_analysis_query",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2622,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 38,
+                "graphNodes": 8000,
+                "rawQueries": 9,
+                "inputTokens": 7981725,
+                "resultBytes": 41753184,
+                "outputTokens": 65052,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-f5db-7b2f-8636-410396e14ce3",
+          "toolName": "execute_analysis_query"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "edges": [],
+              "nodes": [
+                {
+                  "kind": "Node",
+                  "name": "ops-evidence-708e59-worker",
+                  "scope": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                  "domain": "k8s",
+                  "labels": {
+                    "kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "arm64",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/hostname": "ops-evidence-708e59-worker",
+                    "beta.kubernetes.io/arch": "arm64"
+                  },
+                  "apiGroup": "core",
+                  "stableId": "328fb1f5-695a-4088-b423-a7037125b966",
+                  "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                  "namespace": null,
+                  "updatedAt": "2026-11-29T01:12:10.497769Z",
+                  "attributes": {
+                    "health": "unknown",
+                    "status": {
+                      "nodeInfo": {
+                        "machineID": "c577d0b990e04d9998e5883ab2aa3a44",
+                        "systemUUID": "c577d0b990e04d9998e5883ab2aa3a44"
+                      },
+                      "addresses": [
+                        {
+                          "type": "InternalIP",
+                          "address": "192.168.97.3"
+                        },
+                        {
+                          "type": "Hostname",
+                          "address": "ops-evidence-708e59-worker"
+                        }
+                      ],
+                      "conditions": [
+                        {
+                          "type": "MemoryPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "DiskPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "PIDPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "Ready",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        }
+                      ]
+                    },
+                    "resourceDomain": "kubernetes"
+                  },
+                  "sourceRefs": [
+                    "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                  ],
+                  "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966",
+                  "lastObservedAt": "2026-11-29T01:12:10.497769Z",
+                  "firstObservedAt": "2026-11-29T01:12:10.497769Z"
+                }
+              ],
+              "budgets": {
+                "maxDepth": 1,
+                "maxEdges": 400,
+                "maxNodes": 200,
+                "edgeCount": 1,
+                "nodeCount": 2,
+                "truncated": false,
+                "storageMaxDepth": 1
+              },
+              "partial": false,
+              "warnings": [],
+              "conflicts": null,
+              "freshness": "fresh",
+              "collectedAt": "2026-11-29T09:13:10.753685+08:00",
+              "graphRevision": {
+                "ownerEpoch": 1,
+                "graphGeneration": 4
+              },
+              "ownerInstance": "d4e954dd-ef60-4a1a-bbf5-57ceff1f5470",
+              "schemaVersion": "resource-graph/v2",
+              "dependencyOnly": [],
+              "rankedEvidence": [],
+              "degradedSources": [],
+              "directlyAffected": [],
+              "indirectlyAffected": [],
+              "observationSources": [
+                {
+                  "revision": 1,
+                  "scopeDigest": "sha256:9902003636676c31e69c74001529883544ca112ed4107f3b5a9be153094a4f4e",
+                  "sourceRegistrationId": "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                }
+              ],
+              "relationReferences": []
+            },
+            "tool": "get_resource_context",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 2783,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 37,
+                "graphNodes": 8000,
+                "rawQueries": 9,
+                "inputTokens": 7981725,
+                "resultBytes": 41750401,
+                "outputTokens": 65052,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-f5e0-749f-9695-e1c3c5973476",
+          "toolName": "get_resource_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "edges": [],
+              "nodes": [
+                {
+                  "kind": "Node",
+                  "name": "ops-evidence-708e59-worker",
+                  "scope": "03339dee-c992-4c3b-b9da-cc1a34b1227e",
+                  "domain": "k8s",
+                  "labels": {
+                    "kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "arm64",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/hostname": "ops-evidence-708e59-worker",
+                    "beta.kubernetes.io/arch": "arm64"
+                  },
+                  "apiGroup": "core",
+                  "stableId": "328fb1f5-695a-4088-b423-a7037125b966",
+                  "tenantId": "1fdc2096-0ffd-4858-a43f-5b16c34dc734",
+                  "namespace": null,
+                  "updatedAt": "2026-11-29T01:12:10.497769Z",
+                  "attributes": {
+                    "health": "unknown",
+                    "status": {
+                      "nodeInfo": {
+                        "machineID": "c577d0b990e04d9998e5883ab2aa3a44",
+                        "systemUUID": "c577d0b990e04d9998e5883ab2aa3a44"
+                      },
+                      "addresses": [
+                        {
+                          "type": "InternalIP",
+                          "address": "192.168.97.3"
+                        },
+                        {
+                          "type": "Hostname",
+                          "address": "ops-evidence-708e59-worker"
+                        }
+                      ],
+                      "conditions": [
+                        {
+                          "type": "MemoryPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "DiskPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "PIDPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        },
+                        {
+                          "type": "Ready",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T10:34:46Z"
+                        }
+                      ]
+                    },
+                    "resourceDomain": "kubernetes"
+                  },
+                  "sourceRefs": [
+                    "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                  ],
+                  "canonicalId": "k8s+v1://1fdc2096-0ffd-4858-a43f-5b16c34dc734/03339dee-c992-4c3b-b9da-cc1a34b1227e/core/Node/328fb1f5-695a-4088-b423-a7037125b966",
+                  "lastObservedAt": "2026-11-29T01:12:10.497769Z",
+                  "firstObservedAt": "2026-11-29T01:12:10.497769Z"
+                }
+              ],
+              "budgets": {
+                "maxDepth": 1,
+                "maxEdges": 400,
+                "maxNodes": 200,
+                "edgeCount": 1,
+                "nodeCount": 2,
+                "truncated": false,
+                "storageMaxDepth": 1
+              },
+              "partial": false,
+              "warnings": [],
+              "conflicts": null,
+              "freshness": "fresh",
+              "collectedAt": "2026-11-29T09:13:10.987176+08:00",
+              "graphRevision": {
+                "ownerEpoch": 1,
+                "graphGeneration": 4
+              },
+              "ownerInstance": "d4e954dd-ef60-4a1a-bbf5-57ceff1f5470",
+              "schemaVersion": "resource-graph/v2",
+              "dependencyOnly": [],
+              "rankedEvidence": [],
+              "degradedSources": [],
+              "directlyAffected": [],
+              "indirectlyAffected": [],
+              "observationSources": [
+                {
+                  "revision": 1,
+                  "scopeDigest": "sha256:9902003636676c31e69c74001529883544ca112ed4107f3b5a9be153094a4f4e",
+                  "sourceRegistrationId": "75fcc401-d0a8-4831-8058-526fd7cdec42"
+                }
+              ],
+              "relationReferences": []
+            },
+            "tool": "get_resource_health",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 2782,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 36,
+                "graphNodes": 8000,
+                "rawQueries": 9,
+                "inputTokens": 7981725,
+                "resultBytes": 41747619,
+                "outputTokens": 65052,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "stepId": "01a224dc-f5e2-7451-b0cd-e45430fd6928",
+          "toolName": "get_resource_health"
+        }
+      ],
+      "turnId": "01a224dc-e8d4-7138-8d1a-504883649356"
+    }
+  ]
+}

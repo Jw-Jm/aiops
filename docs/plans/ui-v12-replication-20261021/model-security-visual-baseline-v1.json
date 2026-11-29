@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "model-security-visual-baseline/v1",
+  "version": "1.0.0",
+  "asOf": "2026-11-26",
+  "authority": [
+    "ui-handoff/ops-platform-v1.2-20261020/shared/platform.css",
+    "docs/plans/ui-v12-replication-20261021/p0-decisions.md",
+    "api/schemas/ui-v12-model-v1.schema.json",
+    "api/schemas/ui-v12-stepup-v1.schema.json"
+  ],
+  "scope": "P5-03九态的安全扩展设计约束；不是原始演示页面全屏像素零差异的替代证明。",
+  "canvas": {"width": 1440, "height": 960, "deviceScaleFactor": 1, "locale": "zh-CN", "timezone": "Asia/Shanghai"},
+  "geometryToleranceCSSPixels": 0.5,
+  "masks": [],
+  "prohibited": ["把产品截图自动复制为期望图", "隐藏权限或授权提示", "删除双因子验证", "用连通成功替代运行准入", "修改原型使差异消失", "用大面积遮罩排除页面"],
+  "extensions": [
+    {"id":"SEC-V01","subject":"权限与部署状态","rule":"侧栏只呈现实际角色入口；账户、集群、许可提示保留真实值。宽度、色彩、字号仍按原设计核验，不把演示身份填入运行界面。"},
+    {"id":"SEC-V02","subject":"连接与运行准入","rule":"连接与准入双标签分别呈现；unknown不得显示可执行任务。成功页说明已保存及准入限制。"},
+    {"id":"SEC-V03","subject":"凭据","rule":"新建输入新凭据，编辑默认保持已有凭据；输入使用password类型，已存凭据仅显示已配置，不回显原文。"},
+    {"id":"SEC-V04","subject":"双因子验证","rule":"参数有效时在独立表单显示验证密码、验证动态码和验证本次操作；未通过前禁止保存、重测或变更状态。修改正文使证明失效。"},
+    {"id":"SEC-V05","subject":"有限空间","rule":"弹窗宽660，最高88vh；内容区滚动、标题和操作区保留，禁止控件横向溢出或遮挡。"},
+    {"id":"SEC-V06","subject":"请求中与失败","rule":"请求中禁用配置字段、取消及关闭；重复提交不增加请求。超限回执明确未保存，不能显示接入成功。"}
+  ],
+  "styleRules": [
+    {"id":"shell-width","scope":"all","selector":".v12-sider","properties":{"width":"238px","backgroundColor":"rgb(23, 29, 50)"}},
+    {"id":"page-type","scope":"all","selector":".v12-shell","properties":{"fontSize":"13px","color":"rgb(32, 38, 58)","backgroundColor":"rgb(245, 246, 250)"}},
+    {"id":"card-grid","scope":"page","selector":".v12-model-grid","properties":{"display":"grid","columnGap":"20px"}},
+    {"id":"card-title","scope":"page","selector":".v12-card-head h2","properties":{"fontSize":"15px","fontWeight":"600"}},
+    {"id":"card-header","scope":"page","selector":".v12-card-head","properties":{"minHeight":"60px","paddingTop":"17px","paddingLeft":"20px"}},
+    {"id":"search-control","scope":"page","selector":".v12-model-toolbar input","properties":{"width":"235px","height":"42px"}},
+    {"id":"card-button","scope":"page","selector":".v12-card-foot .ant-btn","properties":{"height":"30px","fontSize":"11px"}},
+    {"id":"modal-header","scope":"modal","selector":".ant-modal-header","properties":{"minHeight":"76px","paddingTop":"22px","paddingLeft":"25px","borderBottomColor":"rgb(232, 235, 242)"}},
+    {"id":"modal-title","scope":"modal","selector":".ant-modal-title","properties":{"fontSize":"17px","fontWeight":"650","color":"rgb(32, 38, 58)"}},
+    {"id":"modal-body","scope":"modal","selector":".ant-modal-body","properties":{"paddingTop":"24px","paddingLeft":"25px","overflowY":"auto"}},
+    {"id":"modal-mask","scope":"modal","selector":".ant-modal-mask","properties":{"backgroundColor":"rgba(20, 26, 53, 0.25)","backdropFilter":"blur(2px)"}},
+    {"id":"form-gap","scope":"form","selector":".v12-layer-form","properties":{"rowGap":"18px"}},
+    {"id":"field-label","scope":"form","selector":".v12-field > label","properties":{"fontSize":"12px","fontWeight":"500","color":"rgb(80, 90, 112)"}},
+    {"id":"text-control","scope":"form","selector":"#modal-f-endpoint","properties":{"height":"42px","fontSize":"13px","borderRadius":"6px","borderTopColor":"rgb(223, 227, 237)"}}
+  ],
+  "states": [
+    {"id":"SL-021","kind":"page","title":"模型服务","form":false,"verification":false,"busy":false,"meaning":"列表读取真实连接与准入状态"},
+    {"id":"SL-173","kind":"modal","title":"接入模型","form":true,"verification":true,"busy":false,"primary":"测试并接入","primaryDisabled":true,"meaning":"四字段有效但未验证"},
+    {"id":"SL-174","kind":"modal","title":"编辑模型连接","form":true,"verification":true,"busy":false,"primary":"测试并保存","primaryDisabled":true,"meaning":"保持凭据，未完成本次验证"},
+    {"id":"SL-175","kind":"modal","title":"重新测试","form":false,"verification":true,"busy":false,"primary":"开始测试","primaryDisabled":true,"meaning":"重测仅观察，不改变启用或准入"},
+    {"id":"SL-176","kind":"modal","title":"停用此模型？","form":false,"verification":true,"busy":false,"meaning":"先完成本次双因子验证，不直接停用"},
+    {"id":"SL-090","kind":"modal","title":"接入模型","form":true,"verification":false,"busy":true,"primary":"测试并接入","meaning":"真实测试进行中"},
+    {"id":"SL-324","kind":"modal","title":"接入模型","form":true,"verification":false,"busy":true,"primary":"测试并接入","meaning":"重复点击仍只有一个创建请求"},
+    {"id":"SL-091","kind":"modal","title":"模型已接入","form":false,"verification":false,"busy":false,"meaning":"连接保存成功，未准入仍不可运行"},
+    {"id":"SL-092","kind":"modal","title":"接入模型","form":true,"verification":true,"busy":false,"primary":"测试并接入","meaning":"上下文超限，失败项可读且未保存"}
+  ]
+}

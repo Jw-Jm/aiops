@@ -1,0 +1,115 @@
+{
+  "actualKubernetesAPI": true,
+  "canonicalId": "k8s+v1://ebc6f9e4-9224-4706-a2aa-5bf42cfa614d/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/2024ddca-75a5-4afd-befd-112f97b931d3",
+  "graphRevision": {
+    "ownerEpoch": 1,
+    "graphGeneration": 1
+  },
+  "namespace": "sp04-chain-7f66cf65",
+  "nativeAuthorization": true,
+  "schemaVersion": "actual-investigation-read/v1",
+  "turns": [
+    {
+      "answer": {
+        "asOf": "2026-11-27T06:01:48.311864Z",
+        "partial": false,
+        "summary": "绑定 Service 的当前快照为 namespace sp04-chain-7f66cf65 下的 read-service，canonicalId 为 k8s+v1://ebc6f9e4-9224-4706-a2aa-5bf42cfa614d/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/2024ddca-75a5-4afd-befd-112f97b931d3，快照状态为 fresh，采集时间为 2026-11-27T14:01:44.468777+08:00。该快照只包含身份与观测元数据，健康状态为 unknown，其余属性（如 selector、端口、ClusterIP、Endpoints）均未知，因此不推断故障原因。",
+        "factRefs": [],
+        "warnings": [
+          "快照仅证明 lastObservedAt=2026-11-27T06:01:23.60227Z 时刻的身份事实，不代表更早时间窗状态"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://ebc6f9e4-9224-4706-a2aa-5bf42cfa614d/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/2024ddca-75a5-4afd-befd-112f97b931d3"
+        ],
+        "hypotheses": [
+          {
+            "key": "service-snapshot-identity-only",
+            "summary": "当前仅有 Service 身份与观测元数据，健康为 unknown，无法形成故障假设。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取 Service 只读对象字段与 Endpoints"
+            ],
+            "missingEvidence": [
+              "Service 配置字段与 Endpoints 关联",
+              "健康评估规则输入"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "如需配置细节，读取该 Service 的 Kubernetes 只读对象字段",
+          "如需后端可达性，读取 Endpoints/EndpointSlice 关联",
+          "如需网络层证据，在授权范围内查询 DeepFlow 网络健康"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "Service 的 selector、端口、ClusterIP 等配置属性未在快照中提供，属未知",
+          "Service 的 Endpoints/后端 Pod 关联关系未返回（edges 为空，nodeCount=1）",
+          "Service 健康评估为 unknown，缺少可判定的健康规则证据"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a21b98-6626-7a36-bb5a-5a4c31023932",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a21b98-6626-7a35-9e87-64416f122215"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-27T06:01:55.598284Z",
+        "partial": false,
+        "summary": "复核结果：同一 Service read-service（namespace sp04-chain-7f66cf65）的图快照仍为 fresh，来源注册 d1a24f84-9d52-49d9-8adb-09baaacf2b22 可用且无降级；但三次读取均只返回身份与观测元数据，health 仍为 unknown，edges 为空，配置字段与 Endpoints 仍未知。",
+        "factRefs": [],
+        "warnings": [
+          "本次复核未切换对象、未扩大范围；三次读取结果一致，均未提供配置或关联细节",
+          "快照 fresh 仅表示采集新鲜，不代表 Service 功能正常"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://ebc6f9e4-9224-4706-a2aa-5bf42cfa614d/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/2024ddca-75a5-4afd-befd-112f97b931d3"
+        ],
+        "hypotheses": [
+          {
+            "key": "service-snapshot-identity-only",
+            "summary": "当前证据仅覆盖 Service 身份与观测元数据，health=unknown 且无关联边，无法形成可验证的故障假设。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取 Endpoints/EndpointSlice 关联",
+              "查询 DeepFlow 网络健康"
+            ],
+            "missingEvidence": [
+              "Service 配置字段（selector/端口/ClusterIP）",
+              "Endpoints 与后端 Pod 关联",
+              "健康评估规则输入"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "读取该 Service 的 Endpoints/EndpointSlice 关联以确认后端可达性",
+          "在授权范围内查询 DeepFlow 网络健康以获取网络层观测",
+          "如需历史对比，使用冻结窗口读取 resource_history/resource_changes"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "Service 的 selector、端口、ClusterIP 等配置属性仍未返回，属未知",
+          "Endpoints/EndpointSlice 与后端 Pod 关联未返回（edges 为空，nodeCount=1）",
+          "健康评估为 unknown，缺少可判定的健康规则输入",
+          "无历史窗口证据，快照仅证明 lastObservedAt=2026-11-27T06:01:23.60227Z 时刻的身份事实"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a21b98-7ed5-75c8-8145-5f165277170a",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a21b98-7ed5-75c4-916f-54052bee9fc1"
+    }
+  ]
+}

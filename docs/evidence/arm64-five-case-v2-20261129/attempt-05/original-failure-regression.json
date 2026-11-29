@@ -1,0 +1,19 @@
+{
+  "kind": "offline regression; published answer optional fields restored and platform source handles removed for proposal validation; not native execution",
+  "results": {
+    "zh-001": {
+      "originalNextChecks": [
+        "如需分布，可按 state 或 day 维度再查询一次。",
+        "如需确认具体 Incident 明细，可结合 findings.occurrences 交叉核对。"
+      ],
+      "groundedNextChecks": [
+        "如需分组统计，先读取 incidents.records 的定义，在原授权范围和时间口径内选择支持的维度（namespace、state、day）进行聚合；聚合不返回单条记录明细。"
+      ],
+      "numericAnswerUnchanged": true
+    },
+    "zh-002": {
+      "oldFalseReadClaimRejected": true,
+      "reason": "UNCOMMITTED_READ_FAILURE"
+    }
+  }
+}

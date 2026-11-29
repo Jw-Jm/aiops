@@ -119,7 +119,7 @@ export const NAV: NavGroup[] = [
         children: [
           { path: "/access/clusters", name: "集群接入", available: true },
           { path: "/access/sources", name: "数据来源", available: true },
-          { path: "/access/models", name: "模型服务", available: false },
+          { path: "/access/models", name: "模型服务", available: true },
           { path: "/access/readiness", name: "接入状态", available: true },
         ],
       },

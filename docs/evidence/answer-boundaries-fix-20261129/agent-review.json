@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "answer-boundary-fix-review/v1",
+  "asOf": "2026-11-29",
+  "reviewer": "Codex",
+  "reviewerType": "agent",
+  "independentHumanReview": false,
+  "verdict": "TARGETED_FIX_VERIFIED",
+  "liveFiveCaseRerun": false,
+  "originalQualityVerdict": "FAIL",
+  "originalMachineCasesPassed": 2,
+  "checks": {
+    "pythonTests": 136,
+    "goRace": "PASS",
+    "contracts": "PASS",
+    "recordedGroundedTurns": 4
+  },
+  "findings": [
+    {
+      "caseId": "zh-002",
+      "state": "fixed_in_source_and_recorded_replay",
+      "fix": "新查询携带 queryOperation/valueTimeBasis；单点 Ready 摘要仅描述窗口末端。"
+    },
+    {
+      "caseId": "zh-003",
+      "state": "fixed_in_source_and_recorded_replay",
+      "fix": "本次返回条数取当前回执；截断历史摘要固定为 35 条观测和 1 条基线，不声称全窗口持续状态。"
+    },
+    {
+      "caseId": "zh-004",
+      "state": "fixed_in_source_and_recorded_replay",
+      "fix": "两轮按实际 35 条记录分别计数；摘要不声称整个窗口无重启，追问正文区分 11 个指标采样点与全窗口。"
+    }
+  ],
+  "scopeLimit": "仅本批摘要/计数/时间边界修复，不代表整个累积工作区或五例 live 质量通过。"
+}

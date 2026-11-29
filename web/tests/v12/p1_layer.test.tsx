@@ -62,6 +62,23 @@ it("renders the portal skin and keeps a long drawer footer reachable", () => {
   expect(screen.getByText("底部操作")).toBeInTheDocument();
 });
 
+it("ignores Escape while modal closing is disabled and allows it afterward", () => {
+  const onClose = vi.fn();
+  const view = (closeDisabled: boolean) => (
+    <LayerProvider>
+      <V12Modal open title="正在测试" closeDisabled={closeDisabled} onClose={onClose}>
+        测试内容
+      </V12Modal>
+    </LayerProvider>
+  );
+  const { rerender } = render(view(true));
+  fireEvent.keyDown(window, { key: "Escape" });
+  expect(onClose).not.toHaveBeenCalled();
+  rerender(view(false));
+  fireEvent.keyDown(window, { key: "Escape" });
+  expect(onClose).toHaveBeenCalledTimes(1);
+});
+
 it("gives a new dialog the same initial focus as the prototype native dialog", async () => {
   render(
     <LayerProvider>

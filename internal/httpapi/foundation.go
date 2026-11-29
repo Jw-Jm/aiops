@@ -59,6 +59,10 @@ func NewFoundationHandlerWithNativeMFA(pool persistence.TxBeginner, authenticato
 	if err != nil {
 		return nil, err
 	}
+	modelConnections, err := NewModelConnectionAdminRouter(sp04, pool)
+	if err != nil {
+		return nil, err
+	}
 	compiler, err := policy.NewBundleCompiler(trust)
 	if err != nil {
 		return nil, err
@@ -137,6 +141,8 @@ func NewFoundationHandlerWithNativeMFA(pool persistence.TxBeginner, authenticato
 			tenantRouter.ServeHTTP(w, r)
 		case strings.HasPrefix(r.URL.Path, adminSourcesPath), strings.HasPrefix(r.URL.Path, adminClustersPath):
 			sourceRouter.ServeHTTP(w, r)
+		case strings.HasPrefix(r.URL.Path, adminModelConnectionsPath), strings.HasPrefix(r.URL.Path, adminModelConnectionTestsPath):
+			modelConnections.ServeHTTP(w, r)
 		case strings.HasPrefix(r.URL.Path, "/api/v1/admin/"):
 			registryRouter.ServeHTTP(w, r)
 		default:

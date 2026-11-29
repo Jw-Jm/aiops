@@ -1,0 +1,2118 @@
+{
+  "actualModel": "deepseek-flash",
+  "fixtureOnly": false,
+  "nativeAuthorization": true,
+  "schemaVersion": "actual-fault-investigation/v1",
+  "turns": [
+    {
+      "answer": {
+        "asOf": "2026-11-27T06:08:32.183172Z",
+        "partial": true,
+        "summary": "绑定 Pod fault-pod 当前快照显示容器 app 以 exitCode 17 终止（当前与上一次终止均为 Error/17），restartCount=6，Ready=False；冻结窗口内重启趋势为 0→1，日志样例仅 1 条 error 记录，内容为 exitCode 17。退出码是已观察事实，但导致该退出码的根因尚未确认。",
+        "factRefs": [
+          {
+            "factId": "sha256:e608651f881b7321eda48359dfdd19e8b7a9b486eaf6530b52dcf989b00eca09",
+            "queryResultId": "01a21b9e-9119-7c35-89fc-c20b38e6ccd5"
+          },
+          {
+            "factId": "sha256:21cb15b10fcb644daf7239a312f87b5f6031e3cb1c45f881ce1ae7b35ec4e337",
+            "queryResultId": "01a21b9e-9119-7c35-89fc-c20b38e6ccd5"
+          },
+          {
+            "factId": "sha256:ab14f84167d4fd7e6b42151a2c27045cb5f9c7ba8ac423354317601f5e3feaf0",
+            "queryResultId": "01a21b9e-91e9-7042-8da0-46beaf3ab271"
+          }
+        ],
+        "warnings": [
+          "日志样例查询状态为 partial：bounded_sanitized_samples_not_total_count",
+          "get_resource_context 返回 partial 且带 scope_limited 警告",
+          "source_read_partial:get_resource_context",
+          "source_read_partial:resource_history",
+          "source_read_partial:resource_findings",
+          "source_read_partial:resource_changes",
+          "source_read_partial:execute_analysis_query",
+          "query_result_incomplete"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171"
+        ],
+        "hypotheses": [
+          {
+            "key": "container_exit_code_17_repeated",
+            "summary": "容器 app 在冻结窗口内以 exitCode 17 退出并触发一次重启，且上一次终止同样为 Error/17，提示同一退出模式重复出现；但退出原因未确认。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "对比多次终止的 startedAt/finishedAt 与日志时间线"
+            ],
+            "missingEvidence": [
+              "退出前完整应用日志与容器启动参数",
+              "更长窗口的重启趋势以确认重复模式"
+            ]
+          },
+          {
+            "key": "restart_loop_backoff",
+            "summary": "Pod 处于 ContainersNotReady 且存在 BackOff 事件，restartCount=6，符合反复失败重启的表现；但事件计数与重启计数口径不同，不能据此确认循环根因。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取更长时间范围的 Pod 事件序列"
+            ],
+            "missingEvidence": [
+              "BackOff 事件与容器终止的逐次对应关系",
+              "kubelet 侧完整事件历史"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "读取该 Pod 在更长已验证覆盖窗口内的重启趋势，确认重启是否持续发生",
+          "获取容器退出前的完整应用日志（非样例）以定位 exitCode 17 的直接触发点",
+          "核对容器镜像/启动参数与最近配置变更，验证是否与退出码相关"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:c000de84-c874-4804-be77-fa6cc5bf26e0",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "resource_history 仅返回 initial_list 观测，缺少完整历史覆盖（resource_history_missing）",
+          "resource_findings 缺少 outbox 之前的历史 finding 版本",
+          "resource_changes 变更事件时间未验证，且执行成功不等于目标变更",
+          "日志样例为脱敏有界样本，不代表日志总数，无法据此定位退出原因",
+          "缺少容器启动命令、配置与退出前完整日志，无法确认 exitCode 17 的根因"
+        ],
+        "queryResultRefs": [
+          "01a21b9e-9119-7c35-89fc-c20b38e6ccd5",
+          "01a21b9e-91e9-7042-8da0-46beaf3ab271"
+        ],
+        "resourceSourceSteps": [
+          {
+            "tool": "resource_history",
+            "stepId": "01a21b9e-7efb-7c8a-829f-aaa92dd9d9ef",
+            "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+            "contentDigest": "sha256:18244184e5002ed34e5c675df5af8a4cd313b364c43ccd2944f857e80a01ecc3"
+          },
+          {
+            "tool": "resource_findings",
+            "stepId": "01a21b9e-7f5a-7b4a-8d91-9deb250b476a",
+            "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+            "contentDigest": "sha256:c884be8b17ef992e6bcdb7b0d1249a804395fdbd152188560f9f7555b93c9122"
+          },
+          {
+            "tool": "resource_changes",
+            "stepId": "01a21b9e-7fa3-79ee-95c3-e7e381b6a91f",
+            "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+            "contentDigest": "sha256:c262e711d61cb647c1816b4e8db3a86fd395a390ae9930d52c383029fa7e1d58"
+          }
+        ]
+      },
+      "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+      "failedTools": [],
+      "frozenWindow": {
+        "from": "2026-11-27T06:06:42Z",
+        "to": "2026-11-27T06:07:42Z",
+        "timezone": "Asia/Shanghai"
+      },
+      "jobId": "01a21b9e-7906-7510-b37c-debc0d9ff5d8",
+      "kind": "Pod",
+      "logRead": true,
+      "metricRead": true,
+      "state": "partial",
+      "steps": [
+        {
+          "errorCode": "",
+          "state": "succeeded",
+          "toolName": "get_assistant_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "edges": [],
+              "nodes": [
+                {
+                  "kind": "Pod",
+                  "name": "fault-pod",
+                  "scope": "c000de84-c874-4804-be77-fa6cc5bf26e0",
+                  "domain": "k8s",
+                  "labels": {
+                    "ops.task": "assistant-live-20261013",
+                    "ops.platform.test": "ops-quality-20261127"
+                  },
+                  "apiGroup": "core",
+                  "stableId": "bac89047-7377-4a72-ab59-e6014cefd171",
+                  "tenantId": "acbe15d3-ff52-4a6f-9a0a-6d128129ea1c",
+                  "namespace": "ops-assistant-live-20261127",
+                  "updatedAt": "2026-11-27T06:07:57.414972Z",
+                  "attributes": {
+                    "health": "abnormal",
+                    "status": {
+                      "phase": "Running",
+                      "conditions": [
+                        {
+                          "type": "PodReadyToStartContainers",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T06:00:42Z"
+                        },
+                        {
+                          "type": "Initialized",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T06:00:42Z"
+                        },
+                        {
+                          "type": "Ready",
+                          "reason": "ContainersNotReady",
+                          "status": "False",
+                          "lastTransitionTime": "2026-11-27T06:06:52Z"
+                        },
+                        {
+                          "type": "ContainersReady",
+                          "reason": "ContainersNotReady",
+                          "status": "False",
+                          "lastTransitionTime": "2026-11-27T06:06:52Z"
+                        },
+                        {
+                          "type": "PodScheduled",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T06:00:42Z"
+                        }
+                      ],
+                      "containerStatuses": [
+                        {
+                          "name": "app",
+                          "ready": false,
+                          "state": {
+                            "terminated": {
+                              "reason": "Error",
+                              "exitCode": 17,
+                              "startedAt": "2026-11-27T06:06:48Z",
+                              "finishedAt": "2026-11-27T06:06:52Z",
+                              "containerID": "containerd://340a15998fb0dccf0352c9dafcdb75ce0df7f71bf367f963e56c822e812ffa41"
+                            }
+                          },
+                          "imageID": "docker.io/library/import-2026-11-27@sha256:84280f25c35f6ee322944da5627d921ca205ad1b366e8a1f25f6f4a8ff0c316e",
+                          "lastState": {
+                            "terminated": {
+                              "reason": "Error",
+                              "exitCode": 17,
+                              "startedAt": "2026-11-27T06:04:01Z",
+                              "finishedAt": "2026-11-27T06:04:05Z",
+                              "containerID": "containerd://398949c1f1a85d5e3efd939876741bc5c47da9401c51cb3ba8b4f2425c1f352d"
+                            }
+                          },
+                          "containerID": "containerd://340a15998fb0dccf0352c9dafcdb75ce0df7f71bf367f963e56c822e812ffa41",
+                          "restartCount": 6
+                        }
+                      ]
+                    },
+                    "resourceDomain": "kubernetes"
+                  },
+                  "sourceRefs": [
+                    "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  ],
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+                  "lastObservedAt": "2026-11-27T06:07:57.414972Z",
+                  "firstObservedAt": "2026-11-27T06:07:57.414972Z"
+                }
+              ],
+              "budgets": {
+                "maxDepth": 1,
+                "maxEdges": 400,
+                "maxNodes": 200,
+                "edgeCount": 4,
+                "nodeCount": 5,
+                "truncated": false,
+                "storageMaxDepth": 1
+              },
+              "partial": true,
+              "warnings": [
+                "scope_limited"
+              ],
+              "conflicts": null,
+              "freshness": "fresh",
+              "collectedAt": "2026-11-27T14:08:21.689871+08:00",
+              "graphRevision": {
+                "ownerEpoch": 1,
+                "graphGeneration": 2
+              },
+              "ownerInstance": "dec09bf3-4811-4cf9-ba56-aee4d70f2934",
+              "schemaVersion": "resource-graph/v2",
+              "dependencyOnly": [],
+              "rankedEvidence": [],
+              "degradedSources": [],
+              "directlyAffected": [],
+              "indirectlyAffected": [],
+              "observationSources": [
+                {
+                  "revision": 1,
+                  "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                  "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                }
+              ],
+              "relationReferences": []
+            },
+            "tool": "get_resource_context",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 3258,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 38,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41870984,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "get_resource_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "events": [
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                    "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  },
+                  "eventAt": "2026-11-27T14:06:48+08:00",
+                  "coverage": "initial_list",
+                  "namespace": "ops-assistant-live-20261127",
+                  "observedAt": "2026-11-27T14:07:57.623111+08:00",
+                  "projection": {
+                    "uid": "a4184063-3a88-4914-86fc-501ad5dfe0b3",
+                    "kind": "Event",
+                    "name": "fault-pod.18ebd18450c032f7",
+                    "type": "Normal",
+                    "count": 7,
+                    "owners": [],
+                    "reason": "Pulled",
+                    "namespace": "ops-assistant-live-20261127",
+                    "relations": [],
+                    "involvedObject": {
+                      "uid": "bac89047-7377-4a72-ab59-e6014cefd171",
+                      "kind": "Pod",
+                      "name": "fault-pod",
+                      "fieldPath": "spec.containers{app}",
+                      "namespace": "ops-assistant-live-20261127",
+                      "apiVersion": "v1",
+                      "resourceVersion": "1461"
+                    },
+                    "reportingComponent": "kubelet"
+                  },
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Event/a4184063-3a88-4914-86fc-501ad5dfe0b3",
+                  "observationId": "01a21b9e-2842-7226-a749-b30c378f9aa0",
+                  "resourceVersion": "2035"
+                },
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                    "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  },
+                  "eventAt": "2026-11-27T14:06:48+08:00",
+                  "coverage": "initial_list",
+                  "namespace": "ops-assistant-live-20261127",
+                  "observedAt": "2026-11-27T14:07:57.623181+08:00",
+                  "projection": {
+                    "uid": "20e86c36-3e1e-442e-98cb-84ca221afe1b",
+                    "kind": "Event",
+                    "name": "fault-pod.18ebd1845378a244",
+                    "type": "Normal",
+                    "count": 7,
+                    "owners": [],
+                    "reason": "Created",
+                    "namespace": "ops-assistant-live-20261127",
+                    "relations": [],
+                    "involvedObject": {
+                      "uid": "bac89047-7377-4a72-ab59-e6014cefd171",
+                      "kind": "Pod",
+                      "name": "fault-pod",
+                      "fieldPath": "spec.containers{app}",
+                      "namespace": "ops-assistant-live-20261127",
+                      "apiVersion": "v1",
+                      "resourceVersion": "1461"
+                    },
+                    "reportingComponent": "kubelet"
+                  },
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Event/20e86c36-3e1e-442e-98cb-84ca221afe1b",
+                  "observationId": "01a21b9e-2844-7d81-bfb8-70a8cca5531f",
+                  "resourceVersion": "2036"
+                },
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                    "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  },
+                  "eventAt": "2026-11-27T14:06:48+08:00",
+                  "coverage": "initial_list",
+                  "namespace": "ops-assistant-live-20261127",
+                  "observedAt": "2026-11-27T14:07:57.623197+08:00",
+                  "projection": {
+                    "uid": "80b6a0e4-99d4-415a-8c37-12189759f4bd",
+                    "kind": "Event",
+                    "name": "fault-pod.18ebd1845681a434",
+                    "type": "Normal",
+                    "count": 7,
+                    "owners": [],
+                    "reason": "Started",
+                    "namespace": "ops-assistant-live-20261127",
+                    "relations": [],
+                    "involvedObject": {
+                      "uid": "bac89047-7377-4a72-ab59-e6014cefd171",
+                      "kind": "Pod",
+                      "name": "fault-pod",
+                      "fieldPath": "spec.containers{app}",
+                      "namespace": "ops-assistant-live-20261127",
+                      "apiVersion": "v1",
+                      "resourceVersion": "1461"
+                    },
+                    "reportingComponent": "kubelet"
+                  },
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Event/80b6a0e4-99d4-415a-8c37-12189759f4bd",
+                  "observationId": "01a21b9e-2847-78a6-a244-5efd39225bbb",
+                  "resourceVersion": "2037"
+                },
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                    "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  },
+                  "eventAt": "2026-11-27T14:06:52+08:00",
+                  "coverage": "initial_list",
+                  "namespace": "ops-assistant-live-20261127",
+                  "observedAt": "2026-11-27T14:07:57.623214+08:00",
+                  "projection": {
+                    "uid": "b1c6a2cc-0f86-4b7e-bea3-9f15143e0a4c",
+                    "kind": "Event",
+                    "name": "fault-pod.18ebd1867b27aa4a",
+                    "type": "Warning",
+                    "count": 9,
+                    "owners": [],
+                    "reason": "BackOff",
+                    "namespace": "ops-assistant-live-20261127",
+                    "relations": [],
+                    "involvedObject": {
+                      "uid": "bac89047-7377-4a72-ab59-e6014cefd171",
+                      "kind": "Pod",
+                      "name": "fault-pod",
+                      "fieldPath": "spec.containers{app}",
+                      "namespace": "ops-assistant-live-20261127",
+                      "apiVersion": "v1",
+                      "resourceVersion": "1461"
+                    },
+                    "reportingComponent": "kubelet"
+                  },
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Event/b1c6a2cc-0f86-4b7e-bea3-9f15143e0a4c",
+                  "observationId": "01a21b9e-284a-72b3-b37e-575d160e9f9b",
+                  "resourceVersion": "2047"
+                }
+              ],
+              "window": {
+                "to": "2026-11-27T06:07:42Z",
+                "from": "2026-11-27T06:06:42Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "records": [],
+              "relations": [],
+              "truncated": false,
+              "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+              "missingEvidence": [
+                "history_observations_only_not_complete_coverage",
+                "resource_history_missing"
+              ],
+              "coverageTransitions": []
+            },
+            "tool": "resource_history",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 5045,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 37,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41865939,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "resource_history"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "limit": 50,
+              "window": {
+                "to": "2026-11-27T06:07:42Z",
+                "from": "2026-11-27T06:06:42Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "sources": [],
+              "findings": [],
+              "truncated": false,
+              "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+              "missingEvidence": [
+                "historical_finding_revisions_before_outbox_unavailable"
+              ]
+            },
+            "tool": "resource_findings",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 883,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 36,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41865056,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "resource_findings"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "window": {
+                "to": "2026-11-27T06:07:42Z",
+                "from": "2026-11-27T06:06:42Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "changes": [],
+              "sources": [],
+              "truncated": false,
+              "executions": [],
+              "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+              "missingEvidence": [
+                "change_event_time_unverified",
+                "execution_success_not_target_change"
+              ]
+            },
+            "tool": "resource_changes",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 898,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 35,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41864158,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "resource_changes"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "version": "analysis-catalog/v1",
+              "datasets": [
+                {
+                  "id": "logs.records",
+                  "name": "日志完整聚合",
+                  "unit": "logs",
+                  "kinds": [],
+                  "metric": "log_count",
+                  "source": "victorialogs",
+                  "filters": [
+                    "namespace",
+                    "level"
+                  ],
+                  "maxGroups": 50,
+                  "dimensions": [
+                    "namespace",
+                    "level",
+                    "time",
+                    "comparison"
+                  ],
+                  "operations": [
+                    "aggregate",
+                    "trend",
+                    "compare",
+                    "compare_percent",
+                    "samples"
+                  ],
+                  "calculation": "授权 selector 在聚合之前执行；固定服务端模板，受验证覆盖窗口约束。 compare_percent 由平台计算绝对相对变化百分比，以 increase/decrease 标明方向，基线为零不计算。CPU 趋势为固定 5 分钟 rate；重启和日志趋势为每个时间点之前一个 step 的增量/计数，不是累积数量。 samples 最多返回20条脱敏样例；value仅表示本次返回样例数，不是日志总数；样例始终partial。",
+                  "description": "仅在来源、collector、UID 标签和覆盖范围验证通过后开放；缺失不能推断零。",
+                  "zeroMeaning": "空来源返回 no_data；仅完整已验证覆盖可以发布精确零。",
+                  "healthValues": [],
+                  "requiredFilters": [],
+                  "templateVersion": "logs.records/v1",
+                  "historySupported": true,
+                  "clusterScopedKinds": [],
+                  "authorizationDomain": "operational"
+                }
+              ],
+              "schemaVersion": "analysis-catalog/v1"
+            },
+            "tool": "describe_analysis_dataset",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 1753,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 34,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 7985465,
+                "resultBytes": 41705655,
+                "outputTokens": 65466,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "describe_analysis_dataset"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "version": "analysis-catalog/v1",
+              "datasets": [
+                {
+                  "id": "metrics.pod-restarts",
+                  "name": "Pod 重启增量",
+                  "unit": "restarts",
+                  "kinds": [],
+                  "metric": "restart_increase",
+                  "source": "victoriametrics",
+                  "filters": [
+                    "namespace"
+                  ],
+                  "maxGroups": 50,
+                  "dimensions": [
+                    "namespace",
+                    "uid",
+                    "time",
+                    "comparison"
+                  ],
+                  "operations": [
+                    "aggregate",
+                    "trend",
+                    "compare",
+                    "compare_percent"
+                  ],
+                  "calculation": "授权 selector 在聚合之前执行；固定服务端模板，受验证覆盖窗口约束。 compare_percent 由平台计算绝对相对变化百分比，以 increase/decrease 标明方向，基线为零不计算。CPU 趋势为固定 5 分钟 rate；重启和日志趋势为每个时间点之前一个 step 的增量/计数，不是累积数量。",
+                  "description": "仅在来源、collector、UID 标签和覆盖范围验证通过后开放；缺失不能推断零。",
+                  "zeroMeaning": "空来源返回 no_data；仅完整已验证覆盖可以发布精确零。",
+                  "healthValues": [],
+                  "requiredFilters": [],
+                  "templateVersion": "metrics.pod-restarts/v1",
+                  "historySupported": true,
+                  "clusterScopedKinds": [],
+                  "authorizationDomain": "operational"
+                }
+              ],
+              "schemaVersion": "analysis-catalog/v1"
+            },
+            "tool": "describe_analysis_dataset",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 1639,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 33,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 7985465,
+                "resultBytes": 41704016,
+                "outputTokens": 65466,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "describe_analysis_dataset"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "scope": {
+                "tenantId": "acbe15d3-ff52-4a6f-9a0a-6d128129ea1c",
+                "resources": [
+                  "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171"
+                ],
+                "clusterUid": "c000de84-c874-4804-be77-fa6cc5bf26e0",
+                "namespaces": [
+                  "ops-assistant-live-20261127"
+                ],
+                "clusterScoped": false,
+                "authorizationRevision": "sha256:a04343083d8fb33cbe7e5b81f9ab2e0dd32bc34d590929c18780e431a631e67b"
+              },
+              "filters": [],
+              "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+              "queryResultRefs": [
+                "01a21b9e-9119-7c35-89fc-c20b38e6ccd5"
+              ],
+              "storedQueryResult": {
+                "facts": [
+                  {
+                    "row": 0,
+                    "unit": "restarts",
+                    "exact": true,
+                    "value": 0,
+                    "column": "value",
+                    "factId": "sha256:e608651f881b7321eda48359dfdd19e8b7a9b486eaf6530b52dcf989b00eca09",
+                    "schemaVersion": "query-fact/v1"
+                  },
+                  {
+                    "row": 1,
+                    "unit": "restarts",
+                    "exact": true,
+                    "value": 1,
+                    "column": "value",
+                    "factId": "sha256:21cb15b10fcb644daf7239a312f87b5f6031e3cb1c45f881ce1ae7b35ec4e337",
+                    "schemaVersion": "query-fact/v1"
+                  }
+                ],
+                "result": {
+                  "rows": [
+                    {
+                      "value": 0,
+                      "dimension": "2026-11-27T06:06:42Z"
+                    },
+                    {
+                      "value": 1,
+                      "dimension": "2026-11-27T06:07:42Z"
+                    }
+                  ],
+                  "unit": "restarts",
+                  "exact": true,
+                  "status": "complete",
+                  "warnings": [],
+                  "datasetId": "metrics.pod-restarts",
+                  "dimension": "time",
+                  "freshness": "fresh",
+                  "timeRange": {
+                    "to": "2026-11-27T06:07:42Z",
+                    "from": "2026-11-27T06:06:42Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "truncated": false,
+                  "planDigest": "sha256:f2bef1b40061d0481db1780846152b4713ba7f3c07736077d014ab5f19489463",
+                  "scopeDigest": "sha256:7ff59655c8525c2f76b7513858e2732cc00e251025135d685e3ca151ea937f90",
+                  "stepSeconds": 60,
+                  "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+                  "schemaVersion": "query-result/v1",
+                  "snapshotReadAt": "2026-11-27T06:08:26.286447Z",
+                  "sourceManifest": {
+                    "revision": 1,
+                    "sourceId": "32af035c-ece3-483c-9b6e-59cdb43fcca2",
+                    "queryHash": "sha256:2f993377d13b5fe9d0324e257795d898fe2c84265e09154f01fd2271631344b1",
+                    "coverageTo": "2026-11-27T06:07:42Z",
+                    "coverageFrom": "2026-11-27T06:06:42Z",
+                    "bindingDigest": "sha256:6cacbb3e88089b798de28c13756fca1b2929da73c64556f7eacf69c515a6b23e",
+                    "templateVersion": "metrics.pod-restarts-trend/v1",
+                    "qualificationDigest": "sha256:eaabf8fcb0d3f6436986bce5624d217dab2f5477ab0870b7fe7c4d8a66905b86"
+                  },
+                  "degradedSources": []
+                },
+                "contentDigest": "sha256:f1a1d441747e1f3d3f5d54d990e9a6254554d6b270c490a796baa5887a8b02c9",
+                "queryResultId": "01a21b9e-9119-7c35-89fc-c20b38e6ccd5"
+              }
+            },
+            "tool": "execute_analysis_query",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2929,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 32,
+                "graphNodes": 8000,
+                "rawQueries": 9,
+                "inputTokens": 7968624,
+                "resultBytes": 41584737,
+                "outputTokens": 64964,
+                "evidenceItems": 4000,
+                "modelRequests": 6,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "execute_analysis_query"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "scope": {
+                "tenantId": "acbe15d3-ff52-4a6f-9a0a-6d128129ea1c",
+                "resources": [
+                  "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171"
+                ],
+                "clusterUid": "c000de84-c874-4804-be77-fa6cc5bf26e0",
+                "namespaces": [
+                  "ops-assistant-live-20261127"
+                ],
+                "clusterScoped": false,
+                "authorizationRevision": "sha256:a04343083d8fb33cbe7e5b81f9ab2e0dd32bc34d590929c18780e431a631e67b"
+              },
+              "filters": [],
+              "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+              "queryResultRefs": [
+                "01a21b9e-91e9-7042-8da0-46beaf3ab271"
+              ],
+              "storedQueryResult": {
+                "facts": [
+                  {
+                    "row": 0,
+                    "unit": "logs",
+                    "exact": false,
+                    "value": 1,
+                    "column": "value",
+                    "factId": "sha256:ab14f84167d4fd7e6b42151a2c27045cb5f9c7ba8ac423354317601f5e3feaf0",
+                    "schemaVersion": "query-fact/v1"
+                  }
+                ],
+                "result": {
+                  "rows": [
+                    {
+                      "value": 1,
+                      "dimension": ""
+                    }
+                  ],
+                  "unit": "logs",
+                  "exact": false,
+                  "status": "partial",
+                  "samples": [
+                    {
+                      "level": "error",
+                      "message": "{\"event\":\"owned_test_exit\",\"exitCode\":17,\"level\":\"error\"}",
+                      "timestamp": "2026-11-27T06:06:48.353563716Z"
+                    }
+                  ],
+                  "warnings": [
+                    "bounded_sanitized_samples_not_total_count"
+                  ],
+                  "datasetId": "logs.records",
+                  "dimension": "",
+                  "freshness": "fresh",
+                  "timeRange": {
+                    "to": "2026-11-27T06:07:42Z",
+                    "from": "2026-11-27T06:06:42Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "truncated": false,
+                  "planDigest": "sha256:501ddddfcdcd940a3149e48c2fae0789e9fe8abe465426750cbcb48c81885dc1",
+                  "scopeDigest": "sha256:7ff59655c8525c2f76b7513858e2732cc00e251025135d685e3ca151ea937f90",
+                  "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+                  "schemaVersion": "query-result/v1",
+                  "snapshotReadAt": "2026-11-27T06:08:26.488628Z",
+                  "sourceManifest": {
+                    "revision": 1,
+                    "sourceId": "9e0cc665-de70-4378-889b-f8ceb558b8a5",
+                    "queryHash": "sha256:65533ae76e7685af4e39182653e7741291f5be3f988f5c5b54a9dae7e136117e",
+                    "coverageTo": "2026-11-27T06:07:42Z",
+                    "coverageFrom": "2026-11-27T06:06:42Z",
+                    "bindingDigest": "sha256:00e60bdb8051ec69792f84b7ac528a92da42dd2c97e081d8ff2e5d8433d65dc2",
+                    "templateVersion": "logs.records-samples/v1",
+                    "qualificationDigest": "sha256:e8059d0919034e88826602b153e88cd58e2eddf879c42abc5ea13372d93b438e"
+                  },
+                  "degradedSources": []
+                },
+                "contentDigest": "sha256:56730dc831fba16970d74330dbf1d468ddce2c56e74824610ff71e5cb7b04371",
+                "queryResultId": "01a21b9e-91e9-7042-8da0-46beaf3ab271"
+              }
+            },
+            "tool": "execute_analysis_query",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2834,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 31,
+                "graphNodes": 8000,
+                "rawQueries": 8,
+                "inputTokens": 7968624,
+                "resultBytes": 41581903,
+                "outputTokens": 64964,
+                "evidenceItems": 4000,
+                "modelRequests": 6,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "execute_analysis_query"
+        }
+      ],
+      "turnId": "01a21b9e-7906-750c-b85c-a322100389a3"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-27T06:08:39.750375Z",
+        "partial": true,
+        "summary": "重新读取后，fault-pod 当前快照仍为 abnormal：容器 app 处于 CrashLoopBackOff，Ready=False，restartCount=6，上一次终止为 Error/exitCode 17（06:06:48→06:06:52）；同一冻结窗口 06:06:42–06:07:42 的重启趋势为 0→1，日志样例仅 1 条 error 记录，内容为 exitCode 17。退出码与重启是已观察事实，但触发 exitCode 17 的根因以及更早的历史覆盖仍无法确认。",
+        "factRefs": [
+          {
+            "factId": "sha256:e608651f881b7321eda48359dfdd19e8b7a9b486eaf6530b52dcf989b00eca09",
+            "queryResultId": "01a21b9e-b616-73c0-a519-669f581a2e40"
+          },
+          {
+            "factId": "sha256:21cb15b10fcb644daf7239a312f87b5f6031e3cb1c45f881ce1ae7b35ec4e337",
+            "queryResultId": "01a21b9e-b616-73c0-a519-669f581a2e40"
+          },
+          {
+            "factId": "sha256:ab14f84167d4fd7e6b42151a2c27045cb5f9c7ba8ac423354317601f5e3feaf0",
+            "queryResultId": "01a21b9e-b54a-74b3-ae21-a451bc573d87"
+          }
+        ],
+        "warnings": [
+          "get_resource_context 返回 partial 且带 scope_limited 警告",
+          "日志样例查询状态为 partial：bounded_sanitized_samples_not_total_count",
+          "source_read_partial:get_resource_context",
+          "source_read_partial:resource_history",
+          "source_read_partial:resource_findings",
+          "source_read_partial:resource_changes",
+          "source_read_partial:execute_analysis_query",
+          "query_result_incomplete"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171"
+        ],
+        "hypotheses": [
+          {
+            "key": "container_exit_code_17_repeated",
+            "summary": "容器 app 在冻结窗口内以 exitCode 17 退出并触发一次重启，上一次终止同样为 Error/17，提示同一退出模式重复出现；但退出原因未确认。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "对比多次终止的 startedAt/finishedAt 与日志时间线"
+            ],
+            "missingEvidence": [
+              "退出前完整应用日志与容器启动参数",
+              "更长窗口的重启趋势以确认重复模式"
+            ]
+          },
+          {
+            "key": "restart_loop_backoff",
+            "summary": "Pod 处于 ContainersNotReady 且存在 BackOff 事件，restartCount=6，符合反复失败重启的表现；但事件计数与重启计数口径不同，不能据此确认循环根因。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取更长时间范围的 Pod 事件序列"
+            ],
+            "missingEvidence": [
+              "BackOff 事件与容器终止的逐次对应关系",
+              "kubelet 侧完整事件历史"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "在已验证覆盖范围内读取更长窗口的重启趋势，确认重启是否持续发生",
+          "获取容器退出前的完整应用日志（非样例）以定位 exitCode 17 的直接触发点",
+          "核对容器镜像/启动参数与最近配置变更，验证是否与退出码相关"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:c000de84-c874-4804-be77-fa6cc5bf26e0",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "resource_history 仅返回 initial_list 观测，缺少完整历史覆盖（resource_history_missing）",
+          "resource_findings 缺少 outbox 之前的历史 finding 版本",
+          "resource_changes 变更事件时间未验证，且执行成功不等于目标变更",
+          "日志样例为脱敏有界样本（bounded_sanitized_samples_not_total_count），不代表日志总数",
+          "缺少容器启动命令、配置与退出前完整日志，无法确认 exitCode 17 的根因"
+        ],
+        "queryResultRefs": [
+          "01a21b9e-b616-73c0-a519-669f581a2e40",
+          "01a21b9e-b54a-74b3-ae21-a451bc573d87"
+        ],
+        "resourceSourceSteps": [
+          {
+            "tool": "resource_history",
+            "stepId": "01a21b9e-aaee-70d6-81b2-d3d7224e7ea1",
+            "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+            "contentDigest": "sha256:6bd5cead776ae9da147db66634d12db0b294aa69ce2062bfb20e6ba1512a48df"
+          },
+          {
+            "tool": "resource_findings",
+            "stepId": "01a21b9e-ab3a-7ef8-ab59-8f72db8134e1",
+            "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+            "contentDigest": "sha256:a66fa9209c8a5a07c6e6fa82d40d5e5cc11f39b2f5c8e6619ed5145f007bf6ad"
+          },
+          {
+            "tool": "resource_changes",
+            "stepId": "01a21b9e-ab83-708c-9595-dd17829329f3",
+            "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+            "contentDigest": "sha256:208f7ce7d68e0d23ef554b4513b4d88c8d8607d7bd09bf80eb3f7f3f8b9c9b56"
+          }
+        ]
+      },
+      "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+      "failedTools": [],
+      "frozenWindow": {
+        "from": "2026-11-27T06:06:42Z",
+        "to": "2026-11-27T06:07:42Z",
+        "timezone": "Asia/Shanghai"
+      },
+      "jobId": "01a21b9e-a85a-71a6-9590-381badd37e02",
+      "kind": "Pod",
+      "logRead": true,
+      "metricRead": true,
+      "state": "partial",
+      "steps": [
+        {
+          "errorCode": "",
+          "state": "succeeded",
+          "toolName": "get_assistant_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "edges": [],
+              "nodes": [
+                {
+                  "kind": "Pod",
+                  "name": "fault-pod",
+                  "scope": "c000de84-c874-4804-be77-fa6cc5bf26e0",
+                  "domain": "k8s",
+                  "labels": {
+                    "ops.task": "assistant-live-20261013",
+                    "ops.platform.test": "ops-quality-20261127"
+                  },
+                  "apiGroup": "core",
+                  "stableId": "bac89047-7377-4a72-ab59-e6014cefd171",
+                  "tenantId": "acbe15d3-ff52-4a6f-9a0a-6d128129ea1c",
+                  "namespace": "ops-assistant-live-20261127",
+                  "updatedAt": "2026-11-27T06:08:22.250285Z",
+                  "attributes": {
+                    "health": "abnormal",
+                    "status": {
+                      "phase": "Running",
+                      "conditions": [
+                        {
+                          "type": "PodReadyToStartContainers",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T06:00:42Z"
+                        },
+                        {
+                          "type": "Initialized",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T06:00:42Z"
+                        },
+                        {
+                          "type": "Ready",
+                          "reason": "ContainersNotReady",
+                          "status": "False",
+                          "lastTransitionTime": "2026-11-27T06:06:52Z"
+                        },
+                        {
+                          "type": "ContainersReady",
+                          "reason": "ContainersNotReady",
+                          "status": "False",
+                          "lastTransitionTime": "2026-11-27T06:06:52Z"
+                        },
+                        {
+                          "type": "PodScheduled",
+                          "status": "True",
+                          "lastTransitionTime": "2026-11-27T06:00:42Z"
+                        }
+                      ],
+                      "containerStatuses": [
+                        {
+                          "name": "app",
+                          "ready": false,
+                          "state": {
+                            "waiting": {
+                              "reason": "CrashLoopBackOff"
+                            }
+                          },
+                          "imageID": "docker.io/library/import-2026-11-27@sha256:84280f25c35f6ee322944da5627d921ca205ad1b366e8a1f25f6f4a8ff0c316e",
+                          "lastState": {
+                            "terminated": {
+                              "reason": "Error",
+                              "exitCode": 17,
+                              "startedAt": "2026-11-27T06:06:48Z",
+                              "finishedAt": "2026-11-27T06:06:52Z",
+                              "containerID": "containerd://340a15998fb0dccf0352c9dafcdb75ce0df7f71bf367f963e56c822e812ffa41"
+                            }
+                          },
+                          "containerID": "containerd://340a15998fb0dccf0352c9dafcdb75ce0df7f71bf367f963e56c822e812ffa41",
+                          "restartCount": 6
+                        }
+                      ]
+                    },
+                    "resourceDomain": "kubernetes"
+                  },
+                  "sourceRefs": [
+                    "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  ],
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+                  "lastObservedAt": "2026-11-27T06:08:22.250285Z",
+                  "firstObservedAt": "2026-11-27T06:07:57.414972Z"
+                }
+              ],
+              "budgets": {
+                "maxDepth": 1,
+                "maxEdges": 400,
+                "maxNodes": 200,
+                "edgeCount": 4,
+                "nodeCount": 5,
+                "truncated": false,
+                "storageMaxDepth": 1
+              },
+              "partial": true,
+              "warnings": [
+                "scope_limited"
+              ],
+              "conflicts": null,
+              "freshness": "fresh",
+              "collectedAt": "2026-11-27T14:08:32.956031+08:00",
+              "graphRevision": {
+                "ownerEpoch": 1,
+                "graphGeneration": 6
+              },
+              "ownerInstance": "dec09bf3-4811-4cf9-ba56-aee4d70f2934",
+              "schemaVersion": "resource-graph/v2",
+              "dependencyOnly": [],
+              "rankedEvidence": [],
+              "degradedSources": [],
+              "directlyAffected": [],
+              "indirectlyAffected": [],
+              "observationSources": [
+                {
+                  "revision": 1,
+                  "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                  "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                }
+              ],
+              "relationReferences": []
+            },
+            "tool": "get_resource_context",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 3087,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 38,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41861379,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "get_resource_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "events": [
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                    "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  },
+                  "eventAt": "2026-11-27T14:06:48+08:00",
+                  "coverage": "initial_list",
+                  "namespace": "ops-assistant-live-20261127",
+                  "observedAt": "2026-11-27T14:07:57.623111+08:00",
+                  "projection": {
+                    "uid": "a4184063-3a88-4914-86fc-501ad5dfe0b3",
+                    "kind": "Event",
+                    "name": "fault-pod.18ebd18450c032f7",
+                    "type": "Normal",
+                    "count": 7,
+                    "owners": [],
+                    "reason": "Pulled",
+                    "namespace": "ops-assistant-live-20261127",
+                    "relations": [],
+                    "involvedObject": {
+                      "uid": "bac89047-7377-4a72-ab59-e6014cefd171",
+                      "kind": "Pod",
+                      "name": "fault-pod",
+                      "fieldPath": "spec.containers{app}",
+                      "namespace": "ops-assistant-live-20261127",
+                      "apiVersion": "v1",
+                      "resourceVersion": "1461"
+                    },
+                    "reportingComponent": "kubelet"
+                  },
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Event/a4184063-3a88-4914-86fc-501ad5dfe0b3",
+                  "observationId": "01a21b9e-2842-7226-a749-b30c378f9aa0",
+                  "resourceVersion": "2035"
+                },
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                    "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  },
+                  "eventAt": "2026-11-27T14:06:48+08:00",
+                  "coverage": "initial_list",
+                  "namespace": "ops-assistant-live-20261127",
+                  "observedAt": "2026-11-27T14:07:57.623181+08:00",
+                  "projection": {
+                    "uid": "20e86c36-3e1e-442e-98cb-84ca221afe1b",
+                    "kind": "Event",
+                    "name": "fault-pod.18ebd1845378a244",
+                    "type": "Normal",
+                    "count": 7,
+                    "owners": [],
+                    "reason": "Created",
+                    "namespace": "ops-assistant-live-20261127",
+                    "relations": [],
+                    "involvedObject": {
+                      "uid": "bac89047-7377-4a72-ab59-e6014cefd171",
+                      "kind": "Pod",
+                      "name": "fault-pod",
+                      "fieldPath": "spec.containers{app}",
+                      "namespace": "ops-assistant-live-20261127",
+                      "apiVersion": "v1",
+                      "resourceVersion": "1461"
+                    },
+                    "reportingComponent": "kubelet"
+                  },
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Event/20e86c36-3e1e-442e-98cb-84ca221afe1b",
+                  "observationId": "01a21b9e-2844-7d81-bfb8-70a8cca5531f",
+                  "resourceVersion": "2036"
+                },
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                    "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  },
+                  "eventAt": "2026-11-27T14:06:48+08:00",
+                  "coverage": "initial_list",
+                  "namespace": "ops-assistant-live-20261127",
+                  "observedAt": "2026-11-27T14:07:57.623197+08:00",
+                  "projection": {
+                    "uid": "80b6a0e4-99d4-415a-8c37-12189759f4bd",
+                    "kind": "Event",
+                    "name": "fault-pod.18ebd1845681a434",
+                    "type": "Normal",
+                    "count": 7,
+                    "owners": [],
+                    "reason": "Started",
+                    "namespace": "ops-assistant-live-20261127",
+                    "relations": [],
+                    "involvedObject": {
+                      "uid": "bac89047-7377-4a72-ab59-e6014cefd171",
+                      "kind": "Pod",
+                      "name": "fault-pod",
+                      "fieldPath": "spec.containers{app}",
+                      "namespace": "ops-assistant-live-20261127",
+                      "apiVersion": "v1",
+                      "resourceVersion": "1461"
+                    },
+                    "reportingComponent": "kubelet"
+                  },
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Event/80b6a0e4-99d4-415a-8c37-12189759f4bd",
+                  "observationId": "01a21b9e-2847-78a6-a244-5efd39225bbb",
+                  "resourceVersion": "2037"
+                },
+                {
+                  "source": {
+                    "revision": 1,
+                    "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                    "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  },
+                  "eventAt": "2026-11-27T14:06:52+08:00",
+                  "coverage": "initial_list",
+                  "namespace": "ops-assistant-live-20261127",
+                  "observedAt": "2026-11-27T14:07:57.623214+08:00",
+                  "projection": {
+                    "uid": "b1c6a2cc-0f86-4b7e-bea3-9f15143e0a4c",
+                    "kind": "Event",
+                    "name": "fault-pod.18ebd1867b27aa4a",
+                    "type": "Warning",
+                    "count": 9,
+                    "owners": [],
+                    "reason": "BackOff",
+                    "namespace": "ops-assistant-live-20261127",
+                    "relations": [],
+                    "involvedObject": {
+                      "uid": "bac89047-7377-4a72-ab59-e6014cefd171",
+                      "kind": "Pod",
+                      "name": "fault-pod",
+                      "fieldPath": "spec.containers{app}",
+                      "namespace": "ops-assistant-live-20261127",
+                      "apiVersion": "v1",
+                      "resourceVersion": "1461"
+                    },
+                    "reportingComponent": "kubelet"
+                  },
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Event/b1c6a2cc-0f86-4b7e-bea3-9f15143e0a4c",
+                  "observationId": "01a21b9e-284a-72b3-b37e-575d160e9f9b",
+                  "resourceVersion": "2047"
+                }
+              ],
+              "window": {
+                "to": "2026-11-27T06:07:42Z",
+                "from": "2026-11-27T06:06:42Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "records": [],
+              "relations": [],
+              "truncated": false,
+              "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+              "missingEvidence": [
+                "history_observations_only_not_complete_coverage",
+                "resource_history_missing"
+              ],
+              "coverageTransitions": []
+            },
+            "tool": "resource_history",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 5045,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 37,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41856334,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "resource_history"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "limit": 50,
+              "window": {
+                "to": "2026-11-27T06:07:42Z",
+                "from": "2026-11-27T06:06:42Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "sources": [],
+              "findings": [],
+              "truncated": false,
+              "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+              "missingEvidence": [
+                "historical_finding_revisions_before_outbox_unavailable"
+              ]
+            },
+            "tool": "resource_findings",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 883,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 36,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41855451,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "resource_findings"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "window": {
+                "to": "2026-11-27T06:07:42Z",
+                "from": "2026-11-27T06:06:42Z",
+                "timezone": "Asia/Shanghai"
+              },
+              "changes": [],
+              "sources": [],
+              "truncated": false,
+              "executions": [],
+              "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+              "missingEvidence": [
+                "change_event_time_unverified",
+                "execution_success_not_target_change"
+              ]
+            },
+            "tool": "resource_changes",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 898,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 35,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 8000000,
+                "resultBytes": 41854553,
+                "outputTokens": 65536,
+                "evidenceItems": 4000,
+                "modelRequests": 8,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "resource_changes"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "scope": {
+                "tenantId": "acbe15d3-ff52-4a6f-9a0a-6d128129ea1c",
+                "resources": [
+                  "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171"
+                ],
+                "clusterUid": "c000de84-c874-4804-be77-fa6cc5bf26e0",
+                "namespaces": [
+                  "ops-assistant-live-20261127"
+                ],
+                "clusterScoped": false,
+                "authorizationRevision": "sha256:a04343083d8fb33cbe7e5b81f9ab2e0dd32bc34d590929c18780e431a631e67b"
+              },
+              "filters": [],
+              "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+              "queryResultRefs": [
+                "01a21b9e-b54a-74b3-ae21-a451bc573d87"
+              ],
+              "storedQueryResult": {
+                "facts": [
+                  {
+                    "row": 0,
+                    "unit": "logs",
+                    "exact": false,
+                    "value": 1,
+                    "column": "value",
+                    "factId": "sha256:ab14f84167d4fd7e6b42151a2c27045cb5f9c7ba8ac423354317601f5e3feaf0",
+                    "schemaVersion": "query-fact/v1"
+                  }
+                ],
+                "result": {
+                  "rows": [
+                    {
+                      "value": 1,
+                      "dimension": ""
+                    }
+                  ],
+                  "unit": "logs",
+                  "exact": false,
+                  "status": "partial",
+                  "samples": [
+                    {
+                      "level": "error",
+                      "message": "{\"event\":\"owned_test_exit\",\"exitCode\":17,\"level\":\"error\"}",
+                      "timestamp": "2026-11-27T06:06:48.353563716Z"
+                    }
+                  ],
+                  "warnings": [
+                    "bounded_sanitized_samples_not_total_count"
+                  ],
+                  "datasetId": "logs.records",
+                  "dimension": "",
+                  "freshness": "fresh",
+                  "timeRange": {
+                    "to": "2026-11-27T06:07:42Z",
+                    "from": "2026-11-27T06:06:42Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "truncated": false,
+                  "planDigest": "sha256:501ddddfcdcd940a3149e48c2fae0789e9fe8abe465426750cbcb48c81885dc1",
+                  "scopeDigest": "sha256:7ff59655c8525c2f76b7513858e2732cc00e251025135d685e3ca151ea937f90",
+                  "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+                  "schemaVersion": "query-result/v1",
+                  "snapshotReadAt": "2026-11-27T06:08:35.554885Z",
+                  "sourceManifest": {
+                    "revision": 1,
+                    "sourceId": "9e0cc665-de70-4378-889b-f8ceb558b8a5",
+                    "queryHash": "sha256:65533ae76e7685af4e39182653e7741291f5be3f988f5c5b54a9dae7e136117e",
+                    "coverageTo": "2026-11-27T06:07:42Z",
+                    "coverageFrom": "2026-11-27T06:06:42Z",
+                    "bindingDigest": "sha256:00e60bdb8051ec69792f84b7ac528a92da42dd2c97e081d8ff2e5d8433d65dc2",
+                    "templateVersion": "logs.records-samples/v1",
+                    "qualificationDigest": "sha256:e8059d0919034e88826602b153e88cd58e2eddf879c42abc5ea13372d93b438e"
+                  },
+                  "degradedSources": []
+                },
+                "contentDigest": "sha256:0db6f7dfd9f2e12f9c4a2a25cb8fb73d479f93d777e8a16cf8213889a82ad6be",
+                "queryResultId": "01a21b9e-b54a-74b3-ae21-a451bc573d87"
+              }
+            },
+            "tool": "execute_analysis_query",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2834,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 34,
+                "graphNodes": 8000,
+                "rawQueries": 9,
+                "inputTokens": 7975655,
+                "resultBytes": 41682240,
+                "outputTokens": 64908,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": true,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "execute_analysis_query"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "scope": {
+                "tenantId": "acbe15d3-ff52-4a6f-9a0a-6d128129ea1c",
+                "resources": [
+                  "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171"
+                ],
+                "clusterUid": "c000de84-c874-4804-be77-fa6cc5bf26e0",
+                "namespaces": [
+                  "ops-assistant-live-20261127"
+                ],
+                "clusterScoped": false,
+                "authorizationRevision": "sha256:a04343083d8fb33cbe7e5b81f9ab2e0dd32bc34d590929c18780e431a631e67b"
+              },
+              "filters": [],
+              "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Pod/bac89047-7377-4a72-ab59-e6014cefd171",
+              "queryResultRefs": [
+                "01a21b9e-b616-73c0-a519-669f581a2e40"
+              ],
+              "storedQueryResult": {
+                "facts": [
+                  {
+                    "row": 0,
+                    "unit": "restarts",
+                    "exact": true,
+                    "value": 0,
+                    "column": "value",
+                    "factId": "sha256:e608651f881b7321eda48359dfdd19e8b7a9b486eaf6530b52dcf989b00eca09",
+                    "schemaVersion": "query-fact/v1"
+                  },
+                  {
+                    "row": 1,
+                    "unit": "restarts",
+                    "exact": true,
+                    "value": 1,
+                    "column": "value",
+                    "factId": "sha256:21cb15b10fcb644daf7239a312f87b5f6031e3cb1c45f881ce1ae7b35ec4e337",
+                    "schemaVersion": "query-fact/v1"
+                  }
+                ],
+                "result": {
+                  "rows": [
+                    {
+                      "value": 0,
+                      "dimension": "2026-11-27T06:06:42Z"
+                    },
+                    {
+                      "value": 1,
+                      "dimension": "2026-11-27T06:07:42Z"
+                    }
+                  ],
+                  "unit": "restarts",
+                  "exact": true,
+                  "status": "complete",
+                  "warnings": [],
+                  "datasetId": "metrics.pod-restarts",
+                  "dimension": "time",
+                  "freshness": "fresh",
+                  "timeRange": {
+                    "to": "2026-11-27T06:07:42Z",
+                    "from": "2026-11-27T06:06:42Z",
+                    "timezone": "Asia/Shanghai"
+                  },
+                  "truncated": false,
+                  "planDigest": "sha256:f2bef1b40061d0481db1780846152b4713ba7f3c07736077d014ab5f19489463",
+                  "scopeDigest": "sha256:7ff59655c8525c2f76b7513858e2732cc00e251025135d685e3ca151ea937f90",
+                  "stepSeconds": 60,
+                  "catalogDigest": "sha256:0f5d90d49b25c101606da99cf174a50300ef660fe3a399d240843c4722020c44",
+                  "schemaVersion": "query-result/v1",
+                  "snapshotReadAt": "2026-11-27T06:08:35.756837Z",
+                  "sourceManifest": {
+                    "revision": 1,
+                    "sourceId": "32af035c-ece3-483c-9b6e-59cdb43fcca2",
+                    "queryHash": "sha256:2f993377d13b5fe9d0324e257795d898fe2c84265e09154f01fd2271631344b1",
+                    "coverageTo": "2026-11-27T06:07:42Z",
+                    "coverageFrom": "2026-11-27T06:06:42Z",
+                    "bindingDigest": "sha256:6cacbb3e88089b798de28c13756fca1b2929da73c64556f7eacf69c515a6b23e",
+                    "templateVersion": "metrics.pod-restarts-trend/v1",
+                    "qualificationDigest": "sha256:eaabf8fcb0d3f6436986bce5624d217dab2f5477ab0870b7fe7c4d8a66905b86"
+                  },
+                  "degradedSources": []
+                },
+                "contentDigest": "sha256:ed25b16e084e0b0a79d46134daac88b9475ac7250419f7db2f5d7e205d01fb96",
+                "queryResultId": "01a21b9e-b616-73c0-a519-669f581a2e40"
+              }
+            },
+            "tool": "execute_analysis_query",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 1,
+                "inputTokens": 0,
+                "resultBytes": 2929,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 33,
+                "graphNodes": 8000,
+                "rawQueries": 8,
+                "inputTokens": 7975655,
+                "resultBytes": 41679311,
+                "outputTokens": 64908,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "execute_analysis_query"
+        }
+      ],
+      "turnId": "01a21b9e-a85a-71a5-82d6-6f4eca04a848"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-27T06:08:51.628561Z",
+        "partial": true,
+        "summary": "绑定 Node ops-evidence-extlvrgy-worker 在冻结窗口（2026-11-27T06:06:42Z–06:07:42Z，Asia/Shanghai）内，当前快照显示 Ready 条件为 Unknown（reason=NodeStatusUnknown，lastTransitionTime=2026-11-27T06:01:35Z），即 Ready 未被证实，属于 kubelet 心跳/状态上报丢失的现象；metrics.node-ready 的 aggregate 查询因 SOURCE_DEGRADED 失败，无法给出 Ready 计数，原因仍未确认。",
+        "factRefs": [],
+        "warnings": [
+          "缺失日志与网络采样不代表正常，也不代表零；仅表示未观测",
+          "Ready=Unknown 只证明状态上报中断，不证明节点已宕机或原因",
+          "source_read_failed:execute_analysis_query:SOURCE_DEGRADED"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Node/7d440d09-b360-4877-b253-1539040c305f"
+        ],
+        "hypotheses": [
+          {
+            "key": "kubelet-heartbeat-lost",
+            "summary": "节点 kubelet 心跳/状态上报中断，导致所有条件（含 Ready）在 06:01:35Z 转为 Unknown；这是现象层面的解释，具体原因（kubelet 崩溃、节点不可达或资源耗尽）尚未确认。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取节点日志与 resource_findings 确认上报中断起点",
+              "来源恢复后重跑 metrics.node-ready aggregate"
+            ],
+            "missingEvidence": [
+              "kubelet 与节点系统日志",
+              "metrics.node-ready 计数结果",
+              "节点网络可达性采样"
+            ]
+          },
+          {
+            "key": "node-unreachable-or-down",
+            "summary": "节点本身不可达或已下线，控制面无法获取状态，从而表现为 NodeStatusUnknown；与心跳丢失现象一致但缺乏区分证据。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "查询硬件 server health 与 BMC 事件",
+              "在授权范围内检查节点网络观测"
+            ],
+            "missingEvidence": [
+              "节点侧硬件/BMC 事件",
+              "网络层连通性与丢包观测",
+              "节点重启或关机记录"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "在来源恢复后重跑 metrics.node-ready aggregate（同一冻结窗口）以取得 Ready 计数",
+          "读取该 Node 的 resource_findings 与节点日志模板（node-kernel-logs/v1）确认心跳中断时间线",
+          "核对节点侧硬件/BMC 事件与网络可达性，区分 kubelet 停止上报与节点不可达"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:c000de84-c874-4804-be77-fa6cc5bf26e0",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [
+          "victoriametrics:metrics.node-ready（SOURCE_DEGRADED）"
+        ],
+        "missingEvidence": [
+          "metrics.node-ready aggregate 读取失败（execute_analysis_query 返回 SOURCE_DEGRADED），冻结窗口内无 Ready 计数结果",
+          "无 kubelet/节点日志样本，无法判断心跳丢失的具体表现与时间点",
+          "无网络采样（sourceCapabilities 为空，未限定任何外部网络操作），不能据此判断节点连通性",
+          "无历史资源变更/事件记录，无法确认 06:01:35Z 状态转换的触发因素"
+        ],
+        "queryResultRefs": []
+      },
+      "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Node/7d440d09-b360-4877-b253-1539040c305f",
+      "failedTools": [
+        "execute_analysis_query:SOURCE_DEGRADED"
+      ],
+      "frozenWindow": {
+        "from": "2026-11-27T06:06:42Z",
+        "to": "2026-11-27T06:07:42Z",
+        "timezone": "Asia/Shanghai"
+      },
+      "jobId": "01a21b9e-c6a5-7461-a2c3-2d81e199cc2c",
+      "kind": "Node",
+      "logRead": false,
+      "metricRead": false,
+      "state": "partial",
+      "steps": [
+        {
+          "errorCode": "",
+          "state": "succeeded",
+          "toolName": "get_assistant_context"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "version": "analysis-catalog/v1",
+              "datasets": [
+                {
+                  "id": "metrics.node-ready",
+                  "name": "Node Ready 数量",
+                  "unit": "resources",
+                  "kinds": [],
+                  "metric": "ready_count",
+                  "source": "victoriametrics",
+                  "filters": [
+                    "namespace"
+                  ],
+                  "maxGroups": 50,
+                  "dimensions": [
+                    "time",
+                    "comparison"
+                  ],
+                  "operations": [
+                    "aggregate",
+                    "trend",
+                    "compare",
+                    "compare_percent",
+                    "average"
+                  ],
+                  "calculation": "授权 selector 在聚合之前执行；固定服务端模板，受验证覆盖窗口约束。 trend 不按资源分组，固定时间步长，最多 50 点，缺失点不补零；aggregate 仍为窗口末端求值。 趋势窗口开始前额外 5 分钟也须在已验证覆盖内；状态计数使用 bool 比较，仅有观测时才可返回零。 compare 比较两个等长、不重叠窗口末端的授权 gauge 快照；服务端计算增加/减少的绝对变化量，仅双方完整时发布变化，不计算百分比。 compare_percent 由平台计算绝对相对变化百分比，以 increase/decrease 标明方向，基线为零不计算。CPU 趋势为固定 5 分钟 rate；重启和日志趋势为每个时间点之前一个 step 的增量/计数，不是累积数量。 average 按每条授权序列窗口内的实际采样求平均后求和；不补缺失采样、不等同于完整墙钟时间平均。",
+                  "description": "仅在来源、collector、UID 标签和覆盖范围验证通过后开放；缺失不能推断零。 趋势仅返回固定时间网格上的历史求值，使用显式 5 分钟 last_over_time 回看，须单独验证趋势来源。",
+                  "zeroMeaning": "空来源返回 no_data；仅完整已验证覆盖可以发布精确零。",
+                  "healthValues": [],
+                  "requiredFilters": [],
+                  "templateVersion": "metrics.node-ready/v1",
+                  "historySupported": true,
+                  "clusterScopedKinds": [],
+                  "authorizationDomain": "operational"
+                }
+              ],
+              "schemaVersion": "analysis-catalog/v1"
+            },
+            "tool": "describe_analysis_dataset",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 2325,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 38,
+                "graphNodes": 8000,
+                "rawQueries": 10,
+                "inputTokens": 7990653,
+                "resultBytes": 41775845,
+                "outputTokens": 65500,
+                "evidenceItems": 4000,
+                "modelRequests": 7,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "describe_analysis_dataset"
+        },
+        {
+          "errorCode": "SOURCE_DEGRADED",
+          "state": "failed",
+          "toolName": "execute_analysis_query"
+        },
+        {
+          "errorCode": "",
+          "result": {
+            "data": {
+              "edges": [],
+              "nodes": [
+                {
+                  "kind": "Node",
+                  "name": "ops-evidence-extlvrgy-worker",
+                  "scope": "c000de84-c874-4804-be77-fa6cc5bf26e0",
+                  "domain": "k8s",
+                  "labels": {
+                    "kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "arm64",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/hostname": "ops-evidence-extlvrgy-worker",
+                    "beta.kubernetes.io/arch": "arm64"
+                  },
+                  "apiGroup": "core",
+                  "stableId": "7d440d09-b360-4877-b253-1539040c305f",
+                  "tenantId": "acbe15d3-ff52-4a6f-9a0a-6d128129ea1c",
+                  "namespace": null,
+                  "updatedAt": "2026-11-27T06:07:57.717977Z",
+                  "attributes": {
+                    "health": "unknown",
+                    "status": {
+                      "nodeInfo": {
+                        "machineID": "65f292bd1009420792d180ce9e998959",
+                        "systemUUID": "65f292bd1009420792d180ce9e998959"
+                      },
+                      "addresses": [
+                        {
+                          "type": "InternalIP",
+                          "address": "192.168.97.2"
+                        },
+                        {
+                          "type": "Hostname",
+                          "address": "ops-evidence-extlvrgy-worker"
+                        }
+                      ],
+                      "conditions": [
+                        {
+                          "type": "MemoryPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T06:01:35Z"
+                        },
+                        {
+                          "type": "DiskPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T06:01:35Z"
+                        },
+                        {
+                          "type": "PIDPressure",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T06:01:35Z"
+                        },
+                        {
+                          "type": "Ready",
+                          "reason": "NodeStatusUnknown",
+                          "status": "Unknown",
+                          "lastTransitionTime": "2026-11-27T06:01:35Z"
+                        }
+                      ]
+                    },
+                    "resourceDomain": "kubernetes"
+                  },
+                  "sourceRefs": [
+                    "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                  ],
+                  "canonicalId": "k8s+v1://acbe15d3-ff52-4a6f-9a0a-6d128129ea1c/c000de84-c874-4804-be77-fa6cc5bf26e0/core/Node/7d440d09-b360-4877-b253-1539040c305f",
+                  "lastObservedAt": "2026-11-27T06:07:57.717977Z",
+                  "firstObservedAt": "2026-11-27T06:07:57.717977Z"
+                }
+              ],
+              "budgets": {
+                "maxDepth": 1,
+                "maxEdges": 400,
+                "maxNodes": 200,
+                "edgeCount": 1,
+                "nodeCount": 2,
+                "truncated": false,
+                "storageMaxDepth": 1
+              },
+              "partial": false,
+              "warnings": [],
+              "conflicts": null,
+              "freshness": "fresh",
+              "collectedAt": "2026-11-27T14:08:44.772122+08:00",
+              "graphRevision": {
+                "ownerEpoch": 1,
+                "graphGeneration": 6
+              },
+              "ownerInstance": "dec09bf3-4811-4cf9-ba56-aee4d70f2934",
+              "schemaVersion": "resource-graph/v2",
+              "dependencyOnly": [],
+              "rankedEvidence": [],
+              "degradedSources": [],
+              "directlyAffected": [],
+              "indirectlyAffected": [],
+              "observationSources": [
+                {
+                  "revision": 1,
+                  "scopeDigest": "sha256:44bc2f101ea40855562a2ac271f51463ad6c8cd3e29492f0887260aeec067c4b",
+                  "sourceRegistrationId": "b96b7ab2-4558-4087-820b-8126efc9a45c"
+                }
+              ],
+              "relationReferences": []
+            },
+            "tool": "get_resource_context",
+            "state": "succeeded",
+            "budget": {
+              "consumed": {
+                "toolCalls": 1,
+                "graphNodes": 0,
+                "rawQueries": 0,
+                "inputTokens": 0,
+                "resultBytes": 2789,
+                "outputTokens": 0,
+                "evidenceItems": 0,
+                "modelRequests": 0,
+                "modelCostMicros": 0
+              },
+              "remaining": {
+                "toolCalls": 36,
+                "graphNodes": 8000,
+                "rawQueries": 9,
+                "inputTokens": 7961779,
+                "resultBytes": 41486811,
+                "outputTokens": 65139,
+                "evidenceItems": 3900,
+                "modelRequests": 5,
+                "modelCostMicros": 0
+              }
+            },
+            "partial": false,
+            "evidenceRefs": [],
+            "schemaVersion": "tool-response/v3",
+            "degradedSources": []
+          },
+          "state": "succeeded",
+          "toolName": "get_resource_context"
+        }
+      ],
+      "turnId": "01a21b9e-c6a5-745d-92e5-3032b2e4d0fc"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import (
 
 func TestAdministrativeTargetBindsProposedRequestWithoutInventedRevision(t *testing.T) {
 	target := map[string]any{"kind": "administrative_write", "write": map[string]any{"method": "POST", "path": "/api/v1/admin/registry-drafts", "bodyDigest": "sha256:" + strings.Repeat("a", 64)}}
-	for _, operation := range []string{"user_administration", "source_administration", "cluster_administration", "registry_administration", "execution_profile_administration"} {
+	for _, operation := range []string{"user_administration", "source_administration", "cluster_administration", "registry_administration", "execution_profile_administration", "model_administration"} {
 		if err := validateTarget(operation, target); err != nil {
 			t.Fatalf("%s: %v", operation, err)
 		}

@@ -15,7 +15,7 @@ import (
 
 // Rendering is local-only; it proves no Kubernetes cold start or OpenBao policy.
 func TestNativeAuthChartHasNoOIDCDependencyAndProjectsMFADuty(t *testing.T) {
-	runtime := map[string]any{"humanAuthMode": "native", "profile": "core", "openbaoCABundle": "independently provisioned CA", "nativeAuth": map[string]any{"tenantId": "018f0f2b-91c2-7d42-a8dc-f719c5987201", "publicOrigin": "https://ops.example.invalid:30443", "mfaTransitKey": "ops-native-mfa"}}
+	runtime := map[string]any{"humanAuthMode": "native", "profile": "core", "openbaoCABundle": "independently provisioned CA", "nativeAuth": map[string]any{"tenantId": "018f0f2b-91c2-7d42-a8dc-f719c5987201", "publicOrigin": "https://ops.example.invalid:30443", "mfaTransitKey": "ops-native-mfa", "modelTransitKey": "ops-model-credentials"}}
 	values := map[string]any{"workloadsEnabled": true, "runtime": runtime, "components": map[string]any{}, "sp08": map[string]any{"enabled": true, "publicOrigin": "https://ops.example.invalid:30443", "tlsSecretName": "web-tls", "ingressCIDRs": []string{"192.0.2.0/24"}}}
 	for _, name := range []string{"api", "worker", "web"} {
 		values["components"].(map[string]any)[name] = map[string]any{"enabled": true, "image": "registry.example.invalid/" + name + "@sha256:" + strings.Repeat("0", 64)}
@@ -95,6 +95,9 @@ func TestNativeAuthChartHasNoOIDCDependencyAndProjectsMFADuty(t *testing.T) {
 					t.Fatal("OIDC issuer leaked into native deployment")
 				}
 				if name == "ops-web" {
+					if env["OPENBAO_MODEL_TRANSIT_KEY"] != "" {
+						t.Fatal("Web received model credential duty")
+					}
 					encoded, _ := json.Marshal(pod)
 					if bytes.Contains(encoded, []byte("oidc-ca")) || bytes.Contains(encoded, []byte("serviceAccountToken")) {
 						t.Fatal("Web has obsolete CA or workload token")
@@ -119,7 +122,10 @@ func TestNativeAuthChartHasNoOIDCDependencyAndProjectsMFADuty(t *testing.T) {
 					if env["OPENBAO_MFA_TRANSIT_KEY"] != "ops-native-mfa" || env["NATIVE_AUTH_PUBLIC_ORIGIN"] != "https://ops.example.invalid:30443" || env["OPENBAO_CA_FILE"] != "/etc/ops/openbao-ca.pem" {
 						t.Fatal("native MFA machine identity not wired")
 					}
-				} else if env["OPENBAO_MFA_TRANSIT_KEY"] != "" {
+					if env["OPENBAO_MODEL_TRANSIT_KEY"] != "ops-model-credentials" {
+						t.Fatal("API model Transit key was not projected")
+					}
+				} else if env["OPENBAO_MFA_TRANSIT_KEY"] != "" || env["OPENBAO_MODEL_TRANSIT_KEY"] != "" {
 					t.Fatal("Worker received MFA Transit duty")
 				}
 			}
@@ -131,6 +137,15 @@ func TestNativeAuthChartHasNoOIDCDependencyAndProjectsMFADuty(t *testing.T) {
 		})
 	}
 	native := runtime["nativeAuth"].(map[string]any)
+	delete(native, "modelTransitKey")
+	if output, err := render(); err != nil || bytes.Contains(output, []byte("OPENBAO_MODEL_TRANSIT_KEY")) {
+		t.Fatal("omitted model key did not preserve the existing MFA-key fallback")
+	}
+	native["modelTransitKey"] = "../other-key"
+	if _, err := render(); err == nil {
+		t.Fatal("model key path accepted")
+	}
+	delete(native, "modelTransitKey")
 	for _, bad := range []struct{ key, value string }{{"tenantId", "not-a-uuid"}, {"tenantId", "00000000-0000-0000-0000-000000000000"}, {"publicOrigin", "http://ops.example.invalid"}, {"publicOrigin", "https://different.example.invalid"}, {"publicOrigin", "https://ops.example.invalid:65536"}, {"mfaTransitKey", ""}, {"mfaTransitKey", "key; injected"}} {
 		previous := native[bad.key]
 		native[bad.key] = bad.value

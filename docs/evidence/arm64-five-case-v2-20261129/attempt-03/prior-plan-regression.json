@@ -1,0 +1,36 @@
+{
+  "recordedInputOnly": true,
+  "notLiveAcceptance": true,
+  "cases": [
+    {
+      "caseId": "zh-002",
+      "turn": 1,
+      "originalUnchanged": true,
+      "normalizedNextChecks": [
+        "在冻结窗口内重试 logs.records samples（或 node-kernel-logs/v1 模板）以获取 kubelet/内核日志样例，并说明仍存在的覆盖缺口",
+        "先在相同 Node UID 与现有授权内明确并冻结调查起止时间和时区；具备合法 windowRole 后再只读查询历史/变更，不能把当前快照冒充此前观测。",
+        "先核验已观测 Node 到 hardware+v1 设备身份的映射、来源准入及读取权限；当前没有已验证硬件身份时保留缺口，不能直接把 Node UID 传给 query_hardware。"
+      ]
+    },
+    {
+      "caseId": "zh-004",
+      "turn": 1,
+      "originalUnchanged": true,
+      "normalizedNextChecks": [
+        "在冻结窗口 2026-11-29T02:32:22Z–02:42:22Z 内读取该 Pod 的脱敏日志样例，查找容器退出原因",
+        "补充原生事件时间证据（native occurrence time），核实重启发生时刻与退出码 1 的上下文",
+        "核对容器 lastState.terminated 的退出原因与启动探针/资源限制配置，验证 CrashLoopBackOff 假设"
+      ]
+    },
+    {
+      "caseId": "zh-004",
+      "turn": 2,
+      "originalUnchanged": true,
+      "normalizedNextChecks": [
+        "在冻结窗口内读取该 Pod 的容器启动/探针与资源限制配置，核对 exit code 1 的触发条件",
+        "补充原生事件时间证据（Event 的 firstTimestamp/lastTimestamp）以定位重启时刻",
+        "只读核验现有采集保留信息与本次返回截断；延长保留不能回填旧缺口或解除返回上限，应保留缺口并请求同一 UID、原窗口的已有完整材料，不修改采集配置。"
+      ]
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import (
 	"ops-platform/internal/graph"
 	"ops-platform/internal/investigation"
 	"ops-platform/internal/investigation/tools"
+	"ops-platform/internal/modelconnection"
 	"ops-platform/internal/persistence"
 	"os"
 	"slices"
@@ -24,15 +25,16 @@ import (
 )
 
 type InvestigationHandlers struct {
-	Repository     investigation.Repository
-	Signer         investigation.ContextSigner
-	Trust          auth.WorkloadTrust
-	CursorKey      ed25519.PrivateKey
-	Authorize      func(context.Context, investigation.Job, string, json.RawMessage) error
-	PolicyVersion  func(context.Context, auth.RequestContext, string) (string, error)
-	PolicyBudget   func(context.Context, auth.RequestContext, string, string) (investigation.Budget, error)
-	Budget         investigation.Budget
-	LegacyDisabled bool
+	ModelCredentialSealer modelconnection.CredentialSealer
+	Repository            investigation.Repository
+	Signer                investigation.ContextSigner
+	Trust                 auth.WorkloadTrust
+	CursorKey             ed25519.PrivateKey
+	Authorize             func(context.Context, investigation.Job, string, json.RawMessage) error
+	PolicyVersion         func(context.Context, auth.RequestContext, string) (string, error)
+	PolicyBudget          func(context.Context, auth.RequestContext, string, string) (investigation.Budget, error)
+	Budget                investigation.Budget
+	LegacyDisabled        bool
 }
 
 func decodeInvestigation(r *http.Request, v any) error {
@@ -408,6 +410,39 @@ func (h *InvestigationHandlers) InternalHandler() http.Handler {
 		}
 		suffix := strings.TrimPrefix(r.URL.Path, prefix)
 		reply := func(v any) { writeJSON(w, 200, map[string]any{"data": v}) }
+		// This route is outside the model-visible MCP tool catalog. The signed
+		// context above rechecks workload, audience, live lease and authorization.
+		if suffix == "/model-credential" && r.Method == "GET" {
+			w.Header().Set("Cache-Control", "no-store")
+			if j.Assistant == nil {
+				fail(investigation.ErrDenied)
+				return
+			}
+			var key []byte
+			var configured bool
+			var contextWindow *int
+			defer func() { clear(key) }()
+			err := persistence.WithTenantTx(r.Context(), h.Repository.Pool, j.TenantID, func(tx pgx.Tx) error {
+				var err error
+				key, configured, err = modelconnection.CredentialForJob(r.Context(), tx, h.ModelCredentialSealer, j.TenantID, j.JobID, j.Assistant.ModelProfileVersion)
+				if err == nil && configured {
+					contextWindow, err = modelconnection.ContextForJob(r.Context(), tx, j.TenantID, j.JobID)
+				}
+				return err
+			})
+			if err != nil {
+				fail(investigation.ErrDenied)
+				return
+			}
+			// Transit can take time: recheck lease and grants immediately before disclosure.
+			if _, _, err = h.Repository.Authenticate(r.Context(), c, tools.Digest(defs)); err != nil {
+				fail(investigation.ErrDenied)
+				return
+			}
+			reply(map[string]any{"source": map[bool]string{true: "connection", false: "deployment"}[configured], "apiKey": string(key), "profileReference": j.Assistant.ModelProfileVersion, "contextWindow": contextWindow})
+			clear(key)
+			return
+		}
 		if suffix == "/result:complete" && r.Method == "POST" {
 			var proposal json.RawMessage
 			if decodeInvestigation(r, &proposal) != nil {

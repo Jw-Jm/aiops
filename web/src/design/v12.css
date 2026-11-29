@@ -1311,3 +1311,188 @@
 .v12-resource-labels > div { display: contents; }
 .v12-resource-meta { display: flex; align-items: center; gap: 15px; padding: 13px 18px; background: #fff; border: 1px solid var(--v12-line); border-radius: 8px; margin-bottom: 22px; font-size: 12px; }
 .v12-resource-uid { margin-left: auto; color: var(--v12-muted); font-family: monospace; }
+
+/* SL-021 model service cards, copied from the frozen shared/platform.css
+   model-grid/model-avatar geometry with real connection and admission tags. */
+.v12-model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.v12-model-card .v12-model-avatar {
+  display: inline-flex;
+  align-items: center;
+  color: var(--v12-ink);
+  flex: none;
+}
+.v12-model-card { overflow: hidden; }
+.v12-model-toolbar { align-items: center; }
+.v12-model-toolbar .ant-input { height: 42px; }
+.v12-model-toolbar .ant-btn { height: 40px; }
+.v12-model-card .v12-card-foot .ant-btn {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+.v12-model-card .v12-key-values {
+  font-size: 11px;
+  gap: 11px;
+}
+/* Model security extension v1: inherited frozen tokens, explicit portal scope.
+   The portal lives outside .v12-shell; four-field labels must still match it. */
+.v12-model-layer .ant-modal-container,
+.v12-model-layer .ant-modal-content {
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+}
+.v12-model-layer .ant-modal-header,
+.v12-model-layer .ant-modal-footer { flex: none; }
+.v12-model-layer .ant-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+.v12-model-layer .v12-field > label {
+  display: block;
+  margin-bottom: 6px;
+  color: #505a70;
+  font-size: 12px;
+  font-weight: 500;
+}
+.v12-model-layer .v12-hint {
+  display: block;
+  margin-top: 6px;
+  color: #788196;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.v12-model-layer .ant-input,
+.v12-model-layer .ant-input-affix-wrapper,
+.v12-model-layer .ant-input-number,
+.v12-model-layer .ant-select {
+  height: 42px;
+  min-height: 42px;
+  border-color: #dfe3ed;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.v12-model-layer .ant-input-affix-wrapper {
+  padding: 9px 11px;
+}
+.v12-model-layer .ant-input-affix-wrapper .ant-input {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+.v12-model-layer .ant-input-number-input { height: 40px; }
+.v12-model-card .v12-key-values > div {
+  grid-template-columns: 95px 1fr;
+  gap: 11px;
+}
+.v12-model-rule {
+  height: 1px;
+  border: 0;
+  background: var(--v12-line);
+  margin: 14px 0;
+}
+.v12-model-card .v12-card-foot {
+  padding: 12px 20px;
+  background: #fdfdff;
+  border-top: 1px solid var(--v12-line);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+}
+.v12-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--v12-line);
+  min-height: 60px;
+}
+.v12-card-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--v12-ink);
+}
+.v12-card-body {
+  padding: 20px;
+}
+.v12-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  background: #f1f3f8;
+  color: var(--v12-sub);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.v12-tag i {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.v12-tag[data-tone="green"] {
+  background: #eaf7f1;
+  color: var(--v12-green);
+}
+.v12-tag[data-tone="red"] {
+  background: #fdf0f1;
+  color: var(--v12-red);
+}
+.v12-tag[data-tone="amber"] {
+  background: #fff6e7;
+  color: var(--v12-amber);
+}
+.v12-tag[data-tone="blue"] {
+  background: #eef5ff;
+  color: var(--v12-blue);
+}
+.v12-tag[data-tone="purple"] {
+  background: var(--v12-primary-soft);
+  color: var(--v12-primary);
+}
+.v12-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+.v12-implementation {
+  margin-top: 22px;
+  color: var(--v12-muted);
+  font-size: 11px;
+}
+.v12-implementation summary {
+  width: max-content;
+  color: #8a90a5;
+  cursor: pointer;
+}
+.v12-implementation p {
+  margin-top: 9px;
+  max-width: 900px;
+  line-height: 1.9;
+}
+/* Prototype .field geometry: label, control and hint as siblings. */
+.v12-shell .v12-field {
+  display: grid;
+  gap: 6px;
+}
+.v12-shell .v12-field > label {
+  color: var(--v12-sub);
+  font-size: 12px;
+}
+.v12-shell .v12-hint {
+  color: var(--v12-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}

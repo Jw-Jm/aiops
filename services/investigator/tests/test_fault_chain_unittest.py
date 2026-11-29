@@ -363,3 +363,22 @@ class OperationalCollectorTests(unittest.TestCase):
         collect({"budget": {"toolCalls": 40, "rawQueries": 10}}, ledger, Bridge())
         self.assertGreaterEqual(ledger.budget_reads, 2)
         self.assertNotIn("resource_history", [name for name, _ in ledger.allocations])
+
+
+class VerifiedCapabilityStateTests(unittest.TestCase):
+    def test_current_continuous_qualification_is_read_but_unknown_status_is_not(self):
+        for status in ("qualification_configured", "continuous_verified", "expired", "unknown"):
+            with self.subTest(status=status):
+                class NodeBridge(BudgetBridge):
+                    def call(self, name, args, allocation):
+                        result=super().call(name,args,allocation)
+                        if name=="get_assistant_context":
+                            result["data"]["faultChainRequest"]["schemaVersion"]="fault-chain-request/v2"
+                            result["data"]["binding"]={"resourceContext":{"resources":[{"canonicalId":"target","kind":"Node"}]}}
+                            result["data"]["sourceCapabilities"]=[{"datasetId":"metrics.node-ready","operation":"aggregate","status":status}]
+                        return result
+                ledger=Ledger();bridge=NodeBridge(8,peers=0,baseline=False)
+                collect({"budget":dict(bridge.remaining)},ledger,bridge)
+                queries=[args for name,args in ledger.allocations if name=="execute_analysis_query"]
+                self.assertEqual(len(queries),1 if status in ("qualification_configured","continuous_verified") else 0)
+                if queries:self.assertEqual(queries[0]["intent"]["datasetId"],"metrics.node-ready")

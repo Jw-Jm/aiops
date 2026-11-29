@@ -1,6 +1,7 @@
 import asyncio
+import copy
 import json
-from jsonschema import ValidationError
+from jsonschema import Draft202012Validator, ValidationError
 from pydantic import PrivateAttr
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
@@ -18,13 +19,19 @@ class PlatformTool(Tool):
     _bridge: object = PrivateAttr()
     _task_kind: str = PrivateAttr(default="")
     _window_roles: list[str] | None = PrivateAttr(default=None)
+    _ungrouped_total: bool = PrivateAttr(default=False)
 
     def get_openai_format(self):
         parameters={key:value for key,value in self._schema.items() if key not in ("$id","$schema","x-tool-contract")}
         if self._task_kind=="data_query" and self.name=="execute_analysis_query":
             # Query scope is already frozen; resource overrides belong to investigations.
             parameters["properties"]={key:value for key,value in parameters.get("properties",{}).items() if key not in ("canonicalId","windowRole")}
-        elif self.name=="execute_analysis_query" and self._window_roles is not None:
+            if self._ungrouped_total:
+                intent = copy.deepcopy(parameters["properties"]["intent"])
+                intent["properties"]["dimensions"] = {"type": "array", "items": {"type": "string"}, "maxItems": 0}
+                intent["properties"]["operation"] = {"type": "string", "enum": ["aggregate"]}
+                parameters["properties"]["intent"] = intent
+        elif self.name in ("execute_analysis_query", "resource_history", "resource_changes", "resource_findings") and self._window_roles is not None:
             parameters["properties"]=dict(parameters.get("properties",{}))
             if self._window_roles:
                 parameters["properties"]["windowRole"]={"enum":self._window_roles}
@@ -41,7 +48,25 @@ class PlatformTool(Tool):
         return self.name
 
     def _invoke(self, params, context):
-        allocation=self._job_api.allocate(self.name,params)
+        if self._ungrouped_total and self.name == "execute_analysis_query" and isinstance(params, dict) and isinstance(params.get("intent"), dict):
+            Draft202012Validator(self._schema).validate(params)
+            intent = params["intent"]
+            if intent.get("operation") != "aggregate":
+                raise RuntimeError("UNGROUPED_TOTAL_REQUIRES_AGGREGATE")
+            if isinstance(intent.get("dimensions"), list):
+                # Normalize before allocation so argsDigest, execution and receipt agree.
+                params = copy.deepcopy(params)
+                params["intent"]["dimensions"] = []
+                if isinstance(intent.get("sort"), list):
+                    params["intent"]["sort"] = [item for item in intent["sort"] if not isinstance(item, dict) or item.get("field") != "dimension"]
+        try:
+            allocation=self._job_api.allocate(self.name,params)
+        except RuntimeError as error:
+            if not self._task_kind or str(error) != "JOB_API_REJECTED_403": raise
+            # No Step exists: this is admission, never a source-read receipt.
+            return StructuredToolResult(status=StructuredToolResultStatus.ERROR, data={"untrusted_admission_result": {
+                "tool": self.name, "readExecuted": False, "committedReceipt": False,
+                "reason": "read_not_admitted", "instruction": "未准入，未执行来源读取；没有持久回执，不能声称日志来源返回失败或HTTP错误。"}})
         if allocation.get("committed"):
             result=self._job_api.request("/steps/"+allocation["stepId"]+"/result?argsDigest="+allocation["argsDigest"])
         else:
@@ -85,9 +110,11 @@ def investigate(job, model, job_api, bridge, api_key_file="/run/secrets/model-ap
             raise RuntimeError("ASSISTANT_CONTEXT_UNAVAILABLE")
     if assistant:
         context=next(step["result"].get("data",{}) for step in steps if step["state"]=="succeeded" and step["toolName"]=="get_assistant_context")
+        from .assistant_binding import ungrouped_total_requested
         windows=context.get("faultChainEvaluationRequest") or {}
         for tool in tools:
             tool._window_roles=[role for role in ("fault","baseline","recovery") if windows.get(role)]
+            tool._ungrouped_total = job["assistant"]["taskKind"] == "data_query" and ungrouped_total_requested(context)
         if context.get("truncated"):
             raise ModelCallError("MODEL_CONTEXT_LIMIT")
         reads=[]
@@ -96,6 +123,7 @@ def investigate(job, model, job_api, bridge, api_key_file="/run/secrets/model-ap
         request=context.get("faultChainEvaluationRequest")
         if evidence_reads_required(context) and request and job["assistant"].get("catalogVersion")=="assistant-tools/v2":
             from .fault_chain import primary_resource_requests
+            reads.append(("get_resource_context", {"canonicalId": request["targetCanonicalId"], "depth": 1}))
             reads.extend(primary_resource_requests(request["targetCanonicalId"]))
         for name,args in reads:
             tool=next((tool for tool in tools if tool.name==name),None)
@@ -103,11 +131,30 @@ def investigate(job, model, job_api, bridge, api_key_file="/run/secrets/model-ap
             # Allocation reuses committed reads on takeover; a new turn has a new Job.
             tool._invoke(args,None)
         steps=job_api.request("/steps")
+        if evidence_reads_required(context) and not request and job["assistant"]["taskKind"] == "incident_followup":
+            incident = next((s.get("result", {}).get("data", {}).get("incident", {}) for s in steps if s["toolName"] == "get_incident_context" and s["state"] == "succeeded"), {})
+            target = incident.get("resourceCanonicalId")
+            if isinstance(target, str) and target:
+                tool = next((t for t in tools if t.name == "get_resource_context"), None)
+                if tool is None: raise RuntimeError("REQUIRED_READ_TOOL_UNAVAILABLE")
+                tool._invoke({"canonicalId": target, "depth": 1}, None)
+                steps=job_api.request("/steps")
         if job["assistant"]["taskKind"] in ("resource_troubleshooting", "incident_followup"):
             visible = model_tool_names(context, (tool.name for tool in tools))
             toolset.tools = [tool for tool in tools if tool.name in visible]
     prior=committed_reads(steps) if assistant else [step["result"] for step in steps if step["state"]=="succeeded" and step["toolName"]!="model"]
-    llm=model.provider(BudgetedLLM,api_key_file=api_key_file)
+    if assistant:
+        key=job_api.model_credential(job["assistant"]["modelProfileVersion"])
+        limit=job_api.model_context_window
+        if type(limit) is int:
+            if limit>model.contextWindow:raise RuntimeError("MODEL_CREDENTIAL_REJECTED")
+            # The admitted profile is the ceiling; the job's user limit may
+            # only tighten it. Keep the signed material reference unchanged.
+            model=model.model_copy(update={"contextWindow":limit,"outputTokenLimit":min(model.outputTokenLimit,limit-1)})
+        llm=model.provider(BudgetedLLM,api_key_file=api_key_file,api_key=key)
+        key=None
+    else:
+        llm=model.provider(BudgetedLLM,api_key_file=api_key_file)
     llm.job_api=job_api
     agent=ToolCallingLLM(tool_executor=ToolExecutor([toolset]),max_steps=8,llm=llm,tool_results_dir=None)
     llm.needs_initial_tools=not bool(prior)
@@ -136,8 +183,11 @@ def investigate(job, model, job_api, bridge, api_key_file="/run/secrets/model-ap
     def decode(text):
         proposal=json.loads(text)
         if assistant:
-            from .assistant_binding import validate_proposal
-            validate_proposal(proposal,job_api.request("/steps"),job["assistant"]["taskKind"])
+            from .assistant_binding import ground_observation_summary, ground_read_plan, validate_proposal
+            committed = job_api.request("/steps")
+            proposal = ground_observation_summary(proposal, committed, job["assistant"]["taskKind"])
+            proposal = ground_read_plan(proposal, committed, job["assistant"]["taskKind"])
+            validate_proposal(proposal,committed,job["assistant"]["taskKind"])
         return proposal
     try:
         proposal=decode(result.result)
@@ -147,7 +197,7 @@ def investigate(job, model, job_api, bridge, api_key_file="/run/secrets/model-ap
         # The invalid model text is not promoted into trusted context.
         repair_steps=job_api.request("/steps")
         repair_prior=committed_reads(repair_steps)
-        repair_prompt=assistant_messages(job,repair_prior)+[{"role":"user","content":"The previous response was invalid JSON or violated the output/reference schema. Return one object matching the required schema. resourceSourceSteps must be [], faultChainContextRef must be null: the platform attaches its own references. Use only permitted committed references. Historical checks are not checks executed in this Job. Do not copy platform-owned fields from prior answers."}]
+        repair_prompt=assistant_messages(job,repair_prior)+[{"role":"user","content":"The previous response was invalid JSON or violated the output/reference schema. Return one object matching the required schema. resourceSourceSteps must be [], faultChainContextRef must be null: the platform attaches its own references. Use only permitted committed references. Historical checks are not checks executed in this Job. Do not copy platform-owned fields from prior answers. Read/source failure codes must come from this Job's failed committed Steps; a preallocation rejection is not an executed source read. If no receipt exists, say the read has no committed receipt, never invent an HTTP or source error."}]
         if schema_message:repair_prompt.append(current_schema_message())
         try:
             repaired=agent.call(messages=repair_prompt,response_format=response_format)

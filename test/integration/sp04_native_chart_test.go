@@ -785,7 +785,7 @@ func sp04NativeBao(t *testing.T, ctx context.Context, ns string, collector app.S
 		time.Sleep(200 * time.Millisecond)
 	}
 	recoveryFile := filepath.Join(dir, "recovery.json")
-	if e = bao.Initialize(ctx, recoveryFile); e != nil {
+	if e = bao.Initialize(ctx, recoveryFile, ""); e != nil {
 		t.Fatal(e)
 	}
 	material, e := openbao.ReadExternalRecoveryMaterial(recoveryFile, config.RepositoryRoot, "")

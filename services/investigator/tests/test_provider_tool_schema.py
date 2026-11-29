@@ -45,3 +45,14 @@ def test_incident_query_only_offers_windows_present_in_frozen_context():
     tool._window_roles=["fault"]
     assert tool.get_openai_format()["function"]["parameters"]["properties"]["windowRole"]=={"enum":["fault"]}
     assert schema==original
+
+
+def test_total_schema_constrains_dimensions_without_mutating_shared_catalog():
+    schema={"type":"object","properties":{"intent":{"type":"object","properties":{"operation":{"enum":["aggregate","trend"]},"dimensions":{"type":"array","items":{"enum":["namespace","time"]}}}}}}
+    original=copy.deepcopy(schema)
+    tool=PlatformTool(name="execute_analysis_query",description="Count")
+    tool._schema=schema;tool._task_kind="data_query";tool._ungrouped_total=True
+    intent=tool.get_openai_format()["function"]["parameters"]["properties"]["intent"]
+    assert intent["properties"]["dimensions"]["maxItems"]==0
+    assert intent["properties"]["operation"]["enum"]==["aggregate"]
+    assert schema==original

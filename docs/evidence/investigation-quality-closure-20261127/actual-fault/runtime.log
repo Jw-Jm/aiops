@@ -1,0 +1,211 @@
+=== RUN   TestAssistantChineseEvaluation
+2026/11/27 14:15:05 OK   00001_roles_and_schemas.sql (10.17ms)
+2026/11/27 14:15:05 goose: successfully migrated database to version: 1
+2026/11/27 14:15:05 OK   00002_platform_meta.sql (15.82ms)
+2026/11/27 14:15:05 OK   00003_finding.sql (5.43ms)
+2026/11/27 14:15:05 OK   00004_incident.sql (2.71ms)
+2026/11/27 14:15:05 OK   00005_investigation.sql (3.25ms)
+2026/11/27 14:15:05 OK   00006_action_command.sql (2.86ms)
+2026/11/27 14:15:05 OK   00007_audit.sql (5.03ms)
+2026/11/27 14:15:05 OK   00008_rls.sql (5.41ms)
+2026/11/27 14:15:05 OK   00009_idempotency_ledger.sql (3.23ms)
+2026/11/27 14:15:05 OK   00010_tenant_provisioning.sql (1.41ms)
+2026/11/27 14:15:05 OK   00011_source_registration_history.sql (3.18ms)
+2026/11/27 14:15:05 OK   00012_config_registry_lifecycle.sql (5.33ms)
+2026/11/27 14:15:05 OK   00013_audit_signed_segments.sql (5.93ms)
+2026/11/27 14:15:05 OK   00014_audit_segment_predecessors.sql (2.55ms)
+2026/11/27 14:15:05 OK   00015_source_schema_scope.sql (918.42µs)
+2026/11/27 14:15:05 OK   00016_cluster_registration_metadata.sql (1.51ms)
+2026/11/27 14:15:05 OK   00017_source_data_scope.sql (1.22ms)
+2026/11/27 14:15:05 OK   00018_sp04_resources_evidence.sql (7.43ms)
+2026/11/27 14:15:05 OK   00019_sp04_archive_ciphertext_bytes.sql (672.58µs)
+2026/11/27 14:15:05 OK   00020_sp04_request_ledger.sql (1.53ms)
+2026/11/27 14:15:05 OK   00021_sp04_archive_protection.sql (833.88µs)
+2026/11/27 14:15:05 OK   00022_sp04_legal_hold_dependencies.sql (682.08µs)
+2026/11/27 14:15:05 OK   00023_sp04_archive_query_intent.sql (641.92µs)
+2026/11/27 14:15:05 OK   00024_sp05_finding_incident.sql (9.01ms)
+2026/11/27 14:15:05 OK   00025_sp05_incident_event_time.sql (801.67µs)
+2026/11/27 14:15:05 OK   00026_sp05_source_binding_lock.sql (943.54µs)
+2026/11/27 14:15:05 OK   00027_sp05_rca_and_poll.sql (3.69ms)
+2026/11/27 14:15:05 OK   00028_sp05_operator_lock.sql (1.05ms)
+2026/11/27 14:15:05 OK   00029_sp05_evidence_links.sql (2.41ms)
+2026/11/27 14:15:05 OK   00030_sp05_recipe_fence.sql (972.75µs)
+2026/11/27 14:15:05 OK   00031_sp05_rca_postcheck.sql (693.92µs)
+2026/11/27 14:15:05 OK   00032_sp05_transport_audit.sql (899.29µs)
+2026/11/27 14:15:05 OK   00033_sp05_poll_resolution_clock.sql (1.48ms)
+2026/11/27 14:15:05 OK   00034_sp06_investigation_ledger.sql (11.07ms)
+2026/11/27 14:15:05 OK   00035_sp06_admission_data_classes.sql (869.25µs)
+2026/11/27 14:15:05 OK   00036_sp07_command_binding.sql (11.72ms)
+2026/11/27 14:15:05 OK   00037_sp07_worker_authority.sql (1.25ms)
+2026/11/27 14:15:05 OK   00038_sp08_safe_step_input_summary.sql (806.92µs)
+2026/11/27 14:15:05 OK   00039_assistant_conversations.sql (10.05ms)
+2026/11/27 14:15:05 OK   00040_assistant_job_v3.sql (6.73ms)
+2026/11/27 14:15:05 OK   00041_assistant_binding.sql (2.11ms)
+2026/11/27 14:15:05 OK   00042_assistant_retention.sql (4.72ms)
+2026/11/27 14:15:05 OK   00043_resource_observations.sql (5.89ms)
+2026/11/27 14:15:05 OK   00044_native_identity.sql (14.37ms)
+2026/11/27 14:15:05 OK   00045_native_http_sessions.sql (9.41ms)
+2026/11/27 14:15:05 OK   00046_native_login_window_reset.sql (1.56ms)
+2026/11/27 14:15:05 OK   00047_native_authorization.sql (1.42ms)
+2026/11/27 14:15:05 OK   00048_native_authorization_found_fix.sql (970.83µs)
+2026/11/27 14:15:05 OK   00049_native_authorization_policy_restore.sql (659.13µs)
+2026/11/27 14:15:05 OK   00050_native_authorization_session_binding.sql (1.84ms)
+2026/11/27 14:15:05 OK   00051_native_mfa_stepup.sql (16.6ms)
+2026/11/27 14:15:06 OK   00052_native_mfa_lifecycle.sql (5.7ms)
+2026/11/27 14:15:06 OK   00053_native_stepup_resolution.sql (1.56ms)
+2026/11/27 14:15:06 OK   00054_resource_projection_revision.sql (1.15ms)
+2026/11/27 14:15:06 OK   00055_native_user_administration.sql (2.76ms)
+2026/11/27 14:15:06 OK   00056_native_subject_inventory.sql (3.95ms)
+2026/11/27 14:15:06 OK   00057_native_grant_scope_limits.sql (1.51ms)
+2026/11/27 14:15:06 OK   00058_native_historical_read.sql (737.75µs)
+2026/11/27 14:15:06 OK   00059_native_operator_job_authority.sql (2.71ms)
+2026/11/27 14:15:06 OK   00060_native_first_tenant.sql (2.53ms)
+2026/11/27 14:15:06 OK   00061_native_job_authority_locks.sql (1.52ms)
+2026/11/27 14:15:06 OK   00062_action_native_authority.sql (1.12ms)
+2026/11/27 14:15:06 OK   00063_native_authority_share_locks.sql (1.41ms)
+2026/11/27 14:15:06 OK   00064_native_mfa_reset_credential.sql (908.25µs)
+2026/11/27 14:15:06 OK   00065_native_stepup_budget.sql (6.48ms)
+2026/11/27 14:15:06 OK   00066_native_internal_session_scope.sql (1.1ms)
+2026/11/27 14:15:06 OK   00067_native_internal_task_authority.sql (1.19ms)
+2026/11/27 14:15:06 OK   00068_native_incident_job_authority.sql (2.4ms)
+2026/11/27 14:15:06 OK   00069_action_command_step_up_proof.sql (2.3ms)
+2026/11/27 14:15:06 OK   00070_native_stepup_budget_window.sql (661µs)
+2026/11/27 14:15:06 OK   00071_observation_queries.sql (3.11ms)
+2026/11/27 14:15:06 OK   00072_observation_native_pod_logs.sql (571.88µs)
+2026/11/27 14:15:06 OK   00073_incident_collaboration.sql (3.37ms)
+2026/11/27 14:15:06 OK   00074_investigation_admission.sql (1.91ms)
+2026/11/27 14:15:06 OK   00075_native_assistant_legal_hold.sql (1.09ms)
+2026/11/27 14:15:06 OK   00076_incident_case_drafts.sql (1.82ms)
+2026/11/27 14:15:06 OK   00077_model_connections.sql (5.52ms)
+2026/11/27 14:15:06 OK   00078_model_job_credentials.sql (2.08ms)
+2026/11/27 14:15:06 OK   00079_model_job_context_limit.sql (619.92µs)
+2026/11/27 14:15:06 goose: successfully migrated database to version: 79
+    assistant_real_model_test.go:108: external acceptance: deepseek-flash via api.deepseek.com; fixture profile, paid upstream; 1M context with 8192 output and 120s deadline
+    archive_iam_test.go:43: owned TLS/IAM fixture image=docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e id=d65c7be54828ff035eb7e6919c92ac8aab6b5b7a4e6dfdce5a0d71e1b2af5de2 bucket=read-closure-6f6256b9 tenants=1
+{"time":"2026-11-27T14:15:11.333236+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"sp05-cluster","digestPrefix":"9b2b1fa4","issuedAt":"2026-11-27T06:15:06Z","expiresAt":"2026-11-27T07:15:06Z","fileModifiedAt":"2026-11-27T06:15:06.122090088Z"}
+{"time":"2026-11-27T14:15:11.351674+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":18,"epoch":0}
+{"time":"2026-11-27T14:15:11.353112+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"b6fb49c6-61eb-450f-a1c4-a794958b5c62","digestPrefix":"e46aabed","issuedAt":"2026-11-27T06:15:06Z","expiresAt":"2026-11-27T06:45:06Z","fileModifiedAt":"2026-11-27T06:15:06.362864298Z"}
+{"time":"2026-11-27T14:15:11.35179+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T14:15:11.362395+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":8,"epoch":0}
+{"time":"2026-11-27T14:15:11.362512+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T14:15:13.457363+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":123,"epoch":0}
+{"time":"2026-11-27T14:15:13.457465+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing"}}
+{"time":"2026-11-27T14:15:13.475537+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":121,"epoch":0}
+{"time":"2026-11-27T14:15:13.475688+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+    assistant_real_model_test.go:145: read closure native signed resource read ready projected 5
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-001 group=query runState=completed elapsed=7.029s
+{"time":"2026-11-27T14:15:33.598487+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_read","elapsedMs":265}
+{"time":"2026-11-27T14:15:33.800667+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":468,"lastStage":"route_mirror_write"}
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-002 group=diagnosis runState=completed elapsed=13.464s
+{"time":"2026-11-27T14:15:43.691619+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":338,"lastStage":"route_mirror_write"}
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-003 group=diagnosis runState=completed elapsed=5.815s
+{"time":"2026-11-27T14:15:45.70827+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":355,"lastStage":"route_mirror_write"}
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-004 group=multiturn runState=completed elapsed=16.241s
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-005 group=clarification runState=completed elapsed=565ms
+    assistant_evaluation_test.go:301: actual Kubernetes native model read and follow-up passed
+    assistant_evaluation_test.go:302: native read authorization matrix passed 7
+    assistant_real_model_test.go:203: investigator diagnostics 
+    archive_iam_test.go:191: retained owned Archive fixture id=d65c7be54828ff035eb7e6919c92ac8aab6b5b7a4e6dfdce5a0d71e1b2af5de2 label=bacda952-ff97-4e2b-8573-add7f54420c6 bucket=read-closure-6f6256b9 private-material-directory=/Users/mssc/Library/Caches/ops-protected-integration/archive-iam-1902021073; process stopped, no storage/identity deletion
+    migrations_test.go:530: retained owned integration database=sp03_mig_d18878a02cc641cfbcc58d149c731949 test=TestAssistantChineseEvaluation reason=audit.records; no automatic protected cleanup
+--- PASS: TestAssistantChineseEvaluation (80.33s)
+=== RUN   TestAssistantActualFaultEvidence
+2026/11/27 14:16:26 OK   00001_roles_and_schemas.sql (6.29ms)
+2026/11/27 14:16:26 goose: successfully migrated database to version: 1
+2026/11/27 14:16:26 OK   00002_platform_meta.sql (13.81ms)
+2026/11/27 14:16:26 OK   00003_finding.sql (4.7ms)
+2026/11/27 14:16:26 OK   00004_incident.sql (2.47ms)
+2026/11/27 14:16:26 OK   00005_investigation.sql (2.93ms)
+2026/11/27 14:16:26 OK   00006_action_command.sql (2.97ms)
+2026/11/27 14:16:26 OK   00007_audit.sql (4.87ms)
+2026/11/27 14:16:26 OK   00008_rls.sql (4.49ms)
+2026/11/27 14:16:26 OK   00009_idempotency_ledger.sql (3.58ms)
+2026/11/27 14:16:26 OK   00010_tenant_provisioning.sql (1.59ms)
+2026/11/27 14:16:26 OK   00011_source_registration_history.sql (3.66ms)
+2026/11/27 14:16:26 OK   00012_config_registry_lifecycle.sql (4.9ms)
+2026/11/27 14:16:26 OK   00013_audit_signed_segments.sql (5.76ms)
+2026/11/27 14:16:26 OK   00014_audit_segment_predecessors.sql (2.47ms)
+2026/11/27 14:16:26 OK   00015_source_schema_scope.sql (822.29µs)
+2026/11/27 14:16:26 OK   00016_cluster_registration_metadata.sql (1.47ms)
+2026/11/27 14:16:26 OK   00017_source_data_scope.sql (974.79µs)
+2026/11/27 14:16:26 OK   00018_sp04_resources_evidence.sql (6.95ms)
+2026/11/27 14:16:26 OK   00019_sp04_archive_ciphertext_bytes.sql (720.96µs)
+2026/11/27 14:16:26 OK   00020_sp04_request_ledger.sql (1.57ms)
+2026/11/27 14:16:26 OK   00021_sp04_archive_protection.sql (911.71µs)
+2026/11/27 14:16:26 OK   00022_sp04_legal_hold_dependencies.sql (711.13µs)
+2026/11/27 14:16:26 OK   00023_sp04_archive_query_intent.sql (652.33µs)
+2026/11/27 14:16:26 OK   00024_sp05_finding_incident.sql (9.31ms)
+2026/11/27 14:16:26 OK   00025_sp05_incident_event_time.sql (608.54µs)
+2026/11/27 14:16:26 OK   00026_sp05_source_binding_lock.sql (885.25µs)
+2026/11/27 14:16:26 OK   00027_sp05_rca_and_poll.sql (3.27ms)
+2026/11/27 14:16:26 OK   00028_sp05_operator_lock.sql (804.88µs)
+2026/11/27 14:16:26 OK   00029_sp05_evidence_links.sql (2.18ms)
+2026/11/27 14:16:26 OK   00030_sp05_recipe_fence.sql (781.04µs)
+2026/11/27 14:16:26 OK   00031_sp05_rca_postcheck.sql (556.21µs)
+2026/11/27 14:16:26 OK   00032_sp05_transport_audit.sql (676.83µs)
+2026/11/27 14:16:26 OK   00033_sp05_poll_resolution_clock.sql (928.63µs)
+2026/11/27 14:16:26 OK   00034_sp06_investigation_ledger.sql (10.14ms)
+2026/11/27 14:16:26 OK   00035_sp06_admission_data_classes.sql (1.04ms)
+2026/11/27 14:16:26 OK   00036_sp07_command_binding.sql (11.02ms)
+2026/11/27 14:16:26 OK   00037_sp07_worker_authority.sql (1.27ms)
+2026/11/27 14:16:26 OK   00038_sp08_safe_step_input_summary.sql (808.5µs)
+2026/11/27 14:16:26 OK   00039_assistant_conversations.sql (9.32ms)
+2026/11/27 14:16:26 OK   00040_assistant_job_v3.sql (5.3ms)
+2026/11/27 14:16:26 OK   00041_assistant_binding.sql (1.82ms)
+2026/11/27 14:16:26 OK   00042_assistant_retention.sql (3.25ms)
+2026/11/27 14:16:26 OK   00043_resource_observations.sql (5.65ms)
+2026/11/27 14:16:26 OK   00044_native_identity.sql (13.91ms)
+2026/11/27 14:16:26 OK   00045_native_http_sessions.sql (8.28ms)
+2026/11/27 14:16:26 OK   00046_native_login_window_reset.sql (1.28ms)
+2026/11/27 14:16:26 OK   00047_native_authorization.sql (1.34ms)
+2026/11/27 14:16:26 OK   00048_native_authorization_found_fix.sql (892.04µs)
+2026/11/27 14:16:26 OK   00049_native_authorization_policy_restore.sql (709.63µs)
+2026/11/27 14:16:26 OK   00050_native_authorization_session_binding.sql (1.75ms)
+2026/11/27 14:16:26 OK   00051_native_mfa_stepup.sql (15.87ms)
+2026/11/27 14:16:26 OK   00052_native_mfa_lifecycle.sql (4.26ms)
+2026/11/27 14:16:26 OK   00053_native_stepup_resolution.sql (1.42ms)
+2026/11/27 14:16:26 OK   00054_resource_projection_revision.sql (1.07ms)
+2026/11/27 14:16:26 OK   00055_native_user_administration.sql (2.62ms)
+2026/11/27 14:16:26 OK   00056_native_subject_inventory.sql (3.76ms)
+2026/11/27 14:16:26 OK   00057_native_grant_scope_limits.sql (1.33ms)
+2026/11/27 14:16:26 OK   00058_native_historical_read.sql (758.71µs)
+2026/11/27 14:16:26 OK   00059_native_operator_job_authority.sql (1.53ms)
+2026/11/27 14:16:26 OK   00060_native_first_tenant.sql (469.54µs)
+2026/11/27 14:16:26 OK   00061_native_job_authority_locks.sql (1.24ms)
+2026/11/27 14:16:26 OK   00062_action_native_authority.sql (711.67µs)
+2026/11/27 14:16:26 OK   00063_native_authority_share_locks.sql (1.31ms)
+2026/11/27 14:16:26 OK   00064_native_mfa_reset_credential.sql (808.29µs)
+2026/11/27 14:16:26 OK   00065_native_stepup_budget.sql (5.9ms)
+2026/11/27 14:16:26 OK   00066_native_internal_session_scope.sql (1.11ms)
+2026/11/27 14:16:26 OK   00067_native_internal_task_authority.sql (1.1ms)
+2026/11/27 14:16:26 OK   00068_native_incident_job_authority.sql (2.4ms)
+2026/11/27 14:16:26 OK   00069_action_command_step_up_proof.sql (2.12ms)
+2026/11/27 14:16:26 OK   00070_native_stepup_budget_window.sql (715.63µs)
+2026/11/27 14:16:26 OK   00071_observation_queries.sql (3.24ms)
+2026/11/27 14:16:26 OK   00072_observation_native_pod_logs.sql (570.75µs)
+2026/11/27 14:16:26 OK   00073_incident_collaboration.sql (3.29ms)
+2026/11/27 14:16:26 OK   00074_investigation_admission.sql (1.55ms)
+2026/11/27 14:16:26 OK   00075_native_assistant_legal_hold.sql (877.83µs)
+2026/11/27 14:16:26 OK   00076_incident_case_drafts.sql (1.77ms)
+2026/11/27 14:16:26 OK   00077_model_connections.sql (4.92ms)
+2026/11/27 14:16:26 OK   00078_model_job_credentials.sql (2.15ms)
+2026/11/27 14:16:26 OK   00079_model_job_context_limit.sql (698.08µs)
+2026/11/27 14:16:26 goose: successfully migrated database to version: 79
+    assistant_real_model_test.go:108: external acceptance: deepseek-flash via api.deepseek.com; fixture profile, paid upstream; 1M context with 8192 output and 120s deadline
+    archive_iam_test.go:43: owned TLS/IAM fixture image=docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e id=9b578475dc99b80a0f182db8214a1fb7a312143b21348f5d95cc89e7ee6199f9 bucket=assistant-native-7858f675 tenants=1
+{"time":"2026-11-27T14:16:31.615238+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"c000de84-c874-4804-be77-fa6cc5bf26e0","digestPrefix":"22769f3b","issuedAt":"2026-11-27T06:16:26Z","expiresAt":"2026-11-27T06:46:26Z","fileModifiedAt":"2026-11-27T06:16:26.621242802Z"}
+{"time":"2026-11-27T14:16:31.636084+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":20,"epoch":0}
+{"time":"2026-11-27T14:16:31.636251+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T14:16:33.74056+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":123,"epoch":0}
+{"time":"2026-11-27T14:16:33.740668+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T14:16:43.900926+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":208}
+    assistant_real_model_test.go:142: actual native Graph informer + Kubernetes Lease route ready; archive dependency fixture explicitly excluded
+{"time":"2026-11-27T14:17:03.857661+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:17:29.893512+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+    assistant_fault_evidence_live_test.go:172: actual Pod restart and Node NotReady: four native model turns with real metrics and Pod logs; historical gaps remain explicit
+    assistant_real_model_test.go:203: investigator diagnostics 
+{"time":"2026-11-27T14:17:33.936591+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_cas","reason":"lease_cas_transport_unavailable","elapsedMs":318,"epoch":1}
+    archive_iam_test.go:191: retained owned Archive fixture id=9b578475dc99b80a0f182db8214a1fb7a312143b21348f5d95cc89e7ee6199f9 label=9d27cdb1-f7cc-456a-addb-54b4c4e9c1f3 bucket=assistant-native-7858f675 private-material-directory=/Users/mssc/Library/Caches/ops-protected-integration/archive-iam-3789844123; process stopped, no storage/identity deletion
+    migrations_test.go:530: retained owned integration database=sp03_mig_5724f0f53dd74467934cf768ddf12fa5 test=TestAssistantActualFaultEvidence reason=audit.records; no automatic protected cleanup
+--- PASS: TestAssistantActualFaultEvidence (78.60s)
+PASS
+ok  	ops-platform/test/integration	160.248s

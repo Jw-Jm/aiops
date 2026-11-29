@@ -47,8 +47,11 @@ func assistantQueryWindowAllowed(intent analytics.QueryIntent, requested *analyt
 func (a assistantGraphReader) Query(ctx context.Context, q graph.Query) (graph.Result, error) {
 	var out graph.Result
 	h := a.Handlers
-	if h == nil || h.Client == nil || h.EndpointAllowed == nil || !investigation.ScopeSubset(a.Job.Scope, q.Scope) {
+	if a.Job.Assistant == nil || !investigation.ScopeSubset(a.Job.Scope, q.Scope) {
 		return out, investigation.ErrDenied
+	}
+	if h == nil || h.Client == nil || h.EndpointAllowed == nil {
+		return out, graph.ErrNotReady
 	}
 	// A persisted native task carries its own authority; without a browser session
 	// the pre-check must re-prove that task instead of reading the empty legacy
@@ -391,6 +394,7 @@ func (a AssistantTools) Invoke(ctx context.Context, j investigation.Job, name st
 			if err != nil {
 				data["sourceCapabilities"] = []analytics.SourceCapability{}
 				data["sourceCapabilityStatus"] = "unavailable"
+				data["sourceCapabilityFailureCode"] = h.assistantCapabilityFailureCode(err)
 				// The committed history still answers the turn; record why the
 				// auxiliary capability read degraded instead of hiding it.
 				slog.Warn("assistant context capability unavailable", "error", err.Error())
@@ -485,6 +489,21 @@ func (a AssistantTools) Invoke(ctx context.Context, j investigation.Job, name st
 			return out, err
 		}
 		queryScope := j.Scope
+		if p.CanonicalID == "" && (strings.HasPrefix(intent.DatasetID, "metrics.") || strings.HasPrefix(intent.DatasetID, "logs.")) {
+			if rc := input.Binding.ResourceContext; rc != nil && len(rc.Resources) == 1 {
+				p.CanonicalID = rc.Resources[0].CanonicalID
+			} else if j.IncidentID != uuid.Nil && input.Binding.IncidentID == j.IncidentID {
+				err := persistence.WithTenantTx(ctx, h.Pool, j.TenantID, func(tx pgx.Tx) error {
+					if investigation.CheckAssistantJobTx(ctx, tx, j) != nil {
+						return investigation.ErrDenied
+					}
+					return tx.QueryRow(ctx, `SELECT COALESCE(resource_canonical_id,'') FROM incident.records WHERE tenant_id=$1 AND incident_id=$2`, j.TenantID, j.IncidentID).Scan(&p.CanonicalID)
+				})
+				if err != nil || p.CanonicalID == "" {
+					return out, investigation.ErrDenied
+				}
+			}
+		}
 		if p.CanonicalID != "" {
 			var ns string
 			err := persistence.WithTenantTx(ctx, h.Pool, j.TenantID, func(tx pgx.Tx) error {
@@ -557,6 +576,11 @@ func (a AssistantTools) Invoke(ctx context.Context, j investigation.Job, name st
 			}
 			out.EvidenceRefs = append(out.EvidenceRefs, stored.Result.DerivationEvidenceRefs...)
 			data := map[string]any{"storedQueryResult": stored, "queryResultRefs": []uuid.UUID{stored.QueryResultID}, "scope": answer.Scope, "filters": intent.Filters}
+			data["queryOperation"] = intent.Operation
+			// Source qualification covers availability, not the time meaning of a value.
+			if intent.DatasetID == "metrics.node-ready" && intent.Operation == "aggregate" {
+				data["valueTimeBasis"] = "instant_at_window_end"
+			}
 			if p.CanonicalID != "" {
 				data["canonicalId"] = p.CanonicalID
 			}

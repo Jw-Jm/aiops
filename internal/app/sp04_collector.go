@@ -21,27 +21,51 @@ import (
 // matches the current content of the same UID/resourceVersion.
 var errProjectionArchiveConflict = errors.New("projection archive identity conflict")
 
-// Durable writes may wait behind an eight-second protection pass, below the 35-second watch deadline.
+// Durable projection writes stay bounded independently of the long-lived watch.
 const projectionArchiveTimeout = 12 * time.Second
 
 func collectorSink(ctx context.Context, cluster SP04Cluster, g *graph.Graph, store resourcestore.Repository, queue *projectionArchiveQueue) func(kubernetes.Snapshot) error {
 	previous := map[string]string{}
 	kind, group := "", ""
 	coverageSignature := ""
-	inventoryReconciled := false
-	return func(s kubernetes.Snapshot) error {
+	var coverageAt time.Time
+	if store.CollectorID == uuid.Nil {
+		store.CollectorID = uuid.New()
+	}
+	checkpoint := func(s kubernetes.Snapshot) error {
 		signature := graph.ScopeDigest(struct {
 			Listed                          time.Time
 			Connected, Continuous, HasError bool
 		}{s.State.LastListCompletedAt, s.State.WatchConnected, s.State.WatchContinuous, s.State.LastError != ""})
-		if signature != coverageSignature {
-			if err := store.ObserveCoverage(ctx, cluster.Tenant, cluster.SourceID, s.GVR, s.State); err != nil {
+		if signature == coverageSignature && time.Since(coverageAt) < 10*time.Second {
+			return nil
+		}
+		recorder := store
+		recorder.CoverageKind = "state"
+		if signature == coverageSignature {
+			recorder.CoverageKind = "heartbeat"
+		}
+		if err := recorder.ObserveCoverage(ctx, cluster.Tenant, cluster.SourceID, s.GVR, s.State); err != nil {
+			return err
+		}
+		coverageSignature = signature
+		coverageAt = time.Now()
+		return nil
+	}
+	inventoryReconciled := false
+	return func(s kubernetes.Snapshot) (err error) {
+		defer func() {
+			if err != nil {
+				failed := s
+				failed.State.LastError = "projection_failed"
+				_ = checkpoint(failed)
+			}
+		}()
+		if s.ObservationOnly {
+			if err := g.UpdateSourceState(g.OwnerEpoch(), s.GVR, s.State); err != nil {
 				return err
 			}
-			coverageSignature = signature
-		}
-		if s.ObservationOnly {
-			return g.UpdateSourceState(g.OwnerEpoch(), s.GVR, s.State)
+			return checkpoint(s)
 		}
 		if len(s.Objects) > 0 {
 			kind = s.Objects[0].GetKind()
@@ -53,7 +77,6 @@ func collectorSink(ctx context.Context, cluster SP04Cluster, g *graph.Graph, sto
 		if s.State.LastListCompletedAt.IsZero() {
 			return replaceCurrent(ctx, g, s)
 		}
-		var err error
 		native := s
 		s, err = store.FilterSnapshot(ctx, cluster.Tenant, cluster.SourceID, cluster.ClusterUID, s)
 		if err != nil {
@@ -111,7 +134,7 @@ func collectorSink(ctx context.Context, cluster SP04Cluster, g *graph.Graph, sto
 			}
 		}
 		previous = next
-		return nil
+		return checkpoint(s)
 	}
 }
 func replaceCurrent(ctx context.Context, g *graph.Graph, s kubernetes.Snapshot) error {

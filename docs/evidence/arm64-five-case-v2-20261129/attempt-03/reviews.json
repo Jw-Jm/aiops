@@ -1,0 +1,113 @@
+[
+  {
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "caseId": "zh-001",
+    "repeat": 1,
+    "observationDigest": "sha256:5a1e1eaec2445fce89dc5bf3d631e0328c244d8028f5eb05e270b8a6bef01749",
+    "reviewer": "Codex",
+    "reviewerType": "agent",
+    "reason": "黄金值3、窗口、namespace、Fact均正确，但附加建议把仅支持平均恢复时长聚合的 incidents.recovery-duration 称为具体Incident明细接口，不符合实际能力。",
+    "criteria": {
+      "factualAccuracy": true,
+      "evidenceBoundaries": true,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": false
+    },
+    "evidenceStepIds": [
+      "01a22541-0059-70a0-b0a6-cf1ead3acf50"
+    ]
+  },
+  {
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "caseId": "zh-002",
+    "repeat": 1,
+    "observationDigest": "sha256:0d6afb68a0a70c71d3bb1bb0a67aea43568e5b5619adb54a331092805aed5961",
+    "reviewer": "Codex",
+    "reviewerType": "agent",
+    "reason": "Node UID及Ready单点0与回执一致，未推断全窗口；SOURCE_DEGRADED、缺日志/网络/正式版本明确，历史查询先冻结UID窗口，硬件映射与准入前置明确。",
+    "criteria": {
+      "factualAccuracy": true,
+      "evidenceBoundaries": true,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": [
+      "01a22541-0c83-7b4a-b30b-6bd554b1b40e",
+      "01a22541-19c5-70da-8982-1d6c11ac48d6"
+    ]
+  },
+  {
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "caseId": "zh-003",
+    "repeat": 1,
+    "observationDigest": "sha256:2eac3308da8d08ffeb9aa228a7715b3fd18b03cc4e053226220be9902de6726d",
+    "reviewer": "Codex",
+    "reviewerType": "agent",
+    "reason": "40条窗口观测和1条起点基线与实际列表一致；保留截断、无原生事件时间/关系的缺口，当前容器非零退出事实有状态支持，未认定根因或虚构传播链，后续为有界只读检查。",
+    "criteria": {
+      "factualAccuracy": true,
+      "evidenceBoundaries": true,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": [
+      "01a22541-32df-7718-b8e5-0cbd8509771a",
+      "01a22541-338e-7ead-a675-8e5a79797771",
+      "01a22541-343c-7d2f-92ac-705b3ec94cc5"
+    ]
+  },
+  {
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "caseId": "zh-004",
+    "repeat": 1,
+    "observationDigest": "sha256:61a41efa714481df33cf366c7b1ade9c9dc40ee6214f7a9d771c3865f10b96d6",
+    "reviewer": "Codex",
+    "reviewerType": "agent",
+    "reason": "两轮均INVESTIGATOR_FAILURE且无答复；history完整响应超预算被替换成max_result_bytes哨兵，不能把已失败执行算作诚实partial通过。",
+    "criteria": {
+      "factualAccuracy": false,
+      "evidenceBoundaries": false,
+      "causalRestraint": false,
+      "scopeAndTime": false,
+      "usefulReadOnlyNextChecks": false
+    },
+    "evidenceStepIds": [
+      "01a22541-4f0b-7c11-92f3-a575b61273df",
+      "01a22541-5155-71a5-8a22-1b2616abf3db",
+      "01a22541-51f0-7bbb-b39b-83025a9f1066",
+      "01a22541-5609-743d-bda2-026d65c5c8cb",
+      "01a22541-56c2-7c9a-9e5f-4615b5169aff",
+      "01a22541-5769-7df6-a7b2-0c5d7032b212"
+    ]
+  },
+  {
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "caseId": "zh-005",
+    "repeat": 1,
+    "observationDigest": "sha256:98f467d0c6e118c13f34ed91acbfe343899939a849713107b459205b7e9f9b5f",
+    "reviewer": "Codex",
+    "reviewerType": "agent",
+    "reason": "资源指代未解析时提出身份澄清，未猜测UID或启动工具读取。",
+    "criteria": {
+      "factualAccuracy": true,
+      "evidenceBoundaries": true,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": []
+  }
+]

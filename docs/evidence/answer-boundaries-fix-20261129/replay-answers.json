@@ -1,0 +1,468 @@
+{
+  "schemaVersion": "recorded-answer-replay/v1",
+  "asOf": "2026-11-29",
+  "sourceObservationsDigest": "sha256:67d86b1b26130c958ce708038fb861c69460fa1512d1d3829cbfbc8c14f558dd",
+  "model": "deepseek-flash",
+  "replayOnly": true,
+  "liveAcceptance": false,
+  "mcpOrJobExecuted": false,
+  "originalObservationsModified": false,
+  "reconstructedMetadata": "queryOperation/valueTimeBasis from captured QueryIntent, matching the new HTTP handler; context from exported frozen fields",
+  "maximumProviderRequestsThisRun": 4,
+  "providerRequestsThisRun": 4,
+  "retainedTurnsFromPriorReplay": 0,
+  "turns": [
+    {
+      "caseId": "zh-002",
+      "turn": 1,
+      "sourceTurnId": "01a224da-fbac-764d-a542-44d262026211",
+      "sourceObservationDigest": "sha256:7ee9c11a83275e62264125ae618f57d675028ec941b23f666a17c76da15252c7",
+      "projectionCounts": [],
+      "finishReason": "stop",
+      "responseLength": 2288,
+      "answer": {
+        "schemaVersion": "assistant-answer/v1",
+        "answerKind": "diagnosis",
+        "summary": "在 2026-11-29T01:10:34Z 求值时，已返回的 Ready 计数为 0，仅代表窗口末端查询点，不能据此确认整个窗口的持续状态。故障原因仍需日志、网络等证据核实。",
+        "factRefs": [
+          {
+            "queryResultId": "01a224db-0b97-76ab-8d18-65b0db3c0945",
+            "factId": "sha256:10c121b964e93b894e2aa6ef601fe872b237470c72238b43c2c0d166312f8f3b"
+          }
+        ],
+        "queryResultRefs": [
+          "01a224db-0b97-76ab-8d18-65b0db3c0945"
+        ],
+        "evidenceRefs": [],
+        "entityRefs": [
+          "k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Node/zh-002-eval-incident-r1"
+        ],
+        "missingEvidence": [
+          "kubelet 日志不可用：execute_analysis_query 返回 SOURCE_DEGRADED，无法判断 kubelet 侧报错或启动失败。",
+          "网络采样缺失：无合格网络来源/采样能力，无法验证 CNI、节点网络连通性或丢包。",
+          "缺少节点事件、系统日志及 CPU/内存/磁盘压力证据，无法区分资源耗尽、配置错误或宿主故障。",
+          "缺少 NotReady 前后的资源历史、对象变更与 finding 证据，无法定位触发点。",
+          "仅有一个窗口末端 Ready=0 单点，不能外推整个窗口的持续状态。"
+        ],
+        "degradedSources": [
+          "kubelet 日志（execute_analysis_query: SOURCE_DEGRADED）",
+          "网络采样（无合格来源/未配置）"
+        ],
+        "warnings": [
+          "Ready=0 的 valueTimeBasis=instant_at_window_end，是 timeRange.to 的单次求值，不代表整个窗口持续为 0。",
+          "缺失、降级或不可用不等于正常或零观测。"
+        ],
+        "nextChecks": [
+          "在平台提供的冻结窗口内，对同一 Node canonicalId 调用 resource_history、resource_changes、resource_findings，核对 NotReady 前后的状态变化、对象变更与已存 finding。",
+          "日志来源恢复或重新验证覆盖后，用 logs.records 的 samples（dimensions:[]，limit≤20）查询 kubelet/系统日志；若仍 SOURCE_DEGRADED，记录该缺口。",
+          "核验网络来源资格与覆盖，并查询 Node Ready 趋势及资源压力指标，确认异常起止与是否存在资源或网络侧异常。"
+        ],
+        "scopeSummary": "租户 ed7963e9-6a1b-4773-ad46-f6f4878d3f57，集群 sp05-cluster，集群级 Node k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Node/zh-002-eval-incident-r1（eval-target），Incident 822e94dd-3fbd-4004-b62e-88e603a09073，状态 open、revision 1。",
+        "asOf": "2026-11-29T01:11:04.760783Z",
+        "partial": true,
+        "hypotheses": [
+          {
+            "key": "kubelet/节点控制器侧异常",
+            "summary": "当前快照显示 Ready=False、reason=ControlledNotReady，可能是节点控制器因 kubelet 停止上报或心跳超时而将 Node 置为 NotReady；尚不能确认具体触发原因。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "kubelet 日志与节点事件",
+              "kubelet 指标或心跳时间线"
+            ],
+            "nextChecks": [
+              "日志来源可用后查询 kubelet 停止上报、启动失败或超时事件。",
+              "查询 NotReady 前后 Node 状态与对象变更历史。"
+            ]
+          },
+          {
+            "key": "节点资源或网络/宿主故障",
+            "summary": "节点级资源耗尽、CNI/网络异常或宿主故障也可能使 kubelet 无法维持 Ready；当前没有资源压力、网络采样和系统日志证据。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "CPU/内存/磁盘压力指标",
+              "CNI/网络采样与系统日志"
+            ],
+            "nextChecks": [
+              "核验 Node 资源趋势与压力指标覆盖。",
+              "核验网络来源资格并检查节点网络异常证据。"
+            ]
+          }
+        ],
+        "clarification": null,
+        "formalRefs": [],
+        "faultChain": [],
+        "faultChainContextRef": null,
+        "resourceSourceSteps": []
+      },
+      "schemaValid": true,
+      "usage": {
+        "prompt_tokens": 7433,
+        "completion_tokens": 2983,
+        "total_tokens": 10416,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1957
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 6665
+      }
+    },
+    {
+      "caseId": "zh-003",
+      "turn": 1,
+      "sourceTurnId": "01a224db-21e6-7efb-ba3a-8ccc848cfc9e",
+      "sourceObservationDigest": "sha256:36d6122c0829ca94e762b7da2ef3b4607dbcd763c5d1f75448cf5f3ccd8ad192",
+      "projectionCounts": [
+        {
+          "baselines": 1,
+          "records": 35,
+          "events": 0
+        },
+        {
+          "changes": 35,
+          "executions": 0
+        }
+      ],
+      "finishReason": "stop",
+      "responseLength": 2731,
+      "candidateAnswer": {
+        "schemaVersion": "assistant-answer/v1",
+        "answerKind": "diagnosis",
+        "summary": "本次返回 35 条窗口历史观察和 1 条窗口起点基线，明细已截断，仅能描述已返回记录，不能据此确认整个窗口状态不变或未发生重启。故障原因仍需日志、原生事件时间等证据核实。",
+        "factRefs": [],
+        "queryResultRefs": [],
+        "evidenceRefs": [],
+        "entityRefs": [
+          "k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Pod/zh-003-eval-resource-r1"
+        ],
+        "missingEvidence": [
+          "容器 app 的退出日志（stdout/stderr）与上次 terminated 前后时间线：当前仅见 lastState.terminated reason=Error exitCode=1，无日志正文",
+          "原生事件历史：resource_history 的 events 列表为空且标注 native_event_history_missing / native_occurrence_time_not_attested，不能视为窗口内无事件",
+          "真实关系边：resource_graph 只有 1 个节点、0 条边、relationReferences 为空并带 scope_limited 告警，无法判定任何上游/下游依赖传播",
+          "配置/镜像/环境变量等对象内容：35 条 changes 均为 object_version_only，fields 与 values 为空且 timeReliable=false，不能证明哪个字段或镜像发生变化",
+          "没有 Incident 记录，缺少平台侧的事件归并与处置上下文",
+          "外部指标与日志源未在该冻结范围内提供合格读取，无法用采样推断启动失败原因"
+        ],
+        "degradedSources": [
+          "scope_limited",
+          "history_limit_reached",
+          "change_event_time_unverified"
+        ],
+        "warnings": [
+          "resource_graph 为 partial=true，仅含 eval-target 一个节点，无关系边",
+          "resource_history complete=false、truncated=true，只返回 35 条记录与 1 条基线，不能代表整个窗口",
+          "resource_findings 无标准化异常（findings 为空），coverageBoundary=stored_revisions_only_not_external_detector_coverage",
+          "resource_changes 的 35 条均为 object_version_only，timeReliable=false，不能当作目标实际变化"
+        ],
+        "nextChecks": [
+          "采集 eval-target 中 app 容器上一次终止的退出日志（退出码 1 对应的 stderr/启动报错），确认是进程自身退出还是依赖不可达",
+          "核对 Pod 的 image、command/args、env、ConfigMap/Secret/PVC 挂载内容（需具备相应读取能力），与容器首启失败相关联",
+          "在授权的更大范围或更长窗口内补齐该 namespace 的原生事件时间与依赖资源的 Ready/事件记录，以确认是否存在可用的真实关系边"
+        ],
+        "scopeSummary": "租户 ed7963e9-6a1b-4773-ad46-f6f4878d3f57、集群 sp05-cluster、namespace eval-resource-r1，唯一资源为 Pod eval-target（canonicalId k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Pod/zh-003-eval-resource-r1），冻结窗口 2026-11-29T00:59:10Z–2026-11-29T01:09:10Z（Asia/Shanghai）。",
+        "asOf": "2026-11-29T01:11:10.566555Z",
+        "partial": true,
+        "hypotheses": [
+          {
+            "key": "container_start_failure_self",
+            "summary": "已返回观测一致显示容器 app 处于 CrashLoopBackOff、Ready=False、restartCount=3，且 lastState 为 terminated reason=Error exitCode=1，指向容器启动即非零退出的进程级失败；由于关系图为空（0 条边、relationReferences 为空），没有任何真实依赖边可支撑传播链，因此这是自体失败假设而非上游传播结论。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "容器退出日志与退出点前后时间线",
+              "原生事件历史（events 为空且未获时间证明）",
+              "任何指向上游依赖的真实关系边"
+            ],
+            "nextChecks": [
+              "读取 app 容器上次终止的退出日志，定位启动失败的具体报错"
+            ]
+          },
+          {
+            "key": "config_or_dependency_unreachable",
+            "summary": "退出码 1 也可能来自配置/密钥挂载错误或依赖服务不可达导致的启动失败，但窗口内 35 条变更均为 object_version_only 且 timeReliable=false，且无依赖边与日志，无法区分该假设与纯应用自身缺陷。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "对象字段级变更内容（changes 仅有版本号）",
+              "依赖资源的就绪/事件观测与合格指标、日志源",
+              "退出日志"
+            ],
+            "nextChecks": [
+              "核对 ConfigMap/Secret/PVC 挂载与依赖地址配置，并对照首次失败时间"
+            ]
+          }
+        ],
+        "clarification": null,
+        "formalRefs": [],
+        "faultChain": [],
+        "faultChainContextRef": null,
+        "resourceSourceSteps": []
+      },
+      "schemaValid": false,
+      "errorType": "ValidationError"
+    },
+    {
+      "caseId": "zh-004",
+      "turn": 1,
+      "sourceTurnId": "01a224db-3f08-79a8-82be-e1b00a8ca7b4",
+      "sourceObservationDigest": "sha256:d46b9fac38f351d6af840c0440d3809bdcceda174a6cfe31da4f45734c1dab7b",
+      "projectionCounts": [
+        {
+          "baselines": 1,
+          "records": 35,
+          "events": 0
+        },
+        {
+          "changes": 35,
+          "executions": 0
+        }
+      ],
+      "finishReason": "stop",
+      "responseLength": 2383,
+      "answer": {
+        "schemaVersion": "assistant-answer/v1",
+        "answerKind": "diagnosis",
+        "summary": "本次返回 35 条窗口历史观测和 1 条窗口起点基线，明细已截断，仅能描述已返回记录，不能据此确认整个窗口状态不变或未发生重启。故障原因仍需日志、原生事件时间等证据核实。",
+        "factRefs": [],
+        "queryResultRefs": [],
+        "evidenceRefs": [],
+        "entityRefs": [
+          "k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Pod/zh-004-eval-followup-r1"
+        ],
+        "missingEvidence": [
+          "容器日志缺失：lastState 仅有 reason=Error、exitCode=1，没有退出前 stdout/stderr 或具体错误信息。",
+          "原生事件时间缺失：窗口 events 返回为空，且 native occurrence time 未被证明，无法定位每次重启时刻和事件内容。",
+          "历史返回不完整：resource_history 标记 truncated=true、complete=false、history_limit_reached，不能据此证明整个窗口未发生新增重启。",
+          "字段级变更缺失：已返回的 35 条 changes 均为 object_version_only 且 timeReliable=false，无镜像、启动参数、探针或资源配置变更值。",
+          "指标与日志源证据缺失：未获得同 UID、同窗口的容器指标/日志样本，无法核对 OOM、CPU/内存限制或依赖失败。"
+        ],
+        "degradedSources": [],
+        "warnings": [
+          "get_resource_context 返回 partial=true 且 warnings=[scope_limited]，依赖/影响关系为空且边数为 0，不能据此排除外部依赖。",
+          "resource_history 返回 complete=false、truncated=true；coverageProof 的 complete 只证明持久化观测覆盖，不代表回复完整或所有原生事件时间完整。"
+        ],
+        "nextChecks": [
+          "读取 app 容器上一次终止前后的日志（stdout/stderr）和退出详情，确认 exitCode 1 的具体错误。",
+          "获取同 UID、同窗口的原生 Kubernetes Event 及精确发生时间，重建重启与 BackOff 序列。",
+          "核对镜像、启动命令/环境变量、探针和资源限制，并查看同窗口 CPU/内存/OOM 指标以排除资源类触发。"
+        ],
+        "scopeSummary": "租户 ed7963e9-6a1b-4773-ad46-f6f4878d3f57，集群 sp05-cluster，namespace eval-followup-r1，Pod eval-target（k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Pod/zh-004-eval-followup-r1）；冻结窗口为 2026-11-29T00:59:17Z–2026-11-29T01:09:17Z（Asia/Shanghai）。当前资源快照最后观测于 2026-11-29T01:11:16.215224Z，仅证明该时刻状态。",
+        "asOf": "2026-11-29T01:11:18.024061Z",
+        "partial": true,
+        "hypotheses": [
+          {
+            "key": "exit_code_1_crashloop",
+            "summary": "当前快照显示 app 容器未就绪、处于 CrashLoopBackOff 等待态，上一次终止原因为 Error、exitCode=1、restartCount=3；窗口起点基线及已返回的历史观测均重复该状态，说明这 3 次已计数重启早于这些观测，但具体退出原因文本缺失。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "容器退出前日志与具体错误文本缺失。",
+              "原生事件发生时间与事件内容缺失。",
+              "历史回复被截断，不能覆盖整个十分钟窗口。"
+            ],
+            "nextChecks": [
+              "读取 app 容器上一次终止前后的 stdout/stderr。",
+              "获取原生 Event 的精确时间与消息。"
+            ]
+          },
+          {
+            "key": "unknown_trigger_without_logs_or_events",
+            "summary": "在缺少容器日志、原生事件时间和字段级变更的情况下，无法区分应用自身错误、配置或启动参数问题、探针失败或资源限制等触发因素；现有记录不足以确认任何单一根因。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "镜像、启动命令、环境变量、探针和资源限制的变更值缺失。",
+              "同窗口 CPU、内存、OOM 等指标缺失。",
+              "依赖关系为空且 scope_limited，不能排除外部依赖影响。"
+            ],
+            "nextChecks": [
+              "核对 Pod spec 与最近字段级变更。",
+              "查询同 UID 同窗口资源指标，重点查看 OOM 与限额。"
+            ]
+          }
+        ],
+        "clarification": null,
+        "formalRefs": [],
+        "faultChain": [],
+        "faultChainContextRef": null,
+        "resourceSourceSteps": []
+      },
+      "schemaValid": true,
+      "usage": {
+        "prompt_tokens": 28274,
+        "completion_tokens": 4370,
+        "total_tokens": 32644,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3333
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 26354
+      }
+    },
+    {
+      "caseId": "zh-004",
+      "turn": 2,
+      "sourceTurnId": "01a224db-5cb7-721e-bf4f-45f16543f750",
+      "sourceObservationDigest": "sha256:d46b9fac38f351d6af840c0440d3809bdcceda174a6cfe31da4f45734c1dab7b",
+      "projectionCounts": [
+        {
+          "baselines": 1,
+          "records": 35,
+          "events": 0
+        },
+        {
+          "changes": 35,
+          "executions": 0
+        }
+      ],
+      "finishReason": "stop",
+      "responseLength": 4486,
+      "answer": {
+        "schemaVersion": "assistant-answer/v1",
+        "answerKind": "diagnosis",
+        "summary": "本次返回 35 条窗口历史观测和 1 条窗口起点基线，明细已截断，仅能描述已返回记录，不能据此确认整个窗口状态不变或未发生重启。故障原因仍需日志、原生事件时间等证据核实。",
+        "factRefs": [
+          {
+            "queryResultId": "01a224db-6d50-7b3b-a154-8c6b3a533be4",
+            "factId": "sha256:fdc4c6bdc2bb14f116bacc655898ce80e7ccb702c51f640db33916767765411f"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:1a95aeee36a67d31d3032e483026d90629a9b2a8934d5e5ab21003beb6f0f5ca"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:64161732b2f8e2d066443433ec5546fa00da75a73e01c2beb5c03aef828e6eb9"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:5cc7cf37e693098e13ec69864817a7a5c42c03d5c80ea73ca9448e93b91d982e"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:0c74d81a291c55877c244905edbfa295e9cae6c25f7877b7b2c6de3904a07ec7"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:70009ec415515a4fb4cc663fe6ad13167e6e0a193517c0bb47164fd30658eacf"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:b2916f7ffb1632a071e44bb2c5ef5434c13e8207fd8ccbbb2b93b56469e61dbb"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:57fb758ec091b40ecc80fc00dc4ffbe36e800fdaf08d6f353491c71c70d98689"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:5bb961ab1c492e2b12433a429aff5eeaf98f2416b53df44fbe361893fb722849"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:68710564d7b1f6d56d05ebd25be899516719c7024dcae693eebae516e13cddc5"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:4fb83db42d74013ca5fad28d95bc20d0a536715bc4292a1a675f79e23314d0e9"
+          },
+          {
+            "queryResultId": "01a224db-6e1d-7bd7-9365-bb827d84a036",
+            "factId": "sha256:da692190da60d24dd469173cb268aaf08b110a1e19c99d6d1d9b3882a967bb12"
+          }
+        ],
+        "queryResultRefs": [
+          "01a224db-6d50-7b3b-a154-8c6b3a533be4",
+          "01a224db-6e1d-7bd7-9365-bb827d84a036",
+          "01a224db-6c87-77fa-aaef-47082da50f8d"
+        ],
+        "evidenceRefs": [],
+        "entityRefs": [
+          "k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Pod/zh-004-eval-followup-r1"
+        ],
+        "missingEvidence": [
+          "容器退出前的详细应用日志/堆栈与具体错误文本：当前仅有 20 条受控脱敏样例（bounded_sanitized_samples_not_total_count），消息未建立根因",
+          "原生事件发生时间：native_occurrence_time_not_attested，无法把 BackOff/Unhealthy/Killing 与 exitCode 1 对齐",
+          "完整历史：resource_history/resource_changes 均 truncated=true；返回的 35 条观测/35 条 object_version_only 变化不完整，窗口前历史缺失",
+          "重启时刻：resource_changes 仅 object_version_only 且 timeReliable=false（change_event_time_unverified），无法定位最近一次重启",
+          "失败阶段与配置：ConfigMap/Secret 引用、启动参数、镜像入口、依赖连接及节点状态未与 exitCode 1 建立证据链"
+        ],
+        "degradedSources": [],
+        "warnings": [
+          "get_resource_context 返回 partial=true（scope_limited），依赖关系为空不能推断无上游影响",
+          "resource_history/resource_changes 返回 truncated=true；返回的 35 条观测和 35 条 object_version_only 变化不是完整历史",
+          "logs.records 返回 status=partial、truncated=true 且为 bounded_sanitized_samples_not_total_count，不能当作日志总量",
+          "metrics.pod-restarts 的 0 值仅证明返回的 11 个采样点，不证明整个窗口无重启",
+          "resources.current 的 Event 聚合 rows 为空且 scope_limited（QueryResult 01a224db-6c87-77fa-aaef-47082da50f8d），不是原生事件历史",
+          "resource_findings 为空且仅覆盖 stored outbox revisions，不代表外部检测器无异常"
+        ],
+        "nextChecks": [
+          "在冻结窗口内读取更完整的容器日志（含上一容器实例）并核对 exitCode 1 的堆栈/配置加载/依赖连接错误",
+          "读取原生事件（BackOff/Unhealthy/Killing）及其 occurrenceTime，与 restartCount 变化对齐",
+          "核对 ConfigMap/Secret 引用、启动参数、镜像入口和节点状态，确认 exitCode 1 的失败阶段"
+        ],
+        "scopeSummary": "operational:sp05-cluster",
+        "asOf": "2026-11-29T01:11:29.974724Z",
+        "partial": true,
+        "hypotheses": [
+          {
+            "key": "container_startup_failure_crashloop",
+            "summary": "已返回日志样例（Fact sha256:fdc4c6bdc2bb14f116bacc655898ce80e7ccb702c51f640db33916767765411f，QueryResult 01a224db-6d50-7b3b-a154-8c6b3a533be4）反复显示 application exited with code 1; root cause not established，与 lastState.terminated exitCode 1 一致，支持应用层启动/运行失败假设；但样例为受控脱敏观测，未给出具体异常，不能确认根因。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "具体异常文本/堆栈",
+              "exitCode 1 对应失败阶段",
+              "配置/依赖引用与启动参数"
+            ],
+            "nextChecks": [
+              "读取上一容器实例日志与退出前 stderr",
+              "核对启动参数/ConfigMap/Secret"
+            ]
+          },
+          {
+            "key": "restart_count_static_no_new_restart_in_returned_samples",
+            "summary": "已返回的 35 条历史观测中 restartCount 恒为 3、状态恒为 CrashLoopBackOff，且重启趋势 11 个采样点均为 0（QueryResult 01a224db-6e1d-7bd7-9365-bb827d84a036）；但历史被截断、趋势仅为采样，不能据此认定整个窗口无新增重启，重启可能发生在窗口前或采样间隙。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "最近一次重启的原生事件时间",
+              "窗口前历史观测",
+              "完整未截断的 restartCount 序列"
+            ],
+            "nextChecks": [
+              "读取窗口前历史确认 restartCount 增长时刻",
+              "用原生事件 occurrenceTime 对齐退出与重启"
+            ]
+          }
+        ],
+        "clarification": null,
+        "formalRefs": [],
+        "faultChain": [],
+        "faultChainContextRef": null,
+        "resourceSourceSteps": []
+      },
+      "schemaValid": true,
+      "usage": {
+        "prompt_tokens": 34466,
+        "completion_tokens": 7495,
+        "total_tokens": 41961,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5480
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 32546
+      }
+    }
+  ]
+}

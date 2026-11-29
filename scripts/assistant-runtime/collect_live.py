@@ -52,6 +52,21 @@ def send(endpoint, path, body, content_type):
             raise ValueError('sink refused observations')
 
 
+def log_record(line, labels, observed):
+    stamp, separator, message = line.partition(' ')
+    if not separator: return None
+    try:
+        at = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+        if at.tzinfo is None or at > observed: return None
+    except (ValueError, TypeError): return None
+    level = 'info'
+    try:
+        structured = json.loads(message)
+        if isinstance(structured, dict) and structured.get('level') in ('debug', 'info', 'warning', 'error'): level = structured['level']
+    except (ValueError, TypeError): pass
+    return dict(labels, _time=stamp, _msg=message, level=level)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--namespace', required=True)
@@ -101,7 +116,18 @@ def main():
                 timestamp = timestamp or int(observed.timestamp() * 1000)
                 text.append(metric + '{' + ','.join(k + '=' + json.dumps(v) for k, v in labels.items()) + '} ' + str(value) + ' ' + str(timestamp))
                 raw.write(json.dumps({'type': 'cadvisor', 'metric': metric, 'labels': labels, 'value': value, 'timestampMs': timestamp}) + '\n')
+            # Node readiness is an API condition, not a fabricated kubelet signal.
+            for node in json.loads(kube('get', 'nodes', '-o', 'json'))['items']:
+                condition = next((c for c in node['status'].get('conditions', []) if c.get('type') == 'Ready'), None)
+                if condition is None:
+                    continue
+                fields = {'tenant':tenant, 'cluster':cluster, 'uid':node['metadata']['uid'], 'condition':'Ready', 'status':'true'}
+                value = int(condition['status'] == 'True')
+                timestamp = int(observed.timestamp() * 1000)
+                text.append('kube_node_status_condition{' + ','.join(k + '=' + json.dumps(v) for k,v in fields.items()) + '} ' + str(value) + ' ' + str(timestamp))
+                raw.write(json.dumps({'type':'node', 'metric':'kube_node_status_condition', 'labels':fields, 'value':value, 'timestampMs':timestamp, 'condition':condition}) + '\n')
             for pod in current:
+                raw.write(json.dumps({'type':'pod_status', 'observedAt':observed.isoformat(), 'object':{'metadata':{'uid':pod['metadata']['uid'], 'name':pod['metadata']['name'], 'namespace':args.namespace}, 'status':pod['status']}}) + '\n')
                 uid = pod['metadata']['uid']
                 labels = {'tenant': tenant, 'cluster': cluster, 'namespace': args.namespace, 'uid': uid}
                 timestamp = int(observed.timestamp() * 1000)
@@ -109,9 +135,12 @@ def main():
                     fields = dict(labels, container=status['name'])
                     text.append('kube_pod_container_status_restarts_total{' + ','.join(k + '=' + json.dumps(v) for k, v in fields.items()) + '} ' + str(status['restartCount']) + ' ' + str(timestamp))
                     raw.write(json.dumps({'type': 'kubernetes', 'metric': 'kube_pod_container_status_restarts_total', 'labels': fields, 'value': status['restartCount'], 'timestampMs': timestamp}) + '\n')
-                    if not status.get('state', {}).get('running'):
+                    previous = not status.get('state', {}).get('running')
+                    if previous and not status.get('lastState', {}).get('terminated'):
                         continue
-                    output = kube('logs', '-n', args.namespace, pod['metadata']['name'], '-c', status['name'], '--timestamps', '--tail=200')
+                    log_args = ['logs', '-n', args.namespace, pod['metadata']['name'], '-c', status['name'], '--timestamps', '--tail=200']
+                    if previous: log_args.append('--previous')
+                    output = kube(*log_args)
                     checked = json.loads(kube('get', 'pod', '-n', args.namespace, pod['metadata']['name'], '-o', 'json'))
                     after_status = next((s for s in checked['status'].get('containerStatuses', []) if s['name'] == status['name']), None)
                     if checked['metadata']['uid'] != uid or after_status is None or after_status['restartCount'] != status['restartCount']:
@@ -124,7 +153,10 @@ def main():
                         if not separator or key in seen:
                             continue
                         seen.add(key)
-                        row = dict(labels, _time=stamp, _msg=message, level='info')
+                        row = log_record(line, labels, datetime.now(timezone.utc))
+                        if row is None:
+                            receipt.setdefault('logGaps', []).append({'observedAt':datetime.now(timezone.utc).isoformat(), 'uid':uid, 'container':status['name'], 'reason':'timestamped_log_unavailable'})
+                            continue
                         entries.append(json.dumps(row))
                         raw.write(json.dumps({'type': 'log', 'row': row}) + '\n')
                     if entries:

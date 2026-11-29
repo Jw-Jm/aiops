@@ -45,7 +45,7 @@ def collect(job, job_api, bridge):
         from urllib.parse import unquote
         target_kind = unquote(target.split("/")[-2])
     target_kind = target_kind or "Pod"
-    available = {(d.get("datasetId"), d.get("operation")) for d in context.get("sourceCapabilities", []) if d.get("status") == "qualification_configured"}
+    available = {(d.get("datasetId"), d.get("operation")) for d in context.get("sourceCapabilities", []) if d.get("status") in ("qualification_configured", "continuous_verified")}
     queries = []
 
     def resource_reads(resource, kind, optional=False):
@@ -100,7 +100,7 @@ def collect(job, job_api, bridge):
         dependencies, _ = call("get_dependencies", {"canonicalId": target, "depth": 1})
         dependencies = {**dependencies, "nodes": dependencies.get("nodes", []) + relation_result.get("nodes", []), "relationReferences": dependencies.get("relationReferences", []) + relation_result.get("relationReferences", [])}
         # Capability records use datasetId; choose only current operational sources.
-        available = {(d.get("datasetId"), d.get("operation")) for d in context.get("sourceCapabilities", []) if d.get("status") == "qualification_configured"}
+        available = {(d.get("datasetId"), d.get("operation")) for d in context.get("sourceCapabilities", []) if d.get("status") in ("qualification_configured", "continuous_verified")}
         relations = sorted(dependencies.get("relationReferences", []), key=lambda r: r["relationDigest"])
         peers = []
         directions = set()

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/mssc/Documents/Code/ops/platform/artifacts/current-release/license-acceptance/evidence/prepare-bootstrap.py", line 42, in <module>
+    run([ops,'profile','resolve','-f',str(out/'install-profile-input.yaml'),'-o',str(out/'resolved-profile.yaml')])
+  File "/Users/mssc/Documents/Code/ops/platform/artifacts/current-release/license-acceptance/evidence/prepare-bootstrap.py", line 7, in run
+    def run(args):return subprocess.check_output(args,stderr=subprocess.PIPE)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/mssc/Documents/Code/ops/platform/artifacts/current-release/tools/opsctl', 'profile', 'resolve', '-f', '/Users/mssc/Documents/Code/ops/platform/artifacts/current-release/license-acceptance/install-profile-input.yaml', '-o', '/Users/mssc/Documents/Code/ops/platform/artifacts/current-release/license-acceptance/resolved-profile.yaml']' returned non-zero exit status 1.

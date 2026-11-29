@@ -1,0 +1,115 @@
+{
+  "actualKubernetesAPI": true,
+  "canonicalId": "k8s+v1://9aac06e6-5c61-424d-b9df-6c7fc024fb0b/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/032afcaf-c424-4f11-ab7e-be22f7046be2",
+  "graphRevision": {
+    "ownerEpoch": 1,
+    "graphGeneration": 2
+  },
+  "namespace": "sp04-chain-1d133760",
+  "nativeAuthorization": true,
+  "schemaVersion": "actual-investigation-read/v1",
+  "turns": [
+    {
+      "answer": {
+        "asOf": "2026-11-27T06:16:08.20451Z",
+        "partial": false,
+        "summary": "绑定 Service 当前快照为 namespace sp04-chain-1d133760 下的 read-service，canonicalId 为 k8s+v1://9aac06e6-5c61-424d-b9df-6c7fc024fb0b/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/032afcaf-c424-4f11-ab7e-be22f7046be2，快照新鲜（fresh），采集时间 2026-11-27T14:16:04.397511+08:00。该快照仅证明当前身份与存在性，未提供任何故障证据，因此不推断故障原因。",
+        "factRefs": [],
+        "warnings": [
+          "快照仅代表 lastObservedAt=2026-11-27T06:15:12.772176Z 的观测，不能外推到更早时间窗口"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://9aac06e6-5c61-424d-b9df-6c7fc024fb0b/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/032afcaf-c424-4f11-ab7e-be22f7046be2"
+        ],
+        "hypotheses": [
+          {
+            "key": "service-snapshot-identity-only",
+            "summary": "当前快照仅确认 Service 身份与存在性，未包含任何异常事实，因此不构成故障假设。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取 Endpoints/EndpointSlice",
+              "在冻结窗口内查询相关日志或网络观测"
+            ],
+            "missingEvidence": [
+              "Service 配置属性、Endpoints 与后端 Pod 状态",
+              "关联 Finding、日志与指标观测"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "读取该 Service 的 Endpoints/EndpointSlice 以确认后端就绪情况",
+          "在冻结窗口内查询该 Service 相关日志或网络观测以补充证据"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "Service 的 selector、ports、clusterIP、type 等配置属性未在快照中返回，属未知",
+          "Service 关联的 Endpoints/EndpointSlice 与后端 Pod 未返回，无法判断是否有可用后端",
+          "health 属性为 unknown，缺少可判定的健康规则结果",
+          "无关联 Finding、日志或指标观测，无法评估运行状态"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a21ba5-8552-7c7c-99df-c7bfa08570bc",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a21ba5-8552-7c7b-895a-7a09dc067176"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-27T06:16:14.473909Z",
+        "partial": false,
+        "summary": "复核结果：同一 Service（sp04-chain-1d133760/read-service）的图快照仍为 fresh，来源未降级，但 health 仍为 unknown，且无任何关系边、Finding 或证据条目，因此当前证据只能确认身份与存在性，不能确认正常或故障。",
+        "factRefs": [],
+        "warnings": [
+          "快照仅代表 lastObservedAt=2026-11-27T06:15:12.772176Z 的观测，不能外推到更早窗口",
+          "sourceCapabilities 为空列表，表示该冻结范围内无外部指标/日志/网络操作被资格化，不等于零观测"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://9aac06e6-5c61-424d-b9df-6c7fc024fb0b/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/032afcaf-c424-4f11-ab7e-be22f7046be2"
+        ],
+        "hypotheses": [
+          {
+            "key": "service-snapshot-identity-only",
+            "summary": "当前快照仅确认 Service 身份与存在性，未包含任何异常事实，不构成故障假设。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取 Endpoints/EndpointSlice",
+              "在冻结窗口内查询日志或网络观测"
+            ],
+            "missingEvidence": [
+              "Service 配置属性与 Endpoints/后端 Pod 状态",
+              "关联 Finding、日志、指标与网络观测"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "读取该 Service 的 Endpoints/EndpointSlice 以确认后端就绪情况",
+          "在冻结窗口 2026-11-27T06:11:02Z–06:16:02Z 内查询该 Service 相关日志或网络观测",
+          "确认该 Service 的 selector/ports 配置以判断后端匹配关系"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "Service 的 selector、ports、clusterIP、type 等配置属性仍未返回，属未知",
+          "Endpoints/EndpointSlice 与后端 Pod 未返回，无法判断是否有可用后端",
+          "health=unknown，缺少可判定的健康规则结果",
+          "无关联 Finding、日志、指标或网络观测，无法评估运行状态"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a21ba5-9d82-75a2-965b-87934cedaa69",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a21ba5-9d82-75a1-b008-e5df8a49c71c"
+    }
+  ]
+}

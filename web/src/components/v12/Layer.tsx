@@ -111,12 +111,15 @@ export function V12Modal({
   closeDisabled?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
-  useLayer(open, onClose, box);
+  const requestClose = () => {
+    if (!closeDisabled) onClose();
+  };
+  useLayer(open, requestClose, box);
   return (
     <Modal
       open={open}
       title={title}
-      onCancel={onClose}
+      onCancel={requestClose}
       footer={footer ?? null}
       keyboard={false}
       mask={{ closable: false }}
@@ -177,6 +180,7 @@ export function ConfirmDialog({
   loading = false,
   onConfirm,
   onCancel,
+  rootClassName,
 }: {
   open: boolean;
   title: string;
@@ -187,12 +191,14 @@ export function ConfirmDialog({
   loading?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
+  rootClassName?: string;
 }) {
   return (
     <V12Modal
       open={open}
       title={title}
       onClose={onCancel}
+      rootClassName={rootClassName}
       footer={
         <div className="v12-layer-footer">
           <Button onClick={onCancel}>{cancelLabel}</Button>

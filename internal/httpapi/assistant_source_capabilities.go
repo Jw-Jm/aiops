@@ -3,6 +3,7 @@ package httpapi
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"github.com/google/uuid"
 	"ops-platform/internal/analytics"
 	"ops-platform/internal/evidence"
@@ -21,6 +22,35 @@ type AssistantCapabilityDetails struct {
 	ScopeDigest  string                       `json:"scopeDigest"`
 }
 
+// Expose only stable categories to the model, never transport error text,
+// source endpoints, credentials or SQL diagnostics.
+func (h *SP04Handlers) assistantCapabilityFailureCode(err error) string {
+	if errors.Is(err, investigation.ErrDenied) || errors.Is(err, graph.ErrScope) {
+		return "FORBIDDEN"
+	}
+	if h == nil || h.Client == nil || h.EndpointAllowed == nil {
+		return "SOURCE_NOT_CONFIGURED"
+	}
+	if errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled) {
+		return "SOURCE_TIMEOUT"
+	}
+	var remote callError
+	if errors.As(err, &remote) {
+		switch {
+		case remote.Status == 403:
+			return "FORBIDDEN"
+		case remote.Code == "SOURCE_SCOPE_UNVERIFIED":
+			return "SOURCE_SCOPE_UNVERIFIED"
+		case remote.Code == "STALE_CONTEXT" || remote.Code == "GRAPH_NOT_READY":
+			return "GRAPH_NOT_READY"
+		}
+	}
+	if errors.Is(err, graph.ErrNotReady) {
+		return "GRAPH_NOT_READY"
+	}
+	return "SOURCE_CAPABILITY_UNAVAILABLE"
+}
+
 func (h *SP04Handlers) assistantSourceCapabilities(ctx context.Context, j investigation.Job) ([]analytics.SourceCapability, error) {
 	out, err := h.AssistantCapabilityDetails(ctx, j)
 	if out == nil {
@@ -29,8 +59,11 @@ func (h *SP04Handlers) assistantSourceCapabilities(ctx context.Context, j invest
 	return out.Capabilities, err
 }
 func (h *SP04Handlers) AssistantCapabilityDetails(ctx context.Context, j investigation.Job) (*AssistantCapabilityDetails, error) {
-	if h == nil || h.Client == nil || h.EndpointAllowed == nil || j.Assistant == nil {
-		return nil, investigation.ErrNoJob
+	if j.Assistant == nil {
+		return nil, investigation.ErrDenied
+	}
+	if h == nil || h.Client == nil || h.EndpointAllowed == nil {
+		return nil, graph.ErrNotReady
 	}
 	proof := nativeTaskProof(j)
 	switch j.Assistant.AuthorizationSource {

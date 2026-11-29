@@ -1,0 +1,101 @@
+{
+  "actualKubernetesAPI": true,
+  "canonicalId": "k8s+v1://efeb1648-681f-4949-a3a9-0872a6c026dd/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/32357b30-09f5-47f2-bc90-546bb190a442",
+  "graphRevision": {
+    "ownerEpoch": 1,
+    "graphGeneration": 3
+  },
+  "namespace": "sp04-chain-edb0e191",
+  "nativeAuthorization": true,
+  "schemaVersion": "actual-investigation-read/v1",
+  "turns": [
+    {
+      "answer": {
+        "asOf": "2026-11-27T05:42:29.426065Z",
+        "partial": false,
+        "summary": "已读取绑定 Service 的当前快照：namespace 为 sp04-chain-edb0e191，name 为 read-service，canonicalId 为 k8s+v1://efeb1648-681f-4949-a3a9-0872a6c026dd/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/32357b30-09f5-47f2-bc90-546bb190a442。快照为 fresh、未截断，但 health 为 unknown，且无标签、无关系边，因此端口、selector、ClusterIP、Endpoints 等属性均为未知，不做故障原因推断。",
+        "factRefs": [],
+        "warnings": [
+          "health=unknown 与空关系集不代表服务正常或异常",
+          "首次与最后观测时间均为 2026-11-27T05:41:33.081181Z，仅单次观测"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://efeb1648-681f-4949-a3a9-0872a6c026dd/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/32357b30-09f5-47f2-bc90-546bb190a442"
+        ],
+        "hypotheses": [],
+        "nextChecks": [
+          "如需规格细节，请确认是否允许读取该 Service 的 Kubernetes 只读对象字段",
+          "如需依赖关系，可在授权范围内查询 Endpoints/EndpointSlice 关联"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "快照未包含 Service 规格字段（端口、selector、ClusterIP、type），这些属性未知",
+          "labels 为空，无法据此判断归属或选择器",
+          "depth=1 查询返回 0 条关系边，无 Endpoints/Pod 依赖关系证据",
+          "health 为 unknown，无健康判定依据"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a21b86-bb67-7ad1-abc1-64169edd5187",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a21b86-bb67-7acd-8afd-bd0582b5a619"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-27T05:42:35.224671Z",
+        "partial": false,
+        "summary": "复核同一 Service（sp04-chain-edb0e191/read-service）后，图来源仍可用：两次读取均 fresh、partial=false、degradedSources 为空，graphGeneration=3 与上一轮一致，观测来源 a5c40ed6-bcaa-4840-b3d1-d77b78278dc7（revision 1）未变。但 health 仍为 unknown、关系边为 0、无 rankedEvidence，且该 Service 无外部指标/日志/网络能力（sourceCapabilities 为空），因此证据可用性有限，不能据此判断正常或异常。",
+        "factRefs": [],
+        "warnings": [
+          "首次与最后观测时间均为 2026-11-27T05:41:33.081181Z，仅单次观测，无变化历史",
+          "空关系集与 unknown 健康不代表服务正常或异常"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://efeb1648-681f-4949-a3a9-0872a6c026dd/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/32357b30-09f5-47f2-bc90-546bb190a442"
+        ],
+        "hypotheses": [
+          {
+            "key": "source-availability",
+            "summary": "图来源本身可用且新鲜，但该 Service 的观测内容单薄（health unknown、无关系、无证据项），因此当前证据不足以支撑任何故障判断。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "确认是否允许读取 Service 只读对象字段"
+            ],
+            "missingEvidence": [
+              "服务规格字段与 Endpoints 关联未观测",
+              "无外部指标/日志/网络能力覆盖"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "如需规格字段，请确认是否允许读取该 Service 的 Kubernetes 只读对象字段",
+          "如需依赖证据，可在授权范围内查询 Endpoints/EndpointSlice 关联",
+          "如需网络侧证据，需先为该范围配置并验证采集能力"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "health=unknown，无服务健康判定依据",
+          "depth=1 关系边为 0，无 Endpoints/EndpointSlice/Pod 依赖证据",
+          "rankedEvidence 为空，无排序证据项",
+          "sourceCapabilities 为空，该冻结范围内无合格的外部指标/日志/网络操作",
+          "快照不含端口、selector、ClusterIP、type 等规格字段，属性未知"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a21b86-d02e-7c31-8ad5-79064f4f3e06",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a21b86-d02e-7c2d-a295-45368bdfa1b1"
+    }
+  ]
+}

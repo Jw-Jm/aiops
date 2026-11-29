@@ -1,0 +1,28 @@
+{
+  "reviewer": "Codex",
+  "reviewerType": "agent",
+  "independentHumanReview": false,
+  "scope": "ungrouped count intent only",
+  "files": {
+    "services/investigator/src/investigator/assistant_binding.py": "sha256:617950f5339a9265784137e91b29ace24010ce0c2b4bf11f638c12c7fae21074",
+    "services/investigator/src/investigator/holmes_adapter.py": "sha256:1a7d486f6871e3cb313e9de0bf7f4cafac4f3c49ca59ab4fbcc10bf8c811060f",
+    "services/investigator/tests/test_assistant_binding.py": "sha256:dedca4b9050db3eb22f417106cc94c423852fa210f60a8ec7877258615924cf6",
+    "services/investigator/tests/test_provider_tool_schema.py": "sha256:033f3a9de2b390427341c68bcf188cac7c6ab9d2a083083cb766ba442a003a34",
+    "services/investigator/tests/test_mcp_receipt_recovery.py": "sha256:3bd03c2ef0a585199b1096f76dc02e5ae9bc15c4d579a9760e105872a5f0e649"
+  },
+  "checked": [
+    "Only current committed message selects the total-query constraint; historical instructions do not choose grouping",
+    "Group limit and count sort are not dimensions; explicit group/trend/compare/average remains unconstrained",
+    "Provider schema constrains operation/dimensions without mutating shared catalog",
+    "Original input schema validation precedes normalization; malformed parameters remain invalid",
+    "Normalization precedes allocation, argsDigest and MCP; scope/filter/window/metric/limit preserved",
+    "Only dimension sorting removed for a scalar result; requested value sorting preserved",
+    "Resource/Incident diagnosis task path unchanged; source failure receipt validation retained"
+  ],
+  "verdict": "passed: unit checks and frozen five-case native quality PASS5/5",
+  "notChecked": [
+    "general natural-language parsing beyond covered clear total requests",
+    "AMD64",
+    "formal offline release"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "actualKubernetesAPI": true,
+  "canonicalId": "k8s+v1://58783f95-2fec-44d2-b182-ed0c6317f422/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/dd691561-58bf-492a-80bf-277d6ff848a5",
+  "graphRevision": {
+    "ownerEpoch": 2,
+    "graphGeneration": 1
+  },
+  "namespace": "sp04-chain-0962cdfb",
+  "nativeAuthorization": true,
+  "schemaVersion": "actual-investigation-read/v1",
+  "turns": [
+    {
+      "answer": {
+        "asOf": "2026-11-29T02:44:50.653416Z",
+        "partial": false,
+        "summary": "绑定 Service 当前快照为 namespace sp04-chain-0962cdfb 下的 read-service，canonicalId 为 k8s+v1://58783f95-2fec-44d2-b182-ed0c6317f422/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/dd691561-58bf-492a-80bf-277d6ff848a5；快照 fresh，健康状态为 unknown，未推断故障原因。",
+        "factRefs": [],
+        "warnings": [
+          "health=unknown 表示健康状态未判定，不等于正常或异常"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://58783f95-2fec-44d2-b182-ed0c6317f422/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/dd691561-58bf-492a-80bf-277d6ff848a5"
+        ],
+        "hypotheses": [
+          {
+            "key": "service-snapshot-identity",
+            "summary": "当前快照仅确认身份与观测时间（lastObservedAt 2026-11-29T02:43:30.534599Z），未提供任何故障证据，故不构成故障假设。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取该 Service 的依赖与影响范围"
+            ],
+            "missingEvidence": [
+              "Service 规格与 Endpoints 明细",
+              "窗口内的日志/指标/网络观测"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "如需确认后端可达性，可读取该 Service 的依赖关系与 EndpointSlice 关联",
+          "如需可用性证据，可在冻结窗口内查询该 Service 相关日志或网络观测"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "Service 的 selector、端口、ClusterIP、Endpoints 等属性未在快照中返回，属未知",
+          "未读取 Service 相关日志、指标或网络观测，无法判断可用性"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a22530-c68c-743d-bea3-51cefe18a3c8",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a22530-c68c-743a-ace5-d46a570922da"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-29T02:44:58.153558Z",
+        "partial": false,
+        "summary": "同一对象 read-service（namespace sp04-chain-0962cdfb）的当前快照与健康读取均成功且 fresh，来源注册 2f012cbf-9d0b-4604-86b2-816d427b9182 仍可用、无降级；但 health 仍为 unknown，且无关系边、无 rankedEvidence，故当前证据只能确认身份与观测时间，不能判定正常或异常。",
+        "factRefs": [],
+        "warnings": [
+          "health=unknown 表示未判定，不等于正常或异常",
+          "sourceCapabilityStatus=available 但 sourceCapabilities 为空，表示该冻结范围内无外部指标/日志/网络操作被授权，不是空结果"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://58783f95-2fec-44d2-b182-ed0c6317f422/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/dd691561-58bf-492a-80bf-277d6ff848a5"
+        ],
+        "hypotheses": [
+          {
+            "key": "service-snapshot-identity-only",
+            "summary": "当前快照仅确认身份与 lastObservedAt 2026-11-29T02:43:30.534599Z，未提供任何故障或正常证据，不构成故障假设。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取 EndpointSlice 关联"
+            ],
+            "missingEvidence": [
+              "Service 规格与 Endpoints 明细",
+              "窗口内日志/指标/网络观测"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "在冻结窗口内读取该 Service 的 EndpointSlice/Endpoints 关联以确认后端成员",
+          "如需可用性证据，先确认该 UID 的日志或网络来源资格后再查询"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "Service 的 selector、端口、ClusterIP、Endpoints/EndpointSlice 明细未返回，属未知",
+          "关系图为 0 条边，无法确认后端依赖与影响范围",
+          "未读取该 Service 相关日志、指标或网络观测，可用性未验证"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a22530-e463-7655-8720-dfd33cd8118b",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a22530-e463-7651-8320-051e6af3a66e"
+    }
+  ]
+}

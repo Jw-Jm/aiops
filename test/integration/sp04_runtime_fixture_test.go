@@ -144,6 +144,34 @@ func sp04RuntimeTLS(t *testing.T, namespace string) (app.SP04Config, app.SP04Con
 	}
 	crlPath := filepath.Join(directory, "crl.pem")
 	os.WriteFile(crlPath, pem.EncodeToMemory(&pem.Block{Type: "X509 CRL", Bytes: crl}), 0600)
+	// The fixture CA republishes signed CRLs; long collection tests keep the
+	// production five-minute revocation freshness check enabled.
+	refreshCtx, stopRefresh := context.WithCancel(t.Context())
+	refreshed := make(chan struct{})
+	go func() {
+		defer close(refreshed)
+		ticker := time.NewTicker(time.Minute)
+		defer ticker.Stop()
+		for number := int64(2); ; number++ {
+			select {
+			case <-refreshCtx.Done():
+				return
+			case at := <-ticker.C:
+				der, err := x509.CreateRevocationList(rand.Reader, &x509.RevocationList{Number: big.NewInt(number), ThisUpdate: at.Add(-time.Second), NextUpdate: at.Add(time.Hour)}, ca, private)
+				if err == nil {
+					err = os.WriteFile(crlPath+".next", pem.EncodeToMemory(&pem.Block{Type: "X509 CRL", Bytes: der}), 0600)
+				}
+				if err == nil {
+					err = os.Rename(crlPath+".next", crlPath)
+				}
+				if err != nil {
+					t.Errorf("fixture CRL publication failed: %v", err)
+					return
+				}
+			}
+		}
+	}()
+	t.Cleanup(func() { stopRefresh(); <-refreshed })
 	contextPublic, contextPrivate, _ := ed25519.GenerateKey(rand.Reader)
 	pubPath, privPath := filepath.Join(directory, "context.pub"), filepath.Join(directory, "context.key")
 	os.WriteFile(pubPath, contextPublic, 0600)

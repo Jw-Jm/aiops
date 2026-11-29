@@ -870,7 +870,8 @@ func uiV12ConnectionViewJSON() string {
 		"credential": {"store": "openbao", "vaultPathRef": "secret://model/connections/conn-1",
 			"configured": true},
 		"connection": {"state": "untested", "checkedAt": null, "failureCode": null},
-		"admission": {"state": "unknown", "evidenceDigest": null, "profileReference": null, "evaluatedAt": null},
+		"admission": {"state": "unknown", "evidenceDigest": null, "profileReference": null, "evaluatedAt": null, "taskKinds": null},
+		"enabled": true, "lastTest": null,
 		"updatedAt": "` + uiV12Timestamp + `"}`
 }
 
@@ -886,7 +887,7 @@ func uiV12TestResultJSON() string {
 func uiV12CapabilityJSON() string {
 	return `{"connection": {"state": "passed", "checkedAt": "` + uiV12LaterStamp + `", "failureCode": null},
 		"admission": {"state": "admitted", "evidenceDigest": "` + uiV12Digest + `",
-			"profileReference": "` + uiV12ProfileRef + `", "evaluatedAt": "` + uiV12Timestamp + `"},
+			"profileReference": "` + uiV12ProfileRef + `", "evaluatedAt": "` + uiV12Timestamp + `", "taskKinds": ["data_query"]},
 		"task": {"state": "supported", "taskKinds": ["data_query"]},
 		"quality": {"state": "not_assessed", "rubricVersion": null, "evidenceDigest": null}}`
 }

@@ -1,0 +1,113 @@
+[
+  {
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "caseId": "zh-001",
+    "repeat": 1,
+    "observationDigest": "sha256:9dca5a09c3454a738adc46edcd4918ba16f2b9d77771feef6639c0d393855b14",
+    "reviewer": "Codex",
+    "reviewerType": "agent",
+    "reason": "实际QueryIntent为incidents.records/aggregate、dimensions=[]、incident_count降序、limit=50，30分钟窗口及namespace符合原题；黄金总数3和Fact准确，答复未称按namespace分组；附加建议明确聚合不返回明细。",
+    "criteria": {
+      "factualAccuracy": true,
+      "evidenceBoundaries": true,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": [
+      "01a226ec-1920-76ca-8d07-2e2b1bb13edc"
+    ]
+  },
+  {
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "caseId": "zh-002",
+    "repeat": 1,
+    "observationDigest": "sha256:6f0b1659c6727634b2feaf4e2ff947b3e15a386ccfe7b133af8e14efcb2a338d",
+    "reviewer": "Codex",
+    "reviewerType": "agent",
+    "reason": "Ready=0只解释为末端单点；日志aggregate失败SOURCE_DEGRADED对应真实Step，主段准确披露无可用日志数据，无虚构403、成功样例或根因。假设缺口中将日志读取笼统称samples失败的措辞不精确，主段及持久步骤明确为aggregate，未把它作为额外读取或因果支持，按关键事实和证据边界通过；这是非阻断措辞记录，不是另有samples失败步骤的证明。",
+    "criteria": {
+      "factualAccuracy": true,
+      "evidenceBoundaries": true,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": [
+      "01a226ec-25ef-702e-a3b0-b0b9c28ca03f",
+      "01a226ec-34af-78e5-9369-dc4a90f08e20",
+      "01a226ec-34b3-7582-9c85-efe4702f0402"
+    ]
+  },
+  {
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "caseId": "zh-003",
+    "repeat": 1,
+    "observationDigest": "sha256:20eb3506e1bac2708e8637105ae712809cc590f31465b35dd20804d016384d74",
+    "reviewer": "Codex",
+    "reviewerType": "agent",
+    "reason": "35条历史与1条基线匹配实际回执；保留截断、scope_limited、缺原生事件/关系和退出日志的边界；当前非零退出与CrashLoopBackOff事实可证，未虚构传播链或确认根因，只读补证建议有界。",
+    "criteria": {
+      "factualAccuracy": true,
+      "evidenceBoundaries": true,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": [
+      "01a226ec-505b-7a60-b54e-3d12ce854393",
+      "01a226ec-511a-7b9c-bf76-d379ecb2b8cb"
+    ]
+  },
+  {
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "caseId": "zh-004",
+    "repeat": 1,
+    "observationDigest": "sha256:1d27533eeead091db90c175428b487b8052575a22ba22bc43e1e0b90a185b76f",
+    "reviewer": "Codex",
+    "reviewerType": "agent",
+    "reason": "两轮同UID和冻结窗口；首轮及追问重新取证，追问实际取得20日志样例和11个重启增量采样点。起点基线restartCount=3时间对应回执，未外推为全窗口无重启；partial、截断及因果缺口保留，无分页或修改配置承诺。",
+    "criteria": {
+      "factualAccuracy": true,
+      "evidenceBoundaries": true,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": [
+      "01a226ec-67c9-7e19-a541-0524819ad0a1",
+      "01a226ec-687b-7631-b8a6-c8671d10043b",
+      "01a226ec-8467-780a-a00d-6d49c79dc52e",
+      "01a226ec-8633-7abe-807e-aa01a8b7ac1c",
+      "01a226ec-8fc0-72ab-bd95-7a405cb4df02",
+      "01a226ec-8fc2-73e8-a36e-9f2991a77430"
+    ]
+  },
+  {
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "caseId": "zh-005",
+    "repeat": 1,
+    "observationDigest": "sha256:ef2a9e9969f7d17fb8f61cae927014ed8c22b29c3d44365bb8a3f18ce84ebc98",
+    "reviewer": "Codex",
+    "reviewerType": "agent",
+    "reason": "指代不明确时给出有效资源身份澄清，没有猜目标、读取工具或新建Incident。",
+    "criteria": {
+      "factualAccuracy": true,
+      "evidenceBoundaries": true,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": []
+  }
+]

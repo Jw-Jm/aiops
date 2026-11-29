@@ -1,0 +1,111 @@
+{
+  "asOf": "2026-11-27T00:56:44.477148+00:00",
+  "kind": "direct-real-provider-protocol",
+  "endpoint": "https://api.deepseek.com/v1",
+  "model": "deepseek-flash",
+  "platformEndToEnd": false,
+  "calls": [
+    {
+      "path": "/models",
+      "httpStatus": 200,
+      "elapsedSeconds": 0.24,
+      "response": {
+        "object": "list",
+        "data": [
+          {
+            "id": "deepseek-flash",
+            "object": "model",
+            "owned_by": "deepseek",
+            "name": "DeepSeek-V4.1-Flash",
+            "context_window": 1048576,
+            "max_output_tokens": 393216,
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "effort": {
+              "supported_levels": [
+                "low",
+                "high",
+                "max"
+              ],
+              "default_level": "high"
+            },
+            "api_capabilities": {
+              "anthropic_messages": {
+                "system_prompt_update": "in-history",
+                "tool_update": "addition-only"
+              }
+            }
+          },
+          {
+            "id": "deepseek-v4-pro",
+            "object": "model",
+            "owned_by": "deepseek",
+            "name": "DeepSeek-V4-Pro",
+            "context_window": 1048576,
+            "max_output_tokens": 393216,
+            "input_modalities": [
+              "text"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "effort": {
+              "supported_levels": [
+                "low",
+                "high",
+                "max"
+              ],
+              "default_level": "high"
+            },
+            "api_capabilities": {
+              "anthropic_messages": {
+                "system_prompt_update": "leading-only",
+                "tool_update": "leading-only"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "/chat/completions",
+      "httpStatus": 200,
+      "elapsedSeconds": 0.531,
+      "response": {
+        "id": "11c3fe6d-9ec2-405b-be2e-881ca38a3eb3",
+        "object": "chat.completion",
+        "created": 1795741004,
+        "model": "deepseek-flash",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"type\":\"json_object\",\"total\":3,\"notReady\":1,\"ready\":2}"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 76,
+          "completion_tokens": 19,
+          "total_tokens": 95,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 76
+        },
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+      }
+    }
+  ],
+  "status": "failed_strict_output_contract",
+  "failure": "Unexpected additional field type in exact three-field output"
+}

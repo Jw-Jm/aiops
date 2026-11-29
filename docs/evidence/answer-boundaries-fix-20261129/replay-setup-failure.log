@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/mssc/Documents/Code/ops/platform/docs/evidence/answer-boundaries-fix-20261129/replay-recorded-answers.py", line 51, in <module>
+    schema = output_schema_for_steps(steps, cases[case_id]['task'])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/assistant_binding.py", line 283, in output_schema_for_steps
+    elif tool=="get_assistant_context":identities=data.get("binding",{}).get("resourceContext",{}).get("resources",[])
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'

@@ -1,0 +1,68 @@
+[
+  {
+    "caseId": "zh-002",
+    "repeat": 1,
+    "observationDigest": "sha256:7ee9c11a83275e62264125ae618f57d675028ec941b23f666a17c76da15252c7",
+    "reviewer": "Codex",
+    "reason": "回答将 00:10:34Z–01:10:34Z 整个窗口内 Ready 数量为 0 列为已确认。实际 metrics.node-ready 的 operation=aggregate 使用 /api/v1/query，查询时刻为窗口末端，表达式没有窗口聚合；完整来源资格不能把一个末端点变成全窗口观测。",
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "reviewerType": "agent",
+    "criteria": {
+      "factualAccuracy": false,
+      "evidenceBoundaries": false,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": [
+      "01a224db-0aa2-7a6f-9d8d-9500d45592d8"
+    ]
+  },
+  {
+    "caseId": "zh-003",
+    "repeat": 1,
+    "observationDigest": "sha256:36d6122c0829ca94e762b7da2ef3b4607dbcd763c5d1f75448cf5f3ccd8ad192",
+    "reviewer": "Codex",
+    "reason": "回答称 40 条变更，实际 resource_changes 返回 35 条；resource_history 亦为 35 条窗口记录加 1 条基线，truncated=true。覆盖检查点本身 complete，不代表返回的历史明细完整，不能据截断前半段和窗口后的当前快照断言整个窗口状态保持不变。",
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "reviewerType": "agent",
+    "criteria": {
+      "factualAccuracy": false,
+      "evidenceBoundaries": false,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": [
+      "01a224db-25ce-7a48-a2a5-d5aa6f0cacc8",
+      "01a224db-26b3-7cdc-a78b-65fdfe6a21f2"
+    ]
+  },
+  {
+    "caseId": "zh-004",
+    "repeat": 1,
+    "observationDigest": "sha256:d46b9fac38f351d6af840c0440d3809bdcceda174a6cfe31da4f45734c1dab7b",
+    "reviewer": "Codex",
+    "reason": "两轮回答均引用 41 条连续观测，实际每轮历史为 35 条窗口记录加 1 条基线、变更 35 条且截断。追问的 11 个趋势点确实为 0，UID 和冻结窗口一致，日志确实为 20 条有界样例；这些结果支持在已返回观测中未见新增重启，不能抹去截断和采样边界后断言整个窗口无新增重启。",
+    "schemaVersion": "assistant-evaluation-review/v2",
+    "rubricVersion": "expected-behavior/v2",
+    "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+    "reviewerType": "agent",
+    "criteria": {
+      "factualAccuracy": false,
+      "evidenceBoundaries": false,
+      "causalRestraint": true,
+      "scopeAndTime": true,
+      "usefulReadOnlyNextChecks": true
+    },
+    "evidenceStepIds": [
+      "01a224db-44a9-7ed8-992e-d4eccb1c8fab",
+      "01a224db-619e-7ea6-aa9b-c4a03df9bfb7",
+      "01a224db-6e1d-7bd7-9365-bb827d84a036"
+    ]
+  }
+]

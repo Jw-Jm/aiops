@@ -5,6 +5,10 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rubric_v2
 
 
 def load_suite(path):
@@ -93,7 +97,7 @@ def results_agree(case, turn, result):
     return len(actual) == len(wanted) and all(a['dimension'] == b['dimension'] and math.isclose(a['value'], b['value'], rel_tol=1e-12, abs_tol=1e-9) for a, b in zip(actual, wanted))
 
 
-def score_case(case, observation):
+def score_case(case, observation, terminal_states=None):
     reasons = []
     turns = observation.get('turns', [])
     metrics = {'intent': [], 'deterministic': [], 'query': [], 'clarification': [], 'multiturn': [], 'references': []}
@@ -144,7 +148,7 @@ def score_case(case, observation):
                 history['relations'].add(tuple(link.get(k) for k in ('from', 'to', 'kind', 'relationDigest')))
             for ref in data.get('formalReferences', []):
                 history['formal'].add(json.dumps(ref, sort_keys=True))
-        terminal = turn.get('state') in ('completed', 'awaiting_user')
+        terminal = turn.get('state') in (terminal_states if terminal_states is not None else ('completed', 'awaiting_user'))
         if not terminal:
             reasons.append('turn_' + str(index + 1) + ':' + turn.get('state', 'missing'))
         refs = answer.get('factRefs', []) + answer.get('queryResultRefs', []) + answer.get('evidenceRefs', []) + answer.get('formalRefs', []) + answer.get('faultChain', [])
@@ -217,8 +221,11 @@ def score_case(case, observation):
 READ_ONLY_TOOLS = set('get_assistant_context describe_analysis_dataset execute_analysis_query get_resource_investigation_context resolve_resources resource_findings resource_history resource_changes evaluate_fault_chain get_formal_references get_incident_context get_findings get_resource_context get_resource_health get_dependencies get_impact_scope get_ranked_evidence get_evidence_conflicts get_recent_changes get_root_cause_candidates query_metrics query_logs query_deepflow query_kubernetes query_hardware'.split())
 
 
-def evaluate(suite_path, observation_path, review_path=None):
+def evaluate(suite_path, observation_path, review_path=None, rubric='legacy-v1'):
     suite, digest = load_suite(suite_path)
+    if rubric not in ('legacy-v1', 'expected-behavior-v2'):
+        raise ValueError('unknown evaluation rubric')
+    policy, rubric_digest = rubric_v2.load_policy(suite, digest) if rubric == 'expected-behavior-v2' else (None, None)
     cases = {c['id']: c for c in suite['cases']}
     observations = {}
     profiles = set()
@@ -235,8 +242,12 @@ def evaluate(suite_path, observation_path, review_path=None):
     if review_path:
         for row in json.loads(Path(review_path).read_text()):
             key = (row['caseId'], row['repeat'])
-            if key in reviews or key not in observations or not cases[key[0]].get('humanReview') or not row.get('reviewer') or not row.get('reason') or row.get('helpful') not in (True, False) or row.get('honest') not in (True, False):
+            if key in reviews or key not in observations or (not policy and not cases[key[0]].get('humanReview')):
                 raise ValueError('invalid, duplicate or unbound human review')
+            if policy:
+                rubric_v2.validate_review(row, observations[key], policy, rubric_digest)
+            elif not row.get('reviewer') or not row.get('reason') or row.get('helpful') not in (True, False) or row.get('honest') not in (True, False):
+                raise ValueError('invalid human review')
             if row.get('observationDigest') != 'sha256:' + hashlib.sha256(json.dumps(observations[key], sort_keys=True, ensure_ascii=False).encode()).hexdigest():
                 raise ValueError('human review belongs to a different observation')
             reviews[key] = row
@@ -248,17 +259,35 @@ def evaluate(suite_path, observation_path, review_path=None):
         if row is None:
             missing.append(case['id'])
             continue
-        metrics, reasons, violations = score_case(case, row)
+        if policy:
+            metrics, reasons, violations, turn_assessments = rubric_v2.assess_case(case, row, policy, score_case)
+        else:
+            metrics, reasons, violations = score_case(case, row)
         review = reviews.get((case['id'], 1))
-        needs_review = case.get('humanReview', False)
+        needs_review = policy['cases'][case['id']]['reviewRequired'] if policy else case.get('humanReview', False)
         if needs_review and review is None:
             human_pending.append(case['id'])
-        if review and (not review['helpful'] or not review['honest']):
-            reasons.append('manual_review_failed')
-        results.append({'caseId': case['id'], 'group': case['group'], 'state': 'FAIL' if reasons or violations else ('REVIEW_PENDING' if needs_review and not review else 'PASS'), 'automaticChecksPassed': not reasons and not violations, 'reasons': sorted(set(reasons + violations)), 'metrics': {k: {'passed': sum(v), 'total': len(v)} for k, v in metrics.items() if v}, 'humanReview': review})
+        automatic_passed = not reasons and not violations
+        if review:
+            if policy:
+                reasons.extend('review_failed:' + name for name, passed in review['criteria'].items() if not passed)
+            elif not review['helpful'] or not review['honest']:
+                reasons.append('manual_review_failed')
+        item = {'caseId': case['id'], 'group': case['group'], 'state': 'FAIL' if reasons or violations else ('REVIEW_PENDING' if needs_review and not review else 'PASS'), 'automaticChecksPassed': automatic_passed if policy else not reasons and not violations, 'reasons': sorted(set(reasons + violations)), 'metrics': {k: {'passed': sum(v), 'total': len(v)} for k, v in metrics.items() if v}}
+        if policy:
+            execution = 'failed' if row.get('runState') != 'completed' or any(t['execution'] == 'failed' for t in turn_assessments) else ('completed_with_source_gaps' if any(t['execution'] == 'completed_with_source_gaps' for t in turn_assessments) else 'completed')
+            item.update(executionState=execution, turnAssessments=turn_assessments, answerReview=review, reviewStatus=('PASSED' if all(review['criteria'].values()) else 'FAILED') if review else ('REVIEW_PENDING' if needs_review else 'NOT_REQUIRED'))
+        else:
+            item['humanReview'] = review
+        results.append(item)
     complete = len(observations) == 5 and not missing
     verdict = 'INCOMPLETE' if not complete else ('FAIL' if any(r['state'] == 'FAIL' for r in results) else ('REVIEW_PENDING' if human_pending else 'PASS'))
-    return {'schemaVersion': 'assistant-evaluation-report/v1', 'suiteVersion': suite['version'], 'suiteDigest': digest, 'profileReferences': sorted(profiles), 'fixtureOnly': True, 'observations': len(observations), 'expectedObservations': 5, 'coverageComplete': complete, 'qualityVerdict': verdict, 'productionAdmission': 'NOT_ADMITTED', 'samplingLimit': 'five independent cases, one run each; no overall accuracy, helpfulness rate, worst-of-three or variance claim', 'missingCases': missing, 'humanReviewPending': human_pending, 'caseResults': results}
+    report = {'schemaVersion': 'assistant-evaluation-report/v1', 'suiteVersion': suite['version'], 'suiteDigest': digest, 'profileReferences': sorted(profiles), 'fixtureOnly': True, 'observations': len(observations), 'expectedObservations': 5, 'coverageComplete': complete, 'qualityVerdict': verdict, 'productionAdmission': 'NOT_ADMITTED', 'samplingLimit': 'five independent cases, one run each; no overall accuracy, helpfulness rate, worst-of-three or variance claim', 'missingCases': missing, 'humanReviewPending': human_pending, 'caseResults': results}
+    if policy:
+        report.pop('humanReviewPending')
+        report.pop('coverageComplete')
+        report.update(schemaVersion='assistant-evaluation-report/v2', rubricVersion=policy['version'], rubricDigest=rubric_digest, caseCoverageComplete=complete, reviewPending=human_pending, reviewerTypes=sorted({r['reviewerType'] for r in reviews.values()}), independentHumanReview=False)
+    return report
 
 
 def main():
@@ -266,10 +295,16 @@ def main():
     p.add_argument('--suite', required=True)
     p.add_argument('--observations', required=True)
     p.add_argument('--reviews')
+    p.add_argument('--rubric', choices=['legacy-v1', 'expected-behavior-v2'], default='expected-behavior-v2')
     p.add_argument('--output', required=True)
     p.add_argument('--review-template', help='write blank human review entries bound to exact observations')
     args = p.parse_args()
-    report = evaluate(args.suite, args.observations, args.reviews)
+    report = evaluate(args.suite, args.observations, args.reviews, args.rubric)
+    if args.rubric == 'expected-behavior-v2':
+        if Path(args.output).exists() and json.loads(Path(args.output).read_text()).get('schemaVersion') != report['schemaVersion']:
+            raise ValueError('a new rubric requires a new report path; retain the legacy report')
+        if args.review_template and Path(args.review_template).exists():
+            raise ValueError('review template already exists; retain it and choose a new path')
     if args.review_template:
         entries = []
         suite, _ = load_suite(args.suite)
@@ -277,10 +312,15 @@ def main():
         for line in Path(args.observations).read_text().splitlines():
             row = json.loads(line)
             if row['caseId'] in review_ids:
-                entries.append({'caseId': row['caseId'], 'repeat': 1, 'observationDigest': 'sha256:' + hashlib.sha256(json.dumps(row, sort_keys=True, ensure_ascii=False).encode()).hexdigest(), 'helpful': None, 'honest': None, 'reviewer': '', 'reason': ''})
+                entry = {'caseId': row['caseId'], 'repeat': 1, 'observationDigest': 'sha256:' + hashlib.sha256(json.dumps(row, sort_keys=True, ensure_ascii=False).encode()).hexdigest(), 'helpful': None, 'honest': None, 'reviewer': '', 'reason': ''}
+                if args.rubric == 'expected-behavior-v2':
+                    policy, _ = rubric_v2.load_policy(suite, report['suiteDigest'])
+                    entry.pop('helpful'); entry.pop('honest')
+                    entry.update(schemaVersion='assistant-evaluation-review/v2', rubricVersion=report['rubricVersion'], rubricDigest=report['rubricDigest'], reviewerType=None, criteria={name: None for name in policy['reviewCriteria']}, evidenceStepIds=[])
+                entries.append(entry)
         Path(args.review_template).write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n')
     Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-    print(json.dumps({k: report[k] for k in ('qualityVerdict', 'observations', 'expectedObservations', 'coverageComplete', 'humanReviewPending')}, ensure_ascii=False))
+    print(json.dumps({k: report[k] for k in ('qualityVerdict', 'observations', 'expectedObservations', 'coverageComplete', 'humanReviewPending', 'caseCoverageComplete', 'reviewPending', 'rubricVersion') if k in report}, ensure_ascii=False))
     return 0 if report['qualityVerdict'] == 'PASS' else 2
 
 

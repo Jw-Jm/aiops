@@ -11,7 +11,7 @@ class HistoricalContextProjection(unittest.TestCase):
     def test_truncated_context_cannot_start_model_or_fresh_reads(self):
         from investigator.holmes_adapter import investigate
         from investigator.budget import ModelCallError
-        job = {"schemaVersion": "investigation-job/v3", "assistant": {"taskKind": "resource_troubleshooting", "promptVersion": "assistant/v1", "resultSchemaVersion": "assistant-answer/v1"}}
+        job = {"schemaVersion": "investigation-job/v3", "assistant": {"taskKind": "resource_troubleshooting", "modelProfileVersion": "fixture-profile/v1", "promptVersion": "assistant/v1", "resultSchemaVersion": "assistant-answer/v1"}}
         api = Mock()
         api.request.return_value = [{"toolName": "get_assistant_context", "state": "succeeded", "result": {"tool": "get_assistant_context", "state": "partial", "data": {"truncated": True, "reason": "max_result_bytes"}}}]
         bridge = Mock(); bridge.catalog.return_value = []
@@ -37,7 +37,7 @@ class HistoricalContextProjection(unittest.TestCase):
     def test_upstream_context_limit_is_a_terminal_model_diagnostic_in_both_calls(self):
         from investigator.holmes_adapter import investigate, CompactionInsufficientError
         from investigator.budget import ModelCallError
-        job = {"schemaVersion": "investigation-job/v3", "assistant": {"taskKind": "resource_troubleshooting", "promptVersion": "assistant/v1", "resultSchemaVersion": "assistant-answer/v1"}}
+        job = {"schemaVersion": "investigation-job/v3", "assistant": {"taskKind": "resource_troubleshooting", "modelProfileVersion": "fixture-profile/v1", "promptVersion": "assistant/v1", "resultSchemaVersion": "assistant-answer/v1"}}
         api = Mock()
         api.request.return_value = [{"toolName": "get_assistant_context", "state": "succeeded", "result": {"tool": "get_assistant_context", "state": "succeeded", "data": {"message": "只解释", "historicalFaultChainContext": {"status": "partial"}}}}]
         bridge = Mock()
@@ -54,12 +54,13 @@ class HistoricalContextProjection(unittest.TestCase):
 
     def test_explicit_history_explanation_and_read_list_keep_small_tool_view(self):
         names = {"get_assistant_context", "resource_history", "resource_findings", "resource_changes", "execute_analysis_query", "query_deepflow"}
-        base = {"historicalFaultChainContext": {"status": "partial"}, "history": [{"role": "assistant"}]}
+        base = {"faultChainEvaluationRequest": {"fault": {"from":"frozen"}}, "historicalFaultChainContext": {"status": "partial"}, "history": [{"role": "assistant"}]}
         self.assertEqual(model_tool_names({**base, "message": "只解释原证据"}, names), set())
         self.assertEqual(model_tool_names({**base, "message": "继续读取 resource_history、resource_findings、resource_changes"}, names), set())
         self.assertEqual(model_tool_names({**base, "message": "继续排查网络"}, names), names)
         self.assertEqual(model_tool_names({**base, "message": "继续调用 query_deepflow"}, names), names)
-        self.assertEqual(model_tool_names({"message": "只解释"}, names), names)
+        self.assertEqual(model_tool_names({"message": "只解释"}, names), names - {"resource_history", "resource_changes"})
+        self.assertEqual(model_tool_names({"message":"读取当前状态"}, {"get_resource_context", "resource_history", "resource_findings", "resource_changes", "evaluate_fault_chain"}), {"get_resource_context", "resource_findings"})
 
     def test_full_fact_associations_and_source_quality_survive_large_context_projection(self):
         query = {"queryResultId": "query", "facts": [{"factId": "fact", "value": 50}], "result": {"exact": False, "warnings": ["coverage_gap"]}}

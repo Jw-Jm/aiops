@@ -74,11 +74,13 @@ func (r Repository) observe(ctx context.Context, tenant, source, canonical strin
 			return resource.ErrIdentity
 		}
 		projection := HistoryProjection(o)
-		relations, err := observedRelations(ctx, tx, tenant, canonical, source, o, at)
+		relations, relationsComplete, err := observedRelations(ctx, tx, tenant, canonical, source, o, at)
 		if err != nil {
 			return err
 		}
 		projection["relations"] = relations
+		projection["relationsComplete"] = relationsComplete
+		projection["relationRuleVersion"] = "native-history/v1"
 		encoded, err := json.Marshal(projection)
 		if err != nil {
 			return err
@@ -90,8 +92,9 @@ func (r Repository) observe(ctx context.Context, tenant, source, canonical strin
 
 // Freeze only native relations whose exact target UID is already known at
 // observation time. A later current lookup never fills a historical gap.
-func observedRelations(ctx context.Context, tx pgx.Tx, tenant, canonical, source string, o unstructured.Unstructured, at time.Time) ([]resource.Relation, error) {
+func observedRelations(ctx context.Context, tx pgx.Tx, tenant, canonical, source string, o unstructured.Unstructured, at time.Time) ([]resource.Relation, bool, error) {
 	out := []resource.Relation{}
+	complete := true
 	type endpoint struct{ kind, namespace, name, uid, group, relation string }
 	candidates := []endpoint{}
 	for _, owner := range o.GetOwnerReferences() {
@@ -122,7 +125,7 @@ func observedRelations(ctx context.Context, tx pgx.Tx, tenant, canonical, source
 	// can never be a candidate.
 	var anchorCluster uuid.UUID
 	if err := tx.QueryRow(ctx, `SELECT cluster_id FROM platform.cluster_registrations WHERE tenant_id=$1 AND cluster_uid=$2`, tenant, anchor.Scope).Scan(&anchorCluster); err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	for _, c := range candidates {
 		// The candidate is looked up by its exact identity: the anchor's cluster
@@ -143,35 +146,38 @@ func observedRelations(ctx context.Context, tx pgx.Tx, tenant, canonical, source
 			rows, err = tx.Query(ctx, `SELECT canonical_id FROM platform.resource_entities WHERE tenant_id=$1 AND cluster_id=$2 AND left(canonical_id,length($3))=$3 AND kind=$4 AND namespace=$5 AND name=$6 AND deleted_at IS NULL AND observed_at<=$7 ORDER BY canonical_id LIMIT 2`, tenant, anchorCluster, prefix, c.kind, c.namespace, c.name, at)
 		}
 		if err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		ids := []string{}
 		for rows.Next() {
 			var id string
 			if err := rows.Scan(&id); err != nil {
 				rows.Close()
-				return nil, err
+				return nil, false, err
 			}
 			ids = append(ids, id)
 		}
 		err = rows.Err()
 		rows.Close()
 		if err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		if len(ids) != 1 {
+			complete = false
 			continue
 		}
 		parsed, err := resource.ParseCanonicalID(ids[0])
 		if err != nil || parsed.Scope != anchor.Scope || parsed.APIGroup != c.group {
+			complete = false
 			continue
 		}
 		if c.uid != "" && parsed.StableID != c.uid {
+			complete = false
 			continue
 		}
 		out = append(out, resource.Relation{From: canonical, To: ids[0], Kind: c.relation, ObservedAt: at, ValidFrom: at, Confidence: 1, Provenance: resource.Provenance{SourceRegistrationID: source, RuleVersion: "native-history/v1", ObservedAt: at}})
 	}
-	return out, nil
+	return out, complete, nil
 }
 
 func (r Repository) ObserveCoverage(ctx context.Context, tenant, source string, gvr kubernetes.GVR, state kubernetes.GVRState) error {
@@ -184,7 +190,35 @@ func (r Repository) ObserveCoverage(ctx context.Context, tenant, source string, 
 		if !state.LastListCompletedAt.IsZero() {
 			listed = &state.LastListCompletedAt
 		}
-		_, err := tx.Exec(ctx, `INSERT INTO platform.resource_observation_coverage(tenant_id,source_id,source_revision,gvr,last_list_at,watch_connected,watch_continuous,has_error) VALUES($1,$2,$3,$4,$5,$6,$7,$8)`, tenant, source, r.ExpectedRevision, gvr.Key(), listed, state.WatchConnected, state.WatchContinuous, state.LastError != "")
+		if _, err := tx.Exec(ctx, `INSERT INTO platform.history_recording_origins(tenant_id) VALUES($1) ON CONFLICT(tenant_id) DO NOTHING`, tenant); err != nil {
+			return err
+		}
+		var raw []byte
+		var typ, backend string
+		if err := tx.QueryRow(ctx, `SELECT source_type,backend_logical_id,data_scope_mapping FROM platform.source_registrations WHERE tenant_id=$1 AND source_id=$2 AND revision=$3 AND status='active'`, tenant, source, r.ExpectedRevision).Scan(&typ, &backend, &raw); err != nil {
+			return err
+		}
+		var mapping datascope.Mapping
+		if json.Unmarshal(raw, &mapping) != nil || typ != "kubernetes" || (r.BackendLogicalID != "" && r.BackendLogicalID != backend) {
+			return resource.ErrIdentity
+		}
+		digest := evidence.BindingScopeDigest(evidence.Binding{Tenant: tenant, SourceID: source, Revision: r.ExpectedRevision, SourceType: typ, BackendLogicalID: backend, ScopeMapping: mapping})
+		kind := r.CoverageKind
+		var collector *uuid.UUID
+		if r.CollectorID == uuid.Nil {
+			kind = "legacy"
+		} else {
+			collector = &r.CollectorID
+			if kind == "" {
+				kind = "state"
+			}
+		}
+		var probe *time.Time
+		if !state.LastConnectivityProbeAt.IsZero() {
+			probe = &state.LastConnectivityProbeAt
+		}
+		unhealthy := state.LastError != "" || probe == nil || time.Since(*probe) > 45*time.Second || probe.After(time.Now().Add(time.Second)) || state.ProjectionQueueLag > 60*time.Second
+		_, err := tx.Exec(ctx, `INSERT INTO platform.resource_observation_coverage(tenant_id,source_id,source_revision,gvr,last_list_at,watch_connected,watch_continuous,has_error,collector_id,source_scope_digest,last_probe_at,checkpoint_kind) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`, tenant, source, r.ExpectedRevision, gvr.Key(), listed, state.WatchConnected, state.WatchContinuous, unhealthy, collector, digest, probe, kind)
 		return err
 	})
 }

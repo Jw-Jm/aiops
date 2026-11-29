@@ -8,9 +8,9 @@ import (
 
 const (
 	arm64MigrationBinary = "sha256:5e9a23d88442a8076a2a1e5fef9b63ee24eb6f7192e393501ee820e6bd78c79a"
-	arm64MigrationSource = "sha256:6dc307ba995e3c0caf4a4d5f0c3de886788f061aa71bb6f5cf15545a4dba4bb0"
+	arm64MigrationSource = "sha256:2c2d841c0df78da9fac3684a7852df60eb7f5b1027217c0611078e63ad80775f"
 	amd64MigrationBinary = "sha256:d8360db3cc19d682523b7d1ad1440b2e398d881d08fc35ec9ec62394bced35c8"
-	amd64MigrationSource = "sha256:995c778a19ed34daa016c879377463b6dccb8eeff9a0562aa30c1cbb4c7c49e2"
+	amd64MigrationSource = "sha256:d3d518c4fdc71accda0b728b754515686180613e6d3cae712d967c79e6577f6a"
 )
 
 func migrationMaterials() []Material {

@@ -16,6 +16,8 @@ Task 2.6、Task 2.8/2.9 的虚拟化分项，以及后续 VM 功能和 virtualiz
 
 ## 全平台功能追踪
 
+[项目需求与进度总账](docs/release/project-ledger.md)是全项目统一入口，汇总正式需求、页面任务与切片、接口、后续专项和限定交付证据；[CSV明细](docs/release/project-ledger.csv)可筛选，[JSON总账](docs/release/project-ledger.json)可供程序读取。更新原始记录后运行 `python3 scripts/build-project-ledger.py`，用 `--check` 校验同步情况。总账不将局部通过提升为全项目通过。
+
 [功能完成清单](docs/release/feature-matrix.md)关联 PRD 条目、专项功能、实际入口、实现、测试和证据，分别记录开发状态与运行验证状态，并列出已确认缺口和待核对项。该清单不代表整个平台或正式发行验收通过；远程性能问题按用户要求仅作记录。
 
 ## 实际代码产品设计

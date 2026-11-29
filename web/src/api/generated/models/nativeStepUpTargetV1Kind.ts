@@ -16,5 +16,6 @@ export const NativeStepUpTargetV1Kind = {
   cluster_registration: 'cluster_registration',
   registry_object: 'registry_object',
   execution_profile: 'execution_profile',
+  model_connection: 'model_connection',
   administrative_write: 'administrative_write',
 } as const;

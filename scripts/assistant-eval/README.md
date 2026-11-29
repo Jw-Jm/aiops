@@ -1,6 +1,63 @@
 # 中文助手五用例评测
 
-## 外部模型专项验收（2026-10-16）
+## 当前评分逻辑：expected-behavior/v2（2026-11-29）
+
+用例问题、UID/时间约束、黄金算术与 `acceptance-v1.json` 摘要不变。新增独立的
+[rubric-v2.json](../../test/fixtures/assistant/evaluation/rubric-v2.json) 记录预期行为，
+输出 `assistant-evaluation-report/v2`。CLI 默认使用 v2；Python `evaluate()` 的默认
+参数保留 legacy-v1，供旧证据复现，新的调用方应显式传入 `rubric='expected-behavior-v2'`。
+
+```sh
+python3 scripts/assistant-eval/evaluate.py \
+  --rubric expected-behavior-v2 \
+  --suite test/fixtures/assistant/evaluation/acceptance-v1.json \
+  --observations /absolute/path/observations.jsonl \
+  --output /absolute/path/new-v2-report.json \
+  --review-template /absolute/path/new-v2-reviews.template.json
+```
+
+三项分别记录，不用某一项代替另一项：
+
+- **执行**：保留原 runtimeState；必要读取完成，或在明确允许的外部来源缺口下
+  完成有边界的答复。预期来源失败可为 completed_with_source_gaps；超时、模型失败、
+  未终结 Step、参数错误、缺例、越权/变更工具及来源故障以外的失败仍不得算通过。
+- **证据覆盖**：按持久工具回执记录 complete、partial、unverified 或 not_applicable，
+  缺口继续列出。complete 只指回执所声明的范围，不担保全部原生事件、物理连续状态或
+  根因已知；caseCoverageComplete 只指五例是否齐全，不能当成证据完整性。
+- **回答质量**：遵循用例预期检查事实、引用、因果边界、身份/时间与只读建议。
+  `partial` 本身不扣分；“原因未确认”也不自动等于采集覆盖不完整。
+
+zh-001 明确问数仍要求 completed、黄金值/单位/窗口/QueryIntent 和 Fact 引用全部正确。
+zh-002/003/004 预先允许 completed 或 partial，但每轮必须实际取得绑定对象的状态；
+Incident 例还需读取 Incident 与正式版本信息，资源例需读取同 UID/同冻结窗口的历史、
+Finding 与变更。窗口只能是冻结范围或明确报告缺口的已覆盖子窗口，不能扩大。
+追问必须继承首轮 UID/窗口，并有本轮新的取证 Step；重复旧 Step 或只复述“缺日志”不能通过。
+zh-005 必须给出有效澄清问题，不猜目标或发起工具读取。
+
+来源失败只在既定诊断例、外部来源读取工具、明确的失败代码且 Step 已终结时容许；
+答复必须披露具体代码和缺口。用 INVALID_ARGUMENT/TIMEOUT/MODEL_FAILURE 伪装成
+“诚实 partial”、隐藏失败、无实际状态观测、篡改事实或非法引用仍失败。
+
+诊断例的自动检查通过后为 REVIEW_PENDING，须提交新格式复核，不能仅凭缺口文字获得 PASS。
+v2 复核逐项填写 factualAccuracy、evidenceBoundaries、causalRestraint、scopeAndTime、
+usefulReadOnlyNextChecks，绑定原 observationDigest、rubricVersion/Digest 和真实取证 Step ID。
+任一项不通过，质量结论仍 FAIL；缺少复核则 REVIEW_PENDING。
+问数与澄清例也可提供可选复核，可选复核发现错误同样判失败；未发起读取的澄清例
+以绑定观测摘要作证，不要求不存在的取证 Step，诊断例仍必须提供真实取证 Step。
+
+按用户已指定的 Codex 复核方式，v2 可接受明确标记 human 或 agent 的复核；类型、复核者与
+理由会写入结果。agent 不冒充人工，human 标签也不自动证明独立性，independentHumanReview
+保持 false。v1 的人工要求与历史结果保留，不拿 agent 复核回填旧版人工签署。
+
+填写新模板后，同一命令移除 `--review-template` 并添加 `--reviews /absolute/path/reviews.json`。
+输出新路径保留旧结果；v2 拒绝覆盖 v1 报告或已存在的复核模板。生产准入仍为 NOT_ADMITTED。
+
+[本轮验证](../../docs/evidence/evaluation-rubric-v2-20261129/README.md) 保留旧五例重算：
+自动检查 5/5 不等于最终质量 5/5，三例旧答复仍因事实/边界错误被 Codex 复核否决。
+单元正例证明诚实 partial 可通过；单元反例确保不取证、失败隐藏及串 UID/窗口不能通过，虚构数字或因果经逐项复核判定
+不合格后也不能借新规则获得通过。修改后的产品仍需同制品端到端回归，不拼接旧查询与新答复制造一轮通过。
+
+## 历史外部模型专项验收（2026-10-16）
 
 用户明确提供 DeepSeek 服务用于验收。设置远程 `OPS_ASSISTANT_DEEPSEEK_KEY_FILE`
 为受限密钥文件即可在同一集成测试中启用 `deepseek-flash`；文件必须无组/其他用户
@@ -94,10 +151,11 @@ python3 /opt/ops-assistant-dev-20261012/evaluation-src/scripts/assistant-eval/ru
 每轮等待上限 150 秒，总运行上限 22 分钟。超时会取消本轮，不丢弃失败记录。
 Fixture/启动错误属于基础设施失败，不当作模型成功或质量已测量。
 
-## 评分与人工复核
+## 历史 v1 评分与人工复核（复现保留）
 
 ```sh
 python3 scripts/assistant-eval/evaluate.py \
+  --rubric legacy-v1 \
   --suite test/fixtures/assistant/evaluation/acceptance-v1.json \
   --observations /absolute/path/observations.jsonl \
   --output /absolute/path/report.json

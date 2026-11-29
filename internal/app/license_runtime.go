@@ -18,6 +18,13 @@ import (
 
 type runtimeLicenseKey struct{}
 
+// WithRuntimeLicenseGate shares the verified gate with embedded API/Worker
+// runtimes. It grants no access until the gate confirms a signed cluster license;
+// deployment bootstrap still creates its gate from the built-in issuer trust.
+func WithRuntimeLicenseGate(ctx context.Context, gate *licensegate.Gate) context.Context {
+	return context.WithValue(ctx, runtimeLicenseKey{}, gate)
+}
+
 func startRuntimeLicense(ctx context.Context) (context.Context, *licensegate.Gate, context.CancelFunc) {
 	trust, _ := license.BuiltinTrust()
 	ca, _ := os.ReadFile("/var/run/secrets/ops-platform/license/ca.pem")
@@ -40,13 +47,13 @@ func startRuntimeLicense(ctx context.Context) (context.Context, *licensegate.Gat
 	gate := licensegate.NewGate(trust, token, source)
 	child, cancel := context.WithCancel(ctx)
 	gate.Refresh(child)
-	child = context.WithValue(child, runtimeLicenseKey{}, gate)
+	child = WithRuntimeLicenseGate(child, gate)
 	go gate.Run(child, licensegate.RefreshInterval)
 	return child, gate, cancel
 }
 func runtimeLicenseAllowed(ctx context.Context) bool {
 	g, ok := ctx.Value(runtimeLicenseKey{}).(*licensegate.Gate)
-	return ok && g.Snapshot().Status == license.StatusActive
+	return ok && g != nil && g.Snapshot().Status == license.StatusActive
 }
 func licensedHandler(g *licensegate.Gate, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -2,12 +2,15 @@ package app
 
 import (
 	"context"
+	"crypto/ed25519"
+	"crypto/rand"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"ops-platform/internal/license"
 	"ops-platform/internal/licensegate"
 	"testing"
+	"time"
 )
 
 type unavailableLicenseIdentity struct{}
@@ -42,5 +45,38 @@ func TestLicenseManagementModeBlocksBusinessAndRetainsAuthentication(t *testing.
 	}
 	if runtimeLicenseAllowed(t.Context()) {
 		t.Fatal("missing license context granted business access")
+	}
+}
+
+func TestEmbeddedRuntimeRequiresVerifiedLicenseGate(t *testing.T) {
+	if runtimeLicenseAllowed(WithRuntimeLicenseGate(t.Context(), nil)) {
+		t.Fatal("nil gate granted access")
+	}
+	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	trust, err := license.NewTrustSet(license.TrustEntry{Issuer: "isolated-app-test", KeyID: "isolated-test", PublicKey: pub})
+	if err != nil {
+		t.Fatal(err)
+	}
+	token, err := license.SignToken(priv, "isolated-test", license.Payload{SchemaVersion: license.SchemaVersion, Product: license.Product, LicenseID: "isolated-app-test", Issuer: "isolated-app-test", ClusterUID: "11111111-1111-4111-8111-111111111111", Entitlement: license.EntitlementAll, Validity: license.ValidityPerpetual, IssuedAt: time.Now().UTC().Format(time.RFC3339)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	current := token
+	gate := licensegate.NewGate(trust, func() string { return current }, unavailableLicenseIdentity{})
+	ctx := WithRuntimeLicenseGate(t.Context(), gate)
+	if runtimeLicenseAllowed(ctx) {
+		t.Fatal("unconfirmed gate granted access")
+	}
+	gate.Refresh(ctx)
+	if !runtimeLicenseAllowed(ctx) {
+		t.Fatal("signed matching license denied")
+	}
+	current = "invalid-license"
+	gate.Refresh(ctx)
+	if runtimeLicenseAllowed(ctx) {
+		t.Fatal("invalidated license retained access")
 	}
 }

@@ -133,6 +133,9 @@ spec:
             {{ if eq $name "api" }}
             - {name: NATIVE_AUTH_PUBLIC_ORIGIN, value: {{ $.Values.runtime.nativeAuth.publicOrigin | quote }}}
             - {name: OPENBAO_MFA_TRANSIT_KEY, value: {{ $.Values.runtime.nativeAuth.mfaTransitKey | quote }}}
+            {{ if $.Values.runtime.nativeAuth.modelTransitKey }}
+            - {name: OPENBAO_MODEL_TRANSIT_KEY, value: {{ $.Values.runtime.nativeAuth.modelTransitKey | quote }}}
+            {{ end }}
             {{ end }}
             {{ else if eq $name "api" }}
             - name: OIDC_ISSUER_URL

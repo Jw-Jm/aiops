@@ -82,8 +82,8 @@ class AssistantModelProfile(BaseModel):
         try:return ipaddress.ip_address(listen.rsplit(':',1)[0].strip('[]')).is_loopback and ipaddress.ip_address(urlsplit(self.baseURL).hostname).is_loopback
         except ValueError:return False
 
-    def provider(self,llm_type,*,api_key_file):
-        key=Path(api_key_file).read_text().strip()
+    def provider(self,llm_type,*,api_key_file,api_key=None):
+        key=Path(api_key_file).read_text().strip() if api_key is None else api_key.strip()
         if not key:raise ValueError('model credential reference is unavailable')
         args={'max_tokens':self.outputTokenLimit,'num_retries':0,
               'custom_args':{'max_context_size':self.contextWindow}}

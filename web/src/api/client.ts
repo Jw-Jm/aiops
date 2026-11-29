@@ -113,6 +113,7 @@ export class ApiError extends Error {
     public code: string,
     message: string,
     public requestId?: string,
+    public details?: unknown,
   ) {
     super(`${code} · ${message}`);
   }
@@ -154,6 +155,7 @@ export async function checked<
       text(d.code),
       text(d.message),
       typeof d.requestId === "string" ? d.requestId : undefined,
+      d.details,
     );
   }
   if (!current())

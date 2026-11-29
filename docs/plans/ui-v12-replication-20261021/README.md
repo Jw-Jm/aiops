@@ -1,5 +1,11 @@
 # V1.2 复刻与接入实施文档
 
+2026-11-27 更新：[独立安全扩展九态像素验收](../../evidence/model-security-pixels-20261127/README.md)已通过：主视图9/9、底部3/3、零遮罩/零容差/零差异，两轮隔离复验。下文旧批次结果保留为历史；原始未扩展原型比较未改写。
+
+2026-11-26：P5-03 [模型安全扩展视觉基准 v1](model-security-visual-baseline-v1.md)已明确；[九态设计符合性证据](../../evidence/model-security-visual-baseline-20261126/README.md)为 9/9（415 项）。原始全屏像素比较失败保留，不能据此晋升全屏 1:1。
+
+2026-11-26：[项目需求与进度总账](../../release/project-ledger.md)汇总本计划与全项目需求。当前 `contracts.csv` 实际为 **179 项**（123 项已有、56 项拟新增），下文 177 项为旧说明；任务状态取进度表，不使用初始 `tasks.csv` 的“待实施”覆盖实际进展。全量 458 切片视觉验收仍未完成。
+
 当前实施状态请读 [task-progress.csv](task-progress.csv)、[acceptance.csv](acceptance.csv) 和 [最新接续](continuation-handoff.md)。`tasks.csv` 与 `original-plan/` 的“待实施”是初始方案基线，由 validate-plan.py 保护，不表示当前代码尚未开始；运行证据和任务状态按实施总账更新。2026-11-09 补正见 [覆盖映射](../../evidence/scope-history-combinations-20261109/ledger-coverage.json)。
 
 日期：2026-10-21。当前交付为方案、清单和方案自审，不启动业务实现或环境变更。

@@ -151,6 +151,9 @@ func (application *APIApp) Serve(ctx context.Context, listener net.Listener, run
 	if err != nil {
 		return err
 	}
+	if sp04.ModelCredentialSealer, err = modelCredentialSealerFromEnv(); err != nil {
+		return err
+	}
 	stopSP06, err := StartSP06API(ctx, pool, sp04, trust, runtime)
 	if err != nil {
 		return err

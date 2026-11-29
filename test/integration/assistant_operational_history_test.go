@@ -1,6 +1,7 @@
 package integration
 
 import (
+	"context"
 	"encoding/json"
 	"os"
 	"strings"
@@ -31,6 +32,13 @@ func TestAssistantOperationalResourceHistory(t *testing.T) {
 	for _, kind := range []string{"Pod", "Node", "PersistentVolumeClaim"} {
 		t.Run(kind, func(t *testing.T) {
 			ctx, db, worker, b, repo, jobs := assistantExtendedFixture(t)
+			admit := repo.Admit
+			repo.Admit = func(ctx context.Context, conversation assistant.Conversation, kind string) (assistant.Admission, error) {
+				if !assistant.EvidenceOnlyAdmission(ctx) {
+					t.Fatal("validated zero-model request lost its execution mode")
+				}
+				return admit(ctx, conversation, kind)
+			}
 			now := time.Now().UTC().Truncate(time.Second)
 			start := now.Add(-time.Minute)
 			namespace := "apps"

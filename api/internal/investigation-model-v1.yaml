@@ -1,0 +1,42 @@
+openapi: 3.1.0
+info:
+  title: Investigation runtime model credential
+  version: 1.0.0
+  description: Runtime-only control-plane route, owned by InvestigationHandlers. Never a model-visible MCP tool.
+paths:
+  /internal/v1/investigations/{jobId}/model-credential:
+    get:
+      operationId: resolveFrozenJobModelCredential
+      description: Requires investigator SPIFFE mTLS, audience-bound context, live lease and current authorization. Returns the job's immutable encrypted-credential snapshot after Transit decryption. A historical job without a snapshot explicitly retains its deployment credential. Never cache, archive, log or include this response in model/tool messages.
+      security:
+        - investigatorMTLS: []
+          jobContext: []
+      parameters:
+        - in: path
+          name: jobId
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Runtime credential, Cache-Control no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    additionalProperties: false
+                    required: [source, apiKey, profileReference, contextWindow]
+                    properties:
+                      source: {type: string, enum: [connection, deployment]}
+                      apiKey: {type: string, description: Empty only for the deployment-credential path.}
+                      profileReference: {type: string}
+                      contextWindow: {type: [integer, 'null'], minimum: 1024, maximum: 1000000, description: Frozen user limit; null only for historical deployment-credential jobs.}
+        '403': {description: Identity, context, lease, grant or credential binding rejected.}
+components:
+  securitySchemes:
+    investigatorMTLS: {type: mutualTLS}
+    jobContext: {type: http, scheme: bearer}

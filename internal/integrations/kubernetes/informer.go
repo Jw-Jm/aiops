@@ -503,8 +503,8 @@ func (c *Client) runEndpoint(ctx context.Context, gvr GVR, endpoint string, allo
 			needList = false
 			listPending = true
 		}
-		watchContext, cancel := context.WithTimeout(ctx, 35*time.Second)
-		query := url.Values{"watch": {"true"}, "resourceVersion": {rv}, "allowWatchBookmarks": {"true"}, "timeoutSeconds": {"30"}, "sendInitialEvents": {"true"}, "resourceVersionMatch": {"NotOlderThan"}}
+		watchContext, cancel := context.WithTimeout(ctx, 30*time.Minute+5*time.Second)
+		query := url.Values{"watch": {"true"}, "resourceVersion": {rv}, "allowWatchBookmarks": {"true"}, "timeoutSeconds": {"1800"}, "sendInitialEvents": {"true"}, "resourceVersionMatch": {"NotOlderThan"}}
 		res, err := c.Do(watchContext, "GET", endpoint+"?"+query.Encode(), nil)
 		if err != nil || res.StatusCode != 200 {
 			if res != nil {

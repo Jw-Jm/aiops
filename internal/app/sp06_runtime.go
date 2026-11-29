@@ -25,6 +25,7 @@ import (
 	"ops-platform/internal/investigation"
 	platformmcp "ops-platform/internal/investigation/mcp"
 	"ops-platform/internal/investigation/tools"
+	"ops-platform/internal/modelconnection"
 	"ops-platform/internal/modelprofile"
 	"ops-platform/internal/observability"
 	"ops-platform/internal/persistence"
@@ -291,6 +292,7 @@ func StartSP06API(ctx context.Context, pool *pgxpool.Pool, sp04 *httpapi.SP04Han
 	mux := http.NewServeMux()
 	mux.Handle("/mcp", gateway)
 	mux.Handle("/internal/v1/investigations/", handlers.InternalHandler())
+	handlers.ModelCredentialSealer = sp04.ModelCredentialSealer
 	listener, err := net.Listen("tcp", c.ListenAddress)
 	if err != nil {
 		return nil, err
@@ -303,6 +305,12 @@ func StartSP06API(ctx context.Context, pool *pgxpool.Pool, sp04 *httpapi.SP04Han
 		mux.ServeHTTP(w, r)
 	}), ReadHeaderTimeout: 5 * time.Second, IdleTimeout: time.Minute}
 	sp04.Investigation = handlers
+	// The deployment-frozen admitted material also drives the four-field
+	// connection page: stored connections project admission against it, and a
+	// connection that stops matching it stops being runnable for new jobs.
+	if c.Assistant != nil && c.Assistant.Enabled && c.Assistant.Profile != nil {
+		sp04.ModelAdmissionProfile = c.Assistant.Profile
+	}
 	// An assistant block that is present but disabled carries no frozen Profile,
 	// so the handler wiring must key on the enabled flag and the Profile itself
 	// rather than on the block's presence.
@@ -379,7 +387,25 @@ func StartSP06API(ctx context.Context, pool *pgxpool.Pool, sp04 *httpapi.SP04Han
 			if !permitted {
 				return assistant.Admission{}, investigation.ErrDenied
 			}
-			return assistant.Admission{PolicyVersion: decision.PolicyVersion, ModelProfileVersion: c.Assistant.ModelProfileVersion, Budget: budget}, nil
+			// New turns run only through an enabled, admitted and
+			// connection-passed stored model connection; existing jobs keep
+			// their frozen version and never consult this gate again.
+			if assistant.EvidenceOnlyAdmission(ctx) {
+				// Validated deterministic collection never calls a model.
+				return assistant.Admission{PolicyVersion: decision.PolicyVersion, ModelProfileVersion: c.Assistant.ModelProfileVersion, Budget: budget}, nil
+			}
+			var runnable bool
+			if err := persistence.WithTenantTx(ctx, pool, conversation.TenantID, func(tx pgx.Tx) error {
+				var err error
+				runnable, err = modelconnection.Runnable(ctx, tx, conversation.TenantID, c.Assistant.Profile)
+				return err
+			}); err != nil {
+				return deny("model_connection_read_failed", err)
+			}
+			if !runnable {
+				return deny("model_connection_not_enabled_or_admitted", nil)
+			}
+			return assistant.Admission{ModelConnectionRequired: true, PolicyVersion: decision.PolicyVersion, ModelProfileVersion: c.Assistant.ModelProfileVersion, Budget: budget}, nil
 		}
 		sp04.Assistant = &httpapi.AssistantHandlers{Repository: repo, SP04: sp04, CursorKey: sp04.SigningKey, ModelTaskKinds: taskKinds}
 	}

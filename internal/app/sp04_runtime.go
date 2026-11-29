@@ -463,7 +463,14 @@ func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 			group.Add(1)
 			go func() {
 				defer group.Done()
-				sink := collectorSink(runContext, cluster, g, resourcestore.Repository{Pool: pool, ExpectedRevision: cluster.SourceRevision, BackendLogicalID: cluster.BackendLogicalID}, archiveQueue)
+				store := resourcestore.Repository{Pool: pool, ExpectedRevision: cluster.SourceRevision, BackendLogicalID: cluster.BackendLogicalID, CollectorID: uuid.New()}
+				defer func() {
+					stop, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+					defer cancel()
+					store.CoverageKind = "stop"
+					_ = store.ObserveCoverage(stop, cluster.Tenant, cluster.SourceID, gvr, kubernetes.GVRState{LastError: "collector_stopped"})
+				}()
+				sink := collectorSink(runContext, cluster, g, store, archiveQueue)
 				if c.SP05 != nil && c.SP05.Enabled {
 					sink = withSP05SnapshotInspection(sink, func(s kubernetes.Snapshot) error {
 						return InspectSP05Snapshot(runContext, cluster, s, archive)

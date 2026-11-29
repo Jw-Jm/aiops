@@ -1,0 +1,11 @@
+Image: "rancher/mirrored-library-busybox:1.37.0" with ID "sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5" not yet present on node "ops-evidence-extlvrgy-worker", loading...
+Image: "rancher/mirrored-library-busybox:1.37.0" with ID "sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5" not yet present on node "ops-evidence-extlvrgy-control-plane", loading...
+ERROR: failed to load image: command "docker exec --privileged -i ops-evidence-extlvrgy-worker ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -" failed with error: exit status 1
+
+Command Output: ctr: content digest sha256:ad9fa4d07136a83e69a54ef00102f579d04eba431932de3b0f098cc5d5948f9f: not found
+Traceback (most recent call last):
+  File "/Users/mssc/Documents/Code/ops/platform/scripts/assistant-runtime/prepare_quality_fault.py", line 15, in <module>
+    subprocess.run(['kind','load','docker-image',image,'--name',owner['name']],check=True)
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['kind', 'load', 'docker-image', 'rancher/mirrored-library-busybox:1.37.0', '--name', 'ops-evidence-extlvrgy']' returned non-zero exit status 1.

@@ -45,6 +45,12 @@ func assistantNativeGraphRuntime(t *testing.T, ctx context.Context, db *sql.DB, 
 	collector.BackendLogicalID = "assistant-live-kubernetes"
 	collector.QPS = 10
 	collector.Burst = 20
+	collector.Namespaces = []string{cfg.Namespace, collector.LeaseNamespace}
+	collector.ClusterWatch = true
+	sourceMapping, _ := json.Marshal(datascope.Mapping{Scopes: map[string][]string{"cluster": {cfg.ClusterUID}, "namespace": collector.Namespaces}})
+	if _, err := db.ExecContext(ctx, `UPDATE platform.source_registrations SET data_scope_mapping=$3 WHERE tenant_id=$1 AND source_id=$2`, cfg.TenantID, cfg.SourceID, sourceMapping); err != nil {
+		t.Fatal(err)
+	}
 	if collector.ClusterUID != cfg.ClusterUID {
 		t.Fatal("collector cluster differs from collected live source")
 	}
@@ -94,6 +100,9 @@ func assistantNativeGraphRuntime(t *testing.T, ctx context.Context, db *sql.DB, 
 		}
 		qualifications := []analytics.Qualification{}
 		ids := []string{"metrics.pod-cpu", "metrics.pod-restarts", "metrics.pod-memory", "metrics.pod-phase"}
+		if os.Getenv("OPS_ASSISTANT_FAULT_EVIDENCE") == "1" {
+			ids = append(ids, "metrics.node-ready")
+		}
 		if kind == "victorialogs" {
 			ids = []string{"logs.records"}
 		}
@@ -105,6 +114,9 @@ func assistantNativeGraphRuntime(t *testing.T, ctx context.Context, db *sql.DB, 
 			}
 			if dataset == "logs.records" {
 				ops = append(ops, "samples")
+			}
+			if os.Getenv("OPS_ASSISTANT_FAULT_EVIDENCE") == "1" && dataset == "logs.records" {
+				ops = []string{"samples"}
 			}
 			for _, op := range ops {
 				qualifications = append(qualifications, analytics.Qualification{DatasetID: dataset, Operation: op, SourceRevision: 1, BindingDigest: evidence.BindingScopeDigest(binding), EvidenceDigest: proof, CollectorVersion: cfg.CollectorVersion, CoverageFrom: from, CoverageTo: end, VerifiedUntil: time.Now().Add(time.Hour), MaxWindowSeconds: 60})

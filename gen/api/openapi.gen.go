@@ -38,16 +38,16 @@ func (e AssistantCreateConversationV1AuthorizationDomain) Valid() bool {
 
 // Defines values for AssistantCreateConversationV1Mode.
 const (
-	DataQuery    AssistantCreateConversationV1Mode = "data_query"
-	Troubleshoot AssistantCreateConversationV1Mode = "troubleshoot"
+	AssistantCreateConversationV1ModeDataQuery    AssistantCreateConversationV1Mode = "data_query"
+	AssistantCreateConversationV1ModeTroubleshoot AssistantCreateConversationV1Mode = "troubleshoot"
 )
 
 // Valid indicates whether the value is a known member of the AssistantCreateConversationV1Mode enum.
 func (e AssistantCreateConversationV1Mode) Valid() bool {
 	switch e {
-	case DataQuery:
+	case AssistantCreateConversationV1ModeDataQuery:
 		return true
-	case Troubleshoot:
+	case AssistantCreateConversationV1ModeTroubleshoot:
 		return true
 	default:
 		return false
@@ -728,22 +728,22 @@ func (e IncidentSummaryV2SchemaVersion) Valid() bool {
 
 // Defines values for IncidentSummaryV2Severity.
 const (
-	Critical IncidentSummaryV2Severity = "critical"
-	Info     IncidentSummaryV2Severity = "info"
-	Unknown  IncidentSummaryV2Severity = "unknown"
-	Warning  IncidentSummaryV2Severity = "warning"
+	IncidentSummaryV2SeverityCritical IncidentSummaryV2Severity = "critical"
+	IncidentSummaryV2SeverityInfo     IncidentSummaryV2Severity = "info"
+	IncidentSummaryV2SeverityUnknown  IncidentSummaryV2Severity = "unknown"
+	IncidentSummaryV2SeverityWarning  IncidentSummaryV2Severity = "warning"
 )
 
 // Valid indicates whether the value is a known member of the IncidentSummaryV2Severity enum.
 func (e IncidentSummaryV2Severity) Valid() bool {
 	switch e {
-	case Critical:
+	case IncidentSummaryV2SeverityCritical:
 		return true
-	case Info:
+	case IncidentSummaryV2SeverityInfo:
 		return true
-	case Unknown:
+	case IncidentSummaryV2SeverityUnknown:
 		return true
-	case Warning:
+	case IncidentSummaryV2SeverityWarning:
 		return true
 	default:
 		return false
@@ -996,6 +996,255 @@ const (
 func (e LegalHoldResultV1SchemaVersion) Valid() bool {
 	switch e {
 	case LegalHoldResultv1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionTestResultV1ChecksName.
+const (
+	Authentication     ModelConnectionTestResultV1ChecksName = "authentication"
+	ContextMeasurement ModelConnectionTestResultV1ChecksName = "context_measurement"
+	ModelPresence      ModelConnectionTestResultV1ChecksName = "model_presence"
+	Reachability       ModelConnectionTestResultV1ChecksName = "reachability"
+	TaskProtocol       ModelConnectionTestResultV1ChecksName = "task_protocol"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionTestResultV1ChecksName enum.
+func (e ModelConnectionTestResultV1ChecksName) Valid() bool {
+	switch e {
+	case Authentication:
+		return true
+	case ContextMeasurement:
+		return true
+	case ModelPresence:
+		return true
+	case Reachability:
+		return true
+	case TaskProtocol:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionTestResultV1ChecksState.
+const (
+	ModelConnectionTestResultV1ChecksStateFailed  ModelConnectionTestResultV1ChecksState = "failed"
+	ModelConnectionTestResultV1ChecksStatePassed  ModelConnectionTestResultV1ChecksState = "passed"
+	ModelConnectionTestResultV1ChecksStateUnknown ModelConnectionTestResultV1ChecksState = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionTestResultV1ChecksState enum.
+func (e ModelConnectionTestResultV1ChecksState) Valid() bool {
+	switch e {
+	case ModelConnectionTestResultV1ChecksStateFailed:
+		return true
+	case ModelConnectionTestResultV1ChecksStatePassed:
+		return true
+	case ModelConnectionTestResultV1ChecksStateUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionTestResultV1ConnectionState.
+const (
+	ModelConnectionTestResultV1ConnectionStateFailed  ModelConnectionTestResultV1ConnectionState = "failed"
+	ModelConnectionTestResultV1ConnectionStatePassed  ModelConnectionTestResultV1ConnectionState = "passed"
+	ModelConnectionTestResultV1ConnectionStateUnknown ModelConnectionTestResultV1ConnectionState = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionTestResultV1ConnectionState enum.
+func (e ModelConnectionTestResultV1ConnectionState) Valid() bool {
+	switch e {
+	case ModelConnectionTestResultV1ConnectionStateFailed:
+		return true
+	case ModelConnectionTestResultV1ConnectionStatePassed:
+		return true
+	case ModelConnectionTestResultV1ConnectionStateUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionTestResultV1ProtocolDetected.
+const (
+	OpenaiCompatible ModelConnectionTestResultV1ProtocolDetected = "openai_compatible"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionTestResultV1ProtocolDetected enum.
+func (e ModelConnectionTestResultV1ProtocolDetected) Valid() bool {
+	switch e {
+	case OpenaiCompatible:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionUpsertRequestV1Credential0Action.
+const (
+	Keep ModelConnectionUpsertRequestV1Credential0Action = "keep"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionUpsertRequestV1Credential0Action enum.
+func (e ModelConnectionUpsertRequestV1Credential0Action) Valid() bool {
+	switch e {
+	case Keep:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionUpsertRequestV1Credential1Action.
+const (
+	Replace ModelConnectionUpsertRequestV1Credential1Action = "replace"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionUpsertRequestV1Credential1Action enum.
+func (e ModelConnectionUpsertRequestV1Credential1Action) Valid() bool {
+	switch e {
+	case Replace:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionViewV1AdmissionState.
+const (
+	ModelConnectionViewV1AdmissionStateAdmitted ModelConnectionViewV1AdmissionState = "admitted"
+	ModelConnectionViewV1AdmissionStatePending  ModelConnectionViewV1AdmissionState = "pending"
+	ModelConnectionViewV1AdmissionStateRejected ModelConnectionViewV1AdmissionState = "rejected"
+	ModelConnectionViewV1AdmissionStateUnknown  ModelConnectionViewV1AdmissionState = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionViewV1AdmissionState enum.
+func (e ModelConnectionViewV1AdmissionState) Valid() bool {
+	switch e {
+	case ModelConnectionViewV1AdmissionStateAdmitted:
+		return true
+	case ModelConnectionViewV1AdmissionStatePending:
+		return true
+	case ModelConnectionViewV1AdmissionStateRejected:
+		return true
+	case ModelConnectionViewV1AdmissionStateUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionViewV1AdmissionTaskKinds.
+const (
+	ModelConnectionViewV1AdmissionTaskKindsDataQuery               ModelConnectionViewV1AdmissionTaskKinds = "data_query"
+	ModelConnectionViewV1AdmissionTaskKindsIncidentFollowup        ModelConnectionViewV1AdmissionTaskKinds = "incident_followup"
+	ModelConnectionViewV1AdmissionTaskKindsResourceTroubleshooting ModelConnectionViewV1AdmissionTaskKinds = "resource_troubleshooting"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionViewV1AdmissionTaskKinds enum.
+func (e ModelConnectionViewV1AdmissionTaskKinds) Valid() bool {
+	switch e {
+	case ModelConnectionViewV1AdmissionTaskKindsDataQuery:
+		return true
+	case ModelConnectionViewV1AdmissionTaskKindsIncidentFollowup:
+		return true
+	case ModelConnectionViewV1AdmissionTaskKindsResourceTroubleshooting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionViewV1ConnectionFailureCode.
+const (
+	ModelConnectionViewV1ConnectionFailureCodeAuthenticationFailed ModelConnectionViewV1ConnectionFailureCode = "authentication_failed"
+	ModelConnectionViewV1ConnectionFailureCodeContextExceeded      ModelConnectionViewV1ConnectionFailureCode = "context_exceeded"
+	ModelConnectionViewV1ConnectionFailureCodeLessThannil          ModelConnectionViewV1ConnectionFailureCode = "<nil>"
+	ModelConnectionViewV1ConnectionFailureCodeModelMissing         ModelConnectionViewV1ConnectionFailureCode = "model_missing"
+	ModelConnectionViewV1ConnectionFailureCodeProtocolUnsupported  ModelConnectionViewV1ConnectionFailureCode = "protocol_unsupported"
+	ModelConnectionViewV1ConnectionFailureCodeTimeout              ModelConnectionViewV1ConnectionFailureCode = "timeout"
+	ModelConnectionViewV1ConnectionFailureCodeUnreachable          ModelConnectionViewV1ConnectionFailureCode = "unreachable"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionViewV1ConnectionFailureCode enum.
+func (e ModelConnectionViewV1ConnectionFailureCode) Valid() bool {
+	switch e {
+	case ModelConnectionViewV1ConnectionFailureCodeAuthenticationFailed:
+		return true
+	case ModelConnectionViewV1ConnectionFailureCodeContextExceeded:
+		return true
+	case ModelConnectionViewV1ConnectionFailureCodeLessThannil:
+		return true
+	case ModelConnectionViewV1ConnectionFailureCodeModelMissing:
+		return true
+	case ModelConnectionViewV1ConnectionFailureCodeProtocolUnsupported:
+		return true
+	case ModelConnectionViewV1ConnectionFailureCodeTimeout:
+		return true
+	case ModelConnectionViewV1ConnectionFailureCodeUnreachable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionViewV1ConnectionState.
+const (
+	ModelConnectionViewV1ConnectionStateFailed   ModelConnectionViewV1ConnectionState = "failed"
+	ModelConnectionViewV1ConnectionStatePassed   ModelConnectionViewV1ConnectionState = "passed"
+	ModelConnectionViewV1ConnectionStateUnknown  ModelConnectionViewV1ConnectionState = "unknown"
+	ModelConnectionViewV1ConnectionStateUntested ModelConnectionViewV1ConnectionState = "untested"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionViewV1ConnectionState enum.
+func (e ModelConnectionViewV1ConnectionState) Valid() bool {
+	switch e {
+	case ModelConnectionViewV1ConnectionStateFailed:
+		return true
+	case ModelConnectionViewV1ConnectionStatePassed:
+		return true
+	case ModelConnectionViewV1ConnectionStateUnknown:
+		return true
+	case ModelConnectionViewV1ConnectionStateUntested:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionViewV1ContextWindowSource.
+const (
+	AdministratorEntered ModelConnectionViewV1ContextWindowSource = "administrator_entered"
+	ProviderReported     ModelConnectionViewV1ContextWindowSource = "provider_reported"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionViewV1ContextWindowSource enum.
+func (e ModelConnectionViewV1ContextWindowSource) Valid() bool {
+	switch e {
+	case AdministratorEntered:
+		return true
+	case ProviderReported:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelConnectionViewV1CredentialStore.
+const (
+	Openbao ModelConnectionViewV1CredentialStore = "openbao"
+)
+
+// Valid indicates whether the value is a known member of the ModelConnectionViewV1CredentialStore enum.
+func (e ModelConnectionViewV1CredentialStore) Valid() bool {
+	switch e {
+	case Openbao:
 		return true
 	default:
 		return false
@@ -1279,6 +1528,7 @@ const (
 	NativeStepUpChallengeCreateRequestV1OperationExecutionProfileAdministration NativeStepUpChallengeCreateRequestV1Operation = "execution_profile_administration"
 	NativeStepUpChallengeCreateRequestV1OperationMfaEnrollment                  NativeStepUpChallengeCreateRequestV1Operation = "mfa_enrollment"
 	NativeStepUpChallengeCreateRequestV1OperationMfaReset                       NativeStepUpChallengeCreateRequestV1Operation = "mfa_reset"
+	NativeStepUpChallengeCreateRequestV1OperationModelAdministration            NativeStepUpChallengeCreateRequestV1Operation = "model_administration"
 	NativeStepUpChallengeCreateRequestV1OperationRecoveryCodeRegenerate         NativeStepUpChallengeCreateRequestV1Operation = "recovery_code_regenerate"
 	NativeStepUpChallengeCreateRequestV1OperationRegistryAdministration         NativeStepUpChallengeCreateRequestV1Operation = "registry_administration"
 	NativeStepUpChallengeCreateRequestV1OperationSourceAdministration           NativeStepUpChallengeCreateRequestV1Operation = "source_administration"
@@ -1297,6 +1547,8 @@ func (e NativeStepUpChallengeCreateRequestV1Operation) Valid() bool {
 	case NativeStepUpChallengeCreateRequestV1OperationMfaEnrollment:
 		return true
 	case NativeStepUpChallengeCreateRequestV1OperationMfaReset:
+		return true
+	case NativeStepUpChallengeCreateRequestV1OperationModelAdministration:
 		return true
 	case NativeStepUpChallengeCreateRequestV1OperationRecoveryCodeRegenerate:
 		return true
@@ -1399,6 +1651,7 @@ const (
 	NativeStepUpTargetV1KindExecutionProfile    NativeStepUpTargetV1Kind = "execution_profile"
 	NativeStepUpTargetV1KindK8sObject           NativeStepUpTargetV1Kind = "k8s_object"
 	NativeStepUpTargetV1KindMfaEnrollment       NativeStepUpTargetV1Kind = "mfa_enrollment"
+	NativeStepUpTargetV1KindModelConnection     NativeStepUpTargetV1Kind = "model_connection"
 	NativeStepUpTargetV1KindRegistryObject      NativeStepUpTargetV1Kind = "registry_object"
 	NativeStepUpTargetV1KindSourceRegistration  NativeStepUpTargetV1Kind = "source_registration"
 	NativeStepUpTargetV1KindUser                NativeStepUpTargetV1Kind = "user"
@@ -1416,6 +1669,8 @@ func (e NativeStepUpTargetV1Kind) Valid() bool {
 	case NativeStepUpTargetV1KindK8sObject:
 		return true
 	case NativeStepUpTargetV1KindMfaEnrollment:
+		return true
+	case NativeStepUpTargetV1KindModelConnection:
 		return true
 	case NativeStepUpTargetV1KindRegistryObject:
 		return true
@@ -1584,6 +1839,7 @@ const (
 	NativeWriteRecheckV1WriteOperationCommandExecution               NativeWriteRecheckV1WriteOperation = "command_execution"
 	NativeWriteRecheckV1WriteOperationExecutionProfileAdministration NativeWriteRecheckV1WriteOperation = "execution_profile_administration"
 	NativeWriteRecheckV1WriteOperationMfaReset                       NativeWriteRecheckV1WriteOperation = "mfa_reset"
+	NativeWriteRecheckV1WriteOperationModelAdministration            NativeWriteRecheckV1WriteOperation = "model_administration"
 	NativeWriteRecheckV1WriteOperationRegistryAdministration         NativeWriteRecheckV1WriteOperation = "registry_administration"
 	NativeWriteRecheckV1WriteOperationSourceAdministration           NativeWriteRecheckV1WriteOperation = "source_administration"
 	NativeWriteRecheckV1WriteOperationUserAdministration             NativeWriteRecheckV1WriteOperation = "user_administration"
@@ -1599,6 +1855,8 @@ func (e NativeWriteRecheckV1WriteOperation) Valid() bool {
 	case NativeWriteRecheckV1WriteOperationExecutionProfileAdministration:
 		return true
 	case NativeWriteRecheckV1WriteOperationMfaReset:
+		return true
+	case NativeWriteRecheckV1WriteOperationModelAdministration:
 		return true
 	case NativeWriteRecheckV1WriteOperationRegistryAdministration:
 		return true
@@ -4363,6 +4621,136 @@ type LegalHoldV1 struct {
 	Hold       bool               `json:"hold"`
 }
 
+// ModelConnectionTestRequestV1 defines model for ModelConnectionTestRequestV1.
+type ModelConnectionTestRequestV1 struct {
+	ExpectedRevision int `json:"expectedRevision"`
+}
+
+// ModelConnectionTestResultV1 defines model for ModelConnectionTestResultV1.
+type ModelConnectionTestResultV1 struct {
+	Checks []struct {
+		Detail *string                                `json:"detail"`
+		Name   ModelConnectionTestResultV1ChecksName  `json:"name"`
+		State  ModelConnectionTestResultV1ChecksState `json:"state"`
+	} `json:"checks"`
+	ConnectionId    openapi_types.UUID                         `json:"connectionId"`
+	ConnectionState ModelConnectionTestResultV1ConnectionState `json:"connectionState"`
+	Protocol        struct {
+		Detected              ModelConnectionTestResultV1ProtocolDetected `json:"detected"`
+		TaskProtocolSupported *bool                                       `json:"taskProtocolSupported"`
+	} `json:"protocol"`
+	TestId   openapi_types.UUID `json:"testId"`
+	TestedAt time.Time          `json:"testedAt"`
+}
+
+// ModelConnectionTestResultV1ChecksName defines model for ModelConnectionTestResultV1.Checks.Name.
+type ModelConnectionTestResultV1ChecksName string
+
+// ModelConnectionTestResultV1ChecksState defines model for ModelConnectionTestResultV1.Checks.State.
+type ModelConnectionTestResultV1ChecksState string
+
+// ModelConnectionTestResultV1ConnectionState defines model for ModelConnectionTestResultV1.ConnectionState.
+type ModelConnectionTestResultV1ConnectionState string
+
+// ModelConnectionTestResultV1ProtocolDetected defines model for ModelConnectionTestResultV1.Protocol.Detected.
+type ModelConnectionTestResultV1ProtocolDetected string
+
+// ModelConnectionUpsertRequestV1 defines model for ModelConnectionUpsertRequestV1.
+type ModelConnectionUpsertRequestV1 struct {
+	BaseURL       string                                    `json:"baseURL"`
+	ContextWindow *int                                      `json:"contextWindow"`
+	Credential    ModelConnectionUpsertRequestV1_Credential `json:"credential"`
+
+	// Enabled Selection state for new sessions; absent keeps the stored value on update.
+	Enabled          *bool  `json:"enabled,omitempty"`
+	ExpectedRevision *int   `json:"expectedRevision"`
+	ModelID          string `json:"modelID"`
+}
+
+// ModelConnectionUpsertRequestV1Credential0 defines model for ModelConnectionUpsertRequestV1.Credential.0.
+type ModelConnectionUpsertRequestV1Credential0 struct {
+	Action ModelConnectionUpsertRequestV1Credential0Action `json:"action"`
+}
+
+// ModelConnectionUpsertRequestV1Credential0Action defines model for ModelConnectionUpsertRequestV1.Credential.0.Action.
+type ModelConnectionUpsertRequestV1Credential0Action string
+
+// ModelConnectionUpsertRequestV1Credential1 defines model for ModelConnectionUpsertRequestV1.Credential.1.
+type ModelConnectionUpsertRequestV1Credential1 struct {
+	Action ModelConnectionUpsertRequestV1Credential1Action `json:"action"`
+	ApiKey *string                                         `json:"apiKey,omitempty"`
+}
+
+// ModelConnectionUpsertRequestV1Credential1Action defines model for ModelConnectionUpsertRequestV1.Credential.1.Action.
+type ModelConnectionUpsertRequestV1Credential1Action string
+
+// ModelConnectionUpsertRequestV1_Credential defines model for ModelConnectionUpsertRequestV1.Credential.
+type ModelConnectionUpsertRequestV1_Credential struct {
+	union json.RawMessage
+}
+
+// ModelConnectionViewV1 defines model for ModelConnectionViewV1.
+type ModelConnectionViewV1 struct {
+	Admission struct {
+		EvaluatedAt      *time.Time                                 `json:"evaluatedAt"`
+		EvidenceDigest   *string                                    `json:"evidenceDigest"`
+		ProfileReference *string                                    `json:"profileReference"`
+		State            ModelConnectionViewV1AdmissionState        `json:"state"`
+		TaskKinds        *[]ModelConnectionViewV1AdmissionTaskKinds `json:"taskKinds"`
+	} `json:"admission"`
+	BaseURL    string `json:"baseURL"`
+	Connection struct {
+		CheckedAt   *time.Time                                  `json:"checkedAt"`
+		FailureCode *ModelConnectionViewV1ConnectionFailureCode `json:"failureCode"`
+		State       ModelConnectionViewV1ConnectionState        `json:"state"`
+	} `json:"connection"`
+	ConnectionId  openapi_types.UUID `json:"connectionId"`
+	ContextWindow struct {
+		ProviderReportedMax *int                                     `json:"providerReportedMax"`
+		Source              ModelConnectionViewV1ContextWindowSource `json:"source"`
+		Value               *int                                     `json:"value"`
+	} `json:"contextWindow"`
+	Credential struct {
+		Configured   bool                                 `json:"configured"`
+		Store        ModelConnectionViewV1CredentialStore `json:"store"`
+		VaultPathRef string                               `json:"vaultPathRef"`
+	} `json:"credential"`
+
+	// Enabled Selected for new sessions; disabling never rewrites frozen jobs.
+	Enabled   bool                         `json:"enabled"`
+	LastTest  *ModelConnectionTestResultV1 `json:"lastTest"`
+	ModelID   string                       `json:"modelID"`
+	Revision  int                          `json:"revision"`
+	UpdatedAt time.Time                    `json:"updatedAt"`
+}
+
+// ModelConnectionViewV1AdmissionState defines model for ModelConnectionViewV1.Admission.State.
+type ModelConnectionViewV1AdmissionState string
+
+// ModelConnectionViewV1AdmissionTaskKinds defines model for ModelConnectionViewV1.Admission.TaskKinds.
+type ModelConnectionViewV1AdmissionTaskKinds string
+
+// ModelConnectionViewV1ConnectionFailureCode defines model for ModelConnectionViewV1.Connection.FailureCode.
+type ModelConnectionViewV1ConnectionFailureCode string
+
+// ModelConnectionViewV1ConnectionState defines model for ModelConnectionViewV1.Connection.State.
+type ModelConnectionViewV1ConnectionState string
+
+// ModelConnectionViewV1ContextWindowSource defines model for ModelConnectionViewV1.ContextWindow.Source.
+type ModelConnectionViewV1ContextWindowSource string
+
+// ModelConnectionViewV1CredentialStore defines model for ModelConnectionViewV1.Credential.Store.
+type ModelConnectionViewV1CredentialStore string
+
+// ModelConnectionsPageV1 defines model for ModelConnectionsPageV1.
+type ModelConnectionsPageV1 struct {
+	Data []ModelConnectionViewV1 `json:"data"`
+	Meta struct {
+		NextCursor *openapi_types.UUID `json:"nextCursor,omitempty"`
+	} `json:"meta"`
+	RequestId string `json:"requestId"`
+}
+
 // NativeAccountSuccessV1 defines model for NativeAccountSuccessV1.
 type NativeAccountSuccessV1 struct {
 	Data      NativeIdentityAccountViewV1 `json:"data"`
@@ -6036,6 +6424,30 @@ type CreateLegalHolddefaultJSONResponseBody struct {
 	union json.RawMessage
 }
 
+// GetModelConnectionsParams defines parameters for GetModelConnections.
+type GetModelConnectionsParams struct {
+	Cursor *openapi_types.UUID `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *int                `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// CreateModelConnectionParams defines parameters for CreateModelConnection.
+type CreateModelConnectionParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// UpdateModelConnectionParams defines parameters for UpdateModelConnection.
+type UpdateModelConnectionParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// TestModelConnectionParams defines parameters for TestModelConnection.
+type TestModelConnectionParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
 // GetPolicyBundlesParams defines parameters for GetPolicyBundles.
 type GetPolicyBundlesParams struct {
 	// LogicalName Exact policy logical name; optional compatible filter for bounded impact previews.
@@ -6922,6 +7334,15 @@ type OnboardExecutionHostJSONRequestBody = OnboardExecutionHostRequest
 // CreateLegalHoldJSONRequestBody defines body for CreateLegalHold for application/json ContentType.
 type CreateLegalHoldJSONRequestBody = LegalHoldRequestV1
 
+// CreateModelConnectionJSONRequestBody defines body for CreateModelConnection for application/json ContentType.
+type CreateModelConnectionJSONRequestBody = ModelConnectionUpsertRequestV1
+
+// UpdateModelConnectionJSONRequestBody defines body for UpdateModelConnection for application/json ContentType.
+type UpdateModelConnectionJSONRequestBody = ModelConnectionUpsertRequestV1
+
+// TestModelConnectionJSONRequestBody defines body for TestModelConnection for application/json ContentType.
+type TestModelConnectionJSONRequestBody = ModelConnectionTestRequestV1
+
 // PublishPolicyBundleJSONRequestBody defines body for PublishPolicyBundle for application/json ContentType.
 type PublishPolicyBundleJSONRequestBody = PolicyBundlePublishRequest
 
@@ -7588,6 +8009,68 @@ func (t InvestigationStepV2_ArgsSummary_AdditionalProperties) MarshalJSON() ([]b
 }
 
 func (t *InvestigationStepV2_ArgsSummary_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsModelConnectionUpsertRequestV1Credential0 returns the union data inside the ModelConnectionUpsertRequestV1_Credential as a ModelConnectionUpsertRequestV1Credential0
+func (t ModelConnectionUpsertRequestV1_Credential) AsModelConnectionUpsertRequestV1Credential0() (ModelConnectionUpsertRequestV1Credential0, error) {
+	var body ModelConnectionUpsertRequestV1Credential0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromModelConnectionUpsertRequestV1Credential0 overwrites any union data inside the ModelConnectionUpsertRequestV1_Credential as the provided ModelConnectionUpsertRequestV1Credential0
+func (t *ModelConnectionUpsertRequestV1_Credential) FromModelConnectionUpsertRequestV1Credential0(v ModelConnectionUpsertRequestV1Credential0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeModelConnectionUpsertRequestV1Credential0 performs a merge with any union data inside the ModelConnectionUpsertRequestV1_Credential, using the provided ModelConnectionUpsertRequestV1Credential0
+func (t *ModelConnectionUpsertRequestV1_Credential) MergeModelConnectionUpsertRequestV1Credential0(v ModelConnectionUpsertRequestV1Credential0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsModelConnectionUpsertRequestV1Credential1 returns the union data inside the ModelConnectionUpsertRequestV1_Credential as a ModelConnectionUpsertRequestV1Credential1
+func (t ModelConnectionUpsertRequestV1_Credential) AsModelConnectionUpsertRequestV1Credential1() (ModelConnectionUpsertRequestV1Credential1, error) {
+	var body ModelConnectionUpsertRequestV1Credential1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromModelConnectionUpsertRequestV1Credential1 overwrites any union data inside the ModelConnectionUpsertRequestV1_Credential as the provided ModelConnectionUpsertRequestV1Credential1
+func (t *ModelConnectionUpsertRequestV1_Credential) FromModelConnectionUpsertRequestV1Credential1(v ModelConnectionUpsertRequestV1Credential1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeModelConnectionUpsertRequestV1Credential1 performs a merge with any union data inside the ModelConnectionUpsertRequestV1_Credential, using the provided ModelConnectionUpsertRequestV1Credential1
+func (t *ModelConnectionUpsertRequestV1_Credential) MergeModelConnectionUpsertRequestV1Credential1(v ModelConnectionUpsertRequestV1Credential1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ModelConnectionUpsertRequestV1_Credential) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ModelConnectionUpsertRequestV1_Credential) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -10867,6 +11350,21 @@ type ServerInterface interface {
 	// CreateLegalHold createLegalHold
 	// (POST /api/v1/admin/legal-holds)
 	CreateLegalHold(w http.ResponseWriter, r *http.Request, params CreateLegalHoldParams)
+
+	// (GET /api/v1/admin/model-connection-tests/{testId})
+	GetModelConnectionTest(w http.ResponseWriter, r *http.Request, testId openapi_types.UUID)
+
+	// (GET /api/v1/admin/model-connections)
+	GetModelConnections(w http.ResponseWriter, r *http.Request, params GetModelConnectionsParams)
+
+	// (POST /api/v1/admin/model-connections)
+	CreateModelConnection(w http.ResponseWriter, r *http.Request, params CreateModelConnectionParams)
+
+	// (PATCH /api/v1/admin/model-connections/{modelConnectionId})
+	UpdateModelConnection(w http.ResponseWriter, r *http.Request, modelConnectionId openapi_types.UUID, params UpdateModelConnectionParams)
+
+	// (POST /api/v1/admin/model-connections/{modelConnectionId}:test)
+	TestModelConnection(w http.ResponseWriter, r *http.Request, modelConnectionId openapi_types.UUID, params TestModelConnectionParams)
 	// GetPolicyBundles getPolicyBundles
 	// (GET /api/v1/admin/policy-bundles)
 	GetPolicyBundles(w http.ResponseWriter, r *http.Request, params GetPolicyBundlesParams)
@@ -11301,6 +11799,31 @@ func (_ Unimplemented) GetLegalHolds(w http.ResponseWriter, r *http.Request, par
 // CreateLegalHold createLegalHold
 // (POST /api/v1/admin/legal-holds)
 func (_ Unimplemented) CreateLegalHold(w http.ResponseWriter, r *http.Request, params CreateLegalHoldParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (GET /api/v1/admin/model-connection-tests/{testId})
+func (_ Unimplemented) GetModelConnectionTest(w http.ResponseWriter, r *http.Request, testId openapi_types.UUID) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (GET /api/v1/admin/model-connections)
+func (_ Unimplemented) GetModelConnections(w http.ResponseWriter, r *http.Request, params GetModelConnectionsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/admin/model-connections)
+func (_ Unimplemented) CreateModelConnection(w http.ResponseWriter, r *http.Request, params CreateModelConnectionParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (PATCH /api/v1/admin/model-connections/{modelConnectionId})
+func (_ Unimplemented) UpdateModelConnection(w http.ResponseWriter, r *http.Request, modelConnectionId openapi_types.UUID, params UpdateModelConnectionParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/admin/model-connections/{modelConnectionId}:test)
+func (_ Unimplemented) TestModelConnection(w http.ResponseWriter, r *http.Request, modelConnectionId openapi_types.UUID, params TestModelConnectionParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -12565,6 +13088,300 @@ func (siw *ServerInterfaceWrapper) CreateLegalHold(w http.ResponseWriter, r *htt
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.CreateLegalHold(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetModelConnectionTest operation middleware
+func (siw *ServerInterfaceWrapper) GetModelConnectionTest(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "testId" -------------
+	var testId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "testId", chi.URLParam(r, "testId"), &testId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "testId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetModelConnectionTest(w, r, testId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetModelConnections operation middleware
+func (siw *ServerInterfaceWrapper) GetModelConnections(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetModelConnectionsParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetModelConnections(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateModelConnection operation middleware
+func (siw *ServerInterfaceWrapper) CreateModelConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateModelConnectionParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateModelConnection(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateModelConnection operation middleware
+func (siw *ServerInterfaceWrapper) UpdateModelConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "modelConnectionId" -------------
+	var modelConnectionId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "modelConnectionId", chi.URLParam(r, "modelConnectionId"), &modelConnectionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "modelConnectionId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateModelConnectionParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateModelConnection(w, r, modelConnectionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// TestModelConnection operation middleware
+func (siw *ServerInterfaceWrapper) TestModelConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "modelConnectionId" -------------
+	var modelConnectionId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "modelConnectionId", chi.URLParam(r, "modelConnectionId"), &modelConnectionId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "modelConnectionId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params TestModelConnectionParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.TestModelConnection(w, r, modelConnectionId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -18517,9 +19334,6 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		r.Post(options.BaseURL+"/api/v1/observability/queries/{queryId}:cancel", wrapper.CancelObservationQuery)
 	})
 	r.Group(func(r chi.Router) {
-		r.Get(options.BaseURL+"/api/v1/license/status", wrapper.GetProductLicenseStatus)
-	})
-	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/api/v1/assistant/legal-holds", wrapper.SetAssistantLegalHold)
 	})
 	r.Group(func(r chi.Router) {
@@ -18578,6 +19392,9 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v1/assistant/conversations/{conversationId}/events", wrapper.GetAssistantConversationEvents)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/license/status", wrapper.GetProductLicenseStatus)
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v1/knowledge/documents", wrapper.ListIncidentCaseDrafts)
@@ -18650,6 +19467,21 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/api/v1/admin/users/{userId}/mfa:reset", wrapper.ResetNativeUserMFA)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/admin/model-connections", wrapper.GetModelConnections)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/admin/model-connections", wrapper.CreateModelConnection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v1/admin/model-connections/{modelConnectionId}", wrapper.UpdateModelConnection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/admin/model-connections/{modelConnectionId}:test", wrapper.TestModelConnection)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/admin/model-connection-tests/{testId}", wrapper.GetModelConnectionTest)
 	})
 	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/api/v1/auth/step-up-sessions", wrapper.CreateStepUpSession)
@@ -19366,6 +20198,234 @@ func (response CreateLegalHolddefaultJSONResponse) VisitCreateLegalHoldResponse(
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response.Body.union); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetModelConnectionTestRequestObject struct {
+	TestId openapi_types.UUID `json:"testId"`
+}
+
+type GetModelConnectionTestResponseObject interface {
+	VisitGetModelConnectionTestResponse(w http.ResponseWriter) error
+}
+
+type GetModelConnectionTest200JSONResponse SuccessEnvelope
+
+func (response GetModelConnectionTest200JSONResponse) VisitGetModelConnectionTestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetModelConnectionTestdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetModelConnectionTestdefaultJSONResponse) VisitGetModelConnectionTestResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetModelConnectionsRequestObject struct {
+	Params GetModelConnectionsParams
+}
+
+type GetModelConnectionsResponseObject interface {
+	VisitGetModelConnectionsResponse(w http.ResponseWriter) error
+}
+
+type GetModelConnections200JSONResponse ModelConnectionsPageV1
+
+func (response GetModelConnections200JSONResponse) VisitGetModelConnectionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetModelConnectionsdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetModelConnectionsdefaultJSONResponse) VisitGetModelConnectionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateModelConnectionRequestObject struct {
+	Params CreateModelConnectionParams
+	Body   *CreateModelConnectionJSONRequestBody
+}
+
+type CreateModelConnectionResponseObject interface {
+	VisitCreateModelConnectionResponse(w http.ResponseWriter) error
+}
+
+type CreateModelConnection201JSONResponse SuccessEnvelope
+
+func (response CreateModelConnection201JSONResponse) VisitCreateModelConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateModelConnection409JSONResponse ErrorEnvelope
+
+func (response CreateModelConnection409JSONResponse) VisitCreateModelConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateModelConnectiondefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response CreateModelConnectiondefaultJSONResponse) VisitCreateModelConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateModelConnectionRequestObject struct {
+	ModelConnectionId openapi_types.UUID `json:"modelConnectionId"`
+	Params            UpdateModelConnectionParams
+	Body              *UpdateModelConnectionJSONRequestBody
+}
+
+type UpdateModelConnectionResponseObject interface {
+	VisitUpdateModelConnectionResponse(w http.ResponseWriter) error
+}
+
+type UpdateModelConnection200JSONResponse SuccessEnvelope
+
+func (response UpdateModelConnection200JSONResponse) VisitUpdateModelConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateModelConnection409JSONResponse ErrorEnvelope
+
+func (response UpdateModelConnection409JSONResponse) VisitUpdateModelConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateModelConnectiondefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response UpdateModelConnectiondefaultJSONResponse) VisitUpdateModelConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestModelConnectionRequestObject struct {
+	ModelConnectionId openapi_types.UUID `json:"modelConnectionId"`
+	Params            TestModelConnectionParams
+	Body              *TestModelConnectionJSONRequestBody
+}
+
+type TestModelConnectionResponseObject interface {
+	VisitTestModelConnectionResponse(w http.ResponseWriter) error
+}
+
+type TestModelConnection200JSONResponse SuccessEnvelope
+
+func (response TestModelConnection200JSONResponse) VisitTestModelConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestModelConnectiondefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response TestModelConnectiondefaultJSONResponse) VisitTestModelConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
 		return err
 	}
 	w.Header().Set("Content-Type", "application/json")
@@ -24424,6 +25484,21 @@ type StrictServerInterface interface {
 	// CreateLegalHold createLegalHold
 	// (POST /api/v1/admin/legal-holds)
 	CreateLegalHold(ctx context.Context, request CreateLegalHoldRequestObject) (CreateLegalHoldResponseObject, error)
+
+	// (GET /api/v1/admin/model-connection-tests/{testId})
+	GetModelConnectionTest(ctx context.Context, request GetModelConnectionTestRequestObject) (GetModelConnectionTestResponseObject, error)
+
+	// (GET /api/v1/admin/model-connections)
+	GetModelConnections(ctx context.Context, request GetModelConnectionsRequestObject) (GetModelConnectionsResponseObject, error)
+
+	// (POST /api/v1/admin/model-connections)
+	CreateModelConnection(ctx context.Context, request CreateModelConnectionRequestObject) (CreateModelConnectionResponseObject, error)
+
+	// (PATCH /api/v1/admin/model-connections/{modelConnectionId})
+	UpdateModelConnection(ctx context.Context, request UpdateModelConnectionRequestObject) (UpdateModelConnectionResponseObject, error)
+
+	// (POST /api/v1/admin/model-connections/{modelConnectionId}:test)
+	TestModelConnection(ctx context.Context, request TestModelConnectionRequestObject) (TestModelConnectionResponseObject, error)
 	// GetPolicyBundles getPolicyBundles
 	// (GET /api/v1/admin/policy-bundles)
 	GetPolicyBundles(ctx context.Context, request GetPolicyBundlesRequestObject) (GetPolicyBundlesResponseObject, error)
@@ -25182,6 +26257,159 @@ func (sh *strictHandler) CreateLegalHold(w http.ResponseWriter, r *http.Request,
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CreateLegalHoldResponseObject); ok {
 		if err := validResponse.VisitCreateLegalHoldResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetModelConnectionTest operation middleware
+func (sh *strictHandler) GetModelConnectionTest(w http.ResponseWriter, r *http.Request, testId openapi_types.UUID) {
+	var request GetModelConnectionTestRequestObject
+
+	request.TestId = testId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetModelConnectionTest(ctx, request.(GetModelConnectionTestRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetModelConnectionTest")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetModelConnectionTestResponseObject); ok {
+		if err := validResponse.VisitGetModelConnectionTestResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetModelConnections operation middleware
+func (sh *strictHandler) GetModelConnections(w http.ResponseWriter, r *http.Request, params GetModelConnectionsParams) {
+	var request GetModelConnectionsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetModelConnections(ctx, request.(GetModelConnectionsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetModelConnections")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetModelConnectionsResponseObject); ok {
+		if err := validResponse.VisitGetModelConnectionsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateModelConnection operation middleware
+func (sh *strictHandler) CreateModelConnection(w http.ResponseWriter, r *http.Request, params CreateModelConnectionParams) {
+	var request CreateModelConnectionRequestObject
+
+	request.Params = params
+
+	var body CreateModelConnectionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateModelConnection(ctx, request.(CreateModelConnectionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateModelConnection")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateModelConnectionResponseObject); ok {
+		if err := validResponse.VisitCreateModelConnectionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateModelConnection operation middleware
+func (sh *strictHandler) UpdateModelConnection(w http.ResponseWriter, r *http.Request, modelConnectionId openapi_types.UUID, params UpdateModelConnectionParams) {
+	var request UpdateModelConnectionRequestObject
+
+	request.ModelConnectionId = modelConnectionId
+	request.Params = params
+
+	var body UpdateModelConnectionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateModelConnection(ctx, request.(UpdateModelConnectionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateModelConnection")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateModelConnectionResponseObject); ok {
+		if err := validResponse.VisitUpdateModelConnectionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// TestModelConnection operation middleware
+func (sh *strictHandler) TestModelConnection(w http.ResponseWriter, r *http.Request, modelConnectionId openapi_types.UUID, params TestModelConnectionParams) {
+	var request TestModelConnectionRequestObject
+
+	request.ModelConnectionId = modelConnectionId
+	request.Params = params
+
+	var body TestModelConnectionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.TestModelConnection(ctx, request.(TestModelConnectionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "TestModelConnection")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(TestModelConnectionResponseObject); ok {
+		if err := validResponse.VisitTestModelConnectionResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

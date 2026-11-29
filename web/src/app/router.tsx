@@ -236,11 +236,10 @@ export const router = createBrowserRouter([
               },
               {
                 path: "/access/models",
-                element: unavailable(
-                  "模型服务",
-                  "配置模型连接与准入状态。",
-                  "当前版本暂不提供模型服务配置。",
-                ),
+                lazy: async () => ({
+                  Component: (await import("../pages/admin/ModelsPage"))
+                    .ModelsPage,
+                }),
               },
               {
                 path: "/access/readiness",

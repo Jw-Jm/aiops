@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "investigation-quality-closure/v1",
+  "asOf": "2026-11-27",
+  "architecture": "arm64",
+  "avoidableToolFailures": 0,
+  "frozenFiveCaseCount": 5,
+  "frozenFiveQualityVerdict": "FAIL",
+  "qualityCasesPassed": 2,
+  "humanReviewPending": [
+    "zh-002",
+    "zh-003",
+    "zh-004"
+  ],
+  "actualFaultModelTurns": 4,
+  "actualFaultTurnStates": [
+    {
+      "kind": "Pod",
+      "state": "partial",
+      "metricRead": true,
+      "logRead": true,
+      "failedTools": []
+    },
+    {
+      "kind": "Pod",
+      "state": "partial",
+      "metricRead": true,
+      "logRead": true,
+      "failedTools": []
+    },
+    {
+      "kind": "Node",
+      "state": "completed",
+      "metricRead": true,
+      "logRead": false,
+      "failedTools": []
+    },
+    {
+      "kind": "Node",
+      "state": "completed",
+      "metricRead": true,
+      "logRead": false,
+      "failedTools": []
+    }
+  ],
+  "observedNodeZero": "validated via actual stored series, complete exact result and native scoped query",
+  "futureOrSyntheticSamplesAddedToActualSource": false,
+  "originalSuiteAndScorerChanged": false,
+  "formalPackageDeployed": false,
+  "amd64": "deferred",
+  "historyAndLogsCoverage": "incomplete; partial preserved; no root cause or full quality admission claim",
+  "checks": {
+    "serviceRace": "PASS",
+    "analyticsAppFinalRace": "PASS",
+    "pythonTests": 64,
+    "collectorTests": 3,
+    "contracts": "PASS",
+    "nativeAuthorizationMatrix": 7,
+    "ledger": "PASS",
+    "uiPlan": "PASS",
+    "gitWhitespace": "PASS",
+    "exactCredentialScan": "PASS"
+  },
+  "cleanup": {
+    "temporaryKindClusterRemoved": true,
+    "temporaryStoreContainersRemoved": true,
+    "privateKindKubeconfigRemoved": true,
+    "newKindNodeImageRemoved": true,
+    "userKubernetesContext": "orbstack",
+    "passed": true,
+    "imageAbsenceVerifiedById": true
+  },
+  "integrationExitCode": 0
+}

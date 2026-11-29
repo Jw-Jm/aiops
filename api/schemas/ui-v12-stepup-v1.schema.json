@@ -307,7 +307,8 @@
             "source_administration",
             "cluster_administration",
             "registry_administration",
-            "execution_profile_administration"
+            "execution_profile_administration",
+            "model_administration"
           ]
         },
         "target": {
@@ -364,7 +365,8 @@
                   "source_administration",
                   "cluster_administration",
                   "registry_administration",
-                  "execution_profile_administration"
+                  "execution_profile_administration",
+                  "model_administration"
                 ]
               }
             },
@@ -537,6 +539,32 @@
           "if": {
             "properties": {
               "operation": {
+                "const": "model_administration"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "model_connection",
+                      "administrative_write"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
                 "const": "user_administration"
               }
             },
@@ -580,7 +608,8 @@
             "source_administration",
             "cluster_administration",
             "registry_administration",
-            "execution_profile_administration"
+            "execution_profile_administration",
+            "model_administration"
           ]
         },
         "target": {
@@ -801,7 +830,8 @@
             "source_administration",
             "cluster_administration",
             "registry_administration",
-            "execution_profile_administration"
+            "execution_profile_administration",
+            "model_administration"
           ]
         },
         "bindingDigest": {
@@ -1073,7 +1103,8 @@
             "source_administration",
             "cluster_administration",
             "registry_administration",
-            "execution_profile_administration"
+            "execution_profile_administration",
+            "model_administration"
           ]
         },
         "checkedAt": {

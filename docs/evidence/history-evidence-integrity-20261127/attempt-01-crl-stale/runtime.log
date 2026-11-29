@@ -1,0 +1,536 @@
+=== RUN   TestAssistantChineseEvaluation
+2026/11/27 14:43:25 OK   00001_roles_and_schemas.sql (9.61ms)
+2026/11/27 14:43:25 goose: successfully migrated database to version: 1
+2026/11/27 14:43:25 OK   00002_platform_meta.sql (14.8ms)
+2026/11/27 14:43:25 OK   00003_finding.sql (4.64ms)
+2026/11/27 14:43:25 OK   00004_incident.sql (2.22ms)
+2026/11/27 14:43:25 OK   00005_investigation.sql (3.11ms)
+2026/11/27 14:43:25 OK   00006_action_command.sql (3.17ms)
+2026/11/27 14:43:25 OK   00007_audit.sql (6.14ms)
+2026/11/27 14:43:25 OK   00008_rls.sql (4.66ms)
+2026/11/27 14:43:25 OK   00009_idempotency_ledger.sql (3.88ms)
+2026/11/27 14:43:25 OK   00010_tenant_provisioning.sql (2.66ms)
+2026/11/27 14:43:25 OK   00011_source_registration_history.sql (3.36ms)
+2026/11/27 14:43:25 OK   00012_config_registry_lifecycle.sql (4.79ms)
+2026/11/27 14:43:25 OK   00013_audit_signed_segments.sql (7.62ms)
+2026/11/27 14:43:25 OK   00014_audit_segment_predecessors.sql (2.86ms)
+2026/11/27 14:43:25 OK   00015_source_schema_scope.sql (861.67µs)
+2026/11/27 14:43:25 OK   00016_cluster_registration_metadata.sql (1.59ms)
+2026/11/27 14:43:25 OK   00017_source_data_scope.sql (1.01ms)
+2026/11/27 14:43:25 OK   00018_sp04_resources_evidence.sql (8.1ms)
+2026/11/27 14:43:25 OK   00019_sp04_archive_ciphertext_bytes.sql (843.92µs)
+2026/11/27 14:43:25 OK   00020_sp04_request_ledger.sql (1.63ms)
+2026/11/27 14:43:25 OK   00021_sp04_archive_protection.sql (903.08µs)
+2026/11/27 14:43:25 OK   00022_sp04_legal_hold_dependencies.sql (648.46µs)
+2026/11/27 14:43:25 OK   00023_sp04_archive_query_intent.sql (671.67µs)
+2026/11/27 14:43:25 OK   00024_sp05_finding_incident.sql (9.44ms)
+2026/11/27 14:43:25 OK   00025_sp05_incident_event_time.sql (787.04µs)
+2026/11/27 14:43:25 OK   00026_sp05_source_binding_lock.sql (1.11ms)
+2026/11/27 14:43:25 OK   00027_sp05_rca_and_poll.sql (3.85ms)
+2026/11/27 14:43:25 OK   00028_sp05_operator_lock.sql (1.05ms)
+2026/11/27 14:43:25 OK   00029_sp05_evidence_links.sql (2.05ms)
+2026/11/27 14:43:25 OK   00030_sp05_recipe_fence.sql (691.21µs)
+2026/11/27 14:43:25 OK   00031_sp05_rca_postcheck.sql (522µs)
+2026/11/27 14:43:25 OK   00032_sp05_transport_audit.sql (653.79µs)
+2026/11/27 14:43:25 OK   00033_sp05_poll_resolution_clock.sql (984.75µs)
+2026/11/27 14:43:25 OK   00034_sp06_investigation_ledger.sql (12.07ms)
+2026/11/27 14:43:25 OK   00035_sp06_admission_data_classes.sql (984.42µs)
+2026/11/27 14:43:25 OK   00036_sp07_command_binding.sql (12.65ms)
+2026/11/27 14:43:25 OK   00037_sp07_worker_authority.sql (1.16ms)
+2026/11/27 14:43:25 OK   00038_sp08_safe_step_input_summary.sql (677.54µs)
+2026/11/27 14:43:25 OK   00039_assistant_conversations.sql (10.22ms)
+2026/11/27 14:43:25 OK   00040_assistant_job_v3.sql (5.66ms)
+2026/11/27 14:43:25 OK   00041_assistant_binding.sql (1.47ms)
+2026/11/27 14:43:25 OK   00042_assistant_retention.sql (3.35ms)
+2026/11/27 14:43:25 OK   00043_resource_observations.sql (5.68ms)
+2026/11/27 14:43:25 OK   00044_native_identity.sql (13.73ms)
+2026/11/27 14:43:26 OK   00045_native_http_sessions.sql (8.73ms)
+2026/11/27 14:43:26 OK   00046_native_login_window_reset.sql (1.25ms)
+2026/11/27 14:43:26 OK   00047_native_authorization.sql (1.32ms)
+2026/11/27 14:43:26 OK   00048_native_authorization_found_fix.sql (837.38µs)
+2026/11/27 14:43:26 OK   00049_native_authorization_policy_restore.sql (571.58µs)
+2026/11/27 14:43:26 OK   00050_native_authorization_session_binding.sql (1.53ms)
+2026/11/27 14:43:26 OK   00051_native_mfa_stepup.sql (15.74ms)
+2026/11/27 14:43:26 OK   00052_native_mfa_lifecycle.sql (5.19ms)
+2026/11/27 14:43:26 OK   00053_native_stepup_resolution.sql (1.44ms)
+2026/11/27 14:43:26 OK   00054_resource_projection_revision.sql (1.06ms)
+2026/11/27 14:43:26 OK   00055_native_user_administration.sql (2.69ms)
+2026/11/27 14:43:26 OK   00056_native_subject_inventory.sql (3.77ms)
+2026/11/27 14:43:26 OK   00057_native_grant_scope_limits.sql (1.44ms)
+2026/11/27 14:43:26 OK   00058_native_historical_read.sql (961.25µs)
+2026/11/27 14:43:26 OK   00059_native_operator_job_authority.sql (1.66ms)
+2026/11/27 14:43:26 OK   00060_native_first_tenant.sql (576.67µs)
+2026/11/27 14:43:26 OK   00061_native_job_authority_locks.sql (1.43ms)
+2026/11/27 14:43:26 OK   00062_action_native_authority.sql (709.63µs)
+2026/11/27 14:43:26 OK   00063_native_authority_share_locks.sql (1.85ms)
+2026/11/27 14:43:26 OK   00064_native_mfa_reset_credential.sql (744.54µs)
+2026/11/27 14:43:26 OK   00065_native_stepup_budget.sql (6.12ms)
+2026/11/27 14:43:26 OK   00066_native_internal_session_scope.sql (1.12ms)
+2026/11/27 14:43:26 OK   00067_native_internal_task_authority.sql (2.42ms)
+2026/11/27 14:43:26 OK   00068_native_incident_job_authority.sql (2.38ms)
+2026/11/27 14:43:26 OK   00069_action_command_step_up_proof.sql (2.17ms)
+2026/11/27 14:43:26 OK   00070_native_stepup_budget_window.sql (633.08µs)
+2026/11/27 14:43:26 OK   00071_observation_queries.sql (3.07ms)
+2026/11/27 14:43:26 OK   00072_observation_native_pod_logs.sql (579µs)
+2026/11/27 14:43:26 OK   00073_incident_collaboration.sql (3.21ms)
+2026/11/27 14:43:26 OK   00074_investigation_admission.sql (1.59ms)
+2026/11/27 14:43:26 OK   00075_native_assistant_legal_hold.sql (912.13µs)
+2026/11/27 14:43:26 OK   00076_incident_case_drafts.sql (1.98ms)
+2026/11/27 14:43:26 OK   00077_model_connections.sql (4.68ms)
+2026/11/27 14:43:26 OK   00078_model_job_credentials.sql (1.79ms)
+2026/11/27 14:43:26 OK   00079_model_job_context_limit.sql (560.5µs)
+2026/11/27 14:43:26 OK   00080_resource_history_coverage.sql (1.64ms)
+2026/11/27 14:43:26 goose: successfully migrated database to version: 80
+    assistant_real_model_test.go:108: external acceptance: deepseek-flash via api.deepseek.com; fixture profile, paid upstream; 1M context with 8192 output and 120s deadline
+    archive_iam_test.go:43: owned TLS/IAM fixture image=docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e id=c430eff1e11ada36b1c69eca3c024554efcc98bcd6e15365ccf3946ac5488468 bucket=read-closure-172fb783 tenants=1
+{"time":"2026-11-27T14:43:30.390003+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"sp05-cluster","digestPrefix":"1d67f377","issuedAt":"2026-11-27T06:43:26Z","expiresAt":"2026-11-27T07:43:26Z","fileModifiedAt":"2026-11-27T06:43:26.153610392Z"}
+{"time":"2026-11-27T14:43:30.413414+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":24,"epoch":0}
+{"time":"2026-11-27T14:43:30.413857+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T14:43:30.414107+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"b6fb49c6-61eb-450f-a1c4-a794958b5c62","digestPrefix":"69be7aeb","issuedAt":"2026-11-27T06:43:26Z","expiresAt":"2026-11-27T07:13:26Z","fileModifiedAt":"2026-11-27T06:43:26.546417263Z"}
+{"time":"2026-11-27T14:43:30.433575+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":18,"epoch":0}
+{"time":"2026-11-27T14:43:30.433695+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T14:43:32.52023+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":130,"epoch":0}
+{"time":"2026-11-27T14:43:32.520397+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing"}}
+{"time":"2026-11-27T14:43:32.53476+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":119,"epoch":0}
+{"time":"2026-11-27T14:43:32.534893+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+    assistant_real_model_test.go:145: read closure native signed resource read ready projected 5
+{"time":"2026-11-27T14:43:42.652657+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T14:44:02.627257+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:44:12.625488+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:44:12.6592+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":211}
+{"time":"2026-11-27T14:44:42.62619+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:44:42.664144+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":212}
+{"time":"2026-11-27T14:44:52.653263+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T14:45:02.665567+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":212}
+{"time":"2026-11-27T14:45:12.658981+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T14:45:22.646971+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T14:45:22.668299+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":220}
+{"time":"2026-11-27T14:45:42.625466+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:45:42.654215+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T14:46:12.623777+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:46:12.651557+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T14:46:32.625792+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T14:46:32.663535+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":213}
+{"time":"2026-11-27T14:46:42.651911+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T14:47:02.654718+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:47:12.625924+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T14:47:12.660582+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":210}
+{"time":"2026-11-27T14:47:22.655834+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T14:47:32.623748+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:47:32.652561+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:47:42.62468+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T14:47:42.651318+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:48:12.62779+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T14:48:12.66443+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":214}
+{"time":"2026-11-27T14:48:32.65825+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:48:42.657009+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T14:49:02.654619+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T14:49:12.65304+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:49:22.660595+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":213}
+{"time":"2026-11-27T14:49:32.652767+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:49:42.658301+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":212}
+{"time":"2026-11-27T14:49:52.653794+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T14:50:12.628955+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T14:50:12.653224+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:50:22.652597+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:50:32.634508+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T14:50:42.650802+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T14:50:52.65417+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:51:02.651612+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T14:51:12.650694+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T14:51:22.651991+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T14:51:32.645268+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T14:51:42.653088+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":206}
+{"time":"2026-11-27T14:51:52.649354+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:52:12.622897+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T14:52:12.651802+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T14:52:32.62254+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:52:42.652711+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T14:52:52.622075+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:52:52.658152+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":213}
+{"time":"2026-11-27T14:53:02.651023+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T14:53:12.622628+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:53:12.648524+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T14:53:22.65058+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:53:42.65227+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T14:54:12.652611+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":206}
+{"time":"2026-11-27T14:54:22.650425+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T14:54:32.624196+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T14:54:32.657092+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":211}
+{"time":"2026-11-27T14:54:42.64755+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:54:52.657584+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":209}
+{"time":"2026-11-27T14:55:02.656828+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":209}
+{"time":"2026-11-27T14:55:12.621269+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:55:12.64875+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:55:22.649861+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T14:55:32.647822+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T14:55:34.796649+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"sp05-cluster","digestPrefix":"1d67f377","issuedAt":"2026-11-27T06:43:26Z","expiresAt":"2026-11-27T07:43:26Z","fileModifiedAt":"2026-11-27T06:43:26.153610392Z"}
+{"time":"2026-11-27T14:55:34.800918+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":4,"epoch":0}
+{"time":"2026-11-27T14:55:34.800979+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T14:55:34.801987+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"b6fb49c6-61eb-450f-a1c4-a794958b5c62","digestPrefix":"69be7aeb","issuedAt":"2026-11-27T06:43:26Z","expiresAt":"2026-11-27T07:13:26Z","fileModifiedAt":"2026-11-27T06:43:26.546417263Z"}
+{"time":"2026-11-27T14:55:34.80995+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":7,"epoch":0}
+{"time":"2026-11-27T14:55:34.809995+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+2026/11/27 14:55:34 http: TLS handshake error from 127.0.0.1:50034: remote error: tls: bad certificate
+2026/11/27 14:55:35 http: TLS handshake error from 127.0.0.1:50035: remote error: tls: bad certificate
+2026/11/27 14:55:35 http: TLS handshake error from 127.0.0.1:50038: remote error: tls: bad certificate
+2026/11/27 14:55:35 http: TLS handshake error from 127.0.0.1:50039: remote error: tls: bad certificate
+2026/11/27 14:55:35 http: TLS handshake error from 127.0.0.1:50040: remote error: tls: bad certificate
+2026/11/27 14:55:35 http: TLS handshake error from 127.0.0.1:50041: remote error: tls: bad certificate
+2026/11/27 14:55:36 http: TLS handshake error from 127.0.0.1:50042: remote error: tls: bad certificate
+2026/11/27 14:55:36 http: TLS handshake error from 127.0.0.1:50043: remote error: tls: bad certificate
+2026/11/27 14:55:36 http: TLS handshake error from 127.0.0.1:50044: remote error: tls: bad certificate
+2026/11/27 14:55:36 http: TLS handshake error from 127.0.0.1:50045: remote error: tls: bad certificate
+2026/11/27 14:55:36 http: TLS handshake error from 127.0.0.1:50050: remote error: tls: bad certificate
+{"time":"2026-11-27T14:55:36.918248+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":120,"epoch":0}
+{"time":"2026-11-27T14:55:36.918296+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T14:55:36.921329+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":118,"epoch":0}
+{"time":"2026-11-27T14:55:36.921356+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing"}}
+2026/11/27 14:55:37 http: TLS handshake error from 127.0.0.1:50053: remote error: tls: bad certificate
+2026/11/27 14:55:37 http: TLS handshake error from 127.0.0.1:50062: remote error: tls: bad certificate
+2026/11/27 14:55:37 http: TLS handshake error from 127.0.0.1:50067: remote error: tls: bad certificate
+2026/11/27 14:55:37 http: TLS handshake error from 127.0.0.1:50072: remote error: tls: bad certificate
+2026/11/27 14:55:37 http: TLS handshake error from 127.0.0.1:50077: remote error: tls: bad certificate
+2026/11/27 14:55:38 http: TLS handshake error from 127.0.0.1:50082: remote error: tls: bad certificate
+2026/11/27 14:55:38 http: TLS handshake error from 127.0.0.1:50087: remote error: tls: bad certificate
+2026/11/27 14:55:38 http: TLS handshake error from 127.0.0.1:50088: remote error: tls: bad certificate
+2026/11/27 14:55:38 http: TLS handshake error from 127.0.0.1:50089: remote error: tls: bad certificate
+{"time":"2026-11-27T14:55:38.803017+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":5,"epoch":0}
+{"time":"2026-11-27T14:55:38.809071+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":6,"epoch":0}
+2026/11/27 14:55:38 http: TLS handshake error from 127.0.0.1:50092: remote error: tls: bad certificate
+2026/11/27 14:55:39 http: TLS handshake error from 127.0.0.1:50093: remote error: tls: bad certificate
+2026/11/27 14:55:39 http: TLS handshake error from 127.0.0.1:50095: remote error: tls: bad certificate
+2026/11/27 14:55:39 http: TLS handshake error from 127.0.0.1:50096: remote error: tls: bad certificate
+2026/11/27 14:55:39 http: TLS handshake error from 127.0.0.1:50097: remote error: tls: bad certificate
+2026/11/27 14:55:40 http: TLS handshake error from 127.0.0.1:50098: remote error: tls: bad certificate
+2026/11/27 14:55:40 http: TLS handshake error from 127.0.0.1:50099: remote error: tls: bad certificate
+{"time":"2026-11-27T14:55:40.804988+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":7,"epoch":0}
+{"time":"2026-11-27T14:55:40.808052+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":4,"epoch":0}
+{"time":"2026-11-27T14:55:42.799737+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":1,"epoch":0}
+{"time":"2026-11-27T14:55:42.806517+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":4,"epoch":0}
+{"time":"2026-11-27T14:55:44.803097+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":5,"epoch":0}
+{"time":"2026-11-27T14:55:44.806782+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":4,"epoch":0}
+{"time":"2026-11-27T14:55:46.828266+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":30,"epoch":0}
+{"time":"2026-11-27T14:55:46.845468+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":42,"epoch":0}
+{"time":"2026-11-27T14:55:48.813217+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":15,"epoch":0}
+{"time":"2026-11-27T14:55:48.814772+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":8,"epoch":0}
+2026/11/27 14:55:50 http: TLS handshake error from 127.0.0.1:50139: remote error: tls: bad certificate
+2026/11/27 14:55:51 http: TLS handshake error from 127.0.0.1:50150: remote error: tls: bad certificate
+2026/11/27 14:55:51 http: TLS handshake error from 127.0.0.1:50151: remote error: tls: bad certificate
+2026/11/27 14:55:51 http: TLS handshake error from 127.0.0.1:50152: remote error: tls: bad certificate
+2026/11/27 14:55:51 http: TLS handshake error from 127.0.0.1:50157: remote error: tls: bad certificate
+2026/11/27 14:55:52 http: TLS handshake error from 127.0.0.1:50158: remote error: tls: bad certificate
+2026/11/27 14:55:52 http: TLS handshake error from 127.0.0.1:50159: remote error: tls: bad certificate
+2026/11/27 14:55:52 http: TLS handshake error from 127.0.0.1:50161: remote error: tls: bad certificate
+2026/11/27 14:55:52 http: TLS handshake error from 127.0.0.1:50162: remote error: tls: bad certificate
+2026/11/27 14:55:52 http: TLS handshake error from 127.0.0.1:50163: remote error: tls: bad certificate
+2026/11/27 14:55:53 http: TLS handshake error from 127.0.0.1:50164: remote error: tls: bad certificate
+2026/11/27 14:55:53 http: TLS handshake error from 127.0.0.1:50166: remote error: tls: bad certificate
+2026/11/27 14:55:53 http: TLS handshake error from 127.0.0.1:50167: remote error: tls: bad certificate
+2026/11/27 14:55:53 http: TLS handshake error from 127.0.0.1:50168: remote error: tls: bad certificate
+2026/11/27 14:55:53 http: TLS handshake error from 127.0.0.1:50169: remote error: tls: bad certificate
+2026/11/27 14:55:54 http: TLS handshake error from 127.0.0.1:50170: remote error: tls: bad certificate
+2026/11/27 14:55:54 http: TLS handshake error from 127.0.0.1:50171: remote error: tls: bad certificate
+2026/11/27 14:55:54 http: TLS handshake error from 127.0.0.1:50172: remote error: tls: bad certificate
+2026/11/27 14:55:54 http: TLS handshake error from 127.0.0.1:50176: remote error: tls: bad certificate
+2026/11/27 14:55:54 http: TLS handshake error from 127.0.0.1:50179: remote error: tls: bad certificate
+2026/11/27 14:55:55 http: TLS handshake error from 127.0.0.1:50180: remote error: tls: bad certificate
+2026/11/27 14:55:55 http: TLS handshake error from 127.0.0.1:50181: remote error: tls: bad certificate
+2026/11/27 14:55:55 http: TLS handshake error from 127.0.0.1:50182: remote error: tls: bad certificate
+2026/11/27 14:55:55 http: TLS handshake error from 127.0.0.1:50183: remote error: tls: bad certificate
+2026/11/27 14:55:56 http: TLS handshake error from 127.0.0.1:50184: remote error: tls: bad certificate
+2026/11/27 14:55:56 http: TLS handshake error from 127.0.0.1:50185: remote error: tls: bad certificate
+2026/11/27 14:55:56 http: TLS handshake error from 127.0.0.1:50186: remote error: tls: bad certificate
+2026/11/27 14:55:56 http: TLS handshake error from 127.0.0.1:50187: remote error: tls: bad certificate
+2026/11/27 14:55:56 http: TLS handshake error from 127.0.0.1:50188: remote error: tls: bad certificate
+{"time":"2026-11-27T14:55:57.049577+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+2026/11/27 14:55:57 http: TLS handshake error from 127.0.0.1:50189: remote error: tls: bad certificate
+2026/11/27 14:55:57 http: TLS handshake error from 127.0.0.1:50190: remote error: tls: bad certificate
+2026/11/27 14:55:57 http: TLS handshake error from 127.0.0.1:50191: remote error: tls: bad certificate
+2026/11/27 14:55:57 http: TLS handshake error from 127.0.0.1:50192: remote error: tls: bad certificate
+2026/11/27 14:55:57 http: TLS handshake error from 127.0.0.1:50193: remote error: tls: bad certificate
+2026/11/27 14:55:58 http: TLS handshake error from 127.0.0.1:50194: remote error: tls: bad certificate
+2026/11/27 14:55:58 http: TLS handshake error from 127.0.0.1:50195: remote error: tls: bad certificate
+2026/11/27 14:55:58 http: TLS handshake error from 127.0.0.1:50196: remote error: tls: bad certificate
+2026/11/27 14:55:58 http: TLS handshake error from 127.0.0.1:50197: remote error: tls: bad certificate
+2026/11/27 14:55:59 http: TLS handshake error from 127.0.0.1:50198: remote error: tls: bad certificate
+2026/11/27 14:55:59 http: TLS handshake error from 127.0.0.1:50199: remote error: tls: bad certificate
+2026/11/27 14:55:59 http: TLS handshake error from 127.0.0.1:50200: remote error: tls: bad certificate
+2026/11/27 14:55:59 http: TLS handshake error from 127.0.0.1:50201: remote error: tls: bad certificate
+2026/11/27 14:55:59 http: TLS handshake error from 127.0.0.1:50202: remote error: tls: bad certificate
+2026/11/27 14:56:00 http: TLS handshake error from 127.0.0.1:50204: remote error: tls: bad certificate
+2026/11/27 14:56:00 http: TLS handshake error from 127.0.0.1:50205: remote error: tls: bad certificate
+2026/11/27 14:56:00 http: TLS handshake error from 127.0.0.1:50206: remote error: tls: bad certificate
+2026/11/27 14:56:00 http: TLS handshake error from 127.0.0.1:50209: remote error: tls: bad certificate
+2026/11/27 14:56:00 http: TLS handshake error from 127.0.0.1:50212: remote error: tls: bad certificate
+2026/11/27 14:56:01 http: TLS handshake error from 127.0.0.1:50213: remote error: tls: bad certificate
+2026/11/27 14:56:01 http: TLS handshake error from 127.0.0.1:50214: remote error: tls: bad certificate
+2026/11/27 14:56:01 http: TLS handshake error from 127.0.0.1:50216: remote error: tls: bad certificate
+2026/11/27 14:56:01 http: TLS handshake error from 127.0.0.1:50217: remote error: tls: bad certificate
+2026/11/27 14:56:02 http: TLS handshake error from 127.0.0.1:50218: remote error: tls: bad certificate
+2026/11/27 14:56:02 http: TLS handshake error from 127.0.0.1:50219: remote error: tls: bad certificate
+2026/11/27 14:56:02 http: TLS handshake error from 127.0.0.1:50220: remote error: tls: bad certificate
+2026/11/27 14:56:02 http: TLS handshake error from 127.0.0.1:50221: remote error: tls: bad certificate
+2026/11/27 14:56:02 http: TLS handshake error from 127.0.0.1:50226: remote error: tls: bad certificate
+2026/11/27 14:56:03 http: TLS handshake error from 127.0.0.1:50227: remote error: tls: bad certificate
+2026/11/27 14:56:03 http: TLS handshake error from 127.0.0.1:50228: remote error: tls: bad certificate
+2026/11/27 14:56:03 http: TLS handshake error from 127.0.0.1:50229: remote error: tls: bad certificate
+2026/11/27 14:56:03 http: TLS handshake error from 127.0.0.1:50230: remote error: tls: bad certificate
+2026/11/27 14:56:03 http: TLS handshake error from 127.0.0.1:50231: remote error: tls: bad certificate
+2026/11/27 14:56:04 http: TLS handshake error from 127.0.0.1:50232: remote error: tls: bad certificate
+2026/11/27 14:56:04 http: TLS handshake error from 127.0.0.1:50233: remote error: tls: bad certificate
+2026/11/27 14:56:04 http: TLS handshake error from 127.0.0.1:50234: remote error: tls: bad certificate
+2026/11/27 14:56:04 http: TLS handshake error from 127.0.0.1:50235: remote error: tls: bad certificate
+2026/11/27 14:56:04 http: TLS handshake error from 127.0.0.1:50236: remote error: tls: bad certificate
+2026/11/27 14:56:05 http: TLS handshake error from 127.0.0.1:50237: remote error: tls: bad certificate
+2026/11/27 14:56:05 http: TLS handshake error from 127.0.0.1:50238: remote error: tls: bad certificate
+2026/11/27 14:56:05 http: TLS handshake error from 127.0.0.1:50239: remote error: tls: bad certificate
+2026/11/27 14:56:05 http: TLS handshake error from 127.0.0.1:50240: remote error: tls: bad certificate
+2026/11/27 14:56:06 http: TLS handshake error from 127.0.0.1:50241: remote error: tls: bad certificate
+2026/11/27 14:56:06 http: TLS handshake error from 127.0.0.1:50242: remote error: tls: bad certificate
+2026/11/27 14:56:06 http: TLS handshake error from 127.0.0.1:50243: remote error: tls: bad certificate
+2026/11/27 14:56:06 http: TLS handshake error from 127.0.0.1:50244: remote error: tls: bad certificate
+2026/11/27 14:56:06 http: TLS handshake error from 127.0.0.1:50246: remote error: tls: bad certificate
+2026/11/27 14:56:07 http: TLS handshake error from 127.0.0.1:50247: remote error: tls: bad certificate
+2026/11/27 14:56:07 http: TLS handshake error from 127.0.0.1:50248: remote error: tls: bad certificate
+2026/11/27 14:56:07 http: TLS handshake error from 127.0.0.1:50249: remote error: tls: bad certificate
+2026/11/27 14:56:07 http: TLS handshake error from 127.0.0.1:50250: remote error: tls: bad certificate
+2026/11/27 14:56:07 http: TLS handshake error from 127.0.0.1:50251: remote error: tls: bad certificate
+2026/11/27 14:56:08 http: TLS handshake error from 127.0.0.1:50252: remote error: tls: bad certificate
+2026/11/27 14:56:08 http: TLS handshake error from 127.0.0.1:50253: remote error: tls: bad certificate
+2026/11/27 14:56:08 http: TLS handshake error from 127.0.0.1:50255: remote error: tls: bad certificate
+2026/11/27 14:56:08 http: TLS handshake error from 127.0.0.1:50258: remote error: tls: bad certificate
+2026/11/27 14:56:09 http: TLS handshake error from 127.0.0.1:50261: remote error: tls: bad certificate
+2026/11/27 14:56:09 http: TLS handshake error from 127.0.0.1:50262: remote error: tls: bad certificate
+2026/11/27 14:56:09 http: TLS handshake error from 127.0.0.1:50263: remote error: tls: bad certificate
+2026/11/27 14:56:09 http: TLS handshake error from 127.0.0.1:50264: remote error: tls: bad certificate
+2026/11/27 14:56:09 http: TLS handshake error from 127.0.0.1:50265: remote error: tls: bad certificate
+2026/11/27 14:56:10 http: TLS handshake error from 127.0.0.1:50266: remote error: tls: bad certificate
+2026/11/27 14:56:10 http: TLS handshake error from 127.0.0.1:50267: remote error: tls: bad certificate
+2026/11/27 14:56:10 http: TLS handshake error from 127.0.0.1:50268: remote error: tls: bad certificate
+2026/11/27 14:56:10 http: TLS handshake error from 127.0.0.1:50269: remote error: tls: bad certificate
+2026/11/27 14:56:10 http: TLS handshake error from 127.0.0.1:50271: remote error: tls: bad certificate
+2026/11/27 14:56:11 http: TLS handshake error from 127.0.0.1:50272: remote error: tls: bad certificate
+2026/11/27 14:56:11 http: TLS handshake error from 127.0.0.1:50273: remote error: tls: bad certificate
+2026/11/27 14:56:11 http: TLS handshake error from 127.0.0.1:50274: remote error: tls: bad certificate
+2026/11/27 14:56:11 http: TLS handshake error from 127.0.0.1:50275: remote error: tls: bad certificate
+2026/11/27 14:56:12 http: TLS handshake error from 127.0.0.1:50276: remote error: tls: bad certificate
+2026/11/27 14:56:12 http: TLS handshake error from 127.0.0.1:50277: remote error: tls: bad certificate
+2026/11/27 14:56:12 http: TLS handshake error from 127.0.0.1:50295: remote error: tls: bad certificate
+2026/11/27 14:56:12 http: TLS handshake error from 127.0.0.1:50300: remote error: tls: bad certificate
+2026/11/27 14:56:12 http: TLS handshake error from 127.0.0.1:50308: remote error: tls: bad certificate
+2026/11/27 14:56:13 http: TLS handshake error from 127.0.0.1:50312: remote error: tls: bad certificate
+2026/11/27 14:56:13 http: TLS handshake error from 127.0.0.1:50313: remote error: tls: bad certificate
+2026/11/27 14:56:13 http: TLS handshake error from 127.0.0.1:50317: remote error: tls: bad certificate
+2026/11/27 14:56:13 http: TLS handshake error from 127.0.0.1:50318: remote error: tls: bad certificate
+2026/11/27 14:56:13 http: TLS handshake error from 127.0.0.1:50319: remote error: tls: bad certificate
+2026/11/27 14:56:14 http: TLS handshake error from 127.0.0.1:50321: remote error: tls: bad certificate
+2026/11/27 14:56:14 http: TLS handshake error from 127.0.0.1:50326: remote error: tls: bad certificate
+2026/11/27 14:56:14 http: TLS handshake error from 127.0.0.1:50327: remote error: tls: bad certificate
+2026/11/27 14:56:14 http: TLS handshake error from 127.0.0.1:50336: remote error: tls: bad certificate
+2026/11/27 14:56:15 http: TLS handshake error from 127.0.0.1:50337: remote error: tls: bad certificate
+2026/11/27 14:56:15 http: TLS handshake error from 127.0.0.1:50338: remote error: tls: bad certificate
+2026/11/27 14:56:15 http: TLS handshake error from 127.0.0.1:50339: remote error: tls: bad certificate
+2026/11/27 14:56:15 http: TLS handshake error from 127.0.0.1:50341: remote error: tls: bad certificate
+2026/11/27 14:56:15 http: TLS handshake error from 127.0.0.1:50348: remote error: tls: bad certificate
+2026/11/27 14:56:16 http: TLS handshake error from 127.0.0.1:50355: remote error: tls: bad certificate
+2026/11/27 14:56:16 http: TLS handshake error from 127.0.0.1:50356: remote error: tls: bad certificate
+2026/11/27 14:56:16 http: TLS handshake error from 127.0.0.1:50357: remote error: tls: bad certificate
+2026/11/27 14:56:16 http: TLS handshake error from 127.0.0.1:50365: remote error: tls: bad certificate
+2026/11/27 14:56:16 http: TLS handshake error from 127.0.0.1:50368: remote error: tls: bad certificate
+{"time":"2026-11-27T14:56:17.050607+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":206}
+2026/11/27 14:56:17 http: TLS handshake error from 127.0.0.1:50369: remote error: tls: bad certificate
+2026/11/27 14:56:17 http: TLS handshake error from 127.0.0.1:50370: remote error: tls: bad certificate
+2026/11/27 14:56:17 http: TLS handshake error from 127.0.0.1:50371: remote error: tls: bad certificate
+2026/11/27 14:56:17 http: TLS handshake error from 127.0.0.1:50372: remote error: tls: bad certificate
+2026/11/27 14:56:18 http: TLS handshake error from 127.0.0.1:50374: remote error: tls: bad certificate
+2026/11/27 14:56:18 http: TLS handshake error from 127.0.0.1:50382: remote error: tls: bad certificate
+2026/11/27 14:56:18 http: TLS handshake error from 127.0.0.1:50383: remote error: tls: bad certificate
+2026/11/27 14:56:18 http: TLS handshake error from 127.0.0.1:50384: remote error: tls: bad certificate
+2026/11/27 14:56:18 http: TLS handshake error from 127.0.0.1:50392: remote error: tls: bad certificate
+2026/11/27 14:56:19 http: TLS handshake error from 127.0.0.1:50393: remote error: tls: bad certificate
+2026/11/27 14:56:19 http: TLS handshake error from 127.0.0.1:50394: remote error: tls: bad certificate
+2026/11/27 14:56:19 http: TLS handshake error from 127.0.0.1:50396: remote error: tls: bad certificate
+2026/11/27 14:56:19 http: TLS handshake error from 127.0.0.1:50397: remote error: tls: bad certificate
+2026/11/27 14:56:19 http: TLS handshake error from 127.0.0.1:50398: remote error: tls: bad certificate
+2026/11/27 14:56:20 http: TLS handshake error from 127.0.0.1:50399: remote error: tls: bad certificate
+2026/11/27 14:56:20 http: TLS handshake error from 127.0.0.1:50400: remote error: tls: bad certificate
+2026/11/27 14:56:20 http: TLS handshake error from 127.0.0.1:50401: remote error: tls: bad certificate
+2026/11/27 14:56:20 http: TLS handshake error from 127.0.0.1:50404: remote error: tls: bad certificate
+2026/11/27 14:56:21 http: TLS handshake error from 127.0.0.1:50406: remote error: tls: bad certificate
+2026/11/27 14:56:21 http: TLS handshake error from 127.0.0.1:50407: remote error: tls: bad certificate
+2026/11/27 14:56:21 http: TLS handshake error from 127.0.0.1:50408: remote error: tls: bad certificate
+2026/11/27 14:56:21 http: TLS handshake error from 127.0.0.1:50409: remote error: tls: bad certificate
+2026/11/27 14:56:21 http: TLS handshake error from 127.0.0.1:50417: remote error: tls: bad certificate
+2026/11/27 14:56:22 http: TLS handshake error from 127.0.0.1:50418: remote error: tls: bad certificate
+2026/11/27 14:56:22 http: TLS handshake error from 127.0.0.1:50419: remote error: tls: bad certificate
+2026/11/27 14:56:22 http: TLS handshake error from 127.0.0.1:50421: remote error: tls: bad certificate
+2026/11/27 14:56:22 http: TLS handshake error from 127.0.0.1:50422: remote error: tls: bad certificate
+2026/11/27 14:56:22 http: TLS handshake error from 127.0.0.1:50423: remote error: tls: bad certificate
+2026/11/27 14:56:23 http: TLS handshake error from 127.0.0.1:50424: remote error: tls: bad certificate
+2026/11/27 14:56:23 http: TLS handshake error from 127.0.0.1:50425: remote error: tls: bad certificate
+2026/11/27 14:56:23 http: TLS handshake error from 127.0.0.1:50428: remote error: tls: bad certificate
+2026/11/27 14:56:23 http: TLS handshake error from 127.0.0.1:50429: remote error: tls: bad certificate
+2026/11/27 14:56:24 http: TLS handshake error from 127.0.0.1:50430: remote error: tls: bad certificate
+2026/11/27 14:56:24 http: TLS handshake error from 127.0.0.1:50431: remote error: tls: bad certificate
+2026/11/27 14:56:24 http: TLS handshake error from 127.0.0.1:50432: remote error: tls: bad certificate
+2026/11/27 14:56:24 http: TLS handshake error from 127.0.0.1:50433: remote error: tls: bad certificate
+2026/11/27 14:56:24 http: TLS handshake error from 127.0.0.1:50435: remote error: tls: bad certificate
+2026/11/27 14:56:25 http: TLS handshake error from 127.0.0.1:50436: remote error: tls: bad certificate
+2026/11/27 14:56:25 http: TLS handshake error from 127.0.0.1:50437: remote error: tls: bad certificate
+2026/11/27 14:56:25 http: TLS handshake error from 127.0.0.1:50438: remote error: tls: bad certificate
+2026/11/27 14:56:25 http: TLS handshake error from 127.0.0.1:50439: remote error: tls: bad certificate
+2026/11/27 14:56:25 http: TLS handshake error from 127.0.0.1:50440: remote error: tls: bad certificate
+2026/11/27 14:56:26 http: TLS handshake error from 127.0.0.1:50441: remote error: tls: bad certificate
+2026/11/27 14:56:26 http: TLS handshake error from 127.0.0.1:50443: remote error: tls: bad certificate
+2026/11/27 14:56:26 http: TLS handshake error from 127.0.0.1:50444: remote error: tls: bad certificate
+2026/11/27 14:56:26 http: TLS handshake error from 127.0.0.1:50445: remote error: tls: bad certificate
+2026/11/27 14:56:27 http: TLS handshake error from 127.0.0.1:50446: remote error: tls: bad certificate
+{"time":"2026-11-27T14:56:27.049228+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+2026/11/27 14:56:27 http: TLS handshake error from 127.0.0.1:50447: remote error: tls: bad certificate
+2026/11/27 14:56:27 http: TLS handshake error from 127.0.0.1:50448: remote error: tls: bad certificate
+2026/11/27 14:56:27 http: TLS handshake error from 127.0.0.1:50449: remote error: tls: bad certificate
+2026/11/27 14:56:27 http: TLS handshake error from 127.0.0.1:50450: remote error: tls: bad certificate
+2026/11/27 14:56:28 http: TLS handshake error from 127.0.0.1:50452: remote error: tls: bad certificate
+2026/11/27 14:56:28 http: TLS handshake error from 127.0.0.1:50453: remote error: tls: bad certificate
+2026/11/27 14:56:28 http: TLS handshake error from 127.0.0.1:50454: remote error: tls: bad certificate
+2026/11/27 14:56:28 http: TLS handshake error from 127.0.0.1:50455: remote error: tls: bad certificate
+2026/11/27 14:56:28 http: TLS handshake error from 127.0.0.1:50456: remote error: tls: bad certificate
+2026/11/27 14:56:29 http: TLS handshake error from 127.0.0.1:50457: remote error: tls: bad certificate
+2026/11/27 14:56:29 http: TLS handshake error from 127.0.0.1:50458: remote error: tls: bad certificate
+2026/11/27 14:56:29 http: TLS handshake error from 127.0.0.1:50460: remote error: tls: bad certificate
+2026/11/27 14:56:29 http: TLS handshake error from 127.0.0.1:50472: remote error: tls: bad certificate
+2026/11/27 14:56:29 http: TLS handshake error from 127.0.0.1:50473: remote error: tls: bad certificate
+2026/11/27 14:56:30 http: TLS handshake error from 127.0.0.1:50474: remote error: tls: bad certificate
+2026/11/27 14:56:30 http: TLS handshake error from 127.0.0.1:50475: remote error: tls: bad certificate
+2026/11/27 14:56:30 http: TLS handshake error from 127.0.0.1:50476: remote error: tls: bad certificate
+2026/11/27 14:56:30 http: TLS handshake error from 127.0.0.1:50477: remote error: tls: bad certificate
+2026/11/27 14:56:31 http: TLS handshake error from 127.0.0.1:50478: remote error: tls: bad certificate
+2026/11/27 14:56:31 http: TLS handshake error from 127.0.0.1:50479: remote error: tls: bad certificate
+2026/11/27 14:56:31 http: TLS handshake error from 127.0.0.1:50480: remote error: tls: bad certificate
+2026/11/27 14:56:31 http: TLS handshake error from 127.0.0.1:50482: remote error: tls: bad certificate
+2026/11/27 14:56:31 http: TLS handshake error from 127.0.0.1:50483: remote error: tls: bad certificate
+2026/11/27 14:56:32 http: TLS handshake error from 127.0.0.1:50485: remote error: tls: bad certificate
+2026/11/27 14:56:32 http: TLS handshake error from 127.0.0.1:50486: remote error: tls: bad certificate
+2026/11/27 14:56:32 http: TLS handshake error from 127.0.0.1:50490: remote error: tls: bad certificate
+2026/11/27 14:56:32 http: TLS handshake error from 127.0.0.1:50491: remote error: tls: bad certificate
+2026/11/27 14:56:33 http: TLS handshake error from 127.0.0.1:50495: remote error: tls: bad certificate
+2026/11/27 14:56:33 http: TLS handshake error from 127.0.0.1:50500: remote error: tls: bad certificate
+2026/11/27 14:56:33 http: TLS handshake error from 127.0.0.1:50501: remote error: tls: bad certificate
+2026/11/27 14:56:33 http: TLS handshake error from 127.0.0.1:50505: remote error: tls: bad certificate
+2026/11/27 14:56:33 http: TLS handshake error from 127.0.0.1:50506: remote error: tls: bad certificate
+2026/11/27 14:56:34 http: TLS handshake error from 127.0.0.1:50517: remote error: tls: bad certificate
+2026/11/27 14:56:34 http: TLS handshake error from 127.0.0.1:50518: remote error: tls: bad certificate
+2026/11/27 14:56:34 http: TLS handshake error from 127.0.0.1:50519: remote error: tls: bad certificate
+2026/11/27 14:56:34 http: TLS handshake error from 127.0.0.1:50520: remote error: tls: bad certificate
+2026/11/27 14:56:34 http: TLS handshake error from 127.0.0.1:50522: remote error: tls: bad certificate
+2026/11/27 14:56:35 http: TLS handshake error from 127.0.0.1:50526: remote error: tls: bad certificate
+2026/11/27 14:56:35 http: TLS handshake error from 127.0.0.1:50527: remote error: tls: bad certificate
+2026/11/27 14:56:35 http: TLS handshake error from 127.0.0.1:50528: remote error: tls: bad certificate
+2026/11/27 14:56:35 http: TLS handshake error from 127.0.0.1:50529: remote error: tls: bad certificate
+2026/11/27 14:56:36 http: TLS handshake error from 127.0.0.1:50530: remote error: tls: bad certificate
+2026/11/27 14:56:36 http: TLS handshake error from 127.0.0.1:50531: remote error: tls: bad certificate
+2026/11/27 14:56:36 http: TLS handshake error from 127.0.0.1:50533: remote error: tls: bad certificate
+2026/11/27 14:56:36 http: TLS handshake error from 127.0.0.1:50537: remote error: tls: bad certificate
+2026/11/27 14:56:36 http: TLS handshake error from 127.0.0.1:50538: remote error: tls: bad certificate
+2026/11/27 14:56:37 http: TLS handshake error from 127.0.0.1:50539: remote error: tls: bad certificate
+2026/11/27 14:56:37 http: TLS handshake error from 127.0.0.1:50546: remote error: tls: bad certificate
+2026/11/27 14:56:37 http: TLS handshake error from 127.0.0.1:50553: remote error: tls: bad certificate
+2026/11/27 14:56:37 http: TLS handshake error from 127.0.0.1:50554: remote error: tls: bad certificate
+2026/11/27 14:56:37 http: TLS handshake error from 127.0.0.1:50555: remote error: tls: bad certificate
+2026/11/27 14:56:38 http: TLS handshake error from 127.0.0.1:50556: remote error: tls: bad certificate
+2026/11/27 14:56:38 http: TLS handshake error from 127.0.0.1:50557: remote error: tls: bad certificate
+    assistant_real_model_test.go:145: history source did not requalify after collector handoff
+    archive_iam_test.go:191: retained owned Archive fixture id=c430eff1e11ada36b1c69eca3c024554efcc98bcd6e15365ccf3946ac5488468 label=21cd0310-e66d-4500-8c1b-3624e4c6eca8 bucket=read-closure-172fb783 private-material-directory=/Users/mssc/Library/Caches/ops-protected-integration/archive-iam-155381177; process stopped, no storage/identity deletion
+    migrations_test.go:530: retained owned integration database=sp03_mig_1efd137fee3d467689caca3bded3c7f8 test=TestAssistantChineseEvaluation reason=audit.records; no automatic protected cleanup
+--- FAIL: TestAssistantChineseEvaluation (803.71s)
+=== RUN   TestAssistantRealModelMCP
+2026/11/27 14:56:49 OK   00001_roles_and_schemas.sql (5.3ms)
+2026/11/27 14:56:49 goose: successfully migrated database to version: 1
+2026/11/27 14:56:49 OK   00002_platform_meta.sql (11.7ms)
+2026/11/27 14:56:49 OK   00003_finding.sql (4.63ms)
+2026/11/27 14:56:49 OK   00004_incident.sql (2.34ms)
+2026/11/27 14:56:49 OK   00005_investigation.sql (2.95ms)
+2026/11/27 14:56:49 OK   00006_action_command.sql (4.08ms)
+2026/11/27 14:56:49 OK   00007_audit.sql (4.81ms)
+2026/11/27 14:56:49 OK   00008_rls.sql (4.73ms)
+2026/11/27 14:56:49 OK   00009_idempotency_ledger.sql (3.78ms)
+2026/11/27 14:56:49 OK   00010_tenant_provisioning.sql (1.47ms)
+2026/11/27 14:56:49 OK   00011_source_registration_history.sql (3.45ms)
+2026/11/27 14:56:49 OK   00012_config_registry_lifecycle.sql (4.64ms)
+2026/11/27 14:56:49 OK   00013_audit_signed_segments.sql (6.94ms)
+2026/11/27 14:56:49 OK   00014_audit_segment_predecessors.sql (2.49ms)
+2026/11/27 14:56:49 OK   00015_source_schema_scope.sql (867.5µs)
+2026/11/27 14:56:49 OK   00016_cluster_registration_metadata.sql (1.52ms)
+2026/11/27 14:56:49 OK   00017_source_data_scope.sql (1.11ms)
+2026/11/27 14:56:49 OK   00018_sp04_resources_evidence.sql (7.27ms)
+2026/11/27 14:56:49 OK   00019_sp04_archive_ciphertext_bytes.sql (1.01ms)
+2026/11/27 14:56:49 OK   00020_sp04_request_ledger.sql (1.83ms)
+2026/11/27 14:56:49 OK   00021_sp04_archive_protection.sql (893.04µs)
+2026/11/27 14:56:49 OK   00022_sp04_legal_hold_dependencies.sql (682.67µs)
+2026/11/27 14:56:49 OK   00023_sp04_archive_query_intent.sql (728.58µs)
+2026/11/27 14:56:49 OK   00024_sp05_finding_incident.sql (9.5ms)
+2026/11/27 14:56:49 OK   00025_sp05_incident_event_time.sql (876.63µs)
+2026/11/27 14:56:49 OK   00026_sp05_source_binding_lock.sql (994.79µs)
+2026/11/27 14:56:49 OK   00027_sp05_rca_and_poll.sql (3.57ms)
+2026/11/27 14:56:49 OK   00028_sp05_operator_lock.sql (954.5µs)
+2026/11/27 14:56:49 OK   00029_sp05_evidence_links.sql (2.61ms)
+2026/11/27 14:56:49 OK   00030_sp05_recipe_fence.sql (813µs)
+2026/11/27 14:56:49 OK   00031_sp05_rca_postcheck.sql (578.96µs)
+2026/11/27 14:56:49 OK   00032_sp05_transport_audit.sql (829.33µs)
+2026/11/27 14:56:49 OK   00033_sp05_poll_resolution_clock.sql (1.05ms)
+2026/11/27 14:56:49 OK   00034_sp06_investigation_ledger.sql (11.04ms)
+2026/11/27 14:56:49 OK   00035_sp06_admission_data_classes.sql (917.83µs)
+2026/11/27 14:56:49 OK   00036_sp07_command_binding.sql (12.3ms)
+2026/11/27 14:56:49 OK   00037_sp07_worker_authority.sql (1.37ms)
+2026/11/27 14:56:49 OK   00038_sp08_safe_step_input_summary.sql (757.79µs)
+2026/11/27 14:56:49 OK   00039_assistant_conversations.sql (9.2ms)
+2026/11/27 14:56:49 OK   00040_assistant_job_v3.sql (5.62ms)
+2026/11/27 14:56:49 OK   00041_assistant_binding.sql (1.6ms)
+2026/11/27 14:56:49 OK   00042_assistant_retention.sql (3.18ms)
+2026/11/27 14:56:49 OK   00043_resource_observations.sql (6.02ms)
+2026/11/27 14:56:49 OK   00044_native_identity.sql (12.43ms)
+2026/11/27 14:56:49 OK   00045_native_http_sessions.sql (8.82ms)
+2026/11/27 14:56:49 OK   00046_native_login_window_reset.sql (1.35ms)
+2026/11/27 14:56:49 OK   00047_native_authorization.sql (1.41ms)
+2026/11/27 14:56:49 OK   00048_native_authorization_found_fix.sql (770µs)
+2026/11/27 14:56:49 OK   00049_native_authorization_policy_restore.sql (546.33µs)
+2026/11/27 14:56:49 OK   00050_native_authorization_session_binding.sql (1.49ms)
+2026/11/27 14:56:49 OK   00051_native_mfa_stepup.sql (14.97ms)
+2026/11/27 14:56:49 OK   00052_native_mfa_lifecycle.sql (4.52ms)
+2026/11/27 14:56:49 OK   00053_native_stepup_resolution.sql (2.65ms)
+2026/11/27 14:56:49 OK   00054_resource_projection_revision.sql (1.19ms)
+2026/11/27 14:56:49 OK   00055_native_user_administration.sql (2.55ms)
+2026/11/27 14:56:49 OK   00056_native_subject_inventory.sql (3.46ms)
+2026/11/27 14:56:49 OK   00057_native_grant_scope_limits.sql (1.34ms)
+2026/11/27 14:56:49 OK   00058_native_historical_read.sql (850.5µs)
+2026/11/27 14:56:49 OK   00059_native_operator_job_authority.sql (1.64ms)
+2026/11/27 14:56:49 OK   00060_native_first_tenant.sql (659.83µs)
+2026/11/27 14:56:49 OK   00061_native_job_authority_locks.sql (1.46ms)
+2026/11/27 14:56:49 OK   00062_action_native_authority.sql (817.13µs)
+2026/11/27 14:56:49 OK   00063_native_authority_share_locks.sql (1.48ms)
+2026/11/27 14:56:49 OK   00064_native_mfa_reset_credential.sql (879.67µs)
+2026/11/27 14:56:49 OK   00065_native_stepup_budget.sql (5.6ms)
+2026/11/27 14:56:49 OK   00066_native_internal_session_scope.sql (845µs)
+2026/11/27 14:56:49 OK   00067_native_internal_task_authority.sql (1.42ms)
+2026/11/27 14:56:49 OK   00068_native_incident_job_authority.sql (2.28ms)
+2026/11/27 14:56:49 OK   00069_action_command_step_up_proof.sql (2.13ms)
+2026/11/27 14:56:49 OK   00070_native_stepup_budget_window.sql (724.54µs)
+2026/11/27 14:56:49 OK   00071_observation_queries.sql (3.12ms)
+2026/11/27 14:56:49 OK   00072_observation_native_pod_logs.sql (605.83µs)
+2026/11/27 14:56:49 OK   00073_incident_collaboration.sql (3.61ms)
+2026/11/27 14:56:49 OK   00074_investigation_admission.sql (1.41ms)
+2026/11/27 14:56:49 OK   00075_native_assistant_legal_hold.sql (1.05ms)
+2026/11/27 14:56:49 OK   00076_incident_case_drafts.sql (1.79ms)
+2026/11/27 14:56:49 OK   00077_model_connections.sql (5.2ms)
+2026/11/27 14:56:49 OK   00078_model_job_credentials.sql (1.96ms)
+2026/11/27 14:56:49 OK   00079_model_job_context_limit.sql (611.08µs)
+2026/11/27 14:56:49 OK   00080_resource_history_coverage.sql (1.69ms)
+2026/11/27 14:56:49 goose: successfully migrated database to version: 80
+    assistant_real_model_test.go:108: external acceptance: deepseek-flash via api.deepseek.com; fixture profile, paid upstream; 1M context with 8192 output and 120s deadline
+    assistant_real_model_test.go:330: actual model/MCP smoke answerKind=clarification contextReads=1
+    assistant_real_model_test.go:203: investigator diagnostics 
+    migrations_test.go:530: retained owned integration database=sp03_mig_68b5fac113854641ac0bced169ffb470 test=TestAssistantRealModelMCP reason=audit.records; no automatic protected cleanup
+--- PASS: TestAssistantRealModelMCP (10.28s)
+FAIL
+FAIL	ops-platform/test/integration	815.002s
+FAIL

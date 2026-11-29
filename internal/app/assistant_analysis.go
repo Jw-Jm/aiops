@@ -173,23 +173,17 @@ func serveWorkerAnalysis(w http.ResponseWriter, r *http.Request, trust auth.Work
 		}{result, plan.ExecutionScope(), refs})
 		return
 	}
-	var selected *analytics.Victoria
-	var plan analytics.VictoriaPlan
-	for _, adapter := range adapters {
-		candidate, err := adapter.Compile(intent, binding)
-		if err != nil {
-			continue
-		}
-		if selected != nil {
+	selected, plan, err := selectVictoriaAnalysis(adapters, intent, binding)
+	if err != nil {
+		switch {
+		case errors.Is(err, analytics.ErrInvalid):
+			fail(400, "INVALID_ARGUMENT")
+		case errors.Is(err, errAmbiguousVictoria):
 			fail(422, "AMBIGUOUS_SOURCE")
-			return
+		default:
+			slog.Warn("Victoria analysis unavailable", "stage", "compile", "dataset", intent.DatasetID, "operation", intent.Operation)
+			fail(503, "SOURCE_CAPABILITY_UNAVAILABLE")
 		}
-		selected = adapter
-		plan = candidate
-	}
-	if selected == nil {
-		slog.Warn("Victoria analysis unavailable", "stage", "compile", "dataset", intent.DatasetID, "operation", intent.Operation)
-		fail(503, "SOURCE_CAPABILITY_UNAVAILABLE")
 		return
 	}
 	result, err := selected.Execute(r.Context(), plan)
@@ -208,4 +202,32 @@ func serveWorkerAnalysis(w http.ResponseWriter, r *http.Request, trust auth.Work
 		Result analytics.QueryResult `json:"result"`
 		Scope  graph.Scope           `json:"scope"`
 	}{result, plan.ExecutionScope()})
+}
+
+var errAmbiguousVictoria = errors.New("AMBIGUOUS_SOURCE")
+
+// A malformed query cannot be reported as a broken source. No request reaches
+// a source unless exactly one adapter compiles the unchanged frozen intent.
+func selectVictoriaAnalysis(adapters map[string]*analytics.Victoria, intent analytics.QueryIntent, binding analytics.Binding) (*analytics.Victoria, analytics.VictoriaPlan, error) {
+	var selected *analytics.Victoria
+	var plan analytics.VictoriaPlan
+	invalid := false
+	for _, adapter := range adapters {
+		candidate, err := adapter.Compile(intent, binding)
+		if err != nil {
+			invalid = invalid || errors.Is(err, analytics.ErrInvalid)
+			continue
+		}
+		if selected != nil {
+			return nil, plan, errAmbiguousVictoria
+		}
+		selected, plan = adapter, candidate
+	}
+	if selected == nil {
+		if invalid {
+			return nil, plan, analytics.ErrInvalid
+		}
+		return nil, plan, analytics.ErrSource
+	}
+	return selected, plan, nil
 }

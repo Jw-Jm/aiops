@@ -1,0 +1,680 @@
+=== RUN   TestAssistantChineseEvaluation
+2026/11/27 17:00:30 OK   00001_roles_and_schemas.sql (9.24ms)
+2026/11/27 17:00:30 goose: successfully migrated database to version: 1
+2026/11/27 17:00:30 OK   00002_platform_meta.sql (16.16ms)
+2026/11/27 17:00:30 OK   00003_finding.sql (4.97ms)
+2026/11/27 17:00:30 OK   00004_incident.sql (2.97ms)
+2026/11/27 17:00:30 OK   00005_investigation.sql (3.82ms)
+2026/11/27 17:00:30 OK   00006_action_command.sql (3.01ms)
+2026/11/27 17:00:30 OK   00007_audit.sql (5.69ms)
+2026/11/27 17:00:30 OK   00008_rls.sql (5.39ms)
+2026/11/27 17:00:30 OK   00009_idempotency_ledger.sql (4.12ms)
+2026/11/27 17:00:30 OK   00010_tenant_provisioning.sql (1.87ms)
+2026/11/27 17:00:30 OK   00011_source_registration_history.sql (3.3ms)
+2026/11/27 17:00:30 OK   00012_config_registry_lifecycle.sql (5.15ms)
+2026/11/27 17:00:30 OK   00013_audit_signed_segments.sql (7.16ms)
+2026/11/27 17:00:30 OK   00014_audit_segment_predecessors.sql (3.01ms)
+2026/11/27 17:00:30 OK   00015_source_schema_scope.sql (939.75µs)
+2026/11/27 17:00:30 OK   00016_cluster_registration_metadata.sql (1.69ms)
+2026/11/27 17:00:30 OK   00017_source_data_scope.sql (1.3ms)
+2026/11/27 17:00:30 OK   00018_sp04_resources_evidence.sql (7.81ms)
+2026/11/27 17:00:30 OK   00019_sp04_archive_ciphertext_bytes.sql (747.29µs)
+2026/11/27 17:00:30 OK   00020_sp04_request_ledger.sql (1.89ms)
+2026/11/27 17:00:30 OK   00021_sp04_archive_protection.sql (1.08ms)
+2026/11/27 17:00:30 OK   00022_sp04_legal_hold_dependencies.sql (866.33µs)
+2026/11/27 17:00:30 OK   00023_sp04_archive_query_intent.sql (709.33µs)
+2026/11/27 17:00:30 OK   00024_sp05_finding_incident.sql (9.77ms)
+2026/11/27 17:00:30 OK   00025_sp05_incident_event_time.sql (796.67µs)
+2026/11/27 17:00:30 OK   00026_sp05_source_binding_lock.sql (1.21ms)
+2026/11/27 17:00:30 OK   00027_sp05_rca_and_poll.sql (3.59ms)
+2026/11/27 17:00:30 OK   00028_sp05_operator_lock.sql (1.03ms)
+2026/11/27 17:00:30 OK   00029_sp05_evidence_links.sql (2.23ms)
+2026/11/27 17:00:30 OK   00030_sp05_recipe_fence.sql (921.92µs)
+2026/11/27 17:00:30 OK   00031_sp05_rca_postcheck.sql (746.33µs)
+2026/11/27 17:00:30 OK   00032_sp05_transport_audit.sql (861.75µs)
+2026/11/27 17:00:30 OK   00033_sp05_poll_resolution_clock.sql (1.17ms)
+2026/11/27 17:00:30 OK   00034_sp06_investigation_ledger.sql (11.25ms)
+2026/11/27 17:00:30 OK   00035_sp06_admission_data_classes.sql (1.02ms)
+2026/11/27 17:00:30 OK   00036_sp07_command_binding.sql (11.76ms)
+2026/11/27 17:00:30 OK   00037_sp07_worker_authority.sql (1.28ms)
+2026/11/27 17:00:30 OK   00038_sp08_safe_step_input_summary.sql (807.46µs)
+2026/11/27 17:00:30 OK   00039_assistant_conversations.sql (9.62ms)
+2026/11/27 17:00:30 OK   00040_assistant_job_v3.sql (5.41ms)
+2026/11/27 17:00:30 OK   00041_assistant_binding.sql (1.8ms)
+2026/11/27 17:00:30 OK   00042_assistant_retention.sql (3.86ms)
+2026/11/27 17:00:30 OK   00043_resource_observations.sql (6.93ms)
+2026/11/27 17:00:30 OK   00044_native_identity.sql (14.59ms)
+2026/11/27 17:00:30 OK   00045_native_http_sessions.sql (9.43ms)
+2026/11/27 17:00:30 OK   00046_native_login_window_reset.sql (1.3ms)
+2026/11/27 17:00:30 OK   00047_native_authorization.sql (1.54ms)
+2026/11/27 17:00:30 OK   00048_native_authorization_found_fix.sql (1.02ms)
+2026/11/27 17:00:30 OK   00049_native_authorization_policy_restore.sql (865.63µs)
+2026/11/27 17:00:30 OK   00050_native_authorization_session_binding.sql (1.78ms)
+2026/11/27 17:00:30 OK   00051_native_mfa_stepup.sql (18.46ms)
+2026/11/27 17:00:30 OK   00052_native_mfa_lifecycle.sql (5.1ms)
+2026/11/27 17:00:30 OK   00053_native_stepup_resolution.sql (2.47ms)
+2026/11/27 17:00:30 OK   00054_resource_projection_revision.sql (1.33ms)
+2026/11/27 17:00:30 OK   00055_native_user_administration.sql (3.42ms)
+2026/11/27 17:00:30 OK   00056_native_subject_inventory.sql (4.68ms)
+2026/11/27 17:00:30 OK   00057_native_grant_scope_limits.sql (2.46ms)
+2026/11/27 17:00:30 OK   00058_native_historical_read.sql (1.07ms)
+2026/11/27 17:00:30 OK   00059_native_operator_job_authority.sql (2.17ms)
+2026/11/27 17:00:30 OK   00060_native_first_tenant.sql (653.54µs)
+2026/11/27 17:00:30 OK   00061_native_job_authority_locks.sql (1.64ms)
+2026/11/27 17:00:30 OK   00062_action_native_authority.sql (945.58µs)
+2026/11/27 17:00:30 OK   00063_native_authority_share_locks.sql (2.14ms)
+2026/11/27 17:00:30 OK   00064_native_mfa_reset_credential.sql (1.17ms)
+2026/11/27 17:00:30 OK   00065_native_stepup_budget.sql (7.11ms)
+2026/11/27 17:00:30 OK   00066_native_internal_session_scope.sql (1.34ms)
+2026/11/27 17:00:30 OK   00067_native_internal_task_authority.sql (1.72ms)
+2026/11/27 17:00:30 OK   00068_native_incident_job_authority.sql (2.82ms)
+2026/11/27 17:00:30 OK   00069_action_command_step_up_proof.sql (3.28ms)
+2026/11/27 17:00:30 OK   00070_native_stepup_budget_window.sql (943.17µs)
+2026/11/27 17:00:30 OK   00071_observation_queries.sql (3.8ms)
+2026/11/27 17:00:30 OK   00072_observation_native_pod_logs.sql (744.38µs)
+2026/11/27 17:00:30 OK   00073_incident_collaboration.sql (3.49ms)
+2026/11/27 17:00:30 OK   00074_investigation_admission.sql (1.54ms)
+2026/11/27 17:00:30 OK   00075_native_assistant_legal_hold.sql (1.21ms)
+2026/11/27 17:00:30 OK   00076_incident_case_drafts.sql (2.57ms)
+2026/11/27 17:00:30 OK   00077_model_connections.sql (5.48ms)
+2026/11/27 17:00:30 OK   00078_model_job_credentials.sql (2.06ms)
+2026/11/27 17:00:30 OK   00079_model_job_context_limit.sql (729.5µs)
+2026/11/27 17:00:30 OK   00080_resource_history_coverage.sql (2.18ms)
+2026/11/27 17:00:30 goose: successfully migrated database to version: 80
+    assistant_real_model_test.go:113: external acceptance: deepseek-flash via api.deepseek.com; fixture profile, paid upstream; 1M context with 8192 output and 120s deadline
+    archive_iam_test.go:43: owned TLS/IAM fixture image=docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e id=37712691da5bf6f67342007cf8fe54b633ef28370f3772614b16198fce64f8b6 bucket=read-closure-a912554a tenants=1
+{"time":"2026-11-27T17:00:35.480502+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"sp05-cluster","digestPrefix":"8b281d4c","issuedAt":"2026-11-27T09:00:30Z","expiresAt":"2026-11-27T10:00:30Z","fileModifiedAt":"2026-11-27T09:00:30.725628418Z"}
+{"time":"2026-11-27T17:00:35.510931+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":29,"epoch":0}
+{"time":"2026-11-27T17:00:35.511058+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T17:00:35.511616+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"b6fb49c6-61eb-450f-a1c4-a794958b5c62","digestPrefix":"eb30d5ca","issuedAt":"2026-11-27T09:00:30Z","expiresAt":"2026-11-27T09:30:30Z","fileModifiedAt":"2026-11-27T09:00:30.993568405Z"}
+{"time":"2026-11-27T17:00:35.526095+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":14,"epoch":0}
+{"time":"2026-11-27T17:00:35.526231+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T17:00:37.605025+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":123,"epoch":0}
+{"time":"2026-11-27T17:00:37.605182+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/events":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T17:00:37.682707+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":170,"epoch":0}
+{"time":"2026-11-27T17:00:37.682949+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+    assistant_real_model_test.go:150: read closure native signed resource read ready projected 5
+{"time":"2026-11-27T17:00:47.794832+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T17:00:57.838974+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":211}
+{"time":"2026-11-27T17:00:57.840736+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":327,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:01:07.862339+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":306,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:01:17.776586+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":248}
+{"time":"2026-11-27T17:01:17.804939+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":212}
+{"time":"2026-11-27T17:01:27.727297+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:01:27.80014+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T17:01:37.801127+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T17:01:47.798004+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:02:07.794797+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:02:17.798803+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:02:27.802723+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T17:02:37.728344+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:02:37.816753+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":222}
+{"time":"2026-11-27T17:02:37.821408+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":306,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:02:47.799505+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T17:02:57.804187+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T17:03:07.79712+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T17:03:27.80221+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T17:03:37.729661+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:03:37.796684+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T17:03:47.730442+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:03:47.804432+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T17:04:07.817897+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":215}
+{"time":"2026-11-27T17:04:07.823312+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":307,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:04:17.729547+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:04:17.809584+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":214}
+{"time":"2026-11-27T17:04:27.819331+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":302,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:04:37.796977+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:04:47.796855+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T17:04:57.797454+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T17:05:07.727289+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:05:07.796678+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T17:05:17.728711+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:05:17.804848+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":212}
+{"time":"2026-11-27T17:05:17.816883+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":302,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:05:27.800957+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T17:05:37.728305+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T17:05:37.796213+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T17:05:37.821393+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":307,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:05:47.730941+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T17:05:47.805235+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":213}
+{"time":"2026-11-27T17:05:57.817037+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":220}
+{"time":"2026-11-27T17:05:57.818625+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":303,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:06:07.799836+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T17:06:17.782113+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":252}
+{"time":"2026-11-27T17:06:17.784745+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":301,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:06:27.729226+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:06:27.803361+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T17:06:37.804346+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T17:06:37.817059+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":300,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:06:47.801227+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":209}
+{"time":"2026-11-27T17:06:57.735086+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":206}
+{"time":"2026-11-27T17:06:57.825928+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":228}
+{"time":"2026-11-27T17:06:57.827076+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":312,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:07:17.730496+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:07:17.803162+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T17:07:27.728045+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:07:27.808986+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":212}
+{"time":"2026-11-27T17:07:37.730536+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:07:37.81403+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":215}
+{"time":"2026-11-27T17:07:37.81776+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":301,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:07:47.728635+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:07:47.801178+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":206}
+{"time":"2026-11-27T17:07:57.731243+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T17:07:57.804071+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T17:08:17.809709+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":212}
+{"time":"2026-11-27T17:08:17.823522+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":302,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:08:27.809193+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":211}
+{"time":"2026-11-27T17:08:37.803641+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T17:08:47.803039+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T17:08:57.730435+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T17:08:57.798478+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T17:09:07.736202+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T17:09:07.804182+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":209}
+{"time":"2026-11-27T17:09:17.751858+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:09:27.731514+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:09:27.804099+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T17:09:37.802964+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T17:09:57.803864+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T17:10:07.803789+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T17:10:17.733365+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T17:10:17.805089+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":205}
+{"time":"2026-11-27T17:10:27.893237+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":288}
+{"time":"2026-11-27T17:10:27.897273+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":360,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:10:37.735143+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T17:10:37.80447+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":203}
+{"time":"2026-11-27T17:10:47.806387+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":204}
+{"time":"2026-11-27T17:11:07.805986+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T17:11:27.733767+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:11:27.818672+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:11:27.819595+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":300,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:11:37.82733+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+{"time":"2026-11-27T17:11:37.829415+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":309,"lastStage":"route_mirror_write"}
+{"time":"2026-11-27T17:11:47.73522+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":201}
+{"time":"2026-11-27T17:11:47.814406+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":208}
+{"time":"2026-11-27T17:11:57.735118+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:11:57.807933+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":206}
+{"time":"2026-11-27T17:12:27.808082+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":200}
+{"time":"2026-11-27T17:12:37.807822+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":202}
+{"time":"2026-11-27T17:12:40.029236+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"sp05-cluster","digestPrefix":"8b281d4c","issuedAt":"2026-11-27T09:00:30Z","expiresAt":"2026-11-27T10:00:30Z","fileModifiedAt":"2026-11-27T09:00:30.725628418Z"}
+{"time":"2026-11-27T17:12:40.033613+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"b6fb49c6-61eb-450f-a1c4-a794958b5c62","digestPrefix":"eb30d5ca","issuedAt":"2026-11-27T09:00:30Z","expiresAt":"2026-11-27T09:30:30Z","fileModifiedAt":"2026-11-27T09:00:30.993568405Z"}
+{"time":"2026-11-27T17:12:40.034294+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":5,"epoch":0}
+{"time":"2026-11-27T17:12:40.034502+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T17:12:40.038909+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":5,"epoch":0}
+{"time":"2026-11-27T17:12:40.039012+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T17:12:40.044264+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:40.044314+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:40.254229+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:40.254276+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:40.465653+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:40.465744+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:40.705752+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:40.70586+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:40.949636+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:40.949728+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:41.181806+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:41.181863+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:41.405226+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:41.405326+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:41.62455+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:41.624734+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:41.843255+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:41.843336+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:42.073576+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":true}
+{"time":"2026-11-27T17:12:42.073663+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:42.159631+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":128,"epoch":0}
+{"time":"2026-11-27T17:12:42.159627+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":124,"epoch":0}
+{"time":"2026-11-27T17:12:42.159706+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T17:12:42.159718+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T17:12:42.279877+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:42.28+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:42.495206+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:42.49532+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:42.707418+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:42.7075+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:42.919233+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:42.919327+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:43.15995+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:43.160068+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:43.394037+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:43.394137+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:43.601857+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:43.60196+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:43.824517+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:43.824606+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:44.053402+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":23,"epoch":0}
+{"time":"2026-11-27T17:12:44.06202+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":21,"epoch":0}
+{"time":"2026-11-27T17:12:44.062391+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:44.062433+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:44.291219+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:44.291388+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:44.515057+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:44.51515+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:44.745192+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:44.745317+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:44.968379+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:44.968489+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:45.197484+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:45.197588+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:45.415607+08:00","level":"WARN","msg":"Graph Lease confirm unavailable","reason":"owner_state_unavailable","renewing":false}
+{"time":"2026-11-27T17:12:45.415689+08:00","level":"WARN","msg":"Graph request unavailable","stage":"lease_before_query"}
+{"time":"2026-11-27T17:12:46.037281+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":7,"epoch":0}
+{"time":"2026-11-27T17:12:46.047276+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":12,"epoch":0}
+{"time":"2026-11-27T17:12:48.040179+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":8,"epoch":0}
+{"time":"2026-11-27T17:12:48.045158+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":11,"epoch":0}
+{"time":"2026-11-27T17:12:50.044033+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":12,"epoch":0}
+{"time":"2026-11-27T17:12:50.047735+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":12,"epoch":0}
+{"time":"2026-11-27T17:12:52.078656+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":49,"epoch":0}
+{"time":"2026-11-27T17:12:52.092104+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":57,"epoch":0}
+{"time":"2026-11-27T17:12:54.033398+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":3,"epoch":0}
+{"time":"2026-11-27T17:12:54.038113+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"lease_held_by_other","elapsedMs":4,"epoch":0}
+    assistant_real_model_test.go:150: history collector mature, epoch changed; actual checkpoint window retained
+2026/11/27 17:13:06 ERROR investigator dispatch failed reason=MODEL_FAILURE
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-001 group=query runState=completed elapsed=7.274s
+2026/11/27 17:13:13 ERROR investigator dispatch failed reason=MODEL_FAILURE
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-002 group=diagnosis runState=completed elapsed=6.596s
+2026/11/27 17:13:20 ERROR investigator dispatch failed reason=MODEL_FAILURE
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-003 group=diagnosis runState=completed elapsed=7.211s
+{"time":"2026-11-27T17:13:22.242691+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_read","elapsedMs":210}
+{"time":"2026-11-27T17:13:22.544436+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":300}
+{"time":"2026-11-27T17:13:22.545304+08:00","level":"WARN","msg":"Graph Lease renewal slow","elapsedMs":513,"lastStage":"route_mirror_write"}
+2026/11/27 17:13:28 ERROR investigator dispatch failed reason=MODEL_FAILURE
+2026/11/27 17:13:34 ERROR investigator dispatch failed reason=MODEL_FAILURE
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-004 group=multiturn runState=completed elapsed=13.714s
+    assistant_evaluation_test.go:297: evaluation repeat=1 case=zh-005 group=clarification runState=completed elapsed=1.051s
+2026/11/27 17:13:42 ERROR investigator dispatch failed reason=MODEL_FAILURE
+    assistant_evaluation_test.go:301: actual model read failed state=failed code=MODEL_FAILURE err=<nil>
+    assistant_real_model_test.go:208: investigator diagnostics WARNING:root:model completion failed kind=MODEL_FAILURE exception=BadGatewayError
+        ERROR:root:LLM call failed on model=openai/deepseek-flash (streaming iteration 1): ModelCallError: MODEL_FAILURE
+        Traceback (most recent call last):
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py", line 1216, in call_stream
+            full_response = self.llm.completion(
+                            ^^^^^^^^^^^^^^^^^^^^
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py", line 137, in completion
+            raise ModelCallError(kind) from None
+        investigator.budget.ModelCallError: MODEL_FAILURE
+        investigator-model-failure MODEL_FAILURE 
+        investigator-failure ModelCallError None
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/worker.py 95
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/holmes_adapter.py 153
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/sentry_sdk/tracing_utils.py 1154
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 657
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 1216
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 137
+        investigator-failure BadGatewayError 502
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 128
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/llm.py 768
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1775
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1596
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 4614
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 2473
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 607
+        investigator-failure OpenAIError 502
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2781
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2753
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 863
+        investigator-failure InternalServerError 502
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py 344
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 503
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 478
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_legacy_response.py 369
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py 298
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py 1296
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1375
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1148
+        investigator-failure HTTPStatusError 502
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1128
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/httpx/_models.py 829
+        WARNING:root:model completion failed kind=MODEL_FAILURE exception=BadGatewayError
+        ERROR:root:LLM call failed on model=openai/deepseek-flash (streaming iteration 1): ModelCallError: MODEL_FAILURE
+        Traceback (most recent call last):
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py", line 1216, in call_stream
+            full_response = self.llm.completion(
+                            ^^^^^^^^^^^^^^^^^^^^
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py", line 137, in completion
+            raise ModelCallError(kind) from None
+        investigator.budget.ModelCallError: MODEL_FAILURE
+        investigator-model-failure MODEL_FAILURE 
+        investigator-failure ModelCallError None
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/worker.py 95
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/holmes_adapter.py 153
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/sentry_sdk/tracing_utils.py 1154
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 657
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 1216
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 137
+        investigator-failure BadGatewayError 502
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 128
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/llm.py 768
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1775
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1596
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 4614
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 2473
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 607
+        investigator-failure OpenAIError 502
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2781
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2753
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 863
+        investigator-failure InternalServerError 502
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py 344
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 503
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 478
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_legacy_response.py 369
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py 298
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py 1296
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1375
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1148
+        investigator-failure HTTPStatusError 502
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1128
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/httpx/_models.py 829
+        WARNING:root:model completion failed kind=MODEL_FAILURE exception=BadGatewayError
+        ERROR:root:LLM call failed on model=openai/deepseek-flash (streaming iteration 1): ModelCallError: MODEL_FAILURE
+        Traceback (most recent call last):
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py", line 1216, in call_stream
+            full_response = self.llm.completion(
+                            ^^^^^^^^^^^^^^^^^^^^
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py", line 137, in completion
+            raise ModelCallError(kind) from None
+        investigator.budget.ModelCallError: MODEL_FAILURE
+        investigator-model-failure MODEL_FAILURE 
+        investigator-failure ModelCallError None
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/worker.py 95
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/holmes_adapter.py 153
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/sentry_sdk/tracing_utils.py 1154
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 657
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 1216
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 137
+        investigator-failure BadGatewayError 502
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 128
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/llm.py 768
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1775
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1596
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 4614
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 2473
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 607
+        investigator-failure OpenAIError 502
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2781
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2753
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 863
+        investigator-failure InternalServerError 502
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py 344
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 503
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 478
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_legacy_response.py 369
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py 298
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py 1296
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1375
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1148
+        investigator-failure HTTPStatusError 502
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1128
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/httpx/_models.py 829
+        WARNING:root:model completion failed kind=MODEL_FAILURE exception=BadGatewayError
+        ERROR:root:LLM call failed on model=openai/deepseek-flash (streaming iteration 1): ModelCallError: MODEL_FAILURE
+        Traceback (most recent call last):
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py", line 1216, in call_stream
+            full_response = self.llm.completion(
+                            ^^^^^^^^^^^^^^^^^^^^
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py", line 137, in completion
+            raise ModelCallError(kind) from None
+        investigator.budget.ModelCallError: MODEL_FAILURE
+        investigator-model-failure MODEL_FAILURE 
+        investigator-failure ModelCallError None
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/worker.py 95
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/holmes_adapter.py 153
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/sentry_sdk/tracing_utils.py 1154
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 657
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 1216
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 137
+        investigator-failure BadGatewayError 502
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 128
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/llm.py 768
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1775
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1596
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 4614
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 2473
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 607
+        investigator-failure OpenAIError 502
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2781
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2753
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 863
+        investigator-failure InternalServerError 502
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py 344
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 503
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 478
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_legacy_response.py 369
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py 298
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py 1296
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1375
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1148
+        investigator-failure HTTPStatusError 502
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1128
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/httpx/_models.py 829
+        WARNING:root:model completion failed kind=MODEL_FAILURE exception=BadGatewayError
+        ERROR:root:LLM call failed on model=openai/deepseek-flash (streaming iteration 1): ModelCallError: MODEL_FAILURE
+        Traceback (most recent call last):
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py", line 1216, in call_stream
+            full_response = self.llm.completion(
+                            ^^^^^^^^^^^^^^^^^^^^
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py", line 137, in completion
+            raise ModelCallError(kind) from None
+        investigator.budget.ModelCallError: MODEL_FAILURE
+        investigator-model-failure MODEL_FAILURE 
+        investigator-failure ModelCallError None
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/worker.py 95
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/holmes_adapter.py 153
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/sentry_sdk/tracing_utils.py 1154
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 657
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 1216
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 137
+        investigator-failure BadGatewayError 502
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 128
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/llm.py 768
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1775
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1596
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 4614
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 2473
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 607
+        investigator-failure OpenAIError 502
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2781
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2753
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 863
+        investigator-failure InternalServerError 502
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py 344
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 503
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 478
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_legacy_response.py 369
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py 298
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py 1296
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1375
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1148
+        investigator-failure HTTPStatusError 502
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1128
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/httpx/_models.py 829
+        WARNING:root:model completion failed kind=MODEL_FAILURE exception=BadGatewayError
+        ERROR:root:LLM call failed on model=openai/deepseek-flash (streaming iteration 1): ModelCallError: MODEL_FAILURE
+        Traceback (most recent call last):
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py", line 1216, in call_stream
+            full_response = self.llm.completion(
+                            ^^^^^^^^^^^^^^^^^^^^
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py", line 137, in completion
+            raise ModelCallError(kind) from None
+        investigator.budget.ModelCallError: MODEL_FAILURE
+        investigator-model-failure MODEL_FAILURE 
+        investigator-failure ModelCallError None
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/worker.py 95
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/holmes_adapter.py 153
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/sentry_sdk/tracing_utils.py 1154
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 657
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 1216
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 137
+        investigator-failure BadGatewayError 502
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 128
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/llm.py 768
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1775
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1596
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 4614
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 2473
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 607
+        investigator-failure OpenAIError 502
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2781
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2753
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 863
+        investigator-failure InternalServerError 502
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py 344
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 503
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 478
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_legacy_response.py 369
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py 298
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py 1296
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1375
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1148
+        investigator-failure HTTPStatusError 502
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1128
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/httpx/_models.py 829
+        
+{"time":"2026-11-27T17:13:42.251993+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_cas","reason":"lease_cas_transport_unavailable","elapsedMs":216,"epoch":2}
+{"time":"2026-11-27T17:13:42.252432+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_cas","reason":"lease_cas_transport_unavailable","elapsedMs":219,"epoch":2}
+{"time":"2026-11-27T17:13:42.253319+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"watch_disconnected","/v1/events":"watch_disconnected","/v1/persistentvolumeclaims":"watch_disconnected","/v1/persistentvolumes":"watch_disconnected","/v1/pods":"watch_disconnected","apps/v1/replicasets":"watch_disconnected","apps/v1/statefulsets":"watch_disconnected","discovery.k8s.io/v1/endpointslices":"watch_disconnected","storage.k8s.io/v1/csidrivers":"watch_disconnected","storage.k8s.io/v1/storageclasses":"watch_disconnected"}}
+    archive_iam_test.go:191: retained owned Archive fixture id=37712691da5bf6f67342007cf8fe54b633ef28370f3772614b16198fce64f8b6 label=fb828312-6fc5-43ea-b562-7f444f674575 bucket=read-closure-a912554a private-material-directory=/Users/mssc/Library/Caches/ops-protected-integration/archive-iam-3885239420; process stopped, no storage/identity deletion
+    migrations_test.go:530: retained owned integration database=sp03_mig_91ec289c3be24cea91eeac2c979e9293 test=TestAssistantChineseEvaluation reason=audit.records; no automatic protected cleanup
+--- FAIL: TestAssistantChineseEvaluation (802.78s)
+=== RUN   TestAssistantActualFaultEvidence
+2026/11/27 17:13:53 OK   00001_roles_and_schemas.sql (11.89ms)
+2026/11/27 17:13:53 goose: successfully migrated database to version: 1
+2026/11/27 17:13:53 OK   00002_platform_meta.sql (11.55ms)
+2026/11/27 17:13:53 OK   00003_finding.sql (9.52ms)
+2026/11/27 17:13:53 OK   00004_incident.sql (2.72ms)
+2026/11/27 17:13:53 OK   00005_investigation.sql (3.28ms)
+2026/11/27 17:13:53 OK   00006_action_command.sql (2.67ms)
+2026/11/27 17:13:53 OK   00007_audit.sql (5.29ms)
+2026/11/27 17:13:53 OK   00008_rls.sql (5.35ms)
+2026/11/27 17:13:53 OK   00009_idempotency_ledger.sql (4ms)
+2026/11/27 17:13:53 OK   00010_tenant_provisioning.sql (2.2ms)
+2026/11/27 17:13:53 OK   00011_source_registration_history.sql (3.43ms)
+2026/11/27 17:13:53 OK   00012_config_registry_lifecycle.sql (5.26ms)
+2026/11/27 17:13:53 OK   00013_audit_signed_segments.sql (7.56ms)
+2026/11/27 17:13:53 OK   00014_audit_segment_predecessors.sql (3ms)
+2026/11/27 17:13:53 OK   00015_source_schema_scope.sql (1.33ms)
+2026/11/27 17:13:53 OK   00016_cluster_registration_metadata.sql (1.69ms)
+2026/11/27 17:13:53 OK   00017_source_data_scope.sql (1.39ms)
+2026/11/27 17:13:53 OK   00018_sp04_resources_evidence.sql (7.64ms)
+2026/11/27 17:13:53 OK   00019_sp04_archive_ciphertext_bytes.sql (995µs)
+2026/11/27 17:13:53 OK   00020_sp04_request_ledger.sql (2.43ms)
+2026/11/27 17:13:53 OK   00021_sp04_archive_protection.sql (1.24ms)
+2026/11/27 17:13:53 OK   00022_sp04_legal_hold_dependencies.sql (910µs)
+2026/11/27 17:13:53 OK   00023_sp04_archive_query_intent.sql (976.21µs)
+2026/11/27 17:13:53 OK   00024_sp05_finding_incident.sql (9.72ms)
+2026/11/27 17:13:53 OK   00025_sp05_incident_event_time.sql (951µs)
+2026/11/27 17:13:53 OK   00026_sp05_source_binding_lock.sql (1.3ms)
+2026/11/27 17:13:53 OK   00027_sp05_rca_and_poll.sql (3.78ms)
+2026/11/27 17:13:53 OK   00028_sp05_operator_lock.sql (1.16ms)
+2026/11/27 17:13:53 OK   00029_sp05_evidence_links.sql (2.97ms)
+2026/11/27 17:13:53 OK   00030_sp05_recipe_fence.sql (1.14ms)
+2026/11/27 17:13:53 OK   00031_sp05_rca_postcheck.sql (839.13µs)
+2026/11/27 17:13:53 OK   00032_sp05_transport_audit.sql (941.04µs)
+2026/11/27 17:13:53 OK   00033_sp05_poll_resolution_clock.sql (1.43ms)
+2026/11/27 17:13:53 OK   00034_sp06_investigation_ledger.sql (12.39ms)
+2026/11/27 17:13:53 OK   00035_sp06_admission_data_classes.sql (1.22ms)
+2026/11/27 17:13:53 OK   00036_sp07_command_binding.sql (13.67ms)
+2026/11/27 17:13:53 OK   00037_sp07_worker_authority.sql (1.66ms)
+2026/11/27 17:13:53 OK   00038_sp08_safe_step_input_summary.sql (931.29µs)
+2026/11/27 17:13:53 OK   00039_assistant_conversations.sql (9.89ms)
+2026/11/27 17:13:53 OK   00040_assistant_job_v3.sql (5.85ms)
+2026/11/27 17:13:53 OK   00041_assistant_binding.sql (2.07ms)
+2026/11/27 17:13:53 OK   00042_assistant_retention.sql (4.11ms)
+2026/11/27 17:13:53 OK   00043_resource_observations.sql (6.65ms)
+2026/11/27 17:13:53 OK   00044_native_identity.sql (14.18ms)
+2026/11/27 17:13:53 OK   00045_native_http_sessions.sql (10.81ms)
+2026/11/27 17:13:53 OK   00046_native_login_window_reset.sql (1.69ms)
+2026/11/27 17:13:53 OK   00047_native_authorization.sql (1.56ms)
+2026/11/27 17:13:53 OK   00048_native_authorization_found_fix.sql (1.2ms)
+2026/11/27 17:13:53 OK   00049_native_authorization_policy_restore.sql (886.13µs)
+2026/11/27 17:13:53 OK   00050_native_authorization_session_binding.sql (2.11ms)
+2026/11/27 17:13:53 OK   00051_native_mfa_stepup.sql (17.43ms)
+2026/11/27 17:13:53 OK   00052_native_mfa_lifecycle.sql (5.46ms)
+2026/11/27 17:13:53 OK   00053_native_stepup_resolution.sql (1.79ms)
+2026/11/27 17:13:53 OK   00054_resource_projection_revision.sql (1.33ms)
+2026/11/27 17:13:53 OK   00055_native_user_administration.sql (2.94ms)
+2026/11/27 17:13:53 OK   00056_native_subject_inventory.sql (4.2ms)
+2026/11/27 17:13:53 OK   00057_native_grant_scope_limits.sql (1.63ms)
+2026/11/27 17:13:53 OK   00058_native_historical_read.sql (936.58µs)
+2026/11/27 17:13:53 OK   00059_native_operator_job_authority.sql (1.9ms)
+2026/11/27 17:13:53 OK   00060_native_first_tenant.sql (734.54µs)
+2026/11/27 17:13:53 OK   00061_native_job_authority_locks.sql (1.79ms)
+2026/11/27 17:13:53 OK   00062_action_native_authority.sql (897.29µs)
+2026/11/27 17:13:53 OK   00063_native_authority_share_locks.sql (1.86ms)
+2026/11/27 17:13:53 OK   00064_native_mfa_reset_credential.sql (997.17µs)
+2026/11/27 17:13:53 OK   00065_native_stepup_budget.sql (6.64ms)
+2026/11/27 17:13:53 OK   00066_native_internal_session_scope.sql (1.29ms)
+2026/11/27 17:13:53 OK   00067_native_internal_task_authority.sql (1.37ms)
+2026/11/27 17:13:53 OK   00068_native_incident_job_authority.sql (2.99ms)
+2026/11/27 17:13:53 OK   00069_action_command_step_up_proof.sql (2.55ms)
+2026/11/27 17:13:53 OK   00070_native_stepup_budget_window.sql (843.25µs)
+2026/11/27 17:13:53 OK   00071_observation_queries.sql (3.88ms)
+2026/11/27 17:13:53 OK   00072_observation_native_pod_logs.sql (783.29µs)
+2026/11/27 17:13:53 OK   00073_incident_collaboration.sql (7.92ms)
+2026/11/27 17:13:53 OK   00074_investigation_admission.sql (1.64ms)
+2026/11/27 17:13:53 OK   00075_native_assistant_legal_hold.sql (1.21ms)
+2026/11/27 17:13:53 OK   00076_incident_case_drafts.sql (2.07ms)
+2026/11/27 17:13:53 OK   00077_model_connections.sql (5.15ms)
+2026/11/27 17:13:53 OK   00078_model_job_credentials.sql (2.17ms)
+2026/11/27 17:13:53 OK   00079_model_job_context_limit.sql (762.58µs)
+2026/11/27 17:13:53 OK   00080_resource_history_coverage.sql (2.33ms)
+2026/11/27 17:13:53 goose: successfully migrated database to version: 80
+    assistant_real_model_test.go:113: external acceptance: deepseek-flash via api.deepseek.com; fixture profile, paid upstream; 1M context with 8192 output and 120s deadline
+    archive_iam_test.go:43: owned TLS/IAM fixture image=docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e id=77702038c764598ac772f54ee08fd2622e631fc45a00a363d921134f50e2ffbd bucket=assistant-native-f4845a1d tenants=1
+{"time":"2026-11-27T17:13:57.712301+08:00","level":"INFO","msg":"Cluster collection credential rotated","clusterUid":"03339dee-c992-4c3b-b9da-cc1a34b1227e","digestPrefix":"2e99db18","issuedAt":"2026-11-27T09:13:53Z","expiresAt":"2026-11-27T09:43:53Z","fileModifiedAt":"2026-11-27T09:13:53.722974146Z"}
+{"time":"2026-11-27T17:13:57.73982+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":25,"epoch":0}
+{"time":"2026-11-27T17:13:57.7399+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/events":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/pods":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","batch/v1/jobs":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T17:13:59.854643+08:00","level":"WARN","msg":"Graph Lease renewal unavailable","stage":"lease_holder","reason":"graph_not_qualified","elapsedMs":139,"epoch":0}
+{"time":"2026-11-27T17:13:59.854742+08:00","level":"WARN","msg":"Graph ownership not ready","qualification":{"/v1/configmaps":"list_missing","/v1/nodes":"list_missing","/v1/persistentvolumeclaims":"list_missing","/v1/persistentvolumes":"list_missing","/v1/services":"list_missing","apps/v1/daemonsets":"list_missing","apps/v1/deployments":"list_missing","apps/v1/replicasets":"list_missing","apps/v1/statefulsets":"list_missing","discovery.k8s.io/v1/endpointslices":"list_missing","storage.k8s.io/v1/csidrivers":"list_missing","storage.k8s.io/v1/csinodes":"list_missing","storage.k8s.io/v1/storageclasses":"list_missing","storage.k8s.io/v1/volumeattachments":"list_missing"}}
+{"time":"2026-11-27T17:14:10.003585+08:00","level":"WARN","msg":"Graph Lease renewal slow stage","stage":"lease_cas","elapsedMs":207}
+    assistant_real_model_test.go:147: actual native Graph informer + Kubernetes Lease route ready; archive dependency fixture explicitly excluded
+2026/11/27 17:14:28 ERROR investigator dispatch failed reason=MODEL_FAILURE
+    assistant_fault_evidence_live_test.go:159: actual Pod investigation: state=failed metric=false logs=false failed=[] err=<nil>
+    assistant_real_model_test.go:208: investigator diagnostics WARNING:root:model completion failed kind=MODEL_FAILURE exception=BadGatewayError
+        ERROR:root:LLM call failed on model=openai/deepseek-flash (streaming iteration 1): ModelCallError: MODEL_FAILURE
+        Traceback (most recent call last):
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py", line 1216, in call_stream
+            full_response = self.llm.completion(
+                            ^^^^^^^^^^^^^^^^^^^^
+          File "/Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py", line 137, in completion
+            raise ModelCallError(kind) from None
+        investigator.budget.ModelCallError: MODEL_FAILURE
+        investigator-model-failure MODEL_FAILURE 
+        investigator-failure ModelCallError None
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/worker.py 95
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/holmes_adapter.py 153
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/sentry_sdk/tracing_utils.py 1154
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 657
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/tool_calling_llm.py 1216
+        investigator-failure ModelCallError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 137
+        investigator-failure BadGatewayError 502
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/src/investigator/budget.py 128
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/holmes/core/llm.py 768
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1775
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/utils.py 1596
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 4614
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 2473
+        investigator-failure BadGatewayError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py 607
+        investigator-failure OpenAIError 502
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2781
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/main.py 2753
+        investigator-failure OpenAIError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 863
+        investigator-failure InternalServerError 502
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py 344
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 503
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/litellm/llms/openai/openai.py 478
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_legacy_response.py 369
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_utils/_utils.py 298
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py 1296
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1375
+        investigator-failure InternalServerError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1148
+        investigator-failure HTTPStatusError 502
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/openai/_base_client.py 1128
+        investigator-failure HTTPStatusError /Users/mssc/Documents/Code/ops/platform/services/investigator/.venv/lib/python3.12/site-packages/httpx/_models.py 829
+        
+    archive_iam_test.go:191: retained owned Archive fixture id=77702038c764598ac772f54ee08fd2622e631fc45a00a363d921134f50e2ffbd label=db9424e6-c612-4150-8f2a-b67add56fa29 bucket=assistant-native-f4845a1d private-material-directory=/Users/mssc/Library/Caches/ops-protected-integration/archive-iam-3747683963; process stopped, no storage/identity deletion
+    migrations_test.go:530: retained owned integration database=sp03_mig_908f02111c004f569e573ced2e70ffd7 test=TestAssistantActualFaultEvidence reason=audit.records; no automatic protected cleanup
+--- FAIL: TestAssistantActualFaultEvidence (45.87s)
+FAIL
+FAIL	ops-platform/test/integration	850.102s
+FAIL

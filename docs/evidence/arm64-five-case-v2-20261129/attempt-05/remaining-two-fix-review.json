@@ -1,0 +1,26 @@
+{
+  "reviewer": "Codex",
+  "reviewerType": "agent",
+  "independentHumanReview": false,
+  "scope": "remaining aggregate-detail suggestions and uncommitted read failures",
+  "files": {
+    "services/investigator/src/investigator/assistant_binding.py": "sha256:4e24f7c3f11c755a225d2c989f08ca9645445888a922e368c5a5064fac75a318",
+    "services/investigator/src/investigator/holmes_adapter.py": "sha256:99aae8355f93a1b95335ccbc78d2d97bdc33b04d15e406432e1b7841fe6cba3f",
+    "services/investigator/tests/test_assistant_binding.py": "sha256:de42c6c534a4a74cc3979278e423b85d28c1a64942e96cfd7cb9091d39dc1305",
+    "services/investigator/tests/test_mcp_receipt_recovery.py": "sha256:4f574ec4f3fa0c0d9b7db39be5537a04541aebf2457dbcb2c37161c4e7e1a2a5"
+  },
+  "checks": [
+    "Caller holmes_adapter.decode grounds suggestions and validates against fresh committed Steps before publishing",
+    "Suggestions use only successful describe_analysis_dataset receipts and preserve scope/window; numeric facts unchanged",
+    "Preallocation 403 returns readExecuted=false and committedReceipt=false; never invokes MCP or creates fake Steps",
+    "401/500/renewal errors still abort; lost-MCP-reply recovery unchanged",
+    "Uncommitted JOB_API/SOURCE error codes and HTTP failure claims rejected; real failed Step codes allowed",
+    "Same one-repair model budget retained; no authority or source coverage invented"
+  ],
+  "verdict": "two requested fixes passed native acceptance; overall frozen five-case remains FAIL4/5 due to grouping intent",
+  "notChecked": [
+    "formal signed offline release",
+    "AMD64 native runtime",
+    "all natural language paraphrases"
+  ]
+}

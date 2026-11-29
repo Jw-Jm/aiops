@@ -19,6 +19,10 @@ func validateList(q Query) error {
 	if q.QueryKind != "list" {
 		return nil
 	}
+	// An explicit out-of-grant selector is forbidden, not an empty count.
+	if q.Namespace != "" && !q.Scope.ClusterScoped && (q.Namespace == "__cluster__" || !slices.Contains(q.Scope.Namespaces, q.Namespace)) {
+		return ErrScope
+	}
 	if !slices.Contains([]string{"", "canonicalId", "name", "kind", "namespace", "health", "updatedAt"}, q.Sort) || !slices.Contains([]string{"", "asc", "desc"}, q.Order) || !slices.Contains([]string{"", "normal", "abnormal", "unknown", "degraded"}, q.Health) {
 		return errors.New("INVALID_ARGUMENT")
 	}

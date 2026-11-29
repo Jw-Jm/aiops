@@ -1,0 +1,311 @@
+{
+  "schemaVersion": "recorded-answer-replay/v1",
+  "asOf": "2026-11-29",
+  "sourceObservationsDigest": "sha256:67d86b1b26130c958ce708038fb861c69460fa1512d1d3829cbfbc8c14f558dd",
+  "model": "deepseek-flash",
+  "replayOnly": true,
+  "liveAcceptance": false,
+  "mcpOrJobExecuted": false,
+  "originalObservationsModified": false,
+  "reconstructedMetadata": "queryOperation/valueTimeBasis from captured QueryIntent, matching the new HTTP handler; context from exported frozen fields",
+  "maximumProviderRequestsThisRun": 4,
+  "providerRequestsThisRun": 1,
+  "retainedTurnsFromPriorReplay": 2,
+  "turns": [
+    {
+      "caseId": "zh-002",
+      "turn": 1,
+      "sourceTurnId": "01a224da-fbac-764d-a542-44d262026211",
+      "sourceObservationDigest": "sha256:7ee9c11a83275e62264125ae618f57d675028ec941b23f666a17c76da15252c7",
+      "projectionCounts": [],
+      "answer": {
+        "schemaVersion": "assistant-answer/v1",
+        "answerKind": "diagnosis",
+        "summary": "已知现象：绑定的 Node eval-target（zh-002-eval-incident-r1）在某些观测点上 health=abnormal、Ready 条件为 False（reason=ControlledNotReady），最近观测时间为 2026-11-29T01:10:55Z；在 00:10:34Z–01:10:34Z 窗口末端求值的 metrics.node-ready 聚合结果为 0 个 Ready 资源，这与 NotReady 状态一致。未确认原因：kubelet 日志查询返回 SOURCE_DEGRADED，也没有网络采样，而且 findings 与正式 RCA/action plan 均为空，因此不能判定是 kubelet 运行时故障、网络隔离，还是受控/人为设置的非 Ready。",
+        "factRefs": [
+          {
+            "queryResultId": "01a224db-0b97-76ab-8d18-65b0db3c0945",
+            "factId": "sha256:10c121b964e93b894e2aa6ef601fe872b237470c72238b43c2c0d166312f8f3b"
+          }
+        ],
+        "queryResultRefs": [
+          "01a224db-0b97-76ab-8d18-65b0db3c0945"
+        ],
+        "evidenceRefs": [],
+        "entityRefs": [
+          "k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Node/zh-002-eval-incident-r1"
+        ],
+        "missingEvidence": [
+          "kubelet 日志不可用：logs.records 查询返回 SOURCE_DEGRADED，无法确认 NotReady 的触发时刻与 kubelet 侧报错。",
+          "缺少网络采样/连通性观测，无法验证控制面到节点（10250）及节点到 API server 的路径状态。",
+          "缺少该 Node 的历史观测与变更记录（resource_history/resource_changes 未读），状态翻转时间线与配置/版本变更未知。",
+          "findings.occurrences 为空，没有标准化异常可作为佐证。",
+          "get_formal_references 为空且 currentRcaRevision=0，没有已提交的 RCA 或行动方案可供引用。"
+        ],
+        "degradedSources": [
+          "execute_analysis_query（logs.records）失败：errorCode=SOURCE_DEGRADED，日志来源在本冻结范围内不可用。"
+        ],
+        "warnings": [
+          "metrics.node-ready 的 aggregate 为窗口末端单点求值（valueTimeBasis=instant_at_window_end），仅证明 01:10:34Z 时刻的 Ready 计数，不代表整个窗口的持续状态。",
+          "Node 属性与 Ready 条件仅在其 lastObservedAt=2026-11-29T01:10:55Z 成立，不能外推到更早时间点。"
+        ],
+        "nextChecks": [
+          "在冻结窗口内读取该节点的 resource_history，核验 observed_at 覆盖范围与 Ready 条件翻转时间线，并显式记录覆盖缺口。",
+          "读取该节点的 resource_findings 与 resource_changes，检查标准化 finding 以及对象版本/字段变更（如 kubelet 版本、taint、spec 变更）。",
+          "确认日志/网络来源的资格状态与覆盖范围（或按 logs.records 的 samples 操作、limit<=20 重试），定位 SOURCE_DEGRADED 属未配置、未验证覆盖还是超时。"
+        ],
+        "scopeSummary": "租户 ed7963e9-6a1b-4773-ad46-f6f4878d3f57，集群 sp05-cluster，cluster-scoped 资源 Node zh-002-eval-incident-r1（k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Node/zh-002-eval-incident-r1），关联 Incident 822e94dd-3fbd-4004-b62e-88e603a09073（open，revision 1）。",
+        "asOf": "2026-11-29T01:11:04.760783Z",
+        "partial": true,
+        "hypotheses": [
+          {
+            "key": "controlled-not-ready",
+            "summary": "Ready=False 的 reason 为 ControlledNotReady，可能是受控/人为造成的非 Ready（维护、注入或状态受控变更），而非自发故障。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "缺少 Node 对象变更历史，无法确认是否存在人为 cordon/taint 或注入操作。",
+              "缺少与状态翻转时刻对齐的审计或执行记录。"
+            ],
+            "nextChecks": [
+              "读取 resource_changes 检查该时间窗内 Node 对象字段与版本变更。"
+            ]
+          },
+          {
+            "key": "kubelet-or-network-failure",
+            "summary": "也可能是节点侧 kubelet 不可用或控制面到节点网络路径中断，导致 Ready 条件被判为 False。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "kubelet 日志与 kubelet 自身指标缺失（日志来源 SOURCE_DEGRADED）。",
+              "无网络流采样或到 10250 端口的探测结果。"
+            ],
+            "nextChecks": [
+              "在来源资格确认后读取该节点日志样例，观察 kubelet 启动/心跳错误。",
+              "获取控制面到节点的网络采样或探测证据以验证连通性。"
+            ]
+          }
+        ],
+        "clarification": null,
+        "formalRefs": [],
+        "faultChain": [],
+        "faultChainContextRef": null,
+        "resourceSourceSteps": []
+      },
+      "schemaValid": true,
+      "usage": {
+        "prompt_tokens": 7172,
+        "completion_tokens": 2613,
+        "total_tokens": 9785,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1411,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 7172
+      }
+    },
+    {
+      "caseId": "zh-003",
+      "turn": 1,
+      "sourceTurnId": "01a224db-21e6-7efb-ba3a-8ccc848cfc9e",
+      "sourceObservationDigest": "sha256:36d6122c0829ca94e762b7da2ef3b4607dbcd763c5d1f75448cf5f3ccd8ad192",
+      "projectionCounts": [
+        {
+          "baselines": 1,
+          "records": 35,
+          "events": 0
+        },
+        {
+          "changes": 35,
+          "executions": 0
+        }
+      ],
+      "answer": {
+        "schemaVersion": "assistant-answer/v1",
+        "answerKind": "diagnosis",
+        "summary": "在绑定范围内（tenant ed7963e9-6a1b-4773-ad46-f6f4878d3f57 / cluster sp05-cluster / namespace eval-resource-r1），已提交的当前快照显示 Pod eval-target 的容器 app 处于 CrashLoopBackOff（Ready=False），lastState 为 terminated/reason=Error/exitCode=1，restartCount 已计为 3，说明确有终止并重启的观察事实。但 get_resource_context 返回的真实关系边为空（edgeCount=0，且带 scope_limited 警告），resource_history 的 events 为空、nativeEventTimeCoverage 未获证实，也没有任何退出日志或容器日志被读取，因此不能构造传播链，只能把重启原因留作待查假设。",
+        "factRefs": [],
+        "queryResultRefs": [],
+        "evidenceRefs": [],
+        "entityRefs": [
+          "k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Pod/zh-003-eval-resource-r1"
+        ],
+        "missingEvidence": [
+          "真实关系边缺失：get_resource_context edges 为空且 relationScope=frozen_authorization/native-history-v1、warnings 含 scope_limited，无法判定任何上游依赖或影响方向",
+          "退出日志/容器日志缺失：未读取 app 容器上一次终止实例的 stdout/stderr，exitCode=1 的直接原因不可解释",
+          "原生日志与事件时间覆盖缺失：resource_history events 为空、nativeEventTimeCoverage=native_occurrence_time_not_attested，missingEvidence 含 native_event_history_missing",
+          "历史与变更返回被截断：resource_history complete=false、truncated=true（仅回收到约 09:04:56+08:00 的观察），resource_changes 亦 complete=false、truncated=true",
+          "变更时间不可靠且仅版本号：所有 change 的 kind=object_version_only、timeReliable=false、fields 为空，不能证明字段级变化时序或其与重启的先后",
+          "无已存储 Finding：resource_findings findings 为空，coverageBoundary 仅为 stored_outbox_observed_at 的已存修订，不代表外部检测器覆盖"
+        ],
+        "degradedSources": [
+          "scope_limited"
+        ],
+        "warnings": [
+          "resource_graph_partial_scope_limited",
+          "history_reply_truncated",
+          "change_event_time_unreliable",
+          "no_incident_bound"
+        ],
+        "nextChecks": [
+          "读取 app 容器上一次终止实例的退出日志/标准输出，定位 exitCode=1 的直接退出原因",
+          "补齐并核对 eval-target 的 owner 工作负载、节点、Service/PVC 真实关系边（当前 relations 为空、图谱 scope_limited），仅作依赖说明不作因果",
+          "在冻结窗口 2026-11-29T00:59:10Z–01:09:10Z 内补取 Pod/Node 层事件流与指标，并分页重跑 resource_history / resource_changes 以消除截断"
+        ],
+        "scopeSummary": "授权域：tenant ed7963e9-6a1b-4773-ad46-f6f4878d3f57，cluster sp05-cluster，namespace eval-resource-r1，唯一资源 k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Pod/zh-003-eval-resource-r1；冻结窗口 2026-11-29T00:59:10Z 至 2026-11-29T01:09:10Z（Asia/Shanghai）；无 Incident，任务类型 resource_troubleshooting；Pod 历史覆盖证明（history-coverage-proof/v1，observed_at 层面）为 complete，但回复本身 truncated。",
+        "asOf": "2026-11-29T01:11:10.566555Z",
+        "partial": true,
+        "hypotheses": [
+          {
+            "key": "app 容器自身启动后异常退出导致 CrashLoopBackOff",
+            "summary": "当前快照的容器状态（waiting=CrashLoopBackOff、lastState terminated reason=Error、exitCode=1、restartCount=3）与 app 容器进程以非零码退出相符；这是对已观测终止事实的假设，非确认根因，仍需退出日志与退出码上下文验证。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "app 容器上一次终止实例的退出日志/标准错误输出",
+              "退出码 1 对应的应用侧报错栈或配置加载失败记录"
+            ],
+            "nextChecks": [
+              "读取上一次终止容器的退出日志并比对 exitCode=1"
+            ]
+          },
+          {
+            "key": "外部依赖（节点或所依赖的 Service/PVC）导致重启",
+            "summary": "Pod 的 relations 与 relationRuleVersion=native-history/v1 下 relationsComplete=true，但图谱 edges 为空且 scope_limited，无法证伪也无法证实存在上游依赖故障；依赖关系即使成立也只表示关联，不构成因果。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "真实关系边（edgeCount=0，图谱 scope_limited）",
+              "节点条件、Service/PVC 可用性在同一冻结窗口内的观测"
+            ],
+            "nextChecks": [
+              "补齐关系边后核对同窗口内依赖对象的状态观测"
+            ]
+          }
+        ],
+        "clarification": null,
+        "formalRefs": [],
+        "faultChain": [],
+        "faultChainContextRef": null,
+        "resourceSourceSteps": []
+      },
+      "schemaValid": true,
+      "usage": {
+        "prompt_tokens": 27818,
+        "completion_tokens": 1964,
+        "total_tokens": 29782,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 766
+        },
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 26026
+      }
+    },
+    {
+      "caseId": "zh-004",
+      "turn": 1,
+      "sourceTurnId": "01a224db-3f08-79a8-82be-e1b00a8ca7b4",
+      "sourceObservationDigest": "sha256:d46b9fac38f351d6af840c0440d3809bdcceda174a6cfe31da4f45734c1dab7b",
+      "projectionCounts": [
+        {
+          "baselines": 1,
+          "records": 35,
+          "events": 0
+        },
+        {
+          "changes": 35,
+          "executions": 0
+        }
+      ],
+      "finishReason": "stop",
+      "responseLength": 2663,
+      "answer": {
+        "schemaVersion": "assistant-answer/v1",
+        "answerKind": "diagnosis",
+        "summary": "在冻结窗口 2026-11-29T00:59:17Z–01:09:17Z 内，namespace eval-followup-r1 的 Pod eval-target 容器 app 持续处于 CrashLoopBackOff、Ready=False，其 lastState.terminated 记录为 reason=Error、exitCode=1；当前快照（2026-11-29T01:11:16Z）restartCount=3，而窗口起点 08:59:16+08:00 的基线已是 3，且已返回的 35 条观测中该值恒为 3，即这些重启计数发生在其之前，未被观测到新增重启。由于缺少容器日志、terminated 时间戳与原生事件时间，崩溃根因保持假设，不能确认因果。",
+        "factRefs": [],
+        "queryResultRefs": [],
+        "evidenceRefs": [],
+        "entityRefs": [
+          "k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Pod/zh-004-eval-followup-r1"
+        ],
+        "missingEvidence": [
+          "容器 app 的 stdout/stderr 日志（含前一次容器退出前输出）未曾读取，无法解释 exitCode=1",
+          "lastState.terminated 的 startedAt/finishedAt 时间戳缺失，重启发生时刻无法定位",
+          "events 回执为空且 nativeEventTimeCoverage=native_occurrence_time_not_attested，缺少 Backoff/Unhealthy 事件时间，不能据此判定窗口内无事件",
+          "resource_history 回执 truncated=true、complete=false，仅返回到 09:05:06+08:00，窗口后段观测缺失",
+          "resource_changes 仅 35 条 object_version_only 且 timeReliable=false，缺少镜像/探针/资源等字段级变更证据"
+        ],
+        "degradedSources": [],
+        "warnings": [
+          "get_resource_context 返回 partial=true，warnings 含 scope_limited（图边为空，仅 1 个节点）",
+          "resource_history 与 resource_changes 均 truncated=true，不能据此描述整个窗口保持不变"
+        ],
+        "nextChecks": [
+          "在具备日志源资格的范围内读取容器 app 当前容器与前一次容器（--previous）的日志，定位 exitCode=1 的崩溃输出",
+          "读取 liveness/readiness 探针与 resources 配置，并获取该 Pod 的 Backoff/Unhealthy 原生事件时间戳",
+          "按同一冻结窗口重试 resource_history，补齐 09:05:06–09:09:17+08:00 的截断观测"
+        ],
+        "scopeSummary": "租户 ed7963e9-6a1b-4773-ad46-f6f4878d3f57 / 集群 sp05-cluster / namespace eval-followup-r1 / Pod eval-target（k8s+v1://ed7963e9-6a1b-4773-ad46-f6f4878d3f57/sp05-cluster/core/Pod/zh-004-eval-followup-r1），冻结窗口 2026-11-29T00:59:17Z–01:09:17Z（Asia/Shanghai）；/v1/pods、/v1/events 等 17 条流在覆盖证明中标记 complete 且无 gaps，但回执本身被截断。",
+        "asOf": "2026-11-29T01:11:19Z",
+        "partial": true,
+        "hypotheses": [
+          {
+            "key": "app 进程自身以非零退出码崩溃，触发 kubelet 重启并进入 CrashLoopBackOff（假设）",
+            "summary": "容器 app 的 lastState.terminated 为 reason=Error、exitCode=1，当前 state.waiting.reason=CrashLoopBackOff、Ready=False，符合应用启动后自行失败退出的模式；但缺少日志与退出时间戳，无法区分配置缺失、依赖不可达、启动脚本失败等具体原因。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "容器 app 日志（当前与前一次容器）",
+              "terminated 的 startedAt/finishedAt",
+              "探针失败与 Backoff 事件时间"
+            ],
+            "nextChecks": [
+              "读取容器 app 当前与前一次容器日志",
+              "获取原生事件中 Backoff/Unhealthy 的时间与消息"
+            ]
+          },
+          {
+            "key": "可观测的新增重启主要发生在窗口观测之前，窗口内处于退避等待（假设）",
+            "summary": "基线 08:59:16+08:00 已是 restartCount=3 与 CrashLoopBackOff，已返回的 35 条观测该值恒为 3，未观测到重启计数增长；因历史被截断且缺少原生重启事件时间，不能推论整个窗口未发生重启。",
+            "supports": [],
+            "conflicts": [],
+            "missingEvidence": [
+              "覆盖 09:05:06–09:09:17+08:00 的完整窗口观测",
+              "kubelet 重启事件的原生时间戳"
+            ],
+            "nextChecks": [
+              "补齐窗口后段观测后再判断重启次数是否增长"
+            ]
+          }
+        ],
+        "clarification": null,
+        "formalRefs": [],
+        "faultChain": [],
+        "faultChainContextRef": null,
+        "resourceSourceSteps": []
+      },
+      "schemaValid": true,
+      "usage": {
+        "prompt_tokens": 27950,
+        "completion_tokens": 3387,
+        "total_tokens": 31337,
+        "prompt_tokens_details": {
+          "cached_tokens": 27776
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2242
+        },
+        "prompt_cache_hit_tokens": 27776,
+        "prompt_cache_miss_tokens": 174
+      }
+    }
+  ]
+}

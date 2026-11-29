@@ -191,7 +191,7 @@ def test_external_query_hint_intersects_coverage_without_mutating_receipt():
     context = {"requestedAt": "2026-11-08T04:15:01Z", "requestedTimeRange": {
         "from": "2026-11-08T04:10:01Z", "to": "2026-11-08T04:15:01Z", "timezone": "Asia/Shanghai"}}
     capability = {"datasetId": "metrics.pod-cpu", "operation": "trend", "status": "continuous_verified",
-        "coverageFrom": "2026-11-08T04:09:00Z", "coverageTo": "2026-11-08T04:14:42.394Z",
+        "coverageFrom": "2026-11-08T04:04:00Z", "coverageTo": "2026-11-08T04:14:42.394Z",
         "verifiedUntil": "2026-11-08T04:15:24Z", "maxWindowSeconds": 1800}
     receipt = {"data": {**context, "sourceCapabilities": [capability]}}
     original = copy.deepcopy(receipt)
@@ -203,7 +203,11 @@ def test_external_query_hint_intersects_coverage_without_mutating_receipt():
                     {"coverageTo": "2026-11-08T04:09:59Z"}, {"maxWindowSeconds": 60},
                     {"coverageTo": "invalid"}):
         assert available_requested_range(context, {**capability, **changes}) is None
-    assert available_requested_range(context, {**capability, "coverageFrom": "2026-11-08T04:10:02.1Z"})["from"] == "2026-11-08T04:10:03Z"
+    assert available_requested_range(context, {**capability, "operation": "aggregate", "coverageFrom": "2026-11-08T04:10:02.1Z"})["from"] == "2026-11-08T04:10:03Z"
+    narrowed = available_requested_range(context, {**capability, "coverageFrom": "2026-11-08T04:06:02.1Z", "status": "qualification_configured"})
+    assert narrowed["from"] == "2026-11-08T04:11:03Z"
+    assert narrowed["to"] == "2026-11-08T04:14:03Z"
+    assert available_requested_range(context, {**capability, "coverageFrom": "2026-11-08T04:10:00Z"}) is None
 
 def test_focus_is_user_intent_and_never_an_authorization_override():
     job=payload()["job"];job["focus"]="只看最近一次重启"
@@ -218,3 +222,255 @@ def test_focus_is_user_intent_and_never_an_authorization_override():
     # The frozen platform context is unchanged by the focus.
     trusted=[p for p in prompt if p["role"]=="system" and "trusted_context" in p["content"]][0]
     assert "只看最近一次重启" not in trusted["content"]
+
+
+def test_query_hints_preserve_frozen_window_and_count_both_trend_endpoints():
+    from investigator.assistant_binding import model_tool_result
+    context = {"requestedAt":"2026-11-27T05:45:00Z", "binding":{"timezone":"Asia/Shanghai", "resourceContext":{"timeRange":{"from":"2026-11-27T05:30:00Z","to":"2026-11-27T05:40:00Z","timezone":"Asia/Shanghai"}}}, "sourceCapabilities":[{"datasetId":"metrics.pod-restarts","operation":"trend","status":"qualification_configured","coverageFrom":"2026-11-27T04:00:00Z","coverageTo":"2026-11-27T05:44:30Z","verifiedUntil":"2026-11-27T05:50:00Z","maxWindowSeconds":7200}]}
+    original=copy.deepcopy(context)
+    group=model_tool_result("get_assistant_context",{"data":context})["data"]["sourceCapabilities"][0]
+    plan=group["trendPlan"]
+    assert plan=={"timeRange":context["binding"]["resourceContext"]["timeRange"],"stepSeconds":60,"dimensions":["time"],"limit":11}
+    assert "availableSourceTimeRange" not in group
+    assert context==original
+    context["requestedTimeRange"]={"from":"2026-11-27T05:35:00Z","to":"2026-11-27T05:40:00Z","timezone":"Asia/Shanghai"}
+    group=model_tool_result("get_assistant_context",{"data":context})["data"]["sourceCapabilities"][0]
+    assert group["trendPlan"]["timeRange"]==context["requestedTimeRange"]
+
+
+def test_source_only_hint_does_not_claim_a_user_window_or_continuous_coverage():
+    from investigator.assistant_binding import model_tool_result
+    context={"requestedAt":"2026-11-27T05:45:00Z","binding":{"timezone":"Asia/Shanghai"},"sourceCapabilities":[{"datasetId":"metrics.node-ready","operation":"aggregate","status":"qualification_configured","coverageFrom":"2026-11-27T05:30:00Z","coverageTo":"2026-11-27T05:40:00Z","verifiedUntil":"2026-11-27T05:50:00Z","maxWindowSeconds":3600}]}
+    group=model_tool_result("get_assistant_context",{"data":context})["data"]["sourceCapabilities"][0]
+    assert "availableRequestedTimeRange" not in group
+    assert group["availableSourceTimeRange"]=={"from":"2026-11-27T05:30:00Z","to":"2026-11-27T05:40:00Z","timezone":"Asia/Shanghai"}
+    assert group["status"]=="qualification_configured"
+    context["sourceCapabilities"][0]["status"]="expired"
+    group=model_tool_result("get_assistant_context",{"data":context})["data"]["sourceCapabilities"][0]
+    assert "availableSourceTimeRange" not in group
+
+
+def test_query_hint_refuses_missing_or_naive_coverage_and_future_observations():
+    from investigator.assistant_binding import model_tool_result
+    context={"requestedAt":"2026-11-27T05:45:00Z","binding":{"timezone":"UTC"},"sourceCapabilities":[{"datasetId":"metrics.node-ready","operation":"aggregate","status":"qualification_configured","coverageFrom":None,"coverageTo":"2026-11-27T05:50:00Z","verifiedUntil":"2026-11-27T05:55:00Z","maxWindowSeconds":3600}]}
+    projected=lambda:model_tool_result("get_assistant_context",{"data":context})["data"]["sourceCapabilities"][0]
+    assert "availableSourceTimeRange" not in projected()
+    context["sourceCapabilities"][0]["coverageFrom"]="2026-11-27T05:30:00"
+    assert "availableSourceTimeRange" not in projected()
+    context["sourceCapabilities"][0]["coverageFrom"]="2026-11-27T05:30:00Z"
+    assert projected()["availableSourceTimeRange"]["to"]==context["requestedAt"]
+
+
+def test_unbound_source_hint_is_bounded_without_cutting_a_frozen_request():
+    from investigator.assistant_binding import model_tool_result, available_requested_range
+    capability={"datasetId":"metrics.node-ready","operation":"aggregate","status":"qualification_configured","coverageFrom":"2026-11-27T04:00:00Z","coverageTo":"2026-11-27T06:00:00Z","verifiedUntil":"2026-11-27T06:30:00Z","maxWindowSeconds":3600}
+    context={"requestedAt":"2026-11-27T06:10:00Z","binding":{"timezone":"UTC"},"sourceCapabilities":[capability]}
+    group=model_tool_result("get_assistant_context",{"data":context})["data"]["sourceCapabilities"][0]
+    assert group["availableSourceTimeRange"]=={"from":"2026-11-27T05:00:00Z","to":"2026-11-27T06:00:00Z","timezone":"UTC"}
+    context["requestedTimeRange"]={"from":"2026-11-27T04:00:00Z","to":"2026-11-27T06:00:00Z","timezone":"UTC"}
+    assert available_requested_range(context,capability) is None
+
+
+def test_truncated_history_counts_are_local_to_the_current_reply_and_keep_proof_limits():
+    from investigator.assistant_binding import model_tool_result
+    history = {"state": "succeeded", "partial": True, "data": {
+        "records": [{"observationId": str(i)} for i in range(35)],
+        "baselines": [{"observationId": "before-window"}], "events": [],
+        "returnedCounts": {"records": 41}, "truncated": True, "complete": False,
+        "coverageProofs": [{"status": "complete"}],
+        "missingEvidence": ["history_limit_reached"]}}
+    original = copy.deepcopy(history)
+    projected = model_tool_result("resource_history", history)["data"]
+    assert projected["returnedCounts"] == {"records": 35, "baselines": 1, "events": 0}
+    assert projected["truncated"] is True and projected["complete"] is False
+    assert projected["coverageProofs"] == history["data"]["coverageProofs"]
+    assert projected["missingEvidence"] == ["history_limit_reached"]
+    assert history == original
+    changes = {"data": {"changes": [{"observationId": str(i)} for i in range(35)],
+                        "executions": [], "truncated": True}}
+    assert model_tool_result("resource_changes", changes)["data"]["returnedCounts"] == {"changes": 35, "executions": 0}
+    assert model_tool_result("resource_history", {"data": {"records": []}})["data"]["returnedCounts"] == {"records": 0}
+
+
+def test_single_point_time_basis_and_sample_times_survive_model_projection():
+    from investigator.assistant_binding import model_tool_result
+    receipt = {"state": "succeeded", "data": {"queryOperation": "aggregate",
+        "valueTimeBasis": "instant_at_window_end", "storedQueryResult": {
+            "queryResultId": "committed", "facts": [{"factId": "ready-zero", "value": 0}],
+            "result": {"datasetId": "metrics.node-ready", "status": "complete",
+                       "timeRange": {"from": "2026-11-29T00:00:00Z", "to": "2026-11-29T01:00:00Z"},
+                       "rows": [{"value": 0}]}}}}
+    assert model_tool_result("execute_analysis_query", receipt) == receipt
+    assert "valueTimeBasis" not in model_tool_result("execute_analysis_query", {"data": {}})["data"]
+
+
+def test_boundary_schema_rejects_full_window_claim_despite_complete_checkpoints():
+    from investigator.assistant_binding import output_schema_for_steps
+    from jsonschema import Draft202012Validator, ValidationError
+    steps = [{"toolName": "resource_history", "state": "succeeded", "result": {"data": {
+        "records": [{}] * 35, "baselines": [{}], "truncated": True,
+        "coverageProofs": [{"status": "complete"}]}}}]
+    summary_schema = output_schema_for_steps(steps, "resource_troubleshooting")["allOf"][0]["then"]["properties"]["summary"]
+    accepted = summary_schema["enum"][0]
+    Draft202012Validator(summary_schema).validate(accepted)
+    assert "35 条窗口历史观测" in accepted and "1 条窗口起点基线" in accepted
+    # Even a model that admits truncation elsewhere cannot make this assertion.
+    with pytest.raises(ValidationError):
+        Draft202012Validator(summary_schema).validate("整个十分钟窗口内持续异常，41 条观测保持不变。")
+    steps[0]["result"]["data"]["truncated"] = False
+    assert "enum" not in output_schema_for_steps(steps, "resource_troubleshooting")["properties"]["summary"]
+    assert "enum" not in output_schema_for_steps(steps, "data_query")["properties"]["summary"]
+
+
+def test_boundary_schema_cannot_promote_point_ready_zero_to_a_window_fact():
+    from investigator.assistant_binding import output_schema_for_steps
+    from jsonschema import Draft202012Validator, ValidationError
+    step = {"toolName": "execute_analysis_query", "state": "succeeded", "result": {"data": {
+        "queryOperation": "aggregate", "valueTimeBasis": "instant_at_window_end",
+        "storedQueryResult": {"result": {"datasetId": "metrics.node-ready", "rows": [{"value": 0}],
+                                        "timeRange": {"to": "2026-11-29T01:00:00Z"}}}}}}
+    summary_schema = output_schema_for_steps([step], "incident_followup")["allOf"][0]["then"]["properties"]["summary"]
+    assert "Ready 计数为 0" in summary_schema["enum"][0]
+    with pytest.raises(ValidationError):
+        Draft202012Validator(summary_schema).validate("完整窗口内 Ready 数量为零。")
+    step["state"] = "failed"
+    assert "enum" not in output_schema_for_steps([step], "incident_followup")["properties"]["summary"]
+
+
+def test_boundary_summary_uses_the_frozen_anchor_not_a_later_peer_query():
+    from investigator.assistant_binding import observation_boundary_summary
+    steps = [{"toolName": "get_assistant_context", "state": "succeeded", "result": {"data": {
+        "binding": {"resourceContext": {"resources": [{"canonicalId": "pod-anchor"}]}}}}},
+        {"toolName": "resource_history", "state": "succeeded", "result": {"data": {
+            "canonicalId": "pod-anchor", "records": [{}] * 2, "baselines": [{}], "truncated": True}}},
+        {"toolName": "resource_history", "state": "succeeded", "result": {"data": {
+            "canonicalId": "another-resource", "records": [{}] * 9, "baselines": [], "truncated": True}}}]
+    assert "2 条窗口历史观测" in observation_boundary_summary(steps)
+    assert "9 条" not in observation_boundary_summary(steps)
+
+
+def test_grounding_owns_boundary_summary_without_rewriting_raw_candidate_or_clarification():
+    from investigator.assistant_binding import ground_observation_summary, observation_boundary_summary
+    steps = [{"toolName": "resource_history", "state": "succeeded", "result": {"data": {
+        "records": [{}] * 35, "baselines": [{}], "truncated": True}}}]
+    candidate = {"answerKind": "diagnosis", "summary": "41条观测证明整个窗口持续异常", "hypotheses": [{"summary": "尚待核实"}]}
+    frozen = copy.deepcopy(candidate)
+    grounded = ground_observation_summary(candidate, steps, "resource_troubleshooting")
+    assert grounded["summary"] == observation_boundary_summary(steps)
+    assert grounded["hypotheses"] == candidate["hypotheses"]
+    assert candidate == frozen
+    for kind in ("clarification", "unsupported"):
+        other = {**candidate, "answerKind": kind}
+        assert ground_observation_summary(other, steps, "resource_troubleshooting") == other
+    assert ground_observation_summary(candidate, steps, "data_query") == candidate
+
+
+def test_read_plan_does_not_promise_nonexistent_pagination_or_node_hardware_calls():
+    from investigator.assistant_binding import ground_read_plan, model_tool_result
+    steps = [
+        {"toolName": "resource_history", "state": "succeeded", "result": {"data": {"records": [], "baselines": [], "truncated": True}}},
+        {"toolName": "get_resource_context", "state": "succeeded", "result": {"data": {"nodes": [{"canonicalId": "k8s+v1://tenant/cluster/core/Node/node-uid"}]}}},
+    ]
+    candidate = {"answerKind": "diagnosis", "summary": "observed", "nextChecks": ["分页读取被截断的后半段", "对 Node 执行 query_hardware 读取 BMC 事件"],
+                 "hypotheses": [{"summary": "待核实", "nextChecks": ["查询硬件健康与 BMC 事件"]}]}
+    original = copy.deepcopy(candidate)
+    result = ground_read_plan(candidate, steps, "incident_followup")
+    assert "不支持分页" in result["nextChecks"][0]
+    assert "先核验" in result["nextChecks"][1] and "hardware+v1" in result["nextChecks"][1]
+    assert "先核验" in result["hypotheses"][0]["nextChecks"][0]
+    assert candidate == original and result["summary"] == candidate["summary"]
+    assert model_tool_result("resource_history", steps[0]["result"])["data"]["readLimits"] == {"paginationSupported": False, "adjustableLimit": False, "windowSelection": "frozen_windowRole"}
+
+
+def test_read_plan_preserves_supported_reads_and_non_diagnostic_answers():
+    from investigator.assistant_binding import ground_read_plan
+    candidate = {"answerKind": "diagnosis", "nextChecks": ["读取已有日志样例"], "hypotheses": []}
+    assert ground_read_plan(candidate, [], "resource_troubleshooting") == candidate
+    candidate["nextChecks"] = ["读取硬件设备健康"]
+    steps = [{"toolName": "get_resource_context", "state": "succeeded", "result": {"data": {"nodes": [{"canonicalId": "hardware+v1://tenant/cluster/redfish/Server/server-id"}]}}}]
+    assert ground_read_plan(candidate, steps, "resource_troubleshooting") == candidate
+    assert ground_read_plan({"answerKind": "clarification", "nextChecks": ["分页？"]}, steps, "resource_troubleshooting")["nextChecks"] == ["分页？"]
+
+
+def test_truncated_plan_does_not_propose_retention_changes_as_gap_recovery():
+    from investigator.assistant_binding import ground_read_plan
+    steps = [{"toolName": "resource_history", "state": "succeeded", "result": {"data": {"truncated": True}}}]
+    candidate = {"answerKind": "diagnosis", "nextChecks": ["若需完整窗口，请提供历史导出或扩大采集侧保留范围"], "hypotheses": []}
+    result = ground_read_plan(candidate, steps, "resource_troubleshooting")
+    assert "只读核验" in result["nextChecks"][0] and "不修改采集配置" in result["nextChecks"][0]
+    assert "扩大采集侧保留范围" in candidate["nextChecks"][0]
+
+
+def test_incident_history_plan_first_requires_a_real_frozen_window():
+    from investigator.assistant_binding import ground_read_plan
+    steps = [{"toolName": "get_assistant_context", "state": "succeeded", "result": {"data": {}}},
+             {"toolName": "get_resource_context", "state": "succeeded", "result": {"data": {"nodes": [{"canonicalId": "k8s+v1://tenant/cluster/core/Node/node-uid"}]}}}]
+    candidate = {"answerKind": "diagnosis", "nextChecks": ["读取 resource_history/resource_changes 确认状态时序"]}
+    assert "先" in ground_read_plan(candidate, steps, "incident_followup")["nextChecks"][0]
+    assert "合法 windowRole" in ground_read_plan(candidate, steps, "incident_followup")["nextChecks"][0]
+    steps[0]["result"]["data"]["faultChainEvaluationRequest"] = {"fault": {"from": "frozen", "to": "frozen"}}
+    assert ground_read_plan(candidate, steps, "incident_followup") == candidate
+
+
+def test_data_plan_uses_committed_capabilities_instead_of_model_promises():
+    from investigator.assistant_binding import ground_read_plan
+    candidate = {"answerKind": "data", "summary": "3条", "nextChecks": ["具体Incident明细可结合findings.occurrences", "查询incidents.recovery-duration明细"]}
+    original = copy.deepcopy(candidate)
+    steps = [{"toolName": "describe_analysis_dataset", "state": "succeeded", "result": {"data": {"datasets": [{"id": "incidents.records", "operations": ["aggregate"], "dimensions": ["state", "day"]}]}}}]
+    result = ground_read_plan(candidate, steps, "data_query")
+    assert len(result["nextChecks"]) == 1
+    assert "incidents.records" in result["nextChecks"][0] and "state、day" in result["nextChecks"][0]
+    assert "聚合不返回单条记录明细" in result["nextChecks"][0]
+    assert ground_read_plan(candidate, [], "data_query")["nextChecks"] == []
+    steps[0]["state"] = "failed"
+    assert ground_read_plan(candidate, steps, "data_query")["nextChecks"] == []
+    assert result["summary"] == candidate["summary"] and candidate == original
+
+
+def test_uncommitted_source_failure_is_rejected_but_actual_failed_receipt_is_retained():
+    from investigator.assistant_binding import validate_proposal
+    from unittest.mock import patch
+    proposal = {"warnings": ["logs.records返回JOB_API_REJECTED_403"]}
+    with patch("investigator.assistant_binding.Draft202012Validator"):
+        with pytest.raises(ValueError, match="UNCOMMITTED_READ_FAILURE"):
+            validate_proposal(proposal, [], "incident_followup")
+        proposal = {"warnings": ["日志SOURCE_DEGRADED"]}
+        with pytest.raises(ValueError, match="UNCOMMITTED_READ_FAILURE"):
+            validate_proposal(proposal, [{"toolName": "model", "state": "failed", "errorCode": "SOURCE_DEGRADED"}], "incident_followup")
+        validate_proposal(proposal, [{"toolName": "execute_analysis_query", "state": "failed", "errorCode": "SOURCE_DEGRADED"}], "incident_followup")
+
+
+@pytest.mark.parametrize("message", ["日志读取返回403", "logs HTTP 403", "日志返回JOB_API_REJECTED_403"])
+def test_uncommitted_http_failure_in_chinese_or_english_is_rejected(message):
+    from investigator.assistant_binding import validate_proposal
+    from unittest.mock import patch
+    with patch("investigator.assistant_binding.Draft202012Validator"):
+        with pytest.raises(ValueError, match="UNCOMMITTED_READ_FAILURE"):
+            validate_proposal({"warnings": [message]}, [], "incident_followup")
+
+
+@pytest.mark.parametrize("message", ["返回403条Incident", "日志返回 403 条样例", "统计返回500个资源"])
+def test_numeric_counts_are_not_http_failures(message):
+    from investigator.assistant_binding import validate_proposal
+    from unittest.mock import patch
+    with patch("investigator.assistant_binding.Draft202012Validator"):
+        validate_proposal({"summary": message}, [], "data_query")
+
+
+@pytest.mark.parametrize("message", [
+    "统计过去30分钟当前命名空间的故障记录数量，最多50组，按数量降序。",
+    "查询故障总数，不分组", "当前Pod有多少", "Count incidents, up to 50 groups, order by count desc.",
+])
+def test_clear_total_does_not_infer_a_group_from_limit_or_sort(message):
+    from investigator.assistant_binding import ungrouped_total_requested
+    assert ungrouped_total_requested({"message": message})
+
+
+@pytest.mark.parametrize("message", [
+    "统计各命名空间的故障数量", "按namespace统计故障总数", "按状态分组统计数量", "每天的故障数量趋势",
+    "Count incidents by namespace", "Compare incident counts", "读取日志样例数量", "解释现有结果",
+    "总数和按状态分组的数量都要", "继续按刚才维度分组", "Ready数量的平均值", "Explain count semantics",
+])
+def test_explicit_breakdowns_and_series_are_preserved(message):
+    from investigator.assistant_binding import ungrouped_total_requested
+    assert not ungrouped_total_requested({"message": message, "history": [{"content": "故障总数"}]})

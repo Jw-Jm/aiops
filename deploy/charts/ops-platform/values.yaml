@@ -40,6 +40,8 @@ runtime:
     tenantId: ""
     publicOrigin: ""
     mfaTransitKey: ""
+    # Optional independently provisioned key; empty preserves the MFA-key fallback.
+    modelTransitKey: ""
 
 # SP04 uses the existing Worker. Identity and source credentials are provisioned
 # independently and never embedded in ConfigMap or Bundle values.

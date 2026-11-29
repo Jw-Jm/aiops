@@ -265,8 +265,12 @@ func TestResourceFilterOptionsUseWholeAuthorizedSnapshot(t *testing.T) {
 	}
 	q.Scope.ClusterScoped = false
 	got, err = g.Query(t.Context(), q)
-	if err != nil || len(got.Nodes) != 0 || got.Summary.FilterOptions.ClusterScoped {
-		t.Fatalf("cluster scope authorization: %+v %v", got, err)
+	if !errors.Is(err, ErrScope) {
+		t.Fatalf("explicit cluster selector must refuse missing cluster scope: %+v %v", got, err)
+	}
+	q.Namespace = "foreign"
+	if _, err := g.Query(t.Context(), q); !errors.Is(err, ErrScope) {
+		t.Fatalf("explicit namespace outside grant returned empty success: %v", err)
 	}
 	q.Namespace = ""
 	q.Scope.Resources = []string{resource.CanonicalID{Domain: "k8s", Tenant: "tenant-a", Scope: "cluster-a", APIGroup: "core", Kind: "Service", StableID: "02"}.String()}

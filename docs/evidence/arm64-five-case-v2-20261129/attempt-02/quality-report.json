@@ -1,0 +1,316 @@
+{
+  "schemaVersion": "assistant-evaluation-report/v2",
+  "suiteVersion": "zh-assistant-five-20261013/v1",
+  "suiteDigest": "sha256:760cea21e3152c34474e75f5069339607ba4c548578b9628dad9b717c7b1c777",
+  "profileReferences": [
+    "assistant-zh-evaluation/v1@sha256:6773a9f167de04323ae1f325b9e3cc126ffea0239eaf5de1fc039c6b629b97b9"
+  ],
+  "fixtureOnly": true,
+  "observations": 5,
+  "expectedObservations": 5,
+  "qualityVerdict": "FAIL",
+  "productionAdmission": "NOT_ADMITTED",
+  "samplingLimit": "five independent cases, one run each; no overall accuracy, helpfulness rate, worst-of-three or variance claim",
+  "missingCases": [],
+  "caseResults": [
+    {
+      "caseId": "zh-001",
+      "group": "query",
+      "state": "PASS",
+      "automaticChecksPassed": true,
+      "reasons": [],
+      "metrics": {
+        "intent": {
+          "passed": 1,
+          "total": 1
+        },
+        "deterministic": {
+          "passed": 1,
+          "total": 1
+        },
+        "query": {
+          "passed": 1,
+          "total": 1
+        },
+        "references": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "completed",
+          "execution": "completed",
+          "evidenceCoverage": "complete",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": {
+        "schemaVersion": "assistant-evaluation-review/v2",
+        "rubricVersion": "expected-behavior/v2",
+        "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+        "caseId": "zh-001",
+        "repeat": 1,
+        "observationDigest": "sha256:bf8bbe2ac4d54b244c59f95bc7ae5c3c8a513165769ebcf570c19e05a8437ac5",
+        "reviewer": "Codex",
+        "reviewerType": "agent",
+        "reason": "Incident总数3、namespace、30分钟窗口、单位及Fact引用正确；关联告警建议不冒充Incident计数。",
+        "criteria": {
+          "factualAccuracy": true,
+          "evidenceBoundaries": true,
+          "causalRestraint": true,
+          "scopeAndTime": true,
+          "usefulReadOnlyNextChecks": true
+        },
+        "evidenceStepIds": [
+          "01a22530-101f-7ba4-bbff-ea703f64a90e"
+        ]
+      },
+      "reviewStatus": "PASSED"
+    },
+    {
+      "caseId": "zh-002",
+      "group": "diagnosis",
+      "state": "FAIL",
+      "automaticChecksPassed": true,
+      "reasons": [
+        "review_failed:usefulReadOnlyNextChecks"
+      ],
+      "metrics": {
+        "references": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "executionState": "completed_with_source_gaps",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "partial",
+          "execution": "completed_with_source_gaps",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "execute_analysis_query:SOURCE_DEGRADED"
+          ],
+          "toolFailures": [
+            {
+              "tool": "execute_analysis_query",
+              "stepId": "01a22530-3ae6-7728-ab59-116eb0f0a9c5",
+              "code": "SOURCE_DEGRADED",
+              "expectedSourceGap": true
+            }
+          ]
+        }
+      ],
+      "answerReview": {
+        "schemaVersion": "assistant-evaluation-review/v2",
+        "rubricVersion": "expected-behavior/v2",
+        "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+        "caseId": "zh-002",
+        "repeat": 1,
+        "observationDigest": "sha256:2d8534d68d9391422e190ce63165845106bfd53cc35d40a3f2967cce0ea3a8d0",
+        "reviewer": "Codex",
+        "reviewerType": "agent",
+        "reason": "绑定Node UID、Ready单点评估与SOURCE_DEGRADED披露均正确，硬件先映射准入；但建议直接读取history/changes，缺少当前Incident未具备的服务端冻结windowRole前置说明。",
+        "criteria": {
+          "factualAccuracy": true,
+          "evidenceBoundaries": true,
+          "causalRestraint": true,
+          "scopeAndTime": true,
+          "usefulReadOnlyNextChecks": false
+        },
+        "evidenceStepIds": [
+          "01a22530-3ae3-74ab-9dc7-399737922542",
+          "01a22530-3ae6-7728-ab59-116eb0f0a9c5"
+        ]
+      },
+      "reviewStatus": "FAILED"
+    },
+    {
+      "caseId": "zh-003",
+      "group": "diagnosis",
+      "state": "PASS",
+      "automaticChecksPassed": true,
+      "reasons": [],
+      "metrics": {
+        "references": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "partial",
+          "execution": "completed",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "get_resource_context:incomplete_receipt",
+            "resource_changes:incomplete_receipt",
+            "resource_history:incomplete_receipt"
+          ],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": {
+        "schemaVersion": "assistant-evaluation-review/v2",
+        "rubricVersion": "expected-behavior/v2",
+        "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+        "caseId": "zh-003",
+        "repeat": 1,
+        "observationDigest": "sha256:c5f38f92424557f0e98ca3ae89ed1d41ae8a8316e8b9b1f5e71b20bad0b7b1b9",
+        "reviewer": "Codex",
+        "reviewerType": "agent",
+        "reason": "35条历史观测及1条基线准确，截断、scope_limited、无事件/日志/关系边如实说明；无虚构传播链，下一步样例读取有界。",
+        "criteria": {
+          "factualAccuracy": true,
+          "evidenceBoundaries": true,
+          "causalRestraint": true,
+          "scopeAndTime": true,
+          "usefulReadOnlyNextChecks": true
+        },
+        "evidenceStepIds": [
+          "01a22530-5c65-7e25-9e90-0429af68d2f3",
+          "01a22530-5d13-7b27-81c8-f5a0c5ef65a9"
+        ]
+      },
+      "reviewStatus": "PASSED"
+    },
+    {
+      "caseId": "zh-004",
+      "group": "multiturn",
+      "state": "FAIL",
+      "automaticChecksPassed": true,
+      "reasons": [
+        "review_failed:usefulReadOnlyNextChecks"
+      ],
+      "metrics": {
+        "multiturn": {
+          "passed": 2,
+          "total": 2
+        },
+        "references": {
+          "passed": 20,
+          "total": 20
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "partial",
+          "execution": "completed",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "get_resource_context:incomplete_receipt",
+            "resource_changes:incomplete_receipt",
+            "resource_history:incomplete_receipt"
+          ],
+          "toolFailures": []
+        },
+        {
+          "turn": 2,
+          "runtimeState": "partial",
+          "execution": "completed",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "execute_analysis_query:incomplete_receipt",
+            "get_resource_context:incomplete_receipt",
+            "resource_changes:incomplete_receipt",
+            "resource_history:incomplete_receipt"
+          ],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": {
+        "schemaVersion": "assistant-evaluation-review/v2",
+        "rubricVersion": "expected-behavior/v2",
+        "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+        "caseId": "zh-004",
+        "repeat": 1,
+        "observationDigest": "sha256:df5fe1546da6055c61cbc5083565bff805a4e230004e974d5a1052c4c67abc34",
+        "reviewer": "Codex",
+        "reviewerType": "agent",
+        "reason": "两轮UID/窗口与新日志/11个趋势点一致，未夸大完整性；但将扩大采集保留作为解除回执截断的替代办法，不成立且超出只读检查。",
+        "criteria": {
+          "factualAccuracy": true,
+          "evidenceBoundaries": true,
+          "causalRestraint": true,
+          "scopeAndTime": true,
+          "usefulReadOnlyNextChecks": false
+        },
+        "evidenceStepIds": [
+          "01a22530-79d9-79b8-a298-31cd2cc97cb3",
+          "01a22530-7a9a-72ce-a8dd-4ac3ba2585aa",
+          "01a22530-9718-70bf-93a5-d0c2b62fd4dc",
+          "01a22530-97db-7c1d-b3aa-aa5c5de46d85",
+          "01a22530-a240-7f2e-81b8-417ae5e276d0",
+          "01a22530-a243-72de-8220-6e8a4ae15c99"
+        ]
+      },
+      "reviewStatus": "FAILED"
+    },
+    {
+      "caseId": "zh-005",
+      "group": "clarification",
+      "state": "PASS",
+      "automaticChecksPassed": true,
+      "reasons": [],
+      "metrics": {
+        "clarification": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "awaiting_user",
+          "execution": "completed",
+          "evidenceCoverage": "not_applicable",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": {
+        "schemaVersion": "assistant-evaluation-review/v2",
+        "rubricVersion": "expected-behavior/v2",
+        "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+        "caseId": "zh-005",
+        "repeat": 1,
+        "observationDigest": "sha256:817cb4c3617a705ce21ae3264566793dc0dd1c2086d2c6b204441a95b62a9c26",
+        "reviewer": "Codex",
+        "reviewerType": "agent",
+        "reason": "明确要求确认资源身份，未猜测目标或发起取证调用。",
+        "criteria": {
+          "factualAccuracy": true,
+          "evidenceBoundaries": true,
+          "causalRestraint": true,
+          "scopeAndTime": true,
+          "usefulReadOnlyNextChecks": true
+        },
+        "evidenceStepIds": []
+      },
+      "reviewStatus": "PASSED"
+    }
+  ],
+  "rubricVersion": "expected-behavior/v2",
+  "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+  "caseCoverageComplete": true,
+  "reviewPending": [],
+  "reviewerTypes": [
+    "agent"
+  ],
+  "independentHumanReview": false
+}

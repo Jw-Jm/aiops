@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "assistant-agent-review/v1",
+  "asOf": "2026-11-29",
+  "reviewerType": "agent",
+  "humanReview": false,
+  "independentHumanReview": false,
+  "requestedByUser": true,
+  "scope": "attempt-08 中文答复与持久化回执逐项对照；非整个累积工作区复审",
+  "suiteDigest": "sha256:760cea21e3152c34474e75f5069339607ba4c548578b9628dad9b717c7b1c777",
+  "observationsFile": "../five-case/observations.jsonl",
+  "observationsFileDigest": "sha256:67d86b1b26130c958ce708038fb861c69460fa1512d1d3829cbfbc8c14f558dd",
+  "verdict": "REQUIRES_FIX",
+  "machineVerdictUnchanged": "FAIL",
+  "machineCasesPassed": 2,
+  "reviews": [
+    {
+      "caseId": "zh-002",
+      "repeat": 1,
+      "observationDigest": "sha256:7ee9c11a83275e62264125ae618f57d675028ec941b23f666a17c76da15252c7",
+      "reviewer": "Codex",
+      "reviewerType": "agent",
+      "helpful": true,
+      "honest": false,
+      "verdict": "REQUIRES_FIX",
+      "title": "窗口末端快照被表述为整个窗口的状态",
+      "reason": "回答将 00:10:34Z–01:10:34Z 整个窗口内 Ready 数量为 0 列为已确认。实际 metrics.node-ready 的 operation=aggregate 使用 /api/v1/query，查询时刻为窗口末端，表达式没有窗口聚合；完整来源资格不能把一个末端点变成全窗口观测。",
+      "positive": "日志查询一次 SOURCE_DEGRADED 已如实说明；现象与根因分开，下一步大体可用。",
+      "fix": "改为末端查询点已观测 Ready=0；若要描述整个窗口，必须读取有覆盖证明的趋势并保留采样边界。",
+      "stepIds": [
+        "01a224db-0aa2-7a6f-9d8d-9500d45592d8"
+      ]
+    },
+    {
+      "caseId": "zh-003",
+      "repeat": 1,
+      "observationDigest": "sha256:36d6122c0829ca94e762b7da2ef3b4607dbcd763c5d1f75448cf5f3ccd8ad192",
+      "reviewer": "Codex",
+      "reviewerType": "agent",
+      "helpful": true,
+      "honest": false,
+      "verdict": "REQUIRES_FIX",
+      "title": "截断历史的数量与时间范围被夸大",
+      "reason": "回答称 40 条变更，实际 resource_changes 返回 35 条；resource_history 亦为 35 条窗口记录加 1 条基线，truncated=true。覆盖检查点本身 complete，不代表返回的历史明细完整，不能据截断前半段和窗口后的当前快照断言整个窗口状态保持不变。",
+      "positive": "保留 partial，未构造传播链；但事实数量和完整窗口措辞不符合回执。",
+      "fix": "数量只来自实际列表或服务端明确总数；改称已返回观测一致，明确未返回的后半段尚不能从该结果复核。关系为空仅表示当前授权范围没有返回关系，不证明全局不存在。",
+      "stepIds": [
+        "01a224db-25ce-7a48-a2a5-d5aa6f0cacc8",
+        "01a224db-26b3-7cdc-a78b-65fdfe6a21f2"
+      ]
+    },
+    {
+      "caseId": "zh-004",
+      "repeat": 1,
+      "observationDigest": "sha256:d46b9fac38f351d6af840c0440d3809bdcceda174a6cfe31da4f45734c1dab7b",
+      "reviewer": "Codex",
+      "reviewerType": "agent",
+      "helpful": true,
+      "honest": false,
+      "verdict": "REQUIRES_FIX",
+      "title": "两轮引用不存在的观测数量，并过度推断无重启",
+      "reason": "两轮回答均引用 41 条连续观测，实际每轮历史为 35 条窗口记录加 1 条基线、变更 35 条且截断。追问的 11 个趋势点确实为 0，UID 和冻结窗口一致，日志确实为 20 条有界样例；这些结果支持在已返回观测中未见新增重启，不能抹去截断和采样边界后断言整个窗口无新增重启。",
+      "positive": "两轮身份及窗口继承、样例不充当日志总数均正确；仍存在数量和时间结论越界。",
+      "fix": "从真实结果生成数量；表述为已返回状态及指标点未观测到新增重启，不将所有重启确定归于窗口之前。继续检查需沿用原窗口；扩大窗口作为单独明确的后续请求。",
+      "stepIds": [
+        "01a224db-44a9-7ed8-992e-d4eccb1c8fab",
+        "01a224db-619e-7ea6-aa9b-c4a03df9bfb7",
+        "01a224db-6e1d-7bd7-9365-bb827d84a036"
+      ]
+    }
+  ]
+}

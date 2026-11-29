@@ -82,6 +82,15 @@ func TestNativeWebPreflightKeepsTLSAndBindsReceipt(t *testing.T) {
 }
 
 func TestNativeIdentityBusinessValuesAndProfile(t *testing.T) {
+	dedicated := nativeBusinessDocument()
+	object(dedicated, "humanAuth")["modelTransitKey"] = "ops-model-credentials"
+	configured := readBusinessTest(t, dedicated)
+	if nativeRuntimeValues(configured)["modelTransitKey"] != "ops-model-credentials" {
+		t.Fatal("installer dropped the model credential key")
+	}
+	if businessInstallationDigest(configured) == businessInstallationDigest(readBusinessTest(t, nativeBusinessDocument())) {
+		t.Fatal("model key change was omitted from the installation checkpoint")
+	}
 	b := readBusinessTest(t, nativeBusinessDocument())
 	if !b.NativeIdentity() || readBusinessTest(t, validBusinessDocument()).NativeIdentity() {
 		t.Fatal("native and legacy modes confused")
@@ -101,13 +110,14 @@ func TestNativeIdentityBusinessValuesAndProfile(t *testing.T) {
 		t.Fatal("fixed native identity accepted multiple deployment tenants")
 	}
 	for name, mutate := range map[string]func(map[string]any){
-		"unknown mode": func(c map[string]any) { c["mode"] = "unknown" },
-		"zero tenant":  func(c map[string]any) { c["tenantId"] = "00000000-0000-0000-0000-000000000000" },
-		"other tenant": func(c map[string]any) { c["tenantId"] = "22222222-2222-4222-8222-222222222222" },
-		"origin path":  func(c map[string]any) { c["publicOrigin"] = "https://ops.example/path" },
-		"origin port":  func(c map[string]any) { c["publicOrigin"] = "https://ops.example:65536" },
-		"secret":       func(c map[string]any) { c["password"] = "not-permitted" },
-		"key path":     func(c map[string]any) { c["mfaTransitKey"] = "../other-key" },
+		"unknown mode":   func(c map[string]any) { c["mode"] = "unknown" },
+		"zero tenant":    func(c map[string]any) { c["tenantId"] = "00000000-0000-0000-0000-000000000000" },
+		"other tenant":   func(c map[string]any) { c["tenantId"] = "22222222-2222-4222-8222-222222222222" },
+		"origin path":    func(c map[string]any) { c["publicOrigin"] = "https://ops.example/path" },
+		"origin port":    func(c map[string]any) { c["publicOrigin"] = "https://ops.example:65536" },
+		"secret":         func(c map[string]any) { c["password"] = "not-permitted" },
+		"key path":       func(c map[string]any) { c["mfaTransitKey"] = "../other-key" },
+		"model key path": func(c map[string]any) { c["modelTransitKey"] = "../other-key" },
 	} {
 		t.Run(name, func(t *testing.T) {
 			d := nativeBusinessDocument()

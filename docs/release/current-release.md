@@ -1,5 +1,7 @@
 # 当前统一离线发布
 
+2026-11-26 开发说明：P5-03 模型管理及任务凭据冻结正在工作区收口，新增迁移至 79，尚未纳入当前签名包或运行环境。下文 11 月 25 日的源码绑定核验为当时快照，不表示这些后续开发改动已在当前包中交付。进展见[本批证据](../evidence/model-management-closeout-20261126/README.md)。
+
 2026-11-25 当前状态：集群授权与自动解封已实现，原部署及残留清理实机记录保留；D08 两项缺陷整改后，当前 **40/40 项覆盖通过（ARM64 本轮范围）**。唯一当前安装包为 `artifacts/current-release/arm64/`，版本 `1.1.0`、Bundle ID `ops-current-arm64`，签名载荷 `sha256:f0eb2cf8d3e60688fde56fedd67e55e15dd9588e52a898445d9da6e50ac04dbb`；36 项材料、108 个文件、6,986,901,163 字节。原生 ARM64 断网验签、源码绑定、空缓存离线重建与对应二进制逐字节比对通过。当前 11 个启用镜像与该包所含镜像一致，运行采用 `Never` 拉取策略。
 
 D08 修复只变更 `opsctl` 和对应源码，4 个载荷文件变化，其余 104 个文件、全部运行镜像与 Chart 字节不变。新包已独立验签并在原生 ARM64 Linux 的断网容器中验证；相关 Go 包、竞态回归与真实恢复审计通过。安装、运行和 R04 等原始实机证据按未变材料摘要复用，原始回执中的 `sha256:f1870c692d8f1af9180face903f16c3012d6fea8770697014b7e5b0d99f0b720` 不改写为新摘要；本次未重新清空主环境安装或再次重启宿主机。详见[材料差异验证](../evidence/cluster-license-auto-unseal-20261125/d08-release-delta-verification.json)和[整改复验](../evidence/cluster-license-auto-unseal-20261125/d08-fix-verification.json)。

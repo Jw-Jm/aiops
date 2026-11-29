@@ -1,0 +1,305 @@
+=== RUN   TestMigrationScriptsAreForwardOnlyAndContiguous
+--- PASS: TestMigrationScriptsAreForwardOnlyAndContiguous (0.01s)
+=== RUN   TestMigrationsAndRoles
+2026/11/26 17:04:07 OK   00001_roles_and_schemas.sql (7.25ms)
+2026/11/26 17:04:07 goose: successfully migrated database to version: 1
+2026/11/26 17:04:07 OK   00002_platform_meta.sql (14.4ms)
+2026/11/26 17:04:07 OK   00003_finding.sql (5.37ms)
+2026/11/26 17:04:07 OK   00004_incident.sql (2.93ms)
+2026/11/26 17:04:07 OK   00005_investigation.sql (3.51ms)
+2026/11/26 17:04:07 OK   00006_action_command.sql (3.08ms)
+2026/11/26 17:04:07 OK   00007_audit.sql (5.95ms)
+2026/11/26 17:04:07 OK   00008_rls.sql (5.56ms)
+2026/11/26 17:04:07 OK   00009_idempotency_ledger.sql (3.71ms)
+2026/11/26 17:04:07 OK   00010_tenant_provisioning.sql (1.88ms)
+2026/11/26 17:04:07 OK   00011_source_registration_history.sql (3.37ms)
+2026/11/26 17:04:07 OK   00012_config_registry_lifecycle.sql (5.18ms)
+2026/11/26 17:04:07 OK   00013_audit_signed_segments.sql (5.89ms)
+2026/11/26 17:04:07 OK   00014_audit_segment_predecessors.sql (2.55ms)
+2026/11/26 17:04:07 OK   00015_source_schema_scope.sql (874.13µs)
+2026/11/26 17:04:07 OK   00016_cluster_registration_metadata.sql (1.68ms)
+2026/11/26 17:04:07 OK   00017_source_data_scope.sql (1.34ms)
+2026/11/26 17:04:07 OK   00018_sp04_resources_evidence.sql (6.91ms)
+2026/11/26 17:04:07 OK   00019_sp04_archive_ciphertext_bytes.sql (752.33µs)
+2026/11/26 17:04:07 OK   00020_sp04_request_ledger.sql (1.76ms)
+2026/11/26 17:04:07 OK   00021_sp04_archive_protection.sql (926.21µs)
+2026/11/26 17:04:07 OK   00022_sp04_legal_hold_dependencies.sql (768.71µs)
+2026/11/26 17:04:07 OK   00023_sp04_archive_query_intent.sql (772.67µs)
+2026/11/26 17:04:07 OK   00024_sp05_finding_incident.sql (8.95ms)
+2026/11/26 17:04:07 OK   00025_sp05_incident_event_time.sql (775µs)
+2026/11/26 17:04:07 OK   00026_sp05_source_binding_lock.sql (1.05ms)
+2026/11/26 17:04:07 OK   00027_sp05_rca_and_poll.sql (3.68ms)
+2026/11/26 17:04:07 OK   00028_sp05_operator_lock.sql (1.02ms)
+2026/11/26 17:04:07 OK   00029_sp05_evidence_links.sql (2.37ms)
+2026/11/26 17:04:07 OK   00030_sp05_recipe_fence.sql (902.71µs)
+2026/11/26 17:04:07 OK   00031_sp05_rca_postcheck.sql (647µs)
+2026/11/26 17:04:07 OK   00032_sp05_transport_audit.sql (1.22ms)
+2026/11/26 17:04:07 OK   00033_sp05_poll_resolution_clock.sql (1.61ms)
+2026/11/26 17:04:07 OK   00034_sp06_investigation_ledger.sql (11.69ms)
+2026/11/26 17:04:07 OK   00035_sp06_admission_data_classes.sql (1.1ms)
+2026/11/26 17:04:07 OK   00036_sp07_command_binding.sql (11.81ms)
+2026/11/26 17:04:07 OK   00037_sp07_worker_authority.sql (1.23ms)
+2026/11/26 17:04:07 OK   00038_sp08_safe_step_input_summary.sql (844.08µs)
+2026/11/26 17:04:07 OK   00039_assistant_conversations.sql (10.11ms)
+2026/11/26 17:04:07 OK   00040_assistant_job_v3.sql (5.83ms)
+2026/11/26 17:04:07 OK   00041_assistant_binding.sql (3.18ms)
+2026/11/26 17:04:07 OK   00042_assistant_retention.sql (4.05ms)
+2026/11/26 17:04:07 OK   00043_resource_observations.sql (5.37ms)
+2026/11/26 17:04:07 OK   00044_native_identity.sql (13.58ms)
+2026/11/26 17:04:07 OK   00045_native_http_sessions.sql (8.84ms)
+2026/11/26 17:04:07 OK   00046_native_login_window_reset.sql (1.46ms)
+2026/11/26 17:04:07 OK   00047_native_authorization.sql (1.4ms)
+2026/11/26 17:04:07 OK   00048_native_authorization_found_fix.sql (985.13µs)
+2026/11/26 17:04:07 OK   00049_native_authorization_policy_restore.sql (723.63µs)
+2026/11/26 17:04:07 OK   00050_native_authorization_session_binding.sql (1.86ms)
+2026/11/26 17:04:07 OK   00051_native_mfa_stepup.sql (15.68ms)
+2026/11/26 17:04:07 OK   00052_native_mfa_lifecycle.sql (4.71ms)
+2026/11/26 17:04:07 OK   00053_native_stepup_resolution.sql (1.49ms)
+2026/11/26 17:04:07 OK   00054_resource_projection_revision.sql (1.17ms)
+2026/11/26 17:04:07 OK   00055_native_user_administration.sql (2.93ms)
+2026/11/26 17:04:07 OK   00056_native_subject_inventory.sql (4.09ms)
+2026/11/26 17:04:07 OK   00057_native_grant_scope_limits.sql (1.52ms)
+2026/11/26 17:04:07 OK   00058_native_historical_read.sql (987µs)
+2026/11/26 17:04:07 OK   00059_native_operator_job_authority.sql (1.79ms)
+2026/11/26 17:04:07 OK   00060_native_first_tenant.sql (649.83µs)
+2026/11/26 17:04:07 OK   00061_native_job_authority_locks.sql (1.59ms)
+2026/11/26 17:04:07 OK   00062_action_native_authority.sql (832.54µs)
+2026/11/26 17:04:07 OK   00063_native_authority_share_locks.sql (1.64ms)
+2026/11/26 17:04:07 OK   00064_native_mfa_reset_credential.sql (912.38µs)
+2026/11/26 17:04:07 OK   00065_native_stepup_budget.sql (6.52ms)
+2026/11/26 17:04:07 OK   00066_native_internal_session_scope.sql (1.21ms)
+2026/11/26 17:04:07 OK   00067_native_internal_task_authority.sql (1.24ms)
+2026/11/26 17:04:07 OK   00068_native_incident_job_authority.sql (2.54ms)
+2026/11/26 17:04:07 OK   00069_action_command_step_up_proof.sql (2.31ms)
+2026/11/26 17:04:07 OK   00070_native_stepup_budget_window.sql (762.29µs)
+2026/11/26 17:04:07 OK   00071_observation_queries.sql (3.49ms)
+2026/11/26 17:04:07 OK   00072_observation_native_pod_logs.sql (760.54µs)
+2026/11/26 17:04:07 OK   00073_incident_collaboration.sql (3.44ms)
+2026/11/26 17:04:07 OK   00074_investigation_admission.sql (1.48ms)
+2026/11/26 17:04:07 OK   00075_native_assistant_legal_hold.sql (1.03ms)
+2026/11/26 17:04:07 OK   00076_incident_case_drafts.sql (1.88ms)
+2026/11/26 17:04:07 OK   00077_model_connections.sql (4.86ms)
+2026/11/26 17:04:07 OK   00078_model_job_credentials.sql (1.98ms)
+2026/11/26 17:04:07 goose: successfully migrated database to version: 78
+--- PASS: TestMigrationsAndRoles (0.34s)
+=== RUN   TestModelConnectionAdminLifecycle
+2026/11/26 17:04:07 OK   00001_roles_and_schemas.sql (6.72ms)
+2026/11/26 17:04:07 goose: successfully migrated database to version: 1
+2026/11/26 17:04:07 OK   00002_platform_meta.sql (12.04ms)
+2026/11/26 17:04:07 OK   00003_finding.sql (5.71ms)
+2026/11/26 17:04:07 OK   00004_incident.sql (3.57ms)
+2026/11/26 17:04:07 OK   00005_investigation.sql (4.43ms)
+2026/11/26 17:04:07 OK   00006_action_command.sql (5.15ms)
+2026/11/26 17:04:07 OK   00007_audit.sql (5.74ms)
+2026/11/26 17:04:07 OK   00008_rls.sql (5.21ms)
+2026/11/26 17:04:07 OK   00009_idempotency_ledger.sql (3.58ms)
+2026/11/26 17:04:07 OK   00010_tenant_provisioning.sql (2.74ms)
+2026/11/26 17:04:07 OK   00011_source_registration_history.sql (3.17ms)
+2026/11/26 17:04:07 OK   00012_config_registry_lifecycle.sql (4.99ms)
+2026/11/26 17:04:07 OK   00013_audit_signed_segments.sql (6.94ms)
+2026/11/26 17:04:07 OK   00014_audit_segment_predecessors.sql (2.82ms)
+2026/11/26 17:04:07 OK   00015_source_schema_scope.sql (1.01ms)
+2026/11/26 17:04:07 OK   00016_cluster_registration_metadata.sql (1.7ms)
+2026/11/26 17:04:07 OK   00017_source_data_scope.sql (1.31ms)
+2026/11/26 17:04:07 OK   00018_sp04_resources_evidence.sql (6.99ms)
+2026/11/26 17:04:07 OK   00019_sp04_archive_ciphertext_bytes.sql (733.29µs)
+2026/11/26 17:04:07 OK   00020_sp04_request_ledger.sql (1.82ms)
+2026/11/26 17:04:07 OK   00021_sp04_archive_protection.sql (1.07ms)
+2026/11/26 17:04:07 OK   00022_sp04_legal_hold_dependencies.sql (701.83µs)
+2026/11/26 17:04:07 OK   00023_sp04_archive_query_intent.sql (878.67µs)
+2026/11/26 17:04:07 OK   00024_sp05_finding_incident.sql (9.01ms)
+2026/11/26 17:04:07 OK   00025_sp05_incident_event_time.sql (751.63µs)
+2026/11/26 17:04:07 OK   00026_sp05_source_binding_lock.sql (964.29µs)
+2026/11/26 17:04:07 OK   00027_sp05_rca_and_poll.sql (3.59ms)
+2026/11/26 17:04:07 OK   00028_sp05_operator_lock.sql (1.14ms)
+2026/11/26 17:04:07 OK   00029_sp05_evidence_links.sql (2.62ms)
+2026/11/26 17:04:07 OK   00030_sp05_recipe_fence.sql (1.06ms)
+2026/11/26 17:04:07 OK   00031_sp05_rca_postcheck.sql (662.96µs)
+2026/11/26 17:04:07 OK   00032_sp05_transport_audit.sql (763.71µs)
+2026/11/26 17:04:07 OK   00033_sp05_poll_resolution_clock.sql (1.11ms)
+2026/11/26 17:04:07 OK   00034_sp06_investigation_ledger.sql (11.05ms)
+2026/11/26 17:04:07 OK   00035_sp06_admission_data_classes.sql (935.08µs)
+2026/11/26 17:04:07 OK   00036_sp07_command_binding.sql (10.95ms)
+2026/11/26 17:04:07 OK   00037_sp07_worker_authority.sql (1.13ms)
+2026/11/26 17:04:07 OK   00038_sp08_safe_step_input_summary.sql (745.17µs)
+2026/11/26 17:04:07 OK   00039_assistant_conversations.sql (9.55ms)
+2026/11/26 17:04:07 OK   00040_assistant_job_v3.sql (5.1ms)
+2026/11/26 17:04:07 OK   00041_assistant_binding.sql (1.73ms)
+2026/11/26 17:04:07 OK   00042_assistant_retention.sql (3.95ms)
+2026/11/26 17:04:07 OK   00043_resource_observations.sql (5.45ms)
+2026/11/26 17:04:07 OK   00044_native_identity.sql (14.69ms)
+2026/11/26 17:04:07 OK   00045_native_http_sessions.sql (14.84ms)
+2026/11/26 17:04:07 OK   00046_native_login_window_reset.sql (1.28ms)
+2026/11/26 17:04:07 OK   00047_native_authorization.sql (1.95ms)
+2026/11/26 17:04:07 OK   00048_native_authorization_found_fix.sql (1.39ms)
+2026/11/26 17:04:07 OK   00049_native_authorization_policy_restore.sql (1.27ms)
+2026/11/26 17:04:07 OK   00050_native_authorization_session_binding.sql (2.07ms)
+2026/11/26 17:04:07 OK   00051_native_mfa_stepup.sql (17.01ms)
+2026/11/26 17:04:07 OK   00052_native_mfa_lifecycle.sql (5.87ms)
+2026/11/26 17:04:07 OK   00053_native_stepup_resolution.sql (1.96ms)
+2026/11/26 17:04:07 OK   00054_resource_projection_revision.sql (1.42ms)
+2026/11/26 17:04:07 OK   00055_native_user_administration.sql (7.54ms)
+2026/11/26 17:04:07 OK   00056_native_subject_inventory.sql (5.64ms)
+2026/11/26 17:04:07 OK   00057_native_grant_scope_limits.sql (1.5ms)
+2026/11/26 17:04:07 OK   00058_native_historical_read.sql (877.04µs)
+2026/11/26 17:04:07 OK   00059_native_operator_job_authority.sql (1.77ms)
+2026/11/26 17:04:07 OK   00060_native_first_tenant.sql (490.08µs)
+2026/11/26 17:04:07 OK   00061_native_job_authority_locks.sql (2.01ms)
+2026/11/26 17:04:07 OK   00062_action_native_authority.sql (1.09ms)
+2026/11/26 17:04:07 OK   00063_native_authority_share_locks.sql (1.94ms)
+2026/11/26 17:04:07 OK   00064_native_mfa_reset_credential.sql (904.79µs)
+2026/11/26 17:04:07 OK   00065_native_stepup_budget.sql (6.85ms)
+2026/11/26 17:04:07 OK   00066_native_internal_session_scope.sql (1.14ms)
+2026/11/26 17:04:07 OK   00067_native_internal_task_authority.sql (1.3ms)
+2026/11/26 17:04:07 OK   00068_native_incident_job_authority.sql (2.61ms)
+2026/11/26 17:04:07 OK   00069_action_command_step_up_proof.sql (2.81ms)
+2026/11/26 17:04:07 OK   00070_native_stepup_budget_window.sql (917µs)
+2026/11/26 17:04:07 OK   00071_observation_queries.sql (4.67ms)
+2026/11/26 17:04:07 OK   00072_observation_native_pod_logs.sql (807.83µs)
+2026/11/26 17:04:07 OK   00073_incident_collaboration.sql (9.43ms)
+2026/11/26 17:04:07 OK   00074_investigation_admission.sql (1.67ms)
+2026/11/26 17:04:07 OK   00075_native_assistant_legal_hold.sql (1.27ms)
+2026/11/26 17:04:07 OK   00076_incident_case_drafts.sql (2.07ms)
+2026/11/26 17:04:07 OK   00077_model_connections.sql (5.47ms)
+2026/11/26 17:04:07 OK   00078_model_job_credentials.sql (3.16ms)
+2026/11/26 17:04:07 goose: successfully migrated database to version: 78
+{"time":"2026-11-26T17:04:08.118948+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-0f54-7ec5-bc47-61a70c742650","method":"POST","status_code":201,"duration_ms":97}
+{"time":"2026-11-26T17:04:08.123461+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-0fb8-7392-8a7b-53fe833b3dbe","method":"POST","status_code":201,"duration_ms":3}
+{"time":"2026-11-26T17:04:08.126673+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-0fbb-77b8-98ba-3eadc572461a","method":"POST","status_code":201,"duration_ms":3}
+{"time":"2026-11-26T17:04:08.21479+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-0fbe-7aae-af31-c4bcf9984bb6","method":"POST","status_code":200,"duration_ms":88}
+{"time":"2026-11-26T17:04:08.229866+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-1016-7cdc-ad4b-fb60046ae371","method":"POST","status_code":200,"duration_ms":15}
+{"time":"2026-11-26T17:04:08.236611+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-1025-7dac-bff5-0315775761f9","method":"POST","status_code":200,"duration_ms":6}
+{"time":"2026-11-26T17:04:08.398043+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-1078-7105-a284-b06a345ad6e4","method":"POST","status_code":201,"duration_ms":85}
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58503: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58507: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58509: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58508: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58510: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58511: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58512: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58514: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58513: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58515: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58518: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58516: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58517: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58519: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58520: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58521: remote error: tls: unknown certificate
+2026/11/26 17:04:09 http: TLS handshake error from 127.0.0.1:58522: remote error: tls: unknown certificate
+{"time":"2026-11-26T17:04:09.276689+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-1435-7829-9f7c-60c0ff4c3f20","method":"GET","status_code":200,"duration_ms":7}
+{"time":"2026-11-26T17:04:09.331456+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-146e-710d-a317-d02232901c68","method":"GET","status_code":404,"duration_ms":5}
+{"time":"2026-11-26T17:04:09.341893+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-146f-7c1d-93bd-14b947f1f70b","method":"GET","status_code":200,"duration_ms":14}
+{"time":"2026-11-26T17:04:09.342626+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-146f-78d9-9b12-ba1abcae5198","method":"GET","status_code":200,"duration_ms":15}
+{"time":"2026-11-26T17:04:09.384824+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-14a0-7c29-8138-6c171cd7b9f6","method":"GET","status_code":200,"duration_ms":7}
+{"time":"2026-11-26T17:04:31.174701+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-69bd-7ca6-b083-31835ea4129b","method":"POST","status_code":201,"duration_ms":8}
+{"time":"2026-11-26T17:04:31.280836+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-69cc-7088-94f7-30aa8b778ce6","method":"POST","status_code":200,"duration_ms":100}
+{"time":"2026-11-26T17:04:31.288897+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-6a32-70ea-9328-2594b62fb8dd","method":"POST","status_code":200,"duration_ms":6}
+{"time":"2026-11-26T17:04:32.881549+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-6ad5-703a-883d-2521ae152006","method":"POST","status_code":201,"duration_ms":1436}
+{"time":"2026-11-26T17:04:32.899942+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-707e-780e-b4aa-530191b0ab6d","method":"GET","status_code":200,"duration_ms":5}
+{"time":"2026-11-26T17:04:39.348083+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-89a1-77d7-b635-1a8a4b035d8f","method":"GET","status_code":200,"duration_ms":18}
+{"time":"2026-11-26T17:04:39.349057+08:00","level":"INFO","msg":"http request complete","request_id":"01a21719-89a8-70cf-b433-3129cad023d3","method":"GET","status_code":404,"duration_ms":12}
+    model_connection_http_test.go:313: isolated model browser: exit status 1 node:internal/modules/run_main:107
+            triggerUncaughtException(
+            ^
+        
+        locator.waitFor: Timeout 20000ms exceeded.
+        Call log:
+        [2m  - waiting for getByRole('heading', { name: '模型已接入', exact: true }) to be visible[22m
+        
+            at /Users/mssc/Documents/Code/ops/platform/web/tests/v12/model-connections-browser.mjs:64:60 {
+          log: [
+            "  - waiting for getByRole('heading', { name: '模型已接入', exact: true }) to be visible"
+          ],
+          name: 'TimeoutError'
+        }
+        
+        Node.js v24.21.0
+    migrations_test.go:530: retained owned integration database=sp03_mig_f9a074c9e38c48eeb8e780f05a2b5667 test=TestModelConnectionAdminLifecycle reason=audit.records; no automatic protected cleanup
+--- FAIL: TestModelConnectionAdminLifecycle (45.52s)
+=== RUN   TestModelJobCredentialRotationAndDisable
+2026/11/26 17:04:53 OK   00001_roles_and_schemas.sql (7.13ms)
+2026/11/26 17:04:53 goose: successfully migrated database to version: 1
+2026/11/26 17:04:53 OK   00002_platform_meta.sql (13.73ms)
+2026/11/26 17:04:53 OK   00003_finding.sql (4.87ms)
+2026/11/26 17:04:53 OK   00004_incident.sql (2.86ms)
+2026/11/26 17:04:53 OK   00005_investigation.sql (3.62ms)
+2026/11/26 17:04:53 OK   00006_action_command.sql (3.34ms)
+2026/11/26 17:04:53 OK   00007_audit.sql (5.93ms)
+2026/11/26 17:04:53 OK   00008_rls.sql (5.86ms)
+2026/11/26 17:04:53 OK   00009_idempotency_ledger.sql (3.96ms)
+2026/11/26 17:04:53 OK   00010_tenant_provisioning.sql (1.68ms)
+2026/11/26 17:04:53 OK   00011_source_registration_history.sql (3.08ms)
+2026/11/26 17:04:53 OK   00012_config_registry_lifecycle.sql (5.26ms)
+2026/11/26 17:04:53 OK   00013_audit_signed_segments.sql (6.72ms)
+2026/11/26 17:04:53 OK   00014_audit_segment_predecessors.sql (2.71ms)
+2026/11/26 17:04:53 OK   00015_source_schema_scope.sql (975.75µs)
+2026/11/26 17:04:53 OK   00016_cluster_registration_metadata.sql (1.7ms)
+2026/11/26 17:04:53 OK   00017_source_data_scope.sql (1.32ms)
+2026/11/26 17:04:53 OK   00018_sp04_resources_evidence.sql (7.3ms)
+2026/11/26 17:04:53 OK   00019_sp04_archive_ciphertext_bytes.sql (763.46µs)
+2026/11/26 17:04:53 OK   00020_sp04_request_ledger.sql (1.76ms)
+2026/11/26 17:04:53 OK   00021_sp04_archive_protection.sql (916.83µs)
+2026/11/26 17:04:53 OK   00022_sp04_legal_hold_dependencies.sql (754µs)
+2026/11/26 17:04:53 OK   00023_sp04_archive_query_intent.sql (688.88µs)
+2026/11/26 17:04:53 OK   00024_sp05_finding_incident.sql (8.96ms)
+2026/11/26 17:04:53 OK   00025_sp05_incident_event_time.sql (848.71µs)
+2026/11/26 17:04:53 OK   00026_sp05_source_binding_lock.sql (1.2ms)
+2026/11/26 17:04:53 OK   00027_sp05_rca_and_poll.sql (3.42ms)
+2026/11/26 17:04:53 OK   00028_sp05_operator_lock.sql (955.21µs)
+2026/11/26 17:04:53 OK   00029_sp05_evidence_links.sql (2.22ms)
+2026/11/26 17:04:53 OK   00030_sp05_recipe_fence.sql (865.75µs)
+2026/11/26 17:04:53 OK   00031_sp05_rca_postcheck.sql (665.33µs)
+2026/11/26 17:04:53 OK   00032_sp05_transport_audit.sql (875.38µs)
+2026/11/26 17:04:53 OK   00033_sp05_poll_resolution_clock.sql (1.1ms)
+2026/11/26 17:04:53 OK   00034_sp06_investigation_ledger.sql (11.04ms)
+2026/11/26 17:04:53 OK   00035_sp06_admission_data_classes.sql (938.08µs)
+2026/11/26 17:04:53 OK   00036_sp07_command_binding.sql (11.43ms)
+2026/11/26 17:04:53 OK   00037_sp07_worker_authority.sql (1.25ms)
+2026/11/26 17:04:53 OK   00038_sp08_safe_step_input_summary.sql (802.83µs)
+2026/11/26 17:04:53 OK   00039_assistant_conversations.sql (9.29ms)
+2026/11/26 17:04:53 OK   00040_assistant_job_v3.sql (5.63ms)
+2026/11/26 17:04:53 OK   00041_assistant_binding.sql (1.76ms)
+2026/11/26 17:04:53 OK   00042_assistant_retention.sql (3.56ms)
+2026/11/26 17:04:53 OK   00043_resource_observations.sql (5.58ms)
+2026/11/26 17:04:53 OK   00044_native_identity.sql (13.06ms)
+2026/11/26 17:04:53 OK   00045_native_http_sessions.sql (9.66ms)
+2026/11/26 17:04:53 OK   00046_native_login_window_reset.sql (1.35ms)
+2026/11/26 17:04:53 OK   00047_native_authorization.sql (1.34ms)
+2026/11/26 17:04:53 OK   00048_native_authorization_found_fix.sql (947.96µs)
+2026/11/26 17:04:53 OK   00049_native_authorization_policy_restore.sql (661.58µs)
+2026/11/26 17:04:53 OK   00050_native_authorization_session_binding.sql (1.78ms)
+2026/11/26 17:04:53 OK   00051_native_mfa_stepup.sql (16.01ms)
+2026/11/26 17:04:53 OK   00052_native_mfa_lifecycle.sql (4.74ms)
+2026/11/26 17:04:53 OK   00053_native_stepup_resolution.sql (1.51ms)
+2026/11/26 17:04:53 OK   00054_resource_projection_revision.sql (1.15ms)
+2026/11/26 17:04:53 OK   00055_native_user_administration.sql (2.78ms)
+2026/11/26 17:04:53 OK   00056_native_subject_inventory.sql (3.81ms)
+2026/11/26 17:04:53 OK   00057_native_grant_scope_limits.sql (1.51ms)
+2026/11/26 17:04:53 OK   00058_native_historical_read.sql (905.75µs)
+2026/11/26 17:04:53 OK   00059_native_operator_job_authority.sql (1.69ms)
+2026/11/26 17:04:53 OK   00060_native_first_tenant.sql (610.83µs)
+2026/11/26 17:04:53 OK   00061_native_job_authority_locks.sql (1.57ms)
+2026/11/26 17:04:53 OK   00062_action_native_authority.sql (806.71µs)
+2026/11/26 17:04:53 OK   00063_native_authority_share_locks.sql (1.62ms)
+2026/11/26 17:04:53 OK   00064_native_mfa_reset_credential.sql (915.75µs)
+2026/11/26 17:04:53 OK   00065_native_stepup_budget.sql (6.11ms)
+2026/11/26 17:04:53 OK   00066_native_internal_session_scope.sql (1.08ms)
+2026/11/26 17:04:53 OK   00067_native_internal_task_authority.sql (1.2ms)
+2026/11/26 17:04:53 OK   00068_native_incident_job_authority.sql (2.45ms)
+2026/11/26 17:04:53 OK   00069_action_command_step_up_proof.sql (2.41ms)
+2026/11/26 17:04:53 OK   00070_native_stepup_budget_window.sql (804.67µs)
+2026/11/26 17:04:53 OK   00071_observation_queries.sql (3.37ms)
+2026/11/26 17:04:53 OK   00072_observation_native_pod_logs.sql (692.04µs)
+2026/11/26 17:04:53 OK   00073_incident_collaboration.sql (3.16ms)
+2026/11/26 17:04:53 OK   00074_investigation_admission.sql (1.45ms)
+2026/11/26 17:04:53 OK   00075_native_assistant_legal_hold.sql (1.04ms)
+2026/11/26 17:04:53 OK   00076_incident_case_drafts.sql (1.82ms)
+2026/11/26 17:04:53 OK   00077_model_connections.sql (4.93ms)
+2026/11/26 17:04:53 OK   00078_model_job_credentials.sql (1.92ms)
+2026/11/26 17:04:53 goose: successfully migrated database to version: 78
+    migrations_test.go:530: retained owned integration database=sp03_mig_98876724f3fc49578ec9f350396ece32 test=TestModelJobCredentialRotationAndDisable reason=audit.records; no automatic protected cleanup
+--- PASS: TestModelJobCredentialRotationAndDisable (0.39s)
+FAIL
+FAIL	ops-platform/test/integration	47.700s
+FAIL

@@ -55,9 +55,10 @@ func readAssistantLiveSource(t *testing.T) (assistantLiveConfig, time.Time, time
 		Finished time.Time         `json:"finishedAt"`
 		Cycles   int               `json:"cycles"`
 		Errors   []json.RawMessage `json:"errors"`
+		LogGaps  []json.RawMessage `json:"logGaps"`
 		Digest   string            `json:"observationsDigest"`
 	}
-	if json.Unmarshal(raw, &receipt) != nil || receipt.Fixture || receipt.Finished.IsZero() || receipt.Cycles < 60 || len(receipt.Errors) > 0 || receipt.Last.Sub(receipt.Started) < 5*time.Minute {
+	if json.Unmarshal(raw, &receipt) != nil || receipt.Fixture || receipt.Finished.IsZero() || receipt.Cycles < 60 || (len(receipt.Errors) > 0 || len(receipt.LogGaps) > 0 && os.Getenv("OPS_ASSISTANT_FAULT_EVIDENCE") != "1") || receipt.Last.Sub(receipt.Started) < 5*time.Minute {
 		t.Fatal("live collection incomplete/degraded; cannot qualify source")
 	}
 	data, err := os.ReadFile(filepath.Join(path, "observations.jsonl"))

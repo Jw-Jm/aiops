@@ -1,0 +1,35 @@
+{
+  "startedAt": "2026-11-26T09:22:32.130102+00:00",
+  "architecture": "linux/arm64",
+  "binarySHA256": "sha256:5e9a23d88442a8076a2a1e5fef9b63ee24eb6f7192e393501ee820e6bd78c79a",
+  "postgresImage": "docker.io/library/postgres@sha256:75731e2765e7d0c8bb7dea960ef3bdcde68d16314991ab2057a2a74ea0fff257",
+  "scope": "isolated test databases; no preview or production database access",
+  "cases": [
+    {
+      "case": "fresh_1_to79_restricted_retry_lower_target_negative_refusal",
+      "passed": true,
+      "version": 79
+    },
+    {
+      "case": "upgrade_72_to73_to74_retry_seed_unchanged_collab_rls_transfer_fn_admission_index",
+      "passed": true,
+      "version": 74,
+      "retainedTenantDigest": "f8c2e885e6d3084286d0e7a9ade277e0"
+    },
+    {
+      "case": "upgrade_76_to77_to78_to79",
+      "passed": true,
+      "version": 79,
+      "retainedTenantDigest": "f8c2e885e6d3084286d0e7a9ade277e0"
+    }
+  ],
+  "status": "passed",
+  "network": "none",
+  "restrictedMigrationLogin": true,
+  "formalOpsctlBootstrap": true,
+  "createSchemaGrantedOnlyToOwner": true,
+  "negativeTargetRefused": true,
+  "nativeArm64SQLRun": true,
+  "completedAt": "2026-11-26T09:22:38.277309+00:00",
+  "testContainerRemoved": true
+}

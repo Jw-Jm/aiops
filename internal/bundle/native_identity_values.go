@@ -67,5 +67,5 @@ func validateIdentityProfile(b *BusinessValues, p profile.ResolvedProfile) error
 func nativeRuntimeValues(b BusinessValues) map[string]any {
 	config := object(b.values, "humanAuth")
 	id, _ := uuid.Parse(textValue(config, "tenantId"))
-	return map[string]any{"tenantId": id.String(), "publicOrigin": textValue(config, "publicOrigin"), "mfaTransitKey": textValue(config, "mfaTransitKey")}
+	return map[string]any{"tenantId": id.String(), "publicOrigin": textValue(config, "publicOrigin"), "mfaTransitKey": textValue(config, "mfaTransitKey"), "modelTransitKey": textValue(config, "modelTransitKey")}
 }

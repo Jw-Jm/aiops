@@ -981,6 +981,11 @@ type PlatformGraphOwnership struct {
 	ObservedAt     pgtype.Timestamptz `json:"observed_at"`
 }
 
+type PlatformHistoryRecordingOrigin struct {
+	TenantID           pgtype.UUID        `json:"tenant_id"`
+	RecordingStartedAt pgtype.Timestamptz `json:"recording_started_at"`
+}
+
 type PlatformIdempotencyRequestLedger struct {
 	TenantID             pgtype.UUID        `json:"tenant_id"`
 	LedgerID             pgtype.UUID        `json:"ledger_id"`
@@ -1000,6 +1005,56 @@ type PlatformIdempotencyRequestLedger struct {
 	ResponseExpiresAt    pgtype.Timestamptz `json:"response_expires_at"`
 	CreatedAt            pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt            pgtype.Timestamptz `json:"updated_at"`
+}
+
+type PlatformModelConnection struct {
+	TenantID                  pgtype.UUID        `json:"tenant_id"`
+	ConnectionID              pgtype.UUID        `json:"connection_id"`
+	BaseUrl                   string             `json:"base_url"`
+	ModelID                   string             `json:"model_id"`
+	ContextValue              pgtype.Int4        `json:"context_value"`
+	ContextSource             string             `json:"context_source"`
+	ProviderReportedMax       pgtype.Int4        `json:"provider_reported_max"`
+	CredentialEnvelope        []byte             `json:"credential_envelope"`
+	CredentialRevision        int64              `json:"credential_revision"`
+	Enabled                   bool               `json:"enabled"`
+	ConnectionState           string             `json:"connection_state"`
+	ConnectionCheckedAt       pgtype.Timestamptz `json:"connection_checked_at"`
+	ConnectionFailureCode     pgtype.Text        `json:"connection_failure_code"`
+	LastTestID                pgtype.UUID        `json:"last_test_id"`
+	AdmissionState            string             `json:"admission_state"`
+	AdmissionEvidenceDigest   pgtype.Text        `json:"admission_evidence_digest"`
+	AdmissionProfileReference pgtype.Text        `json:"admission_profile_reference"`
+	AdmissionEvaluatedAt      pgtype.Timestamptz `json:"admission_evaluated_at"`
+	CreatedBy                 string             `json:"created_by"`
+	UpdatedBy                 string             `json:"updated_by"`
+	Revision                  int64              `json:"revision"`
+	CreatedAt                 pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt                 pgtype.Timestamptz `json:"updated_at"`
+}
+
+type PlatformModelConnectionTest struct {
+	TenantID              pgtype.UUID        `json:"tenant_id"`
+	TestID                pgtype.UUID        `json:"test_id"`
+	ConnectionID          pgtype.UUID        `json:"connection_id"`
+	ConnectionState       string             `json:"connection_state"`
+	ProtocolDetected      string             `json:"protocol_detected"`
+	TaskProtocolSupported pgtype.Bool        `json:"task_protocol_supported"`
+	Checks                []byte             `json:"checks"`
+	FailureCode           pgtype.Text        `json:"failure_code"`
+	TriggeredBy           string             `json:"triggered_by"`
+	TestedAt              pgtype.Timestamptz `json:"tested_at"`
+}
+
+type PlatformModelJobCredential struct {
+	TenantID           pgtype.UUID        `json:"tenant_id"`
+	JobID              pgtype.UUID        `json:"job_id"`
+	ConnectionID       pgtype.UUID        `json:"connection_id"`
+	ConnectionRevision int64              `json:"connection_revision"`
+	ProfileReference   string             `json:"profile_reference"`
+	CredentialEnvelope []byte             `json:"credential_envelope"`
+	CreatedAt          pgtype.Timestamptz `json:"created_at"`
+	ContextWindow      pgtype.Int4        `json:"context_window"`
 }
 
 type PlatformRegistryActivation struct {
@@ -1099,15 +1154,19 @@ type PlatformResourceObservation struct {
 }
 
 type PlatformResourceObservationCoverage struct {
-	TenantID        pgtype.UUID        `json:"tenant_id"`
-	SourceID        pgtype.UUID        `json:"source_id"`
-	SourceRevision  int64              `json:"source_revision"`
-	Gvr             string             `json:"gvr"`
-	ObservedAt      pgtype.Timestamptz `json:"observed_at"`
-	LastListAt      pgtype.Timestamptz `json:"last_list_at"`
-	WatchConnected  bool               `json:"watch_connected"`
-	WatchContinuous bool               `json:"watch_continuous"`
-	HasError        bool               `json:"has_error"`
+	TenantID          pgtype.UUID        `json:"tenant_id"`
+	SourceID          pgtype.UUID        `json:"source_id"`
+	SourceRevision    int64              `json:"source_revision"`
+	Gvr               string             `json:"gvr"`
+	ObservedAt        pgtype.Timestamptz `json:"observed_at"`
+	LastListAt        pgtype.Timestamptz `json:"last_list_at"`
+	WatchConnected    bool               `json:"watch_connected"`
+	WatchContinuous   bool               `json:"watch_continuous"`
+	HasError          bool               `json:"has_error"`
+	CollectorID       pgtype.UUID        `json:"collector_id"`
+	SourceScopeDigest pgtype.Text        `json:"source_scope_digest"`
+	LastProbeAt       pgtype.Timestamptz `json:"last_probe_at"`
+	CheckpointKind    string             `json:"checkpoint_kind"`
 }
 
 type PlatformRoleBinding struct {

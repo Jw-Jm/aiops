@@ -1,0 +1,117 @@
+{
+  "actualKubernetesAPI": true,
+  "canonicalId": "k8s+v1://28601a9b-5904-42f6-8fdf-5ca16efabe56/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/5259f5f8-a47a-461c-94de-ae9a2ff0c177",
+  "graphRevision": {
+    "ownerEpoch": 2,
+    "graphGeneration": 1
+  },
+  "namespace": "sp04-chain-6dc349d8",
+  "nativeAuthorization": true,
+  "schemaVersion": "actual-investigation-read/v1",
+  "turns": [
+    {
+      "answer": {
+        "asOf": "2026-11-29T03:02:55.659442Z",
+        "partial": false,
+        "summary": "已读取绑定 Service 的当前快照：namespace 为 sp04-chain-6dc349d8，name 为 read-service，canonicalId 为 k8s+v1://28601a9b-5904-42f6-8fdf-5ca16efabe56/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/5259f5f8-a47a-461c-94de-ae9a2ff0c177。该快照仅证明 lastObservedAt=2026-11-29T03:02:04.306623Z 时的身份与属性，未推断任何故障原因。",
+        "factRefs": [],
+        "warnings": [
+          "attributes.health 为 unknown，labels 为空，不能据此判断正常或异常",
+          "关系边为空（edgeCount=0），依赖与影响范围未观测到，不代表不存在"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://28601a9b-5904-42f6-8fdf-5ca16efabe56/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/5259f5f8-a47a-461c-94de-ae9a2ff0c177"
+        ],
+        "hypotheses": [
+          {
+            "key": "service-snapshot-identity-only",
+            "summary": "当前快照仅确认 Service 身份与归属，health=unknown 且无关系边，无法形成任何故障假设。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取 EndpointSlice/Endpoints 只读信息",
+              "冻结时间窗后读取历史观测"
+            ],
+            "missingEvidence": [
+              "Service 规格字段与 Endpoints 关联",
+              "历史观测与变更记录"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "如需确认 Service 规格（type、ports、selector），请提供可读取该字段的只读能力或补充授权范围",
+          "如需确认后端可用性，可对同 namespace 的 EndpointSlice/Endpoints 执行只读查询",
+          "如需历史状态，请先冻结原始 UID 的故障时间窗，再读取 resource_history/resource_changes"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "快照未包含 Service 的 selector、ports、clusterIP、type 等规格字段，这些属性为未知",
+          "快照未包含 Endpoints/EndpointSlice 关联，后端就绪情况未知",
+          "快照未包含任何历史观测或变更记录，无法说明该 Service 在更早时间点的状态"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a22541-5a32-7334-9ed6-f7fe6292fd4a",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a22541-5a32-7330-8b21-957af359c51d"
+    },
+    {
+      "answer": {
+        "asOf": "2026-11-29T03:03:02.727303Z",
+        "partial": false,
+        "summary": "复核同一 Service（sp04-chain-6dc349d8/read-service）后，图快照仍为 fresh、partial=false、degradedSources 为空，来源注册 e6679c36-ba8e-434c-9b76-1210a8768eb7（revision 1）仍可用；但 health 仍为 unknown、labels 为空、关系边为 0，因此只能确认身份与快照新鲜度，不能确认正常或异常。",
+        "factRefs": [],
+        "warnings": [
+          "health=unknown 与空 labels 不能作为正常或异常结论",
+          "关系边为空不等于无依赖",
+          "sourceCapabilityStatus=available 且能力列表为空，表示本范围无合格外部操作，不是零观测"
+        ],
+        "answerKind": "diagnosis",
+        "entityRefs": [
+          "k8s+v1://28601a9b-5904-42f6-8fdf-5ca16efabe56/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/Service/5259f5f8-a47a-461c-94de-ae9a2ff0c177"
+        ],
+        "hypotheses": [
+          {
+            "key": "service-snapshot-identity-only",
+            "summary": "当前快照仅确认 Service 身份、归属与来源新鲜度；health=unknown 且无关系边，无法形成故障假设。",
+            "supports": [],
+            "conflicts": [],
+            "nextChecks": [
+              "读取同 namespace Endpoints/EndpointSlice 只读信息"
+            ],
+            "missingEvidence": [
+              "Service 规格字段与 Endpoints 关联",
+              "历史观测与变更记录"
+            ]
+          }
+        ],
+        "nextChecks": [
+          "如需确认 Service 规格与后端就绪，请对同 namespace 的 Endpoints/EndpointSlice 执行只读查询",
+          "如需历史状态，请先冻结原始 UID 的故障时间窗，再读取 resource_history/resource_changes",
+          "如需遥测证据，请确认该 Service 关联 Pod 的指标/日志来源资格化状态"
+        ],
+        "evidenceRefs": [],
+        "scopeSummary": "operational:b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+        "schemaVersion": "assistant-answer/v1",
+        "degradedSources": [],
+        "missingEvidence": [
+          "快照未包含 Service 的 selector、ports、clusterIP、type 等规格字段，这些属性仍为未知",
+          "未观测到 Endpoints/EndpointSlice 关联，后端就绪情况未知",
+          "关系边为 0（edgeCount=0），依赖与影响范围未观测到，不代表不存在",
+          "未提供冻结故障时间窗，未读取 resource_history/resource_changes，历史状态未知",
+          "sourceCapabilities 为空列表，本冻结范围内无外部指标/日志/网络操作被资格化，无法补充遥测证据"
+        ],
+        "queryResultRefs": []
+      },
+      "jobId": "01a22541-7203-7d95-955f-1223067f3da7",
+      "signedResourceReads": 1,
+      "state": "completed",
+      "turnId": "01a22541-7203-7d94-9bfd-c89ef838e83e"
+    }
+  ]
+}

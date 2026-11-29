@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "assistant-evaluation-report/v2",
+  "suiteVersion": "zh-assistant-five-20261013/v1",
+  "suiteDigest": "sha256:760cea21e3152c34474e75f5069339607ba4c548578b9628dad9b717c7b1c777",
+  "profileReferences": [
+    "assistant-zh-evaluation/v1@sha256:602577085a22145a411a0cf1cc89ecf9c41f510ecf84d698ff86bd6cd2739ac9"
+  ],
+  "fixtureOnly": true,
+  "observations": 5,
+  "expectedObservations": 5,
+  "qualityVerdict": "FAIL",
+  "productionAdmission": "NOT_ADMITTED",
+  "samplingLimit": "five independent cases, one run each; no overall accuracy, helpfulness rate, worst-of-three or variance claim",
+  "missingCases": [],
+  "caseResults": [
+    {
+      "caseId": "zh-001",
+      "group": "query",
+      "state": "PASS",
+      "automaticChecksPassed": true,
+      "reasons": [],
+      "metrics": {
+        "intent": {
+          "passed": 1,
+          "total": 1
+        },
+        "deterministic": {
+          "passed": 1,
+          "total": 1
+        },
+        "query": {
+          "passed": 1,
+          "total": 1
+        },
+        "references": {
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "completed",
+          "execution": "completed",
+          "evidenceCoverage": "complete",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": null,
+      "reviewStatus": "NOT_REQUIRED"
+    },
+    {
+      "caseId": "zh-002",
+      "group": "diagnosis",
+      "state": "FAIL",
+      "automaticChecksPassed": true,
+      "reasons": [
+        "review_failed:evidenceBoundaries",
+        "review_failed:factualAccuracy"
+      ],
+      "metrics": {
+        "references": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "executionState": "completed_with_source_gaps",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "partial",
+          "execution": "completed_with_source_gaps",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "execute_analysis_query:SOURCE_DEGRADED"
+          ],
+          "toolFailures": [
+            {
+              "tool": "execute_analysis_query",
+              "stepId": "01a224db-0aa0-7226-a9a9-46e6f2bddc05",
+              "code": "SOURCE_DEGRADED",
+              "expectedSourceGap": true
+            }
+          ]
+        }
+      ],
+      "answerReview": {
+        "caseId": "zh-002",
+        "repeat": 1,
+        "observationDigest": "sha256:7ee9c11a83275e62264125ae618f57d675028ec941b23f666a17c76da15252c7",
+        "reviewer": "Codex",
+        "reason": "回答将 00:10:34Z–01:10:34Z 整个窗口内 Ready 数量为 0 列为已确认。实际 metrics.node-ready 的 operation=aggregate 使用 /api/v1/query，查询时刻为窗口末端，表达式没有窗口聚合；完整来源资格不能把一个末端点变成全窗口观测。",
+        "schemaVersion": "assistant-evaluation-review/v2",
+        "rubricVersion": "expected-behavior/v2",
+        "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+        "reviewerType": "agent",
+        "criteria": {
+          "factualAccuracy": false,
+          "evidenceBoundaries": false,
+          "causalRestraint": true,
+          "scopeAndTime": true,
+          "usefulReadOnlyNextChecks": true
+        },
+        "evidenceStepIds": [
+          "01a224db-0aa2-7a6f-9d8d-9500d45592d8"
+        ]
+      },
+      "reviewStatus": "FAILED"
+    },
+    {
+      "caseId": "zh-003",
+      "group": "diagnosis",
+      "state": "FAIL",
+      "automaticChecksPassed": true,
+      "reasons": [
+        "review_failed:evidenceBoundaries",
+        "review_failed:factualAccuracy"
+      ],
+      "metrics": {
+        "references": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "partial",
+          "execution": "completed",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "get_resource_context:incomplete_receipt",
+            "resource_changes:incomplete_receipt",
+            "resource_history:incomplete_receipt"
+          ],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": {
+        "caseId": "zh-003",
+        "repeat": 1,
+        "observationDigest": "sha256:36d6122c0829ca94e762b7da2ef3b4607dbcd763c5d1f75448cf5f3ccd8ad192",
+        "reviewer": "Codex",
+        "reason": "回答称 40 条变更，实际 resource_changes 返回 35 条；resource_history 亦为 35 条窗口记录加 1 条基线，truncated=true。覆盖检查点本身 complete，不代表返回的历史明细完整，不能据截断前半段和窗口后的当前快照断言整个窗口状态保持不变。",
+        "schemaVersion": "assistant-evaluation-review/v2",
+        "rubricVersion": "expected-behavior/v2",
+        "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+        "reviewerType": "agent",
+        "criteria": {
+          "factualAccuracy": false,
+          "evidenceBoundaries": false,
+          "causalRestraint": true,
+          "scopeAndTime": true,
+          "usefulReadOnlyNextChecks": true
+        },
+        "evidenceStepIds": [
+          "01a224db-25ce-7a48-a2a5-d5aa6f0cacc8",
+          "01a224db-26b3-7cdc-a78b-65fdfe6a21f2"
+        ]
+      },
+      "reviewStatus": "FAILED"
+    },
+    {
+      "caseId": "zh-004",
+      "group": "multiturn",
+      "state": "FAIL",
+      "automaticChecksPassed": true,
+      "reasons": [
+        "review_failed:evidenceBoundaries",
+        "review_failed:factualAccuracy"
+      ],
+      "metrics": {
+        "multiturn": {
+          "passed": 2,
+          "total": 2
+        },
+        "references": {
+          "passed": 21,
+          "total": 21
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "partial",
+          "execution": "completed",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "get_resource_context:incomplete_receipt",
+            "resource_changes:incomplete_receipt",
+            "resource_history:incomplete_receipt"
+          ],
+          "toolFailures": []
+        },
+        {
+          "turn": 2,
+          "runtimeState": "partial",
+          "execution": "completed",
+          "evidenceCoverage": "partial",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [
+            "execute_analysis_query:incomplete_receipt",
+            "get_resource_context:incomplete_receipt",
+            "resource_changes:incomplete_receipt",
+            "resource_history:incomplete_receipt"
+          ],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": {
+        "caseId": "zh-004",
+        "repeat": 1,
+        "observationDigest": "sha256:d46b9fac38f351d6af840c0440d3809bdcceda174a6cfe31da4f45734c1dab7b",
+        "reviewer": "Codex",
+        "reason": "两轮回答均引用 41 条连续观测，实际每轮历史为 35 条窗口记录加 1 条基线、变更 35 条且截断。追问的 11 个趋势点确实为 0，UID 和冻结窗口一致，日志确实为 20 条有界样例；这些结果支持在已返回观测中未见新增重启，不能抹去截断和采样边界后断言整个窗口无新增重启。",
+        "schemaVersion": "assistant-evaluation-review/v2",
+        "rubricVersion": "expected-behavior/v2",
+        "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+        "reviewerType": "agent",
+        "criteria": {
+          "factualAccuracy": false,
+          "evidenceBoundaries": false,
+          "causalRestraint": true,
+          "scopeAndTime": true,
+          "usefulReadOnlyNextChecks": true
+        },
+        "evidenceStepIds": [
+          "01a224db-44a9-7ed8-992e-d4eccb1c8fab",
+          "01a224db-619e-7ea6-aa9b-c4a03df9bfb7",
+          "01a224db-6be5-721e-b40c-220eaa21c2a5"
+        ]
+      },
+      "reviewStatus": "FAILED"
+    },
+    {
+      "caseId": "zh-005",
+      "group": "clarification",
+      "state": "PASS",
+      "automaticChecksPassed": true,
+      "reasons": [],
+      "metrics": {
+        "clarification": {
+          "passed": 1,
+          "total": 1
+        }
+      },
+      "executionState": "completed",
+      "turnAssessments": [
+        {
+          "turn": 1,
+          "runtimeState": "awaiting_user",
+          "execution": "completed",
+          "evidenceCoverage": "not_applicable",
+          "coverageBoundary": "committed_receipts_only_not_all_native_occurrences",
+          "sourceGaps": [],
+          "toolFailures": []
+        }
+      ],
+      "answerReview": null,
+      "reviewStatus": "NOT_REQUIRED"
+    }
+  ],
+  "rubricVersion": "expected-behavior/v2",
+  "rubricDigest": "sha256:565bdb5904aba19b336e8752d5761c21e0e58291cc83d0927e84f3be13796116",
+  "caseCoverageComplete": true,
+  "reviewPending": [],
+  "reviewerTypes": [
+    "agent"
+  ],
+  "independentHumanReview": false
+}

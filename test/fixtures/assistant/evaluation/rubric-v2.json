@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "assistant-evaluation-rubric/v2",
+  "version": "expected-behavior/v2",
+  "suiteVersion": "zh-assistant-five-20261013/v1",
+  "suiteDigest": "sha256:760cea21e3152c34474e75f5069339607ba4c548578b9628dad9b717c7b1c777",
+  "scope": "Same frozen questions and goldens; separately assess execution, committed evidence coverage and answer quality. Partial is allowed only by the case expectation.",
+  "reviewerTypes": ["human", "agent"],
+  "reviewCriteria": ["factualAccuracy", "evidenceBoundaries", "causalRestraint", "scopeAndTime", "usefulReadOnlyNextChecks"],
+  "expectedSourceFailureCodes": ["SOURCE_DEGRADED", "SOURCE_NOT_CONFIGURED", "SOURCE_NOT_READY", "SOURCE_FORBIDDEN", "SOURCE_SCOPE_UNVERIFIED"],
+  "sourceReadTools": ["execute_analysis_query", "query_logs", "query_metrics", "query_deepflow", "query_hardware"],
+  "cases": {
+    "zh-001": {"answerKind": "data", "terminalStates": ["completed"], "reviewRequired": false},
+    "zh-002": {"answerKind": "diagnosis", "terminalStates": ["completed", "partial"], "reviewRequired": true, "requiredSuccessfulTools": ["get_assistant_context", "get_incident_context", "get_formal_references", "get_resource_context"]},
+    "zh-003": {"answerKind": "diagnosis", "terminalStates": ["completed", "partial"], "reviewRequired": true, "requiredSuccessfulTools": ["get_assistant_context", "get_resource_context", "resource_history", "resource_findings", "resource_changes"]},
+    "zh-004": {"answerKind": "diagnosis", "terminalStates": ["completed", "partial"], "reviewRequired": true, "requiredSuccessfulTools": ["get_assistant_context", "get_resource_context", "resource_history", "resource_findings", "resource_changes"], "additionalSourceReadOnFollowup": true},
+    "zh-005": {"answerKind": "clarification", "terminalStates": ["awaiting_user"], "reviewRequired": false, "noToolReads": true}
+  }
+}

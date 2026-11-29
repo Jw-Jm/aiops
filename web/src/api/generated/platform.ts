@@ -62,6 +62,7 @@ import type {
   GetLegalHoldsParams,
   GetMetricCapabilities200,
   GetMetricCapabilitiesParams,
+  GetModelConnectionsParams,
   GetNativeSubjectMappingsParams,
   GetNativeUsersParams,
   GetObservationCapabilitiesParams,
@@ -115,6 +116,9 @@ import type {
   ListIncidentCaseDraftsParams,
   ListIncidentFollowUpsParams,
   ListObservationQueriesParams,
+  ModelConnectionTestRequestV1,
+  ModelConnectionUpsertRequestV1,
+  ModelConnectionsPageV1,
   NativeAccountSuccessV1,
   NativeAdminMFAResetRequestV1,
   NativeAdminMFAResetSuccessV1,
@@ -545,56 +549,6 @@ const res = await fetch(getCancelObservationQueryUrl(queryId,params),
 
   const data: cancelObservationQueryResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as cancelObservationQueryResponse
-}
-
-
-
-export type getProductLicenseStatusResponse200 = {
-  data: GetProductLicenseStatus200
-  status: 200
-}
-
-export type getProductLicenseStatusResponseDefault = {
-  data: ErrorEnvelope
-  status: Exclude<HTTPStatusCodes, 200>
-}
-
-export type getProductLicenseStatusResponseSuccess = (getProductLicenseStatusResponse200) & {
-  headers: Headers;
-};
-export type getProductLicenseStatusResponseError = (getProductLicenseStatusResponseDefault) & {
-  headers: Headers;
-};
-
-export type getProductLicenseStatusResponse = (getProductLicenseStatusResponseSuccess | getProductLicenseStatusResponseError)
-
-export const getGetProductLicenseStatusUrl = () => {
-
-
-
-
-  return `/api/v1/license/status`
-}
-
-/**
- * @summary Read non-sensitive product licensing state
- */
-export const getProductLicenseStatus = async ( options?: RequestInit): Promise<getProductLicenseStatusResponse> => {
-
-  const res = await fetch(getGetProductLicenseStatusUrl(),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getProductLicenseStatusResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getProductLicenseStatusResponse
 }
 
 
@@ -1775,6 +1729,56 @@ export const getAssistantConversationEvents = async (conversationId: string, opt
 
   const data: getAssistantConversationEventsResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
   return { data, status: res.status, headers: res.headers } as getAssistantConversationEventsResponse
+}
+
+
+
+export type getProductLicenseStatusResponse200 = {
+  data: GetProductLicenseStatus200
+  status: 200
+}
+
+export type getProductLicenseStatusResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getProductLicenseStatusResponseSuccess = (getProductLicenseStatusResponse200) & {
+  headers: Headers;
+};
+export type getProductLicenseStatusResponseError = (getProductLicenseStatusResponseDefault) & {
+  headers: Headers;
+};
+
+export type getProductLicenseStatusResponse = (getProductLicenseStatusResponseSuccess | getProductLicenseStatusResponseError)
+
+export const getGetProductLicenseStatusUrl = () => {
+
+
+
+
+  return `/api/v1/license/status`
+}
+
+/**
+ * @summary Read non-sensitive product licensing state
+ */
+export const getProductLicenseStatus = async ( options?: RequestInit): Promise<getProductLicenseStatusResponse> => {
+
+  const res = await fetch(getGetProductLicenseStatusUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getProductLicenseStatusResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getProductLicenseStatusResponse
 }
 
 
@@ -3220,6 +3224,317 @@ const res = await fetch(getResetNativeUserMFAUrl(userId),
 
   const data: resetNativeUserMFAResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as resetNativeUserMFAResponse
+}
+
+
+
+export type getModelConnectionsResponse200 = {
+  data: ModelConnectionsPageV1
+  status: 200
+}
+
+export type getModelConnectionsResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getModelConnectionsResponseSuccess = (getModelConnectionsResponse200) & {
+  headers: Headers;
+};
+export type getModelConnectionsResponseError = (getModelConnectionsResponseDefault) & {
+  headers: Headers;
+};
+
+export type getModelConnectionsResponse = (getModelConnectionsResponseSuccess | getModelConnectionsResponseError)
+
+export const getGetModelConnectionsUrl = (params?: GetModelConnectionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/admin/model-connections?${stringifiedParams}` : `/api/v1/admin/model-connections`
+}
+
+/**
+ * Lists the four-field model connections with explicitly separated saved, connection, admission and selection states. No credential material is returned.
+ */
+export const getModelConnections = async (params?: GetModelConnectionsParams, options?: RequestInit): Promise<getModelConnectionsResponse> => {
+
+  const res = await fetch(getGetModelConnectionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getModelConnectionsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getModelConnectionsResponse
+}
+
+
+
+export type createModelConnectionResponse201 = {
+  data: SuccessEnvelope
+  status: 201
+}
+
+export type createModelConnectionResponse409 = {
+  data: ErrorEnvelope
+  status: 409
+}
+
+export type createModelConnectionResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 201 | 409>
+}
+
+export type createModelConnectionResponseSuccess = (createModelConnectionResponse201) & {
+  headers: Headers;
+};
+export type createModelConnectionResponseError = (createModelConnectionResponse409 | createModelConnectionResponseDefault) & {
+  headers: Headers;
+};
+
+export type createModelConnectionResponse = (createModelConnectionResponseSuccess | createModelConnectionResponseError)
+
+export const getCreateModelConnectionUrl = () => {
+
+
+
+
+  return `/api/v1/admin/model-connections`
+}
+
+/**
+ * Creates a connection from the four user-facing fields, then runs a bounded real connectivity, authentication, model-presence, task-protocol and context check with the submitted key. Nothing is persisted when the test fails; a passed test enables the connection for new sessions without manufacturing admission evidence.
+ */
+export const createModelConnection = async (modelConnectionUpsertRequestV1: ModelConnectionUpsertRequestV1, options?: RequestInit): Promise<createModelConnectionResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getCreateModelConnectionUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(modelConnectionUpsertRequestV1)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createModelConnectionResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createModelConnectionResponse
+}
+
+
+
+export type updateModelConnectionResponse200 = {
+  data: SuccessEnvelope
+  status: 200
+}
+
+export type updateModelConnectionResponse409 = {
+  data: ErrorEnvelope
+  status: 409
+}
+
+export type updateModelConnectionResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200 | 409>
+}
+
+export type updateModelConnectionResponseSuccess = (updateModelConnectionResponse200) & {
+  headers: Headers;
+};
+export type updateModelConnectionResponseError = (updateModelConnectionResponse409 | updateModelConnectionResponseDefault) & {
+  headers: Headers;
+};
+
+export type updateModelConnectionResponse = (updateModelConnectionResponseSuccess | updateModelConnectionResponseError)
+
+export const getUpdateModelConnectionUrl = (modelConnectionId: string,) => {
+
+
+
+
+  return `/api/v1/admin/model-connections/${modelConnectionId}`
+}
+
+/**
+ * Updates the four fields and re-runs the bounded real test; on failure the previous configuration is preserved unchanged. expectedRevision provides optimistic concurrency; credential keep preserves the stored secret and replace stores a new controlled version.
+ */
+export const updateModelConnection = async (modelConnectionId: string,
+    modelConnectionUpsertRequestV1: ModelConnectionUpsertRequestV1, options?: RequestInit): Promise<updateModelConnectionResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getUpdateModelConnectionUrl(modelConnectionId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(modelConnectionUpsertRequestV1)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateModelConnectionResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateModelConnectionResponse
+}
+
+
+
+export type testModelConnectionResponse200 = {
+  data: SuccessEnvelope
+  status: 200
+}
+
+export type testModelConnectionResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type testModelConnectionResponseSuccess = (testModelConnectionResponse200) & {
+  headers: Headers;
+};
+export type testModelConnectionResponseError = (testModelConnectionResponseDefault) & {
+  headers: Headers;
+};
+
+export type testModelConnectionResponse = (testModelConnectionResponseSuccess | testModelConnectionResponseError)
+
+export const getTestModelConnectionUrl = (modelConnectionId: string,) => {
+
+
+
+
+  return `/api/v1/admin/model-connections/${modelConnectionId}:test`
+}
+
+/**
+ * Re-runs the bounded real test against the stored configuration and credential, persists an immutable test receipt and updates the connection state. The test observes connectivity and protocol only; it never changes admission material.
+ */
+export const testModelConnection = async (modelConnectionId: string,
+    modelConnectionTestRequestV1: ModelConnectionTestRequestV1, options?: RequestInit): Promise<testModelConnectionResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getTestModelConnectionUrl(modelConnectionId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(modelConnectionTestRequestV1)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: testModelConnectionResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as testModelConnectionResponse
+}
+
+
+
+export type getModelConnectionTestResponse200 = {
+  data: SuccessEnvelope
+  status: 200
+}
+
+export type getModelConnectionTestResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getModelConnectionTestResponseSuccess = (getModelConnectionTestResponse200) & {
+  headers: Headers;
+};
+export type getModelConnectionTestResponseError = (getModelConnectionTestResponseDefault) & {
+  headers: Headers;
+};
+
+export type getModelConnectionTestResponse = (getModelConnectionTestResponseSuccess | getModelConnectionTestResponseError)
+
+export const getGetModelConnectionTestUrl = (testId: string,) => {
+
+
+
+
+  return `/api/v1/admin/model-connection-tests/${testId}`
+}
+
+/**
+ * Reads one immutable stored test receipt.
+ */
+export const getModelConnectionTest = async (testId: string, options?: RequestInit): Promise<getModelConnectionTestResponse> => {
+
+  const res = await fetch(getGetModelConnectionTestUrl(testId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getModelConnectionTestResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getModelConnectionTestResponse
 }
 
 

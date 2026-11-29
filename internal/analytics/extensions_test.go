@@ -3,6 +3,7 @@ package analytics
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"github.com/google/uuid"
 	"net/http"
 	"net/http/httptest"
@@ -170,8 +171,19 @@ func TestNodeReadyUIDSelectorDoesNotCountOtherNodes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(p.query, `uid=~"node-uid"`) {
+	if !strings.Contains(p.query, `uid=~"node-uid"`) || !strings.Contains(p.query, "== bool 1") || strings.Contains(p.query, "vector(0)") {
 		t.Fatal(p.query)
+	}
+	binding.Grant.Namespaces = []string{"unrelated-namespace"}
+	nodePlan, err := adapter.Compile(intent, binding)
+	if err != nil || len(nodePlan.ExecutionScope().Namespaces) != 0 || len(nodePlan.ExecutionScope().Resources) != 1 || nodePlan.ExecutionScope().Resources[0] != target {
+		t.Fatalf("Node inherited unrelated namespace or lost its UID fence: %+v %v", nodePlan.ExecutionScope(), err)
+	}
+	namespaceOnly := binding
+	namespaceOnly.Grant.ClusterScoped = false
+	namespaceOnly.Selection.IncludeClusterScoped = false
+	if _, err := adapter.Compile(intent, namespaceOnly); !errors.Is(err, ErrDenied) {
+		t.Fatalf("namespace grant borrowed Node access: %v", err)
 	}
 	narrowed := binding.Grant
 	narrowed.Resources = []string{target}
