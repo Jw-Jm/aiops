@@ -1,0 +1,73 @@
+{
+  "data": {
+    "tenantId": "7ac0b3d0-a590-4407-83bb-7945a886d3f3",
+    "draftId": "01a22b87-cf01-7f1d-930f-b232f2d25076",
+    "kind": "recipe",
+    "logicalName": "service-no-endpoints",
+    "revision": 1,
+    "content": {
+      "name": "service-no-endpoints",
+      "entry": [
+        "Service",
+        "EndpointSlice"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "service-no-ready-endpoints",
+        "backend-unready",
+        "service-selection"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v1",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "service_no_ready_endpoints",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "service-no-ready-endpoints",
+          "required": true,
+          "predicate": "service-no-ready-endpoints/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "backend-unready",
+          "required": true,
+          "predicate": "backend-unready/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "service-selection",
+          "required": true,
+          "predicate": "service-selection/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "status": "draft",
+    "updatedBy": "user:01a22b7a-5ad5-74f1-8ec7-ce472b15f31a",
+    "createdAt": "2026-11-30T08:17:30.370024Z",
+    "updatedAt": "2026-11-30T08:17:30.370024Z"
+  },
+  "requestId": "01a22b87-cefe-7068-8a2e-dbe479b1f88d"
+}

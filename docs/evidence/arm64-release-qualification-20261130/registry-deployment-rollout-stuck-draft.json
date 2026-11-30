@@ -1,0 +1,73 @@
+{
+  "data": {
+    "tenantId": "7ac0b3d0-a590-4407-83bb-7945a886d3f3",
+    "draftId": "01a22b89-2e88-7c41-ab16-35078e8c21c9",
+    "kind": "recipe",
+    "logicalName": "deployment-rollout-stuck",
+    "revision": 1,
+    "content": {
+      "name": "deployment-rollout-stuck",
+      "entry": [
+        "Deployment",
+        "Pod"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "rollout-stuck",
+        "blocking-pod",
+        "rollout-path"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v1",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "deployment_rollout_stuck",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "rollout-stuck",
+          "required": true,
+          "predicate": "rollout-stuck/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "blocking-pod",
+          "required": true,
+          "predicate": "blocking-pod/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "rollout-path",
+          "required": true,
+          "predicate": "rollout-path/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "status": "draft",
+    "updatedBy": "user:01a22b7a-5ad5-74f1-8ec7-ce472b15f31a",
+    "createdAt": "2026-11-30T08:19:00.360831Z",
+    "updatedAt": "2026-11-30T08:19:00.360831Z"
+  },
+  "requestId": "01a22b89-2e83-7987-b252-e05efef5c322"
+}

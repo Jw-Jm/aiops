@@ -1,0 +1,79 @@
+{
+  "data": {
+    "referenceCount": 0,
+    "referenceCountScope": "",
+    "signatureVerified": false,
+    "digestVerified": false,
+    "tenantId": "7ac0b3d0-a590-4407-83bb-7945a886d3f3",
+    "versionId": "01a22b88-4439-7e65-89a1-827fbe272d4a",
+    "draftId": "01a22b87-cf01-7f1d-930f-b232f2d25076",
+    "kind": "recipe",
+    "logicalName": "service-no-endpoints",
+    "versionNumber": 1,
+    "content": {
+      "name": "service-no-endpoints",
+      "entry": [
+        "Service",
+        "EndpointSlice"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "service-no-ready-endpoints",
+        "backend-unready",
+        "service-selection"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v1",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "service_no_ready_endpoints",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "service-no-ready-endpoints",
+          "required": true,
+          "predicate": "service-no-ready-endpoints/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "backend-unready",
+          "required": true,
+          "predicate": "backend-unready/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "service-selection",
+          "required": true,
+          "predicate": "service-selection/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "digest": "sha256:34ceced75c65d5eec7f4645c238b4d3aa2e2fd74b94eacc65ecfd4a7cec675bf",
+    "signature": "ieS7Q66yM7F835iJRCZtict/WRjB6bPLM7ocdKNkrWRNwWHAXTJpvVvjJ/K4EAAy84qSV+DGkzOe+uRTqwynDQ==",
+    "signerKeyId": "owned-acceptance",
+    "publishedBy": "user:01a22b7a-5ad5-74f1-8ec7-ce472b15f31a",
+    "publishedAt": "2026-11-30T08:18:00.377999Z"
+  },
+  "requestId": "01a22b88-4434-7d60-b854-2373e233cefa"
+}

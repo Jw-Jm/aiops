@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-30T11:52:30.862082+00:00",
+  "status": "passed",
+  "reason": "After OrbStack startup, two retired owned targets were observed running again. Their recorded prior policy was on-failure with MaximumRetryCount=1; the exact automatic revival trigger was not captured. Only these fixed owned targets were stopped and automatic restart disabled.",
+  "targets": [
+    {
+      "name": "ops-acceptance-20261129",
+      "containerID": "d1b5268935b67857f7e337ca8332f41640a169a803c6c013c743b0d3886c086d",
+      "clusterUID": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "before": {
+        "running": true,
+        "restartPolicy": {
+          "Name": "on-failure",
+          "MaximumRetryCount": 1
+        }
+      },
+      "after": {
+        "running": false,
+        "restartPolicy": {
+          "Name": "no",
+          "MaximumRetryCount": 0
+        }
+      },
+      "protectedStorageRemoved": false
+    },
+    {
+      "name": "ops-acceptance-20261130",
+      "containerID": "340fa3af16e9a6a136b1672109f78ac93582e2fcafb73ca0806fa621f1ca9523",
+      "clusterUID": "7d3082a2-6333-46de-916c-2cba2c8c1495",
+      "before": {
+        "running": true,
+        "restartPolicy": {
+          "Name": "on-failure",
+          "MaximumRetryCount": 1
+        }
+      },
+      "after": {
+        "running": false,
+        "restartPolicy": {
+          "Name": "no",
+          "MaximumRetryCount": 0
+        }
+      },
+      "protectedStorageRemoved": false
+    }
+  ],
+  "narrativeCorrection": "Corrected earlier always-policy wording to actual inspect values; raw before/after fields unchanged."
+}

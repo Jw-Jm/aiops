@@ -1,0 +1,73 @@
+{
+  "data": {
+    "tenantId": "7ac0b3d0-a590-4407-83bb-7945a886d3f3",
+    "draftId": "01a22b82-50b0-7082-92d4-b27b4ac71d40",
+    "kind": "recipe",
+    "logicalName": "node-failure",
+    "revision": 1,
+    "content": {
+      "name": "node-failure",
+      "entry": [
+        "Node",
+        "Pod"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "node-not-ready",
+        "node-causal-evidence",
+        "node-path"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v2",
+      "graphPlan": "single-query/v1",
+      "postCheck": "fresh-required-evidence/v1",
+      "graphDepth": 2,
+      "candidateType": "node_runtime_failure",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "node-not-ready",
+          "required": true,
+          "predicate": "node-not-ready/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "node-causal-evidence",
+          "required": true,
+          "predicate": "node-runtime-or-located-fatal-dimm/v2",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "node-path",
+          "required": true,
+          "predicate": "node-path/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "status": "draft",
+    "updatedBy": "user:01a22b7a-5ad5-74f1-8ec7-ce472b15f31a",
+    "createdAt": "2026-11-30T08:11:30.352087Z",
+    "updatedAt": "2026-11-30T08:11:30.352087Z"
+  },
+  "requestId": "01a22b82-50ac-782a-91ce-4a4ba437d817"
+}

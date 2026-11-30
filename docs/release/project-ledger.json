@@ -211,7 +211,7 @@
         "P2-04",
         "P2-05"
       ],
-      "remaining": "最终80b70033候选已在干净ARM64实机通过原生改密/MFA、无授权业务拒绝、单namespace operator与platform_admin隔离、服务端固定租户、未授权集群拒绝、已删除UID历史归档回读、外namespace归档拒绝，以及账号仍有效时撤权使旧Cookie立即401，随后停用测试账号（docs/evidence/project-continuation-20261129/final-recovery/scoped-native-authority.json）；仍需并发、撤权迟到、历史主体映射及逐态视觉组合验收。",
+      "remaining": "当前3c5fab4e包已在干净ARM64目标复验原生改密/MFA、受限operator与platform_admin隔离、服务端固定租户、外集群/namespace拒绝、已删除UID历史归档回读，以及账号仍有效时撤权使旧Cookie立即拒绝，随后停用测试账号（docs/evidence/arm64-release-qualification-20261130/scoped-native-authority.json）；仍需并发、撤权迟到、历史主体映射及逐态视觉组合验收。",
       "acceptance": "operator与platform_admin独立；跨租户范围拒绝；撤权立即生效；历史身份映射和审计可核验。"
     },
     {
@@ -420,7 +420,7 @@
         "P8-02",
         "P8-03"
       ],
-      "remaining": "全链路、准确性盲测、容量/长期运行/故障注入、安全回归、升级兼容；关键告警与Runbook关联和恢复演练。FOLLOWUP-ARCHIVE-ERROR-CLASSIFICATION仍未修复。持续调用403已复现为轮换后仍复用旧TLS连接的缺陷并完成源码/竞态/原生ARM64回归，尚未进入签名包或完成长寿命实机验收；首次能力失败原响应缺失仍保留不确定性。详见docs/evidence/project-continuation-20261129/observed-followups.json。",
+      "remaining": "仍需全链路、准确性盲测、容量/长期运行/故障注入、安全回归、升级兼容，以及关键告警与Runbook关联和恢复演练。FOLLOWUP-ARCHIVE-ERROR-CLASSIFICATION仍未修复。TLS连接池轮换修复已进入当前3c5fab4e包，并通过90分钟真实跨轮换/到期的1351组连续调用，零401/403及非200；三个来源partial与一个有界快照陈旧按独立复审后的标准分别验收，真实缺口仍partial，不声称捕获该快照内部精确根因。原80候选首次能力失败原响应缺失及持续403失败记录保留。证据：docs/evidence/arm64-release-qualification-20261130/README.md。",
       "acceptance": "范围与版本绑定；保留失败和未运行；重装清空业务历史，升级兼容与普通重启另验。"
     },
     {
@@ -436,7 +436,7 @@
         "P7-06",
         "P8-04"
       ],
-      "remaining": "80b70033候选通过干净离线安装、权限/来源/历史归档及三类自动解封重启；6PVC清空重装按未变CLI和三个Chart摘要复用。但持续调用出现403，严格及限定运行门禁均拒绝；候选载荷已退役，唯一当前包仍为旧f0eb2cf8。TLS连接池证书轮换修复已通过竞态、全量Go与LinuxARM64原生回归，当前源码三个运行程序已完成断网空缓存重建，34项未签名材料及新镜像内程序已核验，临时签名载荷3c5fab4e已完成原生断网验签与102文件核验后删除，仅留元数据和输入；尚须重新生成载荷并补齐同源管理机附件、干净安装/受影响重启和跨真实叶证书轮换/到期的持续认证调用验收；新候选物理宿主机重启、全产品及生产门禁未完成。证据：docs/evidence/project-continuation-20261129/README.md。",
+      "remaining": "当前唯一包3c5fab4e已通过本轮28项限定ARM64交付门禁及独立复审：签名/源码绑定、干净四阶段离线安装、真实来源/权限/保护归档、三类自动解封重启及90分钟连续调用跨两轮证书更新和旧叶到期；旧f0eb安装载荷已移除，主环境仍保留原f0eb版本。6PVC清空重装仅按未变Linux安装器和三个安装Chart摘要复用，未验收保护期数据销毁。仍需新包物理宿主机重启、全产品及生产门禁；AMD64等既定延期不恢复。证据：docs/evidence/arm64-release-qualification-20261130/README.md。",
       "acceptance": "当前方案通过不等于完整产品通过；新包证据绑定实际摘要，不改写历史安装/重启回执。"
     },
     {
@@ -34849,5 +34849,196 @@
     "runtimeEvidenceOriginalPayloadDigest": "sha256:f1870c692d8f1af9180face903f16c3012d6fea8770697014b7e5b0d99f0b720",
     "evidenceReuseProof": "d08-release-delta-verification.json"
   },
-  "currentDevelopmentDelivery": null
+  "currentDevelopmentDelivery": {
+    "sources": {
+      "readiness": "docs/evidence/arm64-release-qualification-20261130/final-release-readiness.json",
+      "promotion": "docs/evidence/arm64-release-qualification-20261130/package-promotion.json"
+    },
+    "readiness": {
+      "status": "passed_bounded_arm64_development_delivery",
+      "at": "2026-11-30T13:40:50.281667+00:00",
+      "payloadDigest": "sha256:3c5fab4e54d3312378aa8140a2a7c26d0e40ce8ececbaa936139bb6c75867599",
+      "platformSourceDigest": "sha256:cf24c7073a724f15387d1e000d61d59dc4cf74ccfdc6b1c9c17aabca31ed117b",
+      "platformVersion": "1.1.0",
+      "bundleID": "ops-current-arm64",
+      "architecture": "linux/arm64",
+      "clusterUID": "3ddd98c1-45c4-4395-8041-5110c6bd028a",
+      "checks": [
+        {
+          "name": "native signed material verification",
+          "status": "passed",
+          "evidence": "candidate-native-bundle-verification.json"
+        },
+        {
+          "name": "frozen source coherence",
+          "status": "passed",
+          "evidence": "source-binding.json"
+        },
+        {
+          "name": "signed Darwin management attachment",
+          "status": "passed",
+          "evidence": "management-tool-verification.json"
+        },
+        {
+          "name": "initial CLEAN classification",
+          "status": "passed",
+          "evidence": "environment-before-bootstrap.json"
+        },
+        {
+          "name": "formal bootstrap",
+          "status": "passed",
+          "evidence": "install-bootstrap-receipt.json"
+        },
+        {
+          "name": "formal dependencies",
+          "status": "passed",
+          "evidence": "install-dependencies-receipt.json"
+        },
+        {
+          "name": "formal bootstrap-api",
+          "status": "passed",
+          "evidence": "install-bootstrap-api-receipt.json"
+        },
+        {
+          "name": "formal business",
+          "status": "passed",
+          "evidence": "install-business-receipt.json"
+        },
+        {
+          "name": "empty stores and native migration80",
+          "status": "passed",
+          "evidence": "database-before-tenant.json;archive-before-initialization.json"
+        },
+        {
+          "name": "automatic static unseal",
+          "status": "passed",
+          "evidence": "static-seal-initialization.json"
+        },
+        {
+          "name": "native password rotation and MFA",
+          "status": "passed",
+          "evidence": "native-authentication.json"
+        },
+        {
+          "name": "native-business-read-acceptance.json",
+          "status": "passed",
+          "evidence": "native-business-read-acceptance.json"
+        },
+        {
+          "name": "native-source-qualification.json",
+          "status": "passed",
+          "evidence": "native-source-qualification.json"
+        },
+        {
+          "name": "native-source-final.json",
+          "status": "passed",
+          "evidence": "native-source-final.json"
+        },
+        {
+          "name": "scoped-native-authority.json",
+          "status": "passed",
+          "evidence": "scoped-native-authority.json"
+        },
+        {
+          "name": "negative-preflight-acceptance.json",
+          "status": "passed",
+          "evidence": "negative-preflight-acceptance.json"
+        },
+        {
+          "name": "current-runtime-images.json",
+          "status": "passed",
+          "evidence": "current-runtime-images.json"
+        },
+        {
+          "name": "browser-acceptance.json",
+          "status": "passed",
+          "evidence": "browser-acceptance.json"
+        },
+        {
+          "name": "protected-evidence-final.json",
+          "status": "passed",
+          "evidence": "protected-evidence-final.json"
+        },
+        {
+          "name": "owned-archive-final.json",
+          "status": "passed",
+          "evidence": "owned-archive-final.json"
+        },
+        {
+          "name": "main-after.json",
+          "status": "passed",
+          "evidence": "main-after.json"
+        },
+        {
+          "name": "target-retirement.json",
+          "status": "passed",
+          "evidence": "target-retirement.json"
+        },
+        {
+          "name": "independent-review.json",
+          "status": "passed",
+          "evidence": "independent-review.json"
+        },
+        {
+          "name": "fixture account disabled",
+          "status": "passed",
+          "evidence": "scoped-user-disabled.json"
+        },
+        {
+          "name": "three bounded automatic recoveries",
+          "status": "passed",
+          "evidence": "owned-restart-acceptance.json"
+        },
+        {
+          "name": "real certificate lifetime and truthful partial qualification",
+          "status": "passed",
+          "evidence": "lifetime-qualification-v2.json;lifetime-standard-v2.md"
+        },
+        {
+          "name": "scoped six-volume reset material reuse",
+          "status": "passed",
+          "evidence": "reset-material-reuse.json"
+        },
+        {
+          "name": "actual private-value publication boundary",
+          "status": "passed",
+          "evidence": "public-private-boundary.json"
+        }
+      ],
+      "mainRuntimeReplaced": false,
+      "mainInfrastructurePowerRestored": true,
+      "productionQualified": false,
+      "modelState": "pending",
+      "sourceHistoryRemainsPartial": true,
+      "exactSnapshotInternalCauseCaptured": false,
+      "soleReleaseWorkflow": true,
+      "separateDevelopmentInstallerMaintained": false,
+      "resetReuseScope": "unchanged Linux opsctl and three install charts; six empty-archive PVC paths; no protected archive destruction claim",
+      "physicalHostRebootRequalified": false,
+      "deferred": [
+        "AMD64 native acceptance",
+        "KubeVirt/CDI",
+        "Trace",
+        "PyRCA runtime",
+        "production HA/disaster recovery"
+      ],
+      "scope": "current local unified ARM64 installer only; no full-product/full-history/model or historical40 reacceptance"
+    },
+    "promotion": {
+      "status": "passed",
+      "at": "2026-11-30T13:41:13.602617+00:00",
+      "previousPayloadDigest": "sha256:f0eb2cf8d3e60688fde56fedd67e55e15dd9588e52a898445d9da6e50ac04dbb",
+      "currentPayloadDigest": "sha256:3c5fab4e54d3312378aa8140a2a7c26d0e40ce8ececbaa936139bb6c75867599",
+      "canonicalPath": "artifacts/current-release/arm64",
+      "installablePayloadCount": 1,
+      "retiredPayloadRemoved": true,
+      "historicalMetadataRetained": true,
+      "managementHelperSigned": true,
+      "clusterWrites": 0,
+      "mainRuntimeReplaced": false,
+      "productionQualified": false,
+      "scope": "local current development artifact only; whole product and original40-case acceptance not promoted"
+    },
+    "meaning": "bounded_arm64_development_delivery_not_whole_product_or_historical40_reacceptance"
+  }
 }

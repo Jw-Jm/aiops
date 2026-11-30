@@ -1,0 +1,23 @@
+{
+  "status": "initial_review_no_blocking_code_finding_final_acceptance_pending",
+  "reviewer": "/root/arm64_release_review",
+  "readOnly": true,
+  "privateCredentialsUsed": false,
+  "verified": [
+    "TLS pool rotation and three production callers; expiry/CRL fail closed; old request body drain",
+    "bundle signature, actual payload digest, Linux installer, Darwin attachment signatures/digests",
+    "5634 frozen runtime source inputs match current root",
+    "six-volume reset evidence bound to unchanged installer and three install charts"
+  ],
+  "followups": [
+    "continuous actual metric/log snapshots added before observation",
+    "preserve executable mode of top-level Linux installer"
+  ],
+  "finalReviewRequires": [
+    "business installation",
+    "scoped authority and protected exact-version reads",
+    "three restart cases",
+    "90-minute real certificate lifetime and gap review",
+    "main environment before/after identity"
+  ]
+}

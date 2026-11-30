@@ -1,0 +1,79 @@
+{
+  "data": {
+    "referenceCount": 0,
+    "referenceCountScope": "",
+    "signatureVerified": false,
+    "digestVerified": false,
+    "tenantId": "7ac0b3d0-a590-4407-83bb-7945a886d3f3",
+    "versionId": "01a22b89-a3d3-74f7-a21f-53d7c8a540c4",
+    "draftId": "01a22b89-2e88-7c41-ab16-35078e8c21c9",
+    "kind": "recipe",
+    "logicalName": "deployment-rollout-stuck",
+    "versionNumber": 1,
+    "content": {
+      "name": "deployment-rollout-stuck",
+      "entry": [
+        "Deployment",
+        "Pod"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "rollout-stuck",
+        "blocking-pod",
+        "rollout-path"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v1",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "deployment_rollout_stuck",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "rollout-stuck",
+          "required": true,
+          "predicate": "rollout-stuck/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "blocking-pod",
+          "required": true,
+          "predicate": "blocking-pod/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "rollout-path",
+          "required": true,
+          "predicate": "rollout-path/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "digest": "sha256:4f12ea2e6ee47a380f4021763b026e0f6b4b37734c21279d338e399653d24822",
+    "signature": "FPiNd9NbKs5Qj1CXr9EVO+R1DN75zSikwNPdIIQPDMk+lW7SqralEAjFaTry2ju/YGXvHr3q7ILIDk+rVGfIBw==",
+    "signerKeyId": "owned-acceptance",
+    "publishedBy": "user:01a22b7a-5ad5-74f1-8ec7-ce472b15f31a",
+    "publishedAt": "2026-11-30T08:19:30.387358Z"
+  },
+  "requestId": "01a22b89-a3cf-7031-aebf-edc93f6af983"
+}

@@ -79,7 +79,7 @@
 
 状态：`in_progress`；顺序层次：2。
 
-剩余：最终80b70033候选已在干净ARM64实机通过原生改密/MFA、无授权业务拒绝、单namespace operator与platform_admin隔离、服务端固定租户、未授权集群拒绝、已删除UID历史归档回读、外namespace归档拒绝，以及账号仍有效时撤权使旧Cookie立即401，随后停用测试账号（docs/evidence/project-continuation-20261129/final-recovery/scoped-native-authority.json）；仍需并发、撤权迟到、历史主体映射及逐态视觉组合验收。
+剩余：当前3c5fab4e包已在干净ARM64目标复验原生改密/MFA、受限operator与platform_admin隔离、服务端固定租户、外集群/namespace拒绝、已删除UID历史归档回读，以及账号仍有效时撤权使旧Cookie立即拒绝，随后停用测试账号（docs/evidence/arm64-release-qualification-20261130/scoped-native-authority.json）；仍需并发、撤权迟到、历史主体映射及逐态视觉组合验收。
 
 通过条件：operator与platform_admin独立；跨租户范围拒绝；撤权立即生效；历史身份映射和审计可核验。
 
@@ -209,7 +209,7 @@
 
 状态：`acceptance_pending`；顺序层次：7。
 
-剩余：全链路、准确性盲测、容量/长期运行/故障注入、安全回归、升级兼容；关键告警与Runbook关联和恢复演练。FOLLOWUP-ARCHIVE-ERROR-CLASSIFICATION仍未修复。持续调用403已复现为轮换后仍复用旧TLS连接的缺陷并完成源码/竞态/原生ARM64回归，尚未进入签名包或完成长寿命实机验收；首次能力失败原响应缺失仍保留不确定性。详见docs/evidence/project-continuation-20261129/observed-followups.json。
+剩余：仍需全链路、准确性盲测、容量/长期运行/故障注入、安全回归、升级兼容，以及关键告警与Runbook关联和恢复演练。FOLLOWUP-ARCHIVE-ERROR-CLASSIFICATION仍未修复。TLS连接池轮换修复已进入当前3c5fab4e包，并通过90分钟真实跨轮换/到期的1351组连续调用，零401/403及非200；三个来源partial与一个有界快照陈旧按独立复审后的标准分别验收，真实缺口仍partial，不声称捕获该快照内部精确根因。原80候选首次能力失败原响应缺失及持续403失败记录保留。证据：docs/evidence/arm64-release-qualification-20261130/README.md。
 
 通过条件：范围与版本绑定；保留失败和未运行；重装清空业务历史，升级兼容与普通重启另验。
 
@@ -219,7 +219,7 @@
 
 状态：`scoped_pass_with_remaining_product_release`；顺序层次：7。
 
-剩余：80b70033候选通过干净离线安装、权限/来源/历史归档及三类自动解封重启；6PVC清空重装按未变CLI和三个Chart摘要复用。但持续调用出现403，严格及限定运行门禁均拒绝；候选载荷已退役，唯一当前包仍为旧f0eb2cf8。TLS连接池证书轮换修复已通过竞态、全量Go与LinuxARM64原生回归，当前源码三个运行程序已完成断网空缓存重建，34项未签名材料及新镜像内程序已核验，临时签名载荷3c5fab4e已完成原生断网验签与102文件核验后删除，仅留元数据和输入；尚须重新生成载荷并补齐同源管理机附件、干净安装/受影响重启和跨真实叶证书轮换/到期的持续认证调用验收；新候选物理宿主机重启、全产品及生产门禁未完成。证据：docs/evidence/project-continuation-20261129/README.md。
+剩余：当前唯一包3c5fab4e已通过本轮28项限定ARM64交付门禁及独立复审：签名/源码绑定、干净四阶段离线安装、真实来源/权限/保护归档、三类自动解封重启及90分钟连续调用跨两轮证书更新和旧叶到期；旧f0eb安装载荷已移除，主环境仍保留原f0eb版本。6PVC清空重装仅按未变Linux安装器和三个安装Chart摘要复用，未验收保护期数据销毁。仍需新包物理宿主机重启、全产品及生产门禁；AMD64等既定延期不恢复。证据：docs/evidence/arm64-release-qualification-20261130/README.md。
 
 通过条件：当前方案通过不等于完整产品通过；新包证据绑定实际摘要，不改写历史安装/重启回执。
 
@@ -303,6 +303,16 @@
 平台版本 `1.1.0`；架构 `linux/arm64`；载荷 `sha256:f0eb2cf8d3e60688fde56fedd67e55e15dd9588e52a898445d9da6e50ac04dbb`。
 
 授权与自动恢复方案报告 40/40 项通过。原安装和重启回执保留原摘要，按材料差异证明复用；未重新宣称新一轮清空安装或宿主机重启。当前模型待配置、AMD64延期；不等于完整1.0或生产放行。
+
+## 当前ARM64开发交付
+
+载荷 `sha256:3c5fab4e54d3312378aa8140a2a7c26d0e40ce8ececbaa936139bb6c75867599`；唯一包位于 `artifacts/current-release/arm64`。
+
+已通过范围：干净离线安装、真实来源及权限/历史归档、三类自动恢复和九十分钟采样观察。六卷清空重装按未变安装器及三个Chart材料摘要复用；本候选未重做物理宿主机重启。
+
+模型待配置，主环境未替换；不提升旧40项、全量页面、全产品或生产验收。
+
+[逐项门禁证据](../../docs/evidence/arm64-release-qualification-20261130/final-release-readiness.json)；[唯一包晋级记录](../../docs/evidence/arm64-release-qualification-20261130/package-promotion.json)。
 
 ## 维护方法
 
