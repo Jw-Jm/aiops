@@ -98,6 +98,11 @@
       "id": "transport-runtime-and-material-preparation",
       "state": "offline_binaries_and_unsigned_materials_verified",
       "finding": "currentcf24source5634inputs99modules empty-cache OS-network-denied rebuildall3programsbyteidentical; twoOCIimagescontainexactnewARM64binaries;34materials102filesprepared; onlyAPI/Worker/sourcepayloadsdifferfromretiredcandidate; no signedinstaller ordeployment"
+    },
+    {
+      "id": "current-source-signed-material-check",
+      "state": "native_signature_files_passed_runtime_pending_temporary_payload_removed",
+      "finding": "3c5fab4e binds currentcf24source; LinuxARM64networknone/read-only/nonroot signature and102file verificationpassed; temporarypayloadremoved; solecanonicalf0unchanged; sourcefixnotinstalledorqualified"
     }
   ],
   "mainEnvironmentModified": false,
@@ -167,7 +172,7 @@
   "candidatePromotion": "refused_failed_payload_retired_canonical_f0_unchanged",
   "currentCodeFix": "unreleased_workload_transport_pool_rotation",
   "remainingReleaseGates": [
-    "assemble/sign current prepared ARM64 materials into the sole candidate workflow",
+    "recreate verified3c5fab4e payload from current prepared inputs and bind matching management helper",
     "fresh install and affected restart verification",
     "continuous actual authenticated requests across real OpenBao leaf rotation and old-leaf expiry",
     "final independent review as arranged by user"

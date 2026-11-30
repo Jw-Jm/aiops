@@ -13,7 +13,7 @@
 
 当前修复源码已进一步完成三个 Linux ARM64 程序的离线重建：Go 1.27.1、99 个模块、5,634 个运行输入，在操作系统网络拒绝和初始空模块/构建缓存下重建，三份程序与冻结源码参考构建逐字节一致；当前对应源码为 `sha256:cf24c7073a724f15387d1e000d61d59dc4cf74ccfdc6b1c9c17aabca31ed117b`。下一轮 34 项/102 文件的未签名材料也已准备，两个新 OCI 镜像中实际 ARM64 程序摘要核对一致。相对于退役候选，只有 API 镜像、Worker 镜像和第一方源码材料三个载荷变化；CLI 和三个 Chart 字节不变。见 `transport-runtime-offline-rebuild.json`、`transport-source-binding-verification.json`、`transport-material-verification.json`。这些是同一发布流程的构建输入，不是另一份安装包。
 
-新增连接池代码尚未组装签名安装包或部署。`source-binding-verification.json` 明确记录当前运行源码与退役候选不同；原成功源码核验已保留在退役元数据中，不冒称新修复已进入旧包或候选。下一步必须从当前源码重建唯一 ARM64 包，重新执行受影响的干净安装/重启，并持续认证调用跨过真实叶证书轮换与旧证书到期，再决定晋级。
+当前修复还已临时组装同一 `1.1.0 / ops-current-arm64` 安装格式，载荷 `sha256:3c5fab4e54d3312378aa8140a2a7c26d0e40ce8ececbaa936139bb6c75867599` 在 Linux ARM64 断网、只读、非 root 容器中通过独立公钥验签与全部 102 文件核验。仍未部署或放行，临时载荷已删除，仅保留签名元数据和可重建的原材料；本地仍只有原当前安装包。见 `current-source-package-check.json`。首次原生验签驱动的 64 MiB 临时空间不足，失败原文保留，改用隔离磁盘 scratch 后完成同一载荷核验，没有放宽验签或文件检查。`source-binding-verification.json` 明确记录当前运行源码与退役候选不同；原成功源码核验已保留在退役元数据中，不冒称新修复已进入旧包或候选。下一步须从已核验输入重新生成该载荷，补齐同源管理机附件，再执行受影响的干净安装/重启，并持续认证调用跨过真实叶证书轮换与旧证书到期，再决定晋级。
 
 持续观测的两类结果没有合并：03:04 的首次失败响应丢失，不能精确归因；同窗口真实 watch 续订缺口已记录，未提升为完整历史。03:33 以后的 403 已有完整响应，不能当作正常来源缺口。新登录后的读取恢复也不作为代码修复或原门禁通过的证明。原始结果见 `final-recovery/steady-runtime-observation.json`、`final-recovery/watch-renewal-http-observation.json`、`final-recovery/capability-transition-observation.json`；条件和拒绝见 `runtime-observation-criteria.md`、`bounded-runtime-qualification-refusal.json`。
 
@@ -81,3 +81,5 @@
 ## 本轮环境收尾
 
 本轮两套自建验收目标均已停止，临时浏览器和 Service 转发已结束，默认 context 为 `orbstack`。失败候选载荷及八处过期构建缓存已删除，本地只有一份当前安装载荷。前一目标停止前观察到 342 个保护对象版本，最后目标停止前快照为 1,210 个；COMPLIANCE 数据卷和包外恢复身份保留，不删除保护数据，也不声称全机零残留。主环境 namespace 和镜像集合复核未变。见 `acceptance-runtime-retirement.json`、`failed-candidate-retirement.json`、`owned-build-cache-retirement.json`、`main-runtime-after-candidate-retirement.json`。
+
+接续所需的实际路径、门禁和禁止误用项见 [后续验收交接](next-release-qualification.md)。
