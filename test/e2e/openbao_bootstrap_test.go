@@ -35,7 +35,7 @@ func TestOpenBaoBootstrap(t *testing.T) {
 		}
 
 		recoveryPath := filepath.Join(t.TempDir(), "recovery.json")
-		if err := client.Initialize(ctx, recoveryPath); err != nil {
+		if err := client.Initialize(ctx, recoveryPath, ""); err != nil {
 			t.Fatalf("Initialize: %v", err)
 		}
 		info, err := os.Stat(recoveryPath)
@@ -52,7 +52,7 @@ func TestOpenBaoBootstrap(t *testing.T) {
 		if !strings.Contains(string(contents), "share-one") || !strings.Contains(string(contents), "root-token-canary") {
 			t.Fatal("recovery file does not contain the returned Shamir shares and initial token")
 		}
-		if err := client.Initialize(ctx, filepath.Join(t.TempDir(), "second-recovery.json")); err == nil {
+		if err := client.Initialize(ctx, filepath.Join(t.TempDir(), "second-recovery.json"), ""); err == nil {
 			t.Fatal("repeated initialization unexpectedly succeeded")
 		}
 		if server.initCalls() != 1 {
@@ -72,7 +72,7 @@ func TestOpenBaoBootstrap(t *testing.T) {
 			t.Fatalf("configure API was called %d times while sealed", got)
 		}
 		recoveryPath := filepath.Join(t.TempDir(), "recovery.json")
-		if err := client.Initialize(ctx, recoveryPath); err != nil {
+		if err := client.Initialize(ctx, recoveryPath, ""); err != nil {
 			t.Fatalf("Initialize: %v", err)
 		}
 		if err := client.RequireReady(ctx); err == nil {
@@ -95,6 +95,13 @@ func TestOpenBaoBootstrap(t *testing.T) {
 		if got := server.pkiMaxTTLSeconds(); got < (8760 * time.Hour).Seconds() {
 			t.Fatalf("PKI max_lease_ttl = %v seconds, want at least 8760h", got)
 		}
+		server.mu.Lock()
+		crl := server.objects["pki/config/crl"]
+		maintenanceEnabled := crl["auto_rebuild"] == true && crl["disable"] == false && crl["expiry"] == "72h"
+		server.mu.Unlock()
+		if !maintenanceEnabled {
+			t.Fatal("CRL maintenance was not enabled while preserving revocation and expiry")
+		}
 	})
 
 	t.Run("recovery file cannot be written in the repository or bundle", func(t *testing.T) {
@@ -110,7 +117,7 @@ func TestOpenBaoBootstrap(t *testing.T) {
 			filepath.Join(repository, "recovery.json"),
 			filepath.Join(bundleDir, "recovery.json"),
 		} {
-			if err := client.Initialize(context.Background(), path); err == nil {
+			if err := client.Initialize(context.Background(), path, ""); err == nil {
 				t.Errorf("Initialize accepted restricted recovery path %s", path)
 			}
 			if err := os.WriteFile(path, []byte("restricted test fixture"), 0o600); err != nil {
@@ -208,7 +215,8 @@ func newOpenBaoFake(t *testing.T) *openBaoFake {
 		t: t, sealed: true,
 		pkiMaxLeaseTTL: 2764800,
 		pkiCertificate: testPKICertificate(t),
-		mounts:         map[string]map[string]any{}, auth: map[string]map[string]any{}, objects: map[string]map[string]any{},
+		mounts:         map[string]map[string]any{}, auth: map[string]map[string]any{},
+		objects: map[string]map[string]any{"pki/config/crl": {"auto_rebuild": false, "disable": false, "expiry": "72h"}},
 	}
 	fake.server = httptest.NewTLSServer(http.HandlerFunc(fake.handle))
 	return fake
@@ -394,6 +402,11 @@ func (f *openBaoFake) handle(w http.ResponseWriter, r *http.Request) {
 		}
 		if path == "pki/root/generate/internal" {
 			f.objects["pki/issuer/default/json"] = map[string]any{"certificate": f.pkiCertificate}
+		} else if path == "pki/config/crl" {
+			for key, setting := range value {
+				f.objects[path][key] = setting
+			}
+			value = f.objects[path]
 		} else if path == "ssh/config/ca" {
 			value["public_key"] = "ssh-ed25519 test-signing-public-key"
 		}

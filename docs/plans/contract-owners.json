@@ -1,0 +1,3849 @@
+{
+  "schemaVersion": "contract-owner-inventory/v1",
+  "asOf": "2026-11-30",
+  "scope": "exact 179-operation UI contract inventory; public-contract declaration and validated source symbols; no behavioral or product acceptance promotion",
+  "counts": {
+    "operations": 179,
+    "ownedTechnicalTasks": 23,
+    "exactPublicDeclarations": 128,
+    "missingExactPublicOperations": 51
+  },
+  "caveats": [
+    "Legacy step-up and ingestion endpoints can have explicit runtime restrictions despite source references.",
+    "Case-draft knowledge APIs do not establish the full knowledge import/publish/index/search product.",
+    "Alternative claim/follow-ups paths do not satisfy missing assignments/follow-up-tasks contracts.",
+    "Technical ownership records an existing task, not a new staff assignment."
+  ],
+  "operations": [
+    {
+      "contractId": "C-001",
+      "method": "GET",
+      "path": "/api/v1/overview",
+      "technicalOwnerTask": "P3-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getOverview",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/overview.go",
+          "symbol": "getOverview",
+          "line": 13,
+          "sha256": "sha256:7f3ada1f0e0c99d659fc6c779ebb7e25d86c64f8f71b92c4b2693161c16469fa"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-001",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-002",
+      "method": "GET",
+      "path": "/api/v1/resources",
+      "technicalOwnerTask": "P3-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getResources",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 48,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-002",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-003",
+      "method": "GET",
+      "path": "/api/v1/resources/by-canonical-id",
+      "technicalOwnerTask": "P3-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getResourceByCanonicalID",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 48,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-003",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-004",
+      "method": "GET",
+      "path": "/api/v1/resources/neighbors",
+      "technicalOwnerTask": "P3-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getResourceNeighbors",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 48,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-004",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-005",
+      "method": "GET",
+      "path": "/api/v1/resources/impact-scope",
+      "technicalOwnerTask": "P3-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getResourceImpactScope",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 48,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-005",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-006",
+      "method": "POST",
+      "path": "/api/v1/diagnostic-graphs:build",
+      "technicalOwnerTask": "P3-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "buildDiagnosticGraph",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 48,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-006",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-007",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "technicalOwnerTask": "P2-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAuthSession",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_auth.go",
+          "symbol": "Session",
+          "line": 176,
+          "sha256": "sha256:a70e10b8fc3ace75d6cfffcd96a70aec7de132558c4b4796149dfb98107e91fc"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-007",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-008",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up-sessions",
+      "technicalOwnerTask": "P2-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createStepUpSession",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/foundation.go",
+          "symbol": "createStepUpSession",
+          "line": 180,
+          "sha256": "sha256:d07cb2d9fdac9b0718a714772cb9c0722e27cc3e442a2f553559c08eee391b37"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-008",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-009",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "technicalOwnerTask": "P2-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "nativeLogin",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_auth.go",
+          "symbol": "Login",
+          "line": 67,
+          "sha256": "sha256:a70e10b8fc3ace75d6cfffcd96a70aec7de132558c4b4796149dfb98107e91fc"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-009",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-010",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "technicalOwnerTask": "P2-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "nativeLogout",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_auth.go",
+          "symbol": "Logout",
+          "line": 236,
+          "sha256": "sha256:a70e10b8fc3ace75d6cfffcd96a70aec7de132558c4b4796149dfb98107e91fc"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-010",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-011",
+      "method": "POST",
+      "path": "/api/v1/auth/password:change",
+      "technicalOwnerTask": "P2-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "changeNativePassword",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_auth.go",
+          "symbol": "ChangePassword",
+          "line": 290,
+          "sha256": "sha256:a70e10b8fc3ace75d6cfffcd96a70aec7de132558c4b4796149dfb98107e91fc"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-011",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-012",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up-challenges",
+      "technicalOwnerTask": "P2-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createNativeStepUpChallenge",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-012",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-013",
+      "method": "POST",
+      "path": "/api/v1/auth/step-up-challenges/{challengeId}:verify",
+      "technicalOwnerTask": "P2-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "verifyNativeStepUpChallenge",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-013",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-014",
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getNativeUsers",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-014",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-015",
+      "method": "POST",
+      "path": "/api/v1/admin/users",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createNativeUser",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-015",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-016",
+      "method": "PATCH",
+      "path": "/api/v1/admin/users/{userId}",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "updateNativeUser",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-016",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-017",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{userId}/password:reset",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "resetNativeUserPassword",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-017",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-018",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{userId}/sessions:revoke",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "revokeNativeUserSessions",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-018",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-019",
+      "method": "GET",
+      "path": "/api/v1/admin/role-bindings",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getRoleBindings",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-019",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-020",
+      "method": "POST",
+      "path": "/api/v1/admin/role-bindings",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createRoleBinding",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-020",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-021",
+      "method": "PATCH",
+      "path": "/api/v1/admin/role-bindings/{bindingId}/status",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "setOperatorRoleBindingStatus",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-021",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-022",
+      "method": "POST",
+      "path": "/api/v1/evidence:query",
+      "technicalOwnerTask": "P3-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "queryEvidence",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "queryEvidence",
+          "line": 366,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-022",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-023",
+      "method": "GET",
+      "path": "/api/v1/evidence/{evidenceId}",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getEvidence",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "getEvidence",
+          "line": 517,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-023",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-024",
+      "method": "POST",
+      "path": "/api/v1/observability/queries",
+      "technicalOwnerTask": "P3-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createObservationQuery",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0"
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-024",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-025",
+      "method": "GET",
+      "path": "/api/v1/observability/queries",
+      "technicalOwnerTask": "P3-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "listObservationQueries",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0"
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-025",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-026",
+      "method": "GET",
+      "path": "/api/v1/observability/queries/{queryId}",
+      "technicalOwnerTask": "P3-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getObservationQuery",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0"
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-026",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-027",
+      "method": "POST",
+      "path": "/api/v1/observability/queries/{queryId}:cancel",
+      "technicalOwnerTask": "P3-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "cancelObservationQuery",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0"
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-027",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-028",
+      "method": "GET",
+      "path": "/api/v1/observability/capabilities",
+      "technicalOwnerTask": "P3-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getObservationCapabilities",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0"
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-028",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-029",
+      "method": "GET",
+      "path": "/api/v1/findings",
+      "technicalOwnerTask": "P4-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getFindings",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-029",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-030",
+      "method": "GET",
+      "path": "/api/v1/findings/{findingId}",
+      "technicalOwnerTask": "P4-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getFinding",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-030",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-031",
+      "method": "GET",
+      "path": "/api/v1/incidents",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getIncidents",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-031",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-032",
+      "method": "GET",
+      "path": "/api/v1/incidents/{incidentId}",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getIncident",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-032",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-033",
+      "method": "GET",
+      "path": "/api/v1/incidents/{incidentId}/timeline",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getIncidentTimeline",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_reads.go",
+          "symbol": "incidentPage",
+          "line": 68,
+          "sha256": "sha256:f91733963315e6fa0d2408893d3b72c143a60eb0408800bad0f560eda1c97861"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-033",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-034",
+      "method": "GET",
+      "path": "/api/v1/incidents/{incidentId}/evidence",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getIncidentEvidence",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_reads.go",
+          "symbol": "incidentPage",
+          "line": 68,
+          "sha256": "sha256:f91733963315e6fa0d2408893d3b72c143a60eb0408800bad0f560eda1c97861"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-034",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-035",
+      "method": "POST",
+      "path": "/api/v1/incidents/{incidentId}:transition",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "transitionIncident",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-035",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-036",
+      "method": "POST",
+      "path": "/api/v1/incidents/{incidentId}/assignments",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-036",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-037",
+      "method": "POST",
+      "path": "/api/v1/incidents/{incidentId}/comments",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createIncidentComment",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-037",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-038",
+      "method": "POST",
+      "path": "/api/v1/incidents/{incidentId}/follow-up-tasks",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-038",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-039",
+      "method": "POST",
+      "path": "/api/v1/incidents/{incidentId}/alert-links",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "linkIncidentAlerts",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-039",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-040",
+      "method": "GET",
+      "path": "/api/v1/admin/clusters",
+      "technicalOwnerTask": "P7-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getClusters",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/cluster_handlers.go",
+          "symbol": "getClusters",
+          "line": 26,
+          "sha256": "sha256:dcaa00d4171764309bc4754c7f0d4c5c2cbcb38f20d4be244f1f8baef83c7a65"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-040",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-041",
+      "method": "POST",
+      "path": "/api/v1/admin/clusters",
+      "technicalOwnerTask": "P7-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createCluster",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/cluster_handlers.go",
+          "symbol": "createCluster",
+          "line": 49,
+          "sha256": "sha256:dcaa00d4171764309bc4754c7f0d4c5c2cbcb38f20d4be244f1f8baef83c7a65"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-041",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-042",
+      "method": "GET",
+      "path": "/api/v1/admin/source-registrations",
+      "technicalOwnerTask": "P7-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getSourceRegistrations",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/source_handlers.go",
+          "symbol": "getSources",
+          "line": 43,
+          "sha256": "sha256:110828c88f4b2a478e548defc0146cf92dbf2069df1b246825e8cd5f02a1950f"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-042",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-043",
+      "method": "POST",
+      "path": "/api/v1/admin/source-registrations",
+      "technicalOwnerTask": "P7-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createSourceRegistration",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/source_handlers.go",
+          "symbol": "createSource",
+          "line": 66,
+          "sha256": "sha256:110828c88f4b2a478e548defc0146cf92dbf2069df1b246825e8cd5f02a1950f"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-043",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-044",
+      "method": "PATCH",
+      "path": "/api/v1/admin/source-registrations/{sourceId}",
+      "technicalOwnerTask": "P7-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "updateSourceRegistration",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/source_handlers.go",
+          "symbol": "updateSource",
+          "line": 111,
+          "sha256": "sha256:110828c88f4b2a478e548defc0146cf92dbf2069df1b246825e8cd5f02a1950f"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-044",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-045",
+      "method": "POST",
+      "path": "/api/v1/admin/source-registrations/{sourceId}/rotate-credential",
+      "technicalOwnerTask": "P7-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "rotateSourceCredential",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/source_handlers.go",
+          "symbol": "rotateSourceCredential",
+          "line": 183,
+          "sha256": "sha256:110828c88f4b2a478e548defc0146cf92dbf2069df1b246825e8cd5f02a1950f"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-045",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-046",
+      "method": "POST",
+      "path": "/api/v1/admin/clusters/{clusterId}/component-checks",
+      "technicalOwnerTask": "P7-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-046",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-047",
+      "method": "GET",
+      "path": "/api/v1/admin/component-checks/{checkId}",
+      "technicalOwnerTask": "P7-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-047",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-048",
+      "method": "POST",
+      "path": "/api/v1/admin/clusters/{clusterId}/component-deployments",
+      "technicalOwnerTask": "P7-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-048",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-049",
+      "method": "GET",
+      "path": "/api/v1/admin/component-deployments/{deploymentId}",
+      "technicalOwnerTask": "P7-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-049",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-050",
+      "method": "GET",
+      "path": "/api/v1/admin/model-connections",
+      "technicalOwnerTask": "P5-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L05"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getModelConnections",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/model_connection_handlers.go",
+          "symbol": "list",
+          "line": 118,
+          "sha256": "sha256:de8f1771605c0d5639890142e0d635c22fb82db6574e5d60864d508598473796"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-050",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-051",
+      "method": "POST",
+      "path": "/api/v1/admin/model-connections",
+      "technicalOwnerTask": "P5-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L05"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createModelConnection",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/model_connection_handlers.go",
+          "symbol": "create",
+          "line": 231,
+          "sha256": "sha256:de8f1771605c0d5639890142e0d635c22fb82db6574e5d60864d508598473796"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-051",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-052",
+      "method": "PATCH",
+      "path": "/api/v1/admin/model-connections/{modelConnectionId}",
+      "technicalOwnerTask": "P5-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L05"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "updateModelConnection",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/model_connection_handlers.go",
+          "symbol": "update",
+          "line": 305,
+          "sha256": "sha256:de8f1771605c0d5639890142e0d635c22fb82db6574e5d60864d508598473796"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-052",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-053",
+      "method": "POST",
+      "path": "/api/v1/admin/model-connections/{modelConnectionId}:test",
+      "technicalOwnerTask": "P5-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L05"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "testModelConnection",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/model_connection_handlers.go",
+          "symbol": "test",
+          "line": 433,
+          "sha256": "sha256:de8f1771605c0d5639890142e0d635c22fb82db6574e5d60864d508598473796"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-053",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-054",
+      "method": "GET",
+      "path": "/api/v1/admin/model-connection-tests/{testId}",
+      "technicalOwnerTask": "P5-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L05"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getModelConnectionTest",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/model_connection_handlers.go",
+          "symbol": "getTest",
+          "line": 503,
+          "sha256": "sha256:de8f1771605c0d5639890142e0d635c22fb82db6574e5d60864d508598473796"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-054",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-055",
+      "method": "POST",
+      "path": "/api/v1/commands:risk-assess",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "assessCommandRisk",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-055",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-056",
+      "method": "POST",
+      "path": "/api/v1/commands:risk-acknowledge",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "acknowledgeCommandRisk",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-056",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-057",
+      "method": "POST",
+      "path": "/api/v1/command-executions",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createCommandExecution",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-057",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-058",
+      "method": "GET",
+      "path": "/api/v1/command-executions",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "listCommandExecutions",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-058",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-059",
+      "method": "GET",
+      "path": "/api/v1/command-executions/{executionId}",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getCommandExecution",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-059",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-060",
+      "method": "GET",
+      "path": "/api/v1/command-executions/{executionId}/events",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "streamCommandExecutionEvents",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "stream",
+          "line": 436,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-060",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-061",
+      "method": "POST",
+      "path": "/api/v1/command-executions/{executionId}:cancel",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "cancelCommandExecution",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-061",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-062",
+      "method": "GET",
+      "path": "/api/v1/command-executions/{executionId}/post-check",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getCommandPostCheck",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-062",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-063",
+      "method": "POST",
+      "path": "/api/v1/command-executions/{executionId}/post-checks",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-063",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-064",
+      "method": "GET",
+      "path": "/api/v1/command-executions/{executionId}/post-checks/{checkId}",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-064",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-065",
+      "method": "GET",
+      "path": "/api/v1/incidents/{incidentId}/investigations",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getIncidentInvestigations",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 75,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-065",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-066",
+      "method": "POST",
+      "path": "/api/v1/incidents/{incidentId}/investigations",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createInvestigation",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 75,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-066",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-067",
+      "method": "GET",
+      "path": "/api/v1/investigations/{jobId}",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getInvestigation",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 75,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-067",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-068",
+      "method": "GET",
+      "path": "/api/v1/investigations/{jobId}/events",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "streamInvestigationEvents",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "stream",
+          "line": 263,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-068",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-069",
+      "method": "GET",
+      "path": "/api/v1/investigations/{jobId}/steps",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getInvestigationSteps",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 75,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-069",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-070",
+      "method": "POST",
+      "path": "/api/v1/investigations/{jobId}:cancel",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "cancelInvestigation",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 75,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-070",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-071",
+      "method": "GET",
+      "path": "/api/v1/incidents/{incidentId}/rca/revisions/{revision}",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getRCARevision",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-071",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-072",
+      "method": "GET",
+      "path": "/api/v1/assistant/capabilities",
+      "technicalOwnerTask": "P5-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAssistantCapabilities",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-072",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-073",
+      "method": "GET",
+      "path": "/api/v1/assistant/conversations",
+      "technicalOwnerTask": "P5-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "listAssistantConversations",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-073",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-074",
+      "method": "POST",
+      "path": "/api/v1/assistant/conversations",
+      "technicalOwnerTask": "P5-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createAssistantConversation",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-074",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-075",
+      "method": "PATCH",
+      "path": "/api/v1/assistant/conversations/{conversationId}",
+      "technicalOwnerTask": "P5-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "renameAssistantConversation",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-075",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-076",
+      "method": "POST",
+      "path": "/api/v1/assistant/conversations/{conversationId}/binding",
+      "technicalOwnerTask": "P5-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "rebindAssistantConversation",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_binding.go",
+          "symbol": "rebind",
+          "line": 51,
+          "sha256": "sha256:0b1fbab3a28471d545a1e7f36359e6dac21e378b6144b81a5d438ac327eaaca2"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-076",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-077",
+      "method": "POST",
+      "path": "/api/v1/assistant/conversations/{conversationId}/messages",
+      "technicalOwnerTask": "P5-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "submitAssistantMessage",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-077",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-078",
+      "method": "GET",
+      "path": "/api/v1/assistant/conversations/{conversationId}/events",
+      "technicalOwnerTask": "P5-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAssistantConversationEvents",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "stream",
+          "line": 476,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-078",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-079",
+      "method": "POST",
+      "path": "/api/v1/assistant/conversations/{conversationId}:archive",
+      "technicalOwnerTask": "P5-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "archiveAssistantConversation",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-079",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-080",
+      "method": "POST",
+      "path": "/api/v1/assistant/turns/{turnId}:cancel",
+      "technicalOwnerTask": "P5-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "cancelAssistantTurn",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-080",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-081",
+      "method": "GET",
+      "path": "/api/v1/assistant/query-results/{queryResultId}",
+      "technicalOwnerTask": "P5-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAssistantQueryResult",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-081",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-082",
+      "method": "GET",
+      "path": "/api/v1/assistant/turns/{turnId}/formal-references",
+      "technicalOwnerTask": "P5-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAssistantFormalReference",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-082",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-083",
+      "method": "GET",
+      "path": "/api/v1/business-services",
+      "technicalOwnerTask": "P4-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L08"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-083",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-084",
+      "method": "POST",
+      "path": "/api/v1/business-services",
+      "technicalOwnerTask": "P4-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L08"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-084",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-085",
+      "method": "GET",
+      "path": "/api/v1/inspections",
+      "technicalOwnerTask": "P6-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L13"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-085",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-086",
+      "method": "POST",
+      "path": "/api/v1/inspections",
+      "technicalOwnerTask": "P6-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L13"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-086",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-087",
+      "method": "GET",
+      "path": "/api/v1/inspection-plans",
+      "technicalOwnerTask": "P6-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L13"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-087",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-088",
+      "method": "POST",
+      "path": "/api/v1/inspection-plans",
+      "technicalOwnerTask": "P6-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L13"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-088",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-089",
+      "method": "GET",
+      "path": "/api/v1/job-templates",
+      "technicalOwnerTask": "P6-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L12"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-089",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-090",
+      "method": "POST",
+      "path": "/api/v1/job-templates",
+      "technicalOwnerTask": "P6-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L12"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-090",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-091",
+      "method": "GET",
+      "path": "/api/v1/knowledge/documents",
+      "technicalOwnerTask": "P7-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "listIncidentCaseDrafts",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/incident_case_drafts.go",
+          "symbol": "serveCaseDrafts",
+          "line": 41,
+          "sha256": "sha256:7e10578566981dbbccf9e8b2e2a853636f81e931a7293a3dea7765db6ebb6a82"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-091",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-092",
+      "method": "POST",
+      "path": "/api/v1/knowledge/documents",
+      "technicalOwnerTask": "P7-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createIncidentCaseDraft",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/incident_case_drafts.go",
+          "symbol": "serveCaseDrafts",
+          "line": 41,
+          "sha256": "sha256:7e10578566981dbbccf9e8b2e2a853636f81e931a7293a3dea7765db6ebb6a82"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-092",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-093",
+      "method": "GET",
+      "path": "/api/v1/admin/notification-channels",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-093",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-094",
+      "method": "POST",
+      "path": "/api/v1/admin/notification-channels",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-094",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-095",
+      "method": "GET",
+      "path": "/api/v1/inspections/{inspectionId}",
+      "technicalOwnerTask": "P6-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L13"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-095",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-096",
+      "method": "POST",
+      "path": "/api/v1/inspections/{inspectionId}:cancel",
+      "technicalOwnerTask": "P6-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L13"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-096",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-097",
+      "method": "PATCH",
+      "path": "/api/v1/inspection-plans/{planId}",
+      "technicalOwnerTask": "P6-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L13"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-097",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-098",
+      "method": "POST",
+      "path": "/api/v1/inspection-plans/{planId}/runs",
+      "technicalOwnerTask": "P6-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L13"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-098",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-099",
+      "method": "GET",
+      "path": "/api/v1/inspection-plans/{planId}/runs",
+      "technicalOwnerTask": "P6-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L13"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-099",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-100",
+      "method": "POST",
+      "path": "/api/v1/job-templates/{templateId}/previews",
+      "technicalOwnerTask": "P6-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L12"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-100",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-101",
+      "method": "PATCH",
+      "path": "/api/v1/business-services/{serviceId}",
+      "technicalOwnerTask": "P4-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L08"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-101",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-102",
+      "method": "PATCH",
+      "path": "/api/v1/knowledge/documents/{documentId}",
+      "technicalOwnerTask": "P7-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-102",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-103",
+      "method": "POST",
+      "path": "/api/v1/knowledge/imports",
+      "technicalOwnerTask": "P7-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-103",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-104",
+      "method": "POST",
+      "path": "/api/v1/knowledge/documents/{documentId}/versions/{version}:publish",
+      "technicalOwnerTask": "P7-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-104",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-105",
+      "method": "POST",
+      "path": "/api/v1/knowledge/documents/{documentId}:archive",
+      "technicalOwnerTask": "P7-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-105",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-106",
+      "method": "POST",
+      "path": "/api/v1/knowledge/documents/{documentId}/index-jobs",
+      "technicalOwnerTask": "P7-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-106",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-107",
+      "method": "POST",
+      "path": "/api/v1/knowledge/search-tests",
+      "technicalOwnerTask": "P7-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-107",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-108",
+      "method": "GET",
+      "path": "/api/v1/knowledge/documents/{documentId}/versions/{version}",
+      "technicalOwnerTask": "P7-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getIncidentCaseDraftVersion",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/incident_case_drafts.go",
+          "symbol": "serveCaseDrafts",
+          "line": 41,
+          "sha256": "sha256:7e10578566981dbbccf9e8b2e2a853636f81e931a7293a3dea7765db6ebb6a82"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-108",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-109",
+      "method": "PATCH",
+      "path": "/api/v1/admin/notification-channels/{channelId}",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-109",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-110",
+      "method": "POST",
+      "path": "/api/v1/admin/notification-channels/{channelId}:test",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-110",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-111",
+      "method": "GET",
+      "path": "/api/v1/admin/notification-deliveries",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-111",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-112",
+      "method": "POST",
+      "path": "/api/v1/admin/notification-deliveries/{deliveryId}:retry",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-112",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-113",
+      "method": "POST",
+      "path": "/api/v1/admin/notification-routes",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-113",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-114",
+      "method": "GET",
+      "path": "/api/v1/admin/notification-routes",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-114",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-115",
+      "method": "POST",
+      "path": "/api/v1/admin/silences",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-115",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-116",
+      "method": "GET",
+      "path": "/api/v1/admin/silences",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-116",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-117",
+      "method": "POST",
+      "path": "/api/v1/admin/silences/{silenceId}:end",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-117",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-118",
+      "method": "POST",
+      "path": "/api/v1/admin/alert-rule-links",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-118",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-119",
+      "method": "GET",
+      "path": "/api/v1/admin/alert-rule-links",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-119",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-120",
+      "method": "PATCH",
+      "path": "/api/v1/admin/alert-rule-links/{ruleId}",
+      "technicalOwnerTask": "P7-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-120",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-121",
+      "method": "GET",
+      "path": "/api/v1/admin/platform-health",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-121",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-122",
+      "method": "GET",
+      "path": "/api/v1/knowledge/imports/{importId}",
+      "technicalOwnerTask": "P7-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-122",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-123",
+      "method": "GET",
+      "path": "/api/v1/knowledge/index-jobs/{jobId}",
+      "technicalOwnerTask": "P7-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-123",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-124",
+      "method": "POST",
+      "path": "/api/v1/knowledge/documents/{documentId}:restore",
+      "technicalOwnerTask": "P7-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L15"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-124",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-125",
+      "method": "PATCH",
+      "path": "/api/v1/job-templates/{templateId}",
+      "technicalOwnerTask": "P6-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L12"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-125",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-126",
+      "method": "GET",
+      "path": "/api/v1/business-services/{serviceId}",
+      "technicalOwnerTask": "P4-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L08"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-126",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-127",
+      "method": "GET",
+      "path": "/api/v1/admin/policy-bundles",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getPolicyBundles",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "getPolicyBundles",
+          "line": 48,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-127",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-128",
+      "method": "GET",
+      "path": "/api/v1/admin/recipes",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getRecipes",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "getRecipes",
+          "line": 52,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-128",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-129",
+      "method": "POST",
+      "path": "/api/v1/admin/registry-drafts",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createRegistryDraft",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "createDraft",
+          "line": 83,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-129",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-130",
+      "method": "PATCH",
+      "path": "/api/v1/admin/registry-drafts/{draftId}",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "updateRegistryDraft",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "updateDraft",
+          "line": 108,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-130",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-131",
+      "method": "POST",
+      "path": "/api/v1/admin/registry-drafts/{draftId}:publish",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "publishRegistryDraft",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "publishDraft",
+          "line": 133,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-131",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-132",
+      "method": "POST",
+      "path": "/api/v1/admin/registry-activations",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "activateRegistryVersion",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "activateVersion",
+          "line": 178,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-132",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-133",
+      "method": "POST",
+      "path": "/api/v1/admin/registry-versions/{versionId}:retire",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "retireRegistryVersion",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "retireVersion",
+          "line": 212,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-133",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-134",
+      "method": "GET",
+      "path": "/api/v1/admin/execution-profiles",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getExecutionProfiles",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-134",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-135",
+      "method": "POST",
+      "path": "/api/v1/admin/execution-profiles",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createExecutionProfile",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-135",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-136",
+      "method": "GET",
+      "path": "/api/v1/capabilities",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getCapabilities",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/investigation_capabilities.go",
+          "symbol": "ServeCapabilities",
+          "line": 51,
+          "sha256": "sha256:6a770737776335702cb4aca27f9e6fecbb45e0c376310fc1e65e70428d5dcb3a"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-136",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-137",
+      "method": "GET",
+      "path": "/api/v1/audit-records",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAuditRecords",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/audit_handlers.go",
+          "symbol": "serveAudit",
+          "line": 70,
+          "sha256": "sha256:64853acc34094635202cf3748414b58ae71c94e85e1d3a08675cd60137508c81"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-137",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-138",
+      "method": "GET",
+      "path": "/api/v1/audit-records/{auditId}",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAuditRecord",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/audit_handlers.go",
+          "symbol": "serveAudit",
+          "line": 70,
+          "sha256": "sha256:64853acc34094635202cf3748414b58ae71c94e85e1d3a08675cd60137508c81"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-138",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-139",
+      "method": "POST",
+      "path": "/api/v1/admin/execution-profiles/{executionProfileId}/versions/{version}:retire",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "retireExecutionProfile",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-139",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-140",
+      "method": "GET",
+      "path": "/api/v1/assistant/conversations/{conversationId}",
+      "technicalOwnerTask": "P5-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAssistantConversation",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-140",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-141",
+      "method": "GET",
+      "path": "/api/v1/assistant/conversations/{conversationId}/messages",
+      "technicalOwnerTask": "P5-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "listAssistantMessages",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-141",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-142",
+      "method": "GET",
+      "path": "/api/v1/assistant/turns/{turnId}",
+      "technicalOwnerTask": "P5-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAssistantTurn",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-142",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-143",
+      "method": "GET",
+      "path": "/api/v1/assistant/turns/{turnId}/source-steps/{stepId}",
+      "technicalOwnerTask": "P5-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAssistantResourceSourceStep",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-143",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-144",
+      "method": "GET",
+      "path": "/api/v1/assistant/turns/{turnId}/fault-chain-context",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getAssistantFaultChainContext",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-144",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-145",
+      "method": "POST",
+      "path": "/api/v1/assistant/conversations/{conversationId}/fault-chain-investigations",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "collectAssistantFaultChain",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-145",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-146",
+      "method": "POST",
+      "path": "/api/v1/assistant/resources:interpret",
+      "technicalOwnerTask": "P5-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "interpretAssistantSymptom",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_intent.go",
+          "symbol": "interpret",
+          "line": 10,
+          "sha256": "sha256:49f466f1cda5ed947874e85cc80e7b6d4a996589d4dfb86ca9a76dc3931b0b1f"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-146",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-147",
+      "method": "POST",
+      "path": "/api/v1/assistant/resources:resolve",
+      "technicalOwnerTask": "P5-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "resolveAssistantResource",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_resolve.go",
+          "symbol": "resolveResource",
+          "line": 12,
+          "sha256": "sha256:b3f3f1f0ac0ffb8ea4e043ed5242dedb9ba4ac9b9cd04fe409a6c2b11a579664"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-147",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-148",
+      "method": "POST",
+      "path": "/api/v1/assistant/legal-holds",
+      "technicalOwnerTask": "P5-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "setAssistantLegalHold",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/assistant_hold.go",
+          "symbol": "legalHold",
+          "line": 10,
+          "sha256": "sha256:fb7ecb57ab69361bfa43d68ed264da7ab7dbec349b7defc47ba925642386eba9"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-148",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-149",
+      "method": "GET",
+      "path": "/api/v1/admin/legal-holds",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getLegalHolds",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/legal_hold_pagination.go",
+          "symbol": "listLegalHolds",
+          "line": 15,
+          "sha256": "sha256:fa9e2599d32949928cba38a08de79ba093411fa4ebdf6551a343579d5d33424c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-149",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-150",
+      "method": "POST",
+      "path": "/api/v1/admin/legal-holds",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createLegalHold",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/legal_hold_handlers.go",
+          "symbol": "legalHold",
+          "line": 26,
+          "sha256": "sha256:f94b0bcf9dd01bf5b25cc966f36f533aaf060ba6ba4be70fab851fd4ef8d041d"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-150",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-151",
+      "method": "POST",
+      "path": "/api/v1/action-plans",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createActionPlan",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-151",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-152",
+      "method": "GET",
+      "path": "/api/v1/action-plans/{actionPlanId}",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getActionPlan",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-152",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-153",
+      "method": "POST",
+      "path": "/api/v1/action-plans/{actionPlanId}:accept",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "acceptActionPlan",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-153",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-154",
+      "method": "POST",
+      "path": "/api/v1/action-plans/{actionPlanId}:dismiss",
+      "technicalOwnerTask": "P6-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L11"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "dismissActionPlan",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-154",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-155",
+      "method": "GET",
+      "path": "/api/v1/admin/registry-drafts/{draftId}",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getRegistryDraft",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "getDraft",
+          "line": 333,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-155",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-156",
+      "method": "POST",
+      "path": "/api/v1/admin/policy-bundles:publish",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "publishPolicyBundle",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "publishPolicyBundle",
+          "line": 153,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-156",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-157",
+      "method": "POST",
+      "path": "/api/v1/admin/source-registrations/{sourceId}/rollback",
+      "technicalOwnerTask": "P7-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "rollbackSourceRegistration",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/source_handlers.go",
+          "symbol": "rollbackSourceRegistration",
+          "line": 203,
+          "sha256": "sha256:110828c88f4b2a478e548defc0146cf92dbf2069df1b246825e8cd5f02a1950f"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-157",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-158",
+      "method": "GET",
+      "path": "/api/v1/incidents/{incidentId}/rca",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getIncidentRCA",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-158",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-159",
+      "method": "GET",
+      "path": "/api/v1/incidents/{incidentId}/rca/revisions",
+      "technicalOwnerTask": "P4-05",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09",
+        "L10"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getRCARevisions",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-159",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-160",
+      "method": "POST",
+      "path": "/api/v1/incidents/{incidentId}:split",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "splitIncident",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-160",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-161",
+      "method": "POST",
+      "path": "/api/v1/incidents:merge",
+      "technicalOwnerTask": "P4-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "mergeIncidents",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-161",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-162",
+      "method": "POST",
+      "path": "/api/v1/findings:ingest",
+      "technicalOwnerTask": "P4-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "ingestFinding",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-162",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-163",
+      "method": "POST",
+      "path": "/api/v2/findings:ingest",
+      "technicalOwnerTask": "P4-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L09"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "ingestFindingV2",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-163",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-164",
+      "method": "GET",
+      "path": "/api/v1/admin/tenants",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getTenants",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/tenant_handlers.go",
+          "symbol": "getTenants",
+          "line": 86,
+          "sha256": "sha256:38e2074bf14de2fc8d4566adc222b828a71dc3eb22855e5111f8e7675887d7c4"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-164",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-165",
+      "method": "POST",
+      "path": "/api/v1/admin/tenants",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createTenant",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/tenant_handlers.go",
+          "symbol": "createTenant",
+          "line": 120,
+          "sha256": "sha256:38e2074bf14de2fc8d4566adc222b828a71dc3eb22855e5111f8e7675887d7c4"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-165",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-166",
+      "method": "GET",
+      "path": "/api/v1/admin/tools",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getTools",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "getTools",
+          "line": 56,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-166",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-167",
+      "method": "POST",
+      "path": "/api/v1/admin/host-onboardings",
+      "technicalOwnerTask": "P7-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "onboardExecutionHost",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-167",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-168",
+      "method": "GET",
+      "path": "/api/v1/observability/queries/{queryId}/results",
+      "technicalOwnerTask": "P3-02",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getObservationQueryResults",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0"
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-168",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-169",
+      "method": "GET",
+      "path": "/api/v1/model-run-options",
+      "technicalOwnerTask": "P5-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L05"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-169",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-170",
+      "method": "POST",
+      "path": "/api/v1/admin/subject-mappings",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createNativeSubjectMapping",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-170",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-171",
+      "method": "GET",
+      "path": "/api/v1/admin/subject-mappings",
+      "technicalOwnerTask": "P2-04",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getNativeSubjectMappings",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "listMappings",
+          "line": 309,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-171",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-172",
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/enrollments",
+      "technicalOwnerTask": "P2-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "createNativeMFAEnrollment",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-172",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-173",
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/enrollments/{enrollmentId}:verify",
+      "technicalOwnerTask": "P2-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "verifyNativeMFAEnrollment",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-173",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-174",
+      "method": "GET",
+      "path": "/api/v1/auth/mfa/enrollments/{enrollmentId}",
+      "technicalOwnerTask": "P2-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getNativeMFAEnrollment",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-174",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-175",
+      "method": "POST",
+      "path": "/api/v1/auth/mfa/recovery-codes:verify",
+      "technicalOwnerTask": "P2-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "verifyNativeRecoveryCode",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-175",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-176",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{userId}/mfa:reset",
+      "technicalOwnerTask": "P2-03",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "resetNativeUserMFA",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-176",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-177",
+      "method": "POST",
+      "path": "/api/v1/admin/policy-bundles:validate",
+      "technicalOwnerTask": "P7-06",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L04",
+        "L17"
+      ],
+      "publicOperationDeclared": false,
+      "operationId": null,
+      "implementationReferences": [],
+      "assessment": "exact_public_operation_missing",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-177",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-178",
+      "method": "GET",
+      "path": "/api/v1/metrics/capabilities",
+      "technicalOwnerTask": "P4-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06",
+        "L07"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "getMetricCapabilities",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/metrics_handlers.go",
+          "symbol": "serveMetrics",
+          "line": 44,
+          "sha256": "sha256:7e321de1fb16825218c8caac34e9790693fe548c3ebafeff62244387514d12dd"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-178",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "contractId": "C-179",
+      "method": "POST",
+      "path": "/api/v1/metrics/query",
+      "technicalOwnerTask": "P4-01",
+      "ownerMeaning": "existing implementation task, not a named person or CODEOWNER",
+      "workstreamIds": [
+        "L06",
+        "L07"
+      ],
+      "publicOperationDeclared": true,
+      "operationId": "queryPodMetrics",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/metrics_handlers.go",
+          "symbol": "serveMetrics",
+          "line": 44,
+          "sha256": "sha256:7e321de1fb16825218c8caac34e9790693fe548c3ebafeff62244387514d12dd"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
+      "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-179",
+      "productAcceptance": "not_established_by_this_inventory"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+fix_machine_id() {
+  # Deletes the machine-id embedded in the node image and generates a new one.
+  # This is necessary because both kubelet and other components like weave net
+  # use machine-id internally to distinguish nodes.
+  log_info 'clearing and regenerating /etc/machine-id'
+  rm -f /etc/machine-id
+  systemd-machine-id-setup
+}

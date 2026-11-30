@@ -1,0 +1,197 @@
+{
+  "status": "passed",
+  "payloadDigest": "sha256:80b7003384ac8cb9dda1746b2bc105544ed3e18ffbd1520d3032c6c02b78c5c4",
+  "clusterUID": "7d3082a2-6333-46de-916c-2cba2c8c1495",
+  "scope": "owned kind target only; not host reboot, main environment or production HA",
+  "cases": [
+    {
+      "case": "OpenBao Pod replacement",
+      "startedAt": "2026-11-30T02:21:52.170505+00:00",
+      "status": "passed",
+      "otherPodUIDsAndRestartCountsUnchanged": true,
+      "podsReadyObservedWithinSeconds": 14.578,
+      "businessReadyObservedWithinSeconds": 38.538,
+      "initialized": true,
+      "sealed": false,
+      "manualUnsealCalls": 0,
+      "sameLicenseKeyStorageAndNamespaceIdentities": true,
+      "priorNativeSessionStillValid": true,
+      "apiAndGraphReady": true,
+      "sourceDegraded": false,
+      "observedStableSeconds": 302.224,
+      "restartCounts": {
+        "90d740d7-44d7-4dd3-84d9-bb0f5354548b": {
+          "api": 4
+        },
+        "b405ef6f-9a53-4544-9ce9-589ffbafbf34": {
+          "collector": 1,
+          "native-stats": 1
+        },
+        "b854bb0e-0298-4d68-8001-8f71293fa3fa": {
+          "collector": 1
+        },
+        "f45edd36-8547-43f7-9b3e-8a89a3aaa4f8": {
+          "openbao": 0
+        },
+        "1c92c7ac-2336-416d-b1b5-74a7f81e8166": {
+          "postgresql": 1
+        },
+        "f30a32e3-2324-4f87-bf76-64805d453e17": {
+          "seaweedfs": 1
+        },
+        "59d7eb2b-d4f3-44ec-b4de-9f9aefcdd788": {
+          "vlogs": 1
+        },
+        "697ce8b2-12a8-419c-ab49-29e6104ff025": {
+          "vmsingle": 1
+        },
+        "abb33141-0c09-46d8-90e6-8bb443191efa": {
+          "vmalert": 1
+        },
+        "451b9195-c203-4211-a80f-77d9cbde0865": {
+          "web": 3
+        },
+        "17d2a37d-3f0e-4937-880c-b0948b62a600": {
+          "worker": 3
+        },
+        "31beb41f-57b4-4b51-8d97-62b0cdf6fefd": {
+          "worker": 4
+        }
+      }
+    },
+    {
+      "case": "API Worker Web rollout",
+      "startedAt": "2026-11-30T02:27:33.040315+00:00",
+      "status": "passed",
+      "podsReadyObservedWithinSeconds": 10.572,
+      "businessReadyObservedWithinSeconds": 30.636,
+      "initialized": true,
+      "sealed": false,
+      "manualUnsealCalls": 0,
+      "sameLicenseKeyStorageAndNamespaceIdentities": true,
+      "priorNativeSessionStillValid": true,
+      "apiAndGraphReady": true,
+      "sourceDegraded": false,
+      "observedStableSeconds": 302.26,
+      "restartCounts": {
+        "c4ddc6d9-b875-46db-805b-685da9b7f5cc": {
+          "api": 1
+        },
+        "b405ef6f-9a53-4544-9ce9-589ffbafbf34": {
+          "collector": 1,
+          "native-stats": 1
+        },
+        "b854bb0e-0298-4d68-8001-8f71293fa3fa": {
+          "collector": 1
+        },
+        "f45edd36-8547-43f7-9b3e-8a89a3aaa4f8": {
+          "openbao": 0
+        },
+        "1c92c7ac-2336-416d-b1b5-74a7f81e8166": {
+          "postgresql": 1
+        },
+        "f30a32e3-2324-4f87-bf76-64805d453e17": {
+          "seaweedfs": 1
+        },
+        "59d7eb2b-d4f3-44ec-b4de-9f9aefcdd788": {
+          "vlogs": 1
+        },
+        "697ce8b2-12a8-419c-ab49-29e6104ff025": {
+          "vmsingle": 1
+        },
+        "abb33141-0c09-46d8-90e6-8bb443191efa": {
+          "vmalert": 1
+        },
+        "8f75334a-0eb0-406d-8de8-47c20f1aec65": {
+          "web": 0
+        },
+        "6ccf2dc0-16e8-481d-b1a3-15cbb3e9b11a": {
+          "worker": 1
+        },
+        "a54558dd-c187-4dfb-8cfe-b169a4186c83": {
+          "worker": 1
+        }
+      }
+    },
+    {
+      "case": "owned cluster container restart",
+      "startedAt": "2026-11-30T02:33:06.038718+00:00",
+      "status": "passed",
+      "podsReadyObservedWithinSeconds": 74.211,
+      "businessReadyObservedWithinSeconds": 75.135,
+      "initialized": true,
+      "sealed": false,
+      "manualUnsealCalls": 0,
+      "sameLicenseKeyStorageAndNamespaceIdentities": true,
+      "priorNativeSessionStillValid": true,
+      "apiAndGraphReady": true,
+      "sourceDegraded": false,
+      "observedStableSeconds": 302.313,
+      "restartCounts": {
+        "c4ddc6d9-b875-46db-805b-685da9b7f5cc": {
+          "api": 3
+        },
+        "b405ef6f-9a53-4544-9ce9-589ffbafbf34": {
+          "collector": 3,
+          "native-stats": 2
+        },
+        "b854bb0e-0298-4d68-8001-8f71293fa3fa": {
+          "collector": 3
+        },
+        "f45edd36-8547-43f7-9b3e-8a89a3aaa4f8": {
+          "openbao": 1
+        },
+        "1c92c7ac-2336-416d-b1b5-74a7f81e8166": {
+          "postgresql": 2
+        },
+        "f30a32e3-2324-4f87-bf76-64805d453e17": {
+          "seaweedfs": 2
+        },
+        "59d7eb2b-d4f3-44ec-b4de-9f9aefcdd788": {
+          "vlogs": 2
+        },
+        "697ce8b2-12a8-419c-ab49-29e6104ff025": {
+          "vmsingle": 2
+        },
+        "abb33141-0c09-46d8-90e6-8bb443191efa": {
+          "vmalert": 2
+        },
+        "8f75334a-0eb0-406d-8de8-47c20f1aec65": {
+          "web": 3
+        },
+        "6ccf2dc0-16e8-481d-b1a3-15cbb3e9b11a": {
+          "worker": 3
+        },
+        "a54558dd-c187-4dfb-8cfe-b169a4186c83": {
+          "worker": 3
+        }
+      }
+    }
+  ],
+  "finalIdentity": {
+    "nodeUID": "31c4b4a1-1b36-4578-89f2-591c9a72dc18",
+    "nodeSystemUUID": "59de418549864f51a58e8853cea8970c",
+    "namespaceUID": "c279e9a7-00b6-4fac-989d-de78555e9112",
+    "installationID": "ad0ddf5a-6ed7-4a65-95a3-2c40a50ee204",
+    "keySecretUID": "cfd53bfc-73a4-4462-a0d0-8cdbfeddb86c",
+    "keyID": "st-9ad1bcfb2725d137",
+    "licenseUID": "4841eb3c-3d66-4ed2-816f-6b182ac205fa",
+    "licenseSHA256": "2bd3ca81668fa26744858d9e5df0de7b5cf662fd99f2cfbbade0c9dbdbe9ae11",
+    "claimUIDs": [
+      "18687d7d-8e4c-4834-aa5d-fecbaca9bd54",
+      "1ccf09e0-3cc7-450e-b375-f94c240ed560",
+      "82d6a4f8-924d-422c-bc66-719f52159f7d",
+      "a5e4cab5-fc04-4981-b4c4-aebee4ebb790",
+      "d38f3cc5-cbdb-4d76-aeb1-f69f1936117b",
+      "f932bfe4-2f21-445a-bdd3-87297cb46a35"
+    ],
+    "volumes": [
+      "pvc-18687d7d-8e4c-4834-aa5d-fecbaca9bd54",
+      "pvc-1ccf09e0-3cc7-450e-b375-f94c240ed560",
+      "pvc-82d6a4f8-924d-422c-bc66-719f52159f7d",
+      "pvc-a5e4cab5-fc04-4981-b4c4-aebee4ebb790",
+      "pvc-d38f3cc5-cbdb-4d76-aeb1-f69f1936117b",
+      "pvc-f932bfe4-2f21-445a-bdd3-87297cb46a35"
+    ]
+  }
+}

@@ -94,7 +94,11 @@ def rebuild(source_archive, out, architecture):
                 if p.get("Module") and not p["Module"].get("Main")}
     if selected != {(m["path"], m["version"]) for m in expected["modules"]}:
         raise ValueError("runtime build imports an unreviewed module")
-    files = {Path("go.mod"), Path("go.sum")}
+    # OpenBao bootstrap uses these public templates to recognize the extracted
+    # installer root without requiring a checkout or Git on the installation host.
+    files = {Path("go.mod"), Path("go.sum"), Path("deploy/profiles/kubernetes-containerd.yaml"),
+             Path("deploy/profiles/dev-orbstack.yaml"), Path("policies/tool/v1/tool.rego"),
+             Path("policies/action/v1/action.rego")}
     for package in packages:
         if package.get("Module", {}).get("Main"):
             for field in ("GoFiles", "SFiles", "CFiles", "HFiles", "SysoFiles", "EmbedFiles"):

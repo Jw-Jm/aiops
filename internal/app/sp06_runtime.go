@@ -440,7 +440,7 @@ func StartSP06Worker(ctx context.Context, pool *pgxpool.Pool) (func(), error) {
 		_, err := auth.VerifyWorkload(auth.WithWorkloadTrust(ctx, trust), s.PeerCertificates[0])
 		return err
 	}
-	client := &http.Client{Transport: &http.Transport{TLSClientConfig: tlsConfig}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	client := &http.Client{Transport: newWorkloadTransport(tlsConfig), CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	defs, err := tools.Catalog()
 	if err != nil {
 		return nil, err

@@ -44,7 +44,7 @@ func NewCommandRunnerClient(ctx context.Context, endpoint string) (*http.Client,
 	configTLS.RootCAs = trust.Roots.Clone()
 	configTLS.ServerName = u.Hostname()
 	configTLS.ClientAuth = tls.NoClientCert
-	return &http.Client{Timeout: 30 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }, Transport: &http.Transport{Proxy: nil, TLSClientConfig: configTLS}}, nil
+	return &http.Client{Timeout: 30 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }, Transport: newWorkloadTransport(configTLS)}, nil
 }
 
 func runnerIdentityBootstrap(ctx context.Context, initialize func(context.Context) (*tls.Config, auth.WorkloadTrust, error)) (*tls.Config, auth.WorkloadTrust, error) {

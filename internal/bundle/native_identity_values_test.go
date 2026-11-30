@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"os/exec"
 	"strings"
 	"testing"
@@ -15,6 +16,49 @@ func nativeBusinessDocument() map[string]any {
 	d := validBusinessDocument()
 	d["humanAuth"] = map[string]any{"mode": "native", "tenantId": "11111111-1111-4111-8111-111111111111", "publicOrigin": "https://ops.example:30466", "mfaTransitKey": "ops-native-mfa"}
 	return d
+}
+
+func TestNativeChartPlanDoesNotRequireDisabledKeycloakMaterial(t *testing.T) {
+	native := readBusinessTest(t, nativeBusinessDocument())
+	legacy := readBusinessTest(t, validBusinessDocument())
+	stop := errors.New("namespace read reached")
+	for _, test := range []struct {
+		name, mode, omit string
+		business         *BusinessValues
+		wantNamespace    bool
+	}{
+		{"native", "disabled", "keycloak", &native, true},
+		{"legacy", "bundled", "keycloak", &legacy, false},
+		{"foundation", "disabled", "keycloak", nil, false},
+		{"native enabled identity server", "bundled", "keycloak", &native, false},
+		{"native missing database", "disabled", "postgresql", &native, false},
+		{"native missing archive", "disabled", "seaweedfs", &native, false},
+		{"native missing seal service", "disabled", "openbao", &native, false},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			p := importProfile()
+			p.Components["keycloak"] = profile.ResolvedComponent{Mode: test.mode}
+			v := &verifiedPayload{}
+			for _, name := range []string{"postgresql", "keycloak", "seaweedfs", "openbao", "victoria-metrics", "victoria-logs", "vmalert"} {
+				if name != test.omit {
+					v.manifest.Materials = append(v.manifest.Materials, Material{Name: name, Kind: "container-image"})
+				}
+			}
+			for _, name := range []string{"ops-dependencies-chart", "ops-platform-chart", "victoria-metrics-chart", "victoria-logs-chart", "vmalert-chart"} {
+				v.manifest.Materials = append(v.manifest.Materials, Material{Name: name, Kind: "chart"})
+			}
+			calls := 0
+			run := func(context.Context, string, ...string) ([]byte, error) { calls++; return nil, stop }
+			_, err := planCharts(t.Context(), "ops-system", v, p, []ImageArtifact{{Name: "platform-api", Reference: "api@sha256:fixture"}, {Name: "platform-worker", Reference: "worker@sha256:fixture"}}, run, test.business)
+			if test.wantNamespace {
+				if !errors.Is(err, stop) || calls != 1 {
+					t.Fatalf("native package without disabled server: err=%v calls=%d", err, calls)
+				}
+			} else if err == nil || !strings.Contains(err.Error(), "missing core or standard fallback OCI material "+test.omit) || calls != 0 {
+				t.Fatalf("missing required material: err=%v calls=%d", err, calls)
+			}
+		})
+	}
 }
 
 func TestNativeDependencyChartDisablesOnlyKeycloak(t *testing.T) {

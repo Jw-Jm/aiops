@@ -1,0 +1,79 @@
+{
+  "data": {
+    "referenceCount": 0,
+    "referenceCountScope": "",
+    "signatureVerified": false,
+    "digestVerified": false,
+    "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+    "versionId": "01a229f2-3ab0-78d2-b156-ff6f9f837214",
+    "draftId": "01a229f1-c59b-7c37-bb78-931677a0f7da",
+    "kind": "recipe",
+    "logicalName": "pod-scheduling-failure",
+    "versionNumber": 1,
+    "content": {
+      "name": "pod-scheduling-failure",
+      "entry": [
+        "Pod",
+        "Event"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "pod-unschedulable",
+        "scheduling-blocked",
+        "scheduling-cause-detail"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v1",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "pod_scheduling_failure",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "pod-unschedulable",
+          "required": true,
+          "predicate": "pod-unschedulable/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "scheduling-blocked",
+          "required": true,
+          "predicate": "scheduling-blocked/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "scheduling-cause-detail",
+          "required": true,
+          "predicate": "scheduling-cause-detail/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "digest": "sha256:06c3bd01a9fd1169d71b50eb1122c3a04d9b69a0b0dc21387992a5f9c039f7e3",
+    "signature": "0rvz0T8L01xNRdyKobhiCYNiK0CAgVud42mxzb5hdgCvu+q2yVAtPBNTSROOFBKoorCMb63T1seLyyfxTy8bCg==",
+    "signerKeyId": "owned-acceptance",
+    "publishedBy": "user:01a229de-0863-7708-bc3e-dc77e6ba693a",
+    "publishedAt": "2026-11-30T00:54:30.320617Z"
+  },
+  "requestId": "01a229f2-3aac-76c8-8eac-7280cf685a37"
+}

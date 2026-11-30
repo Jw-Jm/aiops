@@ -1,0 +1,29 @@
+{
+  "status": "open_followups_with_unreleased_source_fix",
+  "items": [
+    {
+      "id": "FOLLOWUP-ARCHIVE-ERROR-CLASSIFICATION",
+      "path": "internal/evidence/archive.go",
+      "lines": [
+        256,
+        274,
+        282,
+        346
+      ],
+      "finding": "ArchiveService.Read/Recover map dependency errors during decrypt/object read to ErrDigestMismatch; the real Bao-only outage logged that label before successful recovery. Dependency availability errors should be distinguished from actual content mismatch.",
+      "evidence": "final-recovery/bao-restart-worker-observations.log",
+      "acceptance": "A Transit/S3 dependency error remains a dependency error, while actual digest corruption remains ErrDigestMismatch; no weaker integrity checks.",
+      "scope": "internal recovery error classification; current HTTP dependency-unavailable response and successful native recovery remain separate evidence; not declared fixed in candidate80b70033"
+    },
+    {
+      "id": "FOLLOWUP-CAPABILITY-STEADY-OBSERVATION",
+      "path": "internal/httpapi/investigation_capabilities.go",
+      "finding": "First composite failure response lost; actual source reconnects recorded in that window. Next natural-window capture instead showed sustained403. Expired identity reuse over keepalive deterministically reproduced and source fix passedrace/nativeARM64; first lost response not re-attributed.",
+      "evidence": "final-recovery/steady-runtime-observation.json",
+      "diagnostics": "final-recovery/capability-transition-observation.json",
+      "acceptance": "Rebuild current-source signedARM64 materials and repeat affected install/restart gates and continuous authenticated calls across real OpenBao certificate rotation/oldleafexpiry. Retain truthful source gaps and original failed gates.",
+      "scope": "source fix verified but unshipped; both candidate qualification gates refused and payload retired",
+      "fixEvidence": "workload-transport-fix.json"
+    }
+  ]
+}

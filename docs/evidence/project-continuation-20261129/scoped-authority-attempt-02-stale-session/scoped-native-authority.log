@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/mssc/Documents/Code/ops/platform/docs/evidence/project-continuation-20261129/verify-scoped-native-authority.py", line 105, in <module>
+    operator.call('POST', '/api/v1/auth/login', dict(loginName=credentials['loginName'], password=credentials['password'], deviceLabel='fresh scoped authority'), (201,))
+    ^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/Documents/Code/ops/platform/docs/evidence/project-continuation-20261129/verify-scoped-native-authority.py", line 60, in session
+    return self.call('GET', '/api/v1/auth/session')[1]['data']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/Documents/Code/ops/platform/docs/evidence/project-continuation-20261129/verify-scoped-native-authority.py", line 56, in call
+    assert status in expected, f'{method} {path}: {status} {data.get("code", "unexpected response")}'
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: GET /api/v1/auth/session: 401 UNAUTHENTICATED

@@ -92,6 +92,9 @@ func TestProjectionRelistReusesOnlyVerifiedMatchingArchive(t *testing.T) {
 				}
 				g := graph.New(tenant, "cluster", "test", nil)
 				q := &projectionArchiveQueue{ctx: t.Context(), cluster: cluster, archive: archive, graph: g, jobs: make(chan projectionJob, 1), pending: map[string]bool{}, failed: map[string]bool{}}
+				q.prepare = func(ctx context.Context, object unstructured.Unstructured) (uuid.UUID, error) {
+					return prepareProjection(ctx, cluster, object, archive)
+				}
 				q.jobs <- projectionJob{key: "unrelated", id: uuid.New()}
 				if err := q.enqueue(o); err != nil || len(q.jobs) != 1 || len(q.pending) != 0 {
 					t.Fatalf("verified replay filled archive queue: %v", err)

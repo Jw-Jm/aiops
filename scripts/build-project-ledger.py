@@ -2,6 +2,7 @@
 """Build the project ledger from existing records without promoting their claims."""
 import argparse
 import csv
+import hashlib
 import io
 import json
 import re
@@ -46,6 +47,46 @@ def link(path, label=None):
     return f"[{label or path}](../../{path})"
 
 
+def attach_contract_owners(contracts, owner_snapshot, owner_source):
+    owners = indexed(owner_snapshot["operations"], "contractId")
+    require(set(owners) == set(contracts), "contract owner coverage mismatch")
+    for cid, contract in contracts.items():
+        owner = owners[cid]
+        require((owner["method"], owner["path"], owner["technicalOwnerTask"]) ==
+                (contract["method"], contract["path"], contract["primary_task"]),
+                f"contract owner operation/task mismatch: {cid}")
+        references = []
+        for reference in owner["implementationReferences"]:
+            path = ROOT / reference["path"]
+            require(path.is_file(), f"missing contract owner reference: {cid}/{reference['path']}")
+            references.append({**reference, "currentSourceMatchesSnapshot":
+                               "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest() == reference["sha256"]})
+        contract.update(technicalOwnerTask=owner["technicalOwnerTask"],
+                        ownerInventorySource=owner_source, ownerSnapshotAsOf=owner_snapshot["asOf"],
+                        publicOperationDeclaredAtSnapshot=owner["publicOperationDeclared"],
+                        implementationReferenceSnapshot=references,
+                        ownerInventoryMeaning="technical_task_ownership_and_dated_source_snapshot_not_product_acceptance")
+    return owners
+
+
+def current_delivery(scope):
+    sources = scope.get("currentDevelopmentDelivery")
+    if sources is None:
+        return None
+    readiness = read_json(sources["readiness"])
+    promotion = read_json(sources["promotion"])
+    require(readiness["status"] == "passed_bounded_arm64_development_delivery",
+            "current development delivery is not ready")
+    require(promotion["status"] == "passed" and promotion["installablePayloadCount"] == 1,
+            "current development package is not uniquely promoted")
+    require(readiness["payloadDigest"] == promotion["currentPayloadDigest"],
+            "current delivery evidence payload mismatch")
+    require(all(report["productionQualified"] is False and report["mainRuntimeReplaced"] is False
+                for report in (readiness, promotion)), "development delivery scope mismatch")
+    return {"sources": sources, "readiness": readiness, "promotion": promotion,
+            "meaning": "bounded_arm64_development_delivery_not_whole_product_or_historical40_reacceptance"}
+
+
 def build():
     scope = read_json(SCOPE)
     matrix = read_json(MATRIX)
@@ -54,6 +95,9 @@ def build():
     slices = indexed(read_csv("slice-map.csv"), "slice_id")
     acceptance = indexed(read_csv("acceptance.csv"), "slice_id")
     contracts = indexed(read_csv("contracts.csv"), "contract_id")
+    owner_source = scope["contractOwnerInventory"]
+    owner_snapshot = read_json(owner_source)
+    owners = attach_contract_owners(contracts, owner_snapshot, owner_source)
     license_report = read_json(LICENSE)
     modules = indexed(matrix["modules"], "id")
     indexed(matrix["requirements"], "id")
@@ -211,6 +255,9 @@ def build():
 
     counts = {
         "additionalInternalContracts":len(scope.get("internalContractExtensions", [])),
+        "contractTechnicalOwners":len({row["technicalOwnerTask"] for row in owners.values()}),
+        "contractPublicDeclarationsAtOwnerSnapshot":sum(row["publicOperationDeclared"] for row in owners.values()),
+        "contractMissingPublicOperationsAtOwnerSnapshot":sum(not row["publicOperationDeclared"] for row in owners.values()),
         "formalDocuments":len(formal_docs), "formalImplementationTasks":len(formal_tasks),
         "requirements":len(requirements), "modules":len(modules),
         "uiTasks":len(tasks), "uiSlices":len(slice_rows), "interfaceOperations":len(contracts),
@@ -239,7 +286,7 @@ def build():
         "rules":scope["rules"], "counts":counts,
         "formalDocuments":["../" + p.name for p in formal_docs],
         "sourceRecords":[SCOPE,MATRIX,f"{UI}/tasks.csv",f"{UI}/task-progress.csv",
-                         f"{UI}/slice-map.csv",f"{UI}/acceptance.csv",f"{UI}/contracts.csv",handoff,LICENSE],
+                         f"{UI}/slice-map.csv",f"{UI}/acceptance.csv",f"{UI}/contracts.csv",owner_source,handoff,LICENSE],
         "nextActions":[
             {"id":"NEXT-01","workstreams":["L01","L02"],"action":"按统一总账逐批核实当前源码与页面；为具体需求补精确任务/接口/验收对应，不将主题关联当等价映射。"},
             {"id":"NEXT-02","workstreams":["L04","L05"],"action":"先补数据来源和模型服务接入闭环，完成适用切片1:1和真实验证，模型仍未配置前保留待验。"},
@@ -253,14 +300,16 @@ def build():
             "feature-matrix的2026-10-19状态保留；本总账日期不代表逐需求重新审计或验收。",
             "切片视觉按acceptance.csv记录汇总；已实测的像素失败不得继续登记为未测，其他维度局部passed保留原版本范围。",
             "后续安装/MFA/采集实测已覆盖部分旧待验描述；只关联新证据，不自动提升整个任务。",
-            "未提供Contract owner及正式需求逐任务等价映射的完整证明，列入L01剩余项。"
+            "合同技术责任任务已逐项登记；公共声明/源码入口是注明日期的快照，源文件变化单列，不等于运行验收。正式需求逐任务等价映射仍未闭合。"
         ],
         "workstreams":workstreams, "modules":matrix["modules"],
         "internalContractExtensions":scope.get("internalContractExtensions", []),
+        "contractOwnerInventory":{"source":owner_source,"asOf":owner_snapshot["asOf"],"meaning":owner_snapshot["scope"]},
         "requirements":requirements, "uiTasks":tasks, "uiSlices":slice_rows,
         "interfaceOperations":list(contracts.values()), "formalImplementationTasks":formal_tasks,
         "handoffPackages":work_packages, "evidenceOverlays":evidence_overlays,
         "scopedReleaseAcceptance":license_report,
+        "currentDevelopmentDelivery":current_delivery(scope),
     }
     return ledger
 
@@ -268,15 +317,19 @@ def build():
 def render_markdown(data):
     c = data["counts"]
     lines = ["# 项目需求与进度总账", "", f"盘点日期：{data['asOf']}。源码基线：`{data['baselineCommit']}`。",
-             "", "本总账是全项目入口，由现有记录汇总。只读盘点未重新执行部署、业务、浏览器或性能验收，不宣称全项目完成。",
+             "", "本总账是全项目入口，由现有记录汇总。汇总脚本读取已记录证据，不执行部署或测试；当前交付结论仅来自显式绑定的实测报告，不宣称全项目完成。",
              "", f"覆盖 {c['formalDocuments']} 份正式文档、{c['formalImplementationTasks']} 个正式实施任务、"
              f"{c['requirements']} 个需求条目、{c['modules']} 个模块、{c['uiTasks']} 个页面实施任务、"
              f"{c['uiSlices']} 个切片、{c['interfaceOperations']} 项接口操作、{c['handoffPackages']} 个后续交接工作包及"
-             f"{c['licenseAcceptanceCases']} 项限定交付验收。不同粒度禁止相加计算完成率。",
+             f"{c['licenseAcceptanceCases']} 项历史限定交付验收。不同粒度禁止相加计算完成率。",
              "", f"另登记新增内部合同 {c['additionalInternalContracts']} 项，与页面接口清单分开维护。",
              "", "- [完整结构化总账](project-ledger.json)：逐条保留来源、原状态、代码测试入口、关联和证据。",
              "- [可筛选明细CSV](project-ledger.csv)：用表格软件筛选记录类型、状态、任务和剩余动作。",
              "- " + link(SCOPE, "维护范围与工作流定义") + "；汇总脚本：" + link("scripts/build-project-ledger.py") + "。",
+             "- " + link(data["contractOwnerInventory"]["source"], "接口技术责任与源码快照") +
+             f"：{c['interfaceOperations']}项对应{c['contractTechnicalOwners']}个既有技术任务；"
+             f"{c['contractPublicDeclarationsAtOwnerSnapshot']}项公共声明、{c['contractMissingPublicOperationsAtOwnerSnapshot']}项缺失"
+             f"（{data['contractOwnerInventory']['asOf']}快照，非产品验收）。",
              "", "## 状态使用规则", ""]
     lines += [f"- {r}" for r in data["rules"]]
     lines += ["", "## 本次核对结果", ""]
@@ -301,11 +354,21 @@ def render_markdown(data):
     lines += ["", "## 可复用的新旧证据", "", "只复用被证明的具体范围，不重写原失败、旧摘要或历史环境。", ""]
     lines += ["- "+link(e["path"])+"："+e["scope"]+"。" for e in data["evidenceOverlays"]]
     release = data["scopedReleaseAcceptance"]
-    lines += ["", "## 当前限定交付基线", "", f"平台版本 `{release['platformVersion']}`；架构 `{release['architecture']}`；载荷 `{release['payloadDigest']}`。",
+    lines += ["", "## 授权与自动恢复历史基线", "", f"平台版本 `{release['platformVersion']}`；架构 `{release['architecture']}`；载荷 `{release['payloadDigest']}`。",
               "", f"授权与自动恢复方案报告 {release['passed']}/{len(release['cases'])} 项通过。"
               "原安装和重启回执保留原摘要，按材料差异证明复用；未重新宣称新一轮清空安装或宿主机重启。"
               "当前模型待配置、AMD64延期；不等于完整1.0或生产放行。",
-              "", "## 维护方法", "", "修改能力或完成验收时，先更新对应原始任务/需求/切片记录并附版本和证据，再更新范围定义及运行汇总脚本。"
+              ]
+    delivery = data["currentDevelopmentDelivery"]
+    if delivery:
+        report = delivery["readiness"]
+        lines += ["", "## 当前ARM64开发交付", "", f"载荷 `{report['payloadDigest']}`；唯一包位于 `{delivery['promotion']['canonicalPath']}`。",
+                  "", "已通过范围：干净离线安装、真实来源及权限/历史归档、三类自动恢复和九十分钟采样观察。"
+                  "六卷清空重装按未变安装器及三个Chart材料摘要复用；本候选未重做物理宿主机重启。",
+                  "", "模型待配置，主环境未替换；不提升旧40项、全量页面、全产品或生产验收。",
+                  "", link(delivery["sources"]["readiness"], "逐项门禁证据") + "；" +
+                  link(delivery["sources"]["promotion"], "唯一包晋级记录") + "。"]
+    lines += ["", "## 维护方法", "", "修改能力或完成验收时，先更新对应原始任务/需求/切片记录并附版本和证据，再更新范围定义及运行汇总脚本。"
               "如修改正式需求、延期或产品决策，必须先取得对应授权；本总账不能自行恢复范围。",
               "", "```sh", "python3 scripts/build-project-ledger.py", "python3 scripts/build-project-ledger.py --check", "```", "",
               "校验覆盖编号唯一、任务/切片/接口关联、工作流覆盖、正式文档、限定交付证据文件及生成内容一致性。"
@@ -352,6 +415,10 @@ def render_csv(data):
     for case in data["scopedReleaseAcceptance"]["cases"]:
         write("scoped_license_case",case["id"],case["title"],workstreams="L17",reported_verification=case["status"],
               remaining_or_scope=case["note"],source=LICENSE,evidence=";".join(case["evidence"]))
+    if delivery := data["currentDevelopmentDelivery"]:
+        write("current_development_delivery",delivery["readiness"]["payloadDigest"],"ARM64限定开发交付",workstreams="L17",
+              reported_verification=delivery["readiness"]["status"],remaining_or_scope=delivery["meaning"],
+              source=delivery["sources"]["readiness"],evidence=delivery["sources"]["promotion"])
     return "\ufeff" + out.getvalue()
 
 

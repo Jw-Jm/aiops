@@ -1,15 +1,17 @@
 # 标准 Kubernetes/containerd 离线安装
 
+2026-11-30 更新：当前 `1.1.0` 流程使用原生人员认证、集群许可和 OpenBao 静态自动解封；下方命令已同步这三项要求。本轮 ARM64 候选验证见[连续推进证据](../evidence/project-continuation-20261129/README.md)，其进行中项目不能视为通过。正式当前包仍以[发行记录](../release/current-release.md)为准；历史 2026-10-08 OIDC/Shamir 证据不替代当前验收。
+
 本入口面向已有 Kubernetes 集群，不依赖 OrbStack、kind 或 Docker。采用非虚拟化 core、节点本地 OCI 导入和正式三阶段初始化。当前实际受测版本、架构和 Bundle 身份以[本轮证据](../evidence/generic-k8s-offline-20261008/task-ledger.json)为准；未完成的门禁不能由本文档代替。
 
 ## 目标与安装机条件
 
-- 已有可访问的 kubeconfig/context；所有节点为 Ready 的同架构 Linux/containerd，具有稳定名称和 UID。Bundle 必须为相同架构的独立制包，不能将 arm64 包用于 amd64 节点。CRI-O、混合架构、内部 Registry 分发当前明确不支持。
+- 已有可访问的 kubeconfig/context；所有节点为 Ready 的同架构 Linux/containerd，具有稳定名称、UID 及底层 systemUUID/provider ID；同一 UID 下的强身份冲突会拒绝采集，不以名称覆盖历史。Bundle 必须为相同架构的独立制包，不能将 arm64 包用于 amd64 节点。CRI-O、混合架构、内部 Registry 分发当前明确不支持。
 - 集群 DNS、可执行 NetworkPolicy 的 CNI、持久 StorageClass/存储后端以及 ServiceAccount TokenReview 可用。安装器不会创建 Kubernetes 控制面、CNI、CSI，也不接管已有业务依赖。节点/存储/CNI 是目标环境前置，不能因模板存在就记录通过。
 - 管理机持有可信 `opsctl`、兼容目标 API 的 `kubectl`、Helm 3，以及经独立信任验签的本地 Bundle/源材料。节点上具有 kubeconfig 的最小读取权限、目标 containerd Unix socket 管理权限及匹配其 snapshotter 的 `ctr`。准备阶段将工具及物料带到目标，安装阶段不下载语言模块、Chart、镜像或证书。
 - 私有输入、信任公钥和恢复材料放在仓库及 Bundle 外的受控位置。模型服务为显式内网前置，权重不在包中；缺模型/身份/tenant/policy/source scope 时不能暗中开启宽权限。Ollama 推理和性能用户豁免不等于正式模型能力通过。
 
-生产 HA、auto-unseal 与发行版生产资格仍受既有门禁约束。其他 Kubernetes 上的功能安装可采用 development Profile；改变发行版不自动构成生产资格通过。
+生产 HA、灾备及发行版生产资格仍受既有门禁约束。当前 development Profile 已支持静态自动解封；改变发行版不自动构成生产资格通过。
 
 ARM64 与 x86_64 使用同一安装流程，Kubernetes/Go 中 x86_64 的架构名为 `amd64`。分别交叉构建 Linux 的 opsctl、API、Worker 和 migration 工具，并分别准备当前锁定版本的第三方 OCI manifest、原始许可证/notice、SBOM、依赖闭包和对应源码。HolmesGPT 的 Python/native 依赖也必须按目标架构闭包准入；不能只给 Bundle 改 architecture 或复用 ARM64 的叶子 digest。本轮 ARM64 实装与双架构编译/准入状态分别见证据，尚未准入的 amd64 第三方包和没有真实目标的 amd64 部署继续明确未验证。节点混合架构仍拒绝。
 
@@ -23,9 +25,17 @@ opsctl bundle verify --manifest /media/core/bundle.lock.json \
   --payload /media/core/payload.tar.zst --key /trust/bundle-trust.pem
 ```
 
-安装器可由独立签名的工具 Bundle 更新，core Bundle 的镜像/Chart 保持其原签名与源码绑定。此时分别验签两包，从工具包取得匹配目标架构的 `opsctl` 与当前安装源材料，并核对二进制在该包认证清单中的 SHA256，再用该版本操作 core 包。本轮精确的 core/工具包配对见验收证据；不得只替换未签名的 CLI 或把工具包验证当成 core 业务验证。工具包不包含业务镜像，不改变已有安装 checkpoint 的 core Bundle 身份。
+当前统一发布包已包含匹配 Linux ARM64 的 `opsctl` 和对应安装源码。核对工具二进制与该包认证清单中的 SHA256 后再操作，不另行维护开发或中间工具安装包。
 
-若管理机采用本轮提供的 Darwin/arm64 工具，另核验 `management-tool.json` 的 Ed25519 分离签名 `management-tool.sig`，仍使用独立取得的信任公钥。随后核对该清单的 binaryDigest 与实际 `opsctl-host` SHA256、sourceMaterialDigest 与已验签工具包的源码材料 digest，以及 sourceCommit 的对应关系。该管理机工具不冒充 Linux 节点二进制；未完成这些核验时不得用它安装。
+Darwin ARM64 管理机可使用同一发行材料的 `tools/opsctl` 附件。先用包外独立取得的信任公钥核验附件清单，再核对实际二进制摘要与 `binaryDigest`、`sourceMaterialDigest` 与已验签包内 `opsctl-source` 摘要，以及 `payloadDigest` 与当前包一致：
+
+```sh
+openssl pkeyutl -verify -rawin -pubin -inkey /trust/bundle-trust.pem \
+  -in /materials/tools/management-tool.json -sigfile /materials/tools/management-tool.sig
+openssl dgst -sha256 /materials/tools/opsctl
+```
+
+该附件是同一发行版的管理机工具，不冒充 Linux 节点二进制。`sourceCommit` 为开发起点时，必须同时核对逐文件冻结源码绑定，不能把起点提交当作全部构建输入。
 
 按已验签文件清单展开物料及 `opsctl-source` 对应的安装源材料。`INSTALLER_SOURCE` 表示该解包目录，包含 Catalog、模板和 forward-only migrations；它不需要 `.git`、Git、Go、Python 包管理器或在线模块仓库。运行 OpenBao 初始化时在该源材料根目录中执行，以维持明确的私有恢复材料排除边界。
 
@@ -42,6 +52,10 @@ opsctl profile resolve --catalog /materials/installer-source/bundle/component-ca
 无 `-f` 时，非 OrbStack 目标选择 `kubernetes-containerd.yaml` 模板；这是安装输入起点，模型占位端点必须显式替换。resolve 检查实际 kube-system UID、Server 版本、节点运行时和 StorageClass；`imageImporter` 必须为 `containerd_ctr`。不通过修改 `installable`、candidate 状态或版本锁绕过准入。
 
 所有 bundled Service endpoint 与业务 values 必须使用本次选择的 namespace，来源范围中的 cluster/Pod/Node UID 必须重新发现。操作者可在模板的 `kubernetes.storageClass` 明确选择非默认类；未指定时使用发现的默认类，无默认且未指定则明确失败。resolve 核对该类实际存在及 provisioner，安装器会把它写入 PostgreSQL/OpenBao/SeaweedFS 和 Victoria 持久卷模板，不依赖其他环境的默认类。
+
+当前原生认证包不携带 Keycloak。操作者在模板中明确设置 `components.keycloak.mode: disabled`，并注明原生认证原因；业务输入的 `humanAuth.mode` 同时为 `native`。不要直接使用历史 OIDC 模板的身份组件模式。
+
+同一真实 `kube-system` UID 使用同一集群许可。将包外授权文件通过 `--license-file` 交给环境 bootstrap 和三个安装阶段；授权签发私钥不进入客户环境。详见[授权及恢复操作](../release/cluster-license-operations.md)。
 
 ## 2. 在每个节点执行本地导入
 
@@ -64,11 +78,15 @@ sudo opsctl bundle import --profile /secure/resolved.yaml \
 
 ```sh
 opsctl bootstrap environment --config /secure/environment.json \
-  --secrets-file /secure/dependency-secrets.json
+  --secrets-file /secure/dependency-secrets.json \
+  --bundle /media/core --key /trust/bundle-trust.pem \
+  --license-file /secure/cluster.lic
 opsctl bootstrap victoria-trust --profile /secure/resolved.yaml \
   --business-values /secure/business-values.json --secrets-file /secure/victoria-private.json
 opsctl install --profile core --resolved /secure/resolved.yaml \
   --bundle /media/core --key /trust/bundle-trust.pem \
+  --license-file /secure/cluster.lic \
+  --auto-unseal-backup /secure/openbao-static-backup.json \
   --business-values /secure/business-values.json --stage dependencies --offline
 ```
 
@@ -80,14 +98,20 @@ opsctl install --profile core --resolved /secure/resolved.yaml \
 
 按当前正式流程完成下列顺序，所有密钥及实际口令均在外部私有文件：
 
-1. OpenBao `init → unseal → configure --investigation-signing`；保存原始恢复材料，在安装 Profile 的独立观测副本上 configure，安装用 Profile 不变。
+1. OpenBao `init → configure --investigation-signing`；静态密封模式初始化后自动解封，正常启动不调用 `unseal`，recovery 分片也不能作为手工解封分片。保存包外恢复材料及静态密钥备份。在安装 Profile 的独立观测副本上 configure，安装用 Profile 不变。
 2. bootstrap 身份完成数据库角色初始迁移，正式 `bootstrap database-logins` 创建独立 migration/API/Worker LOGIN，受限 migration 身份完成其余 forward-only 迁移。
-3. 正式 `bootstrap archive-iam/archive-bucket` 建立四职责凭据、TLS、版本化 COMPLIANCE 365 天归档；正式 `bootstrap oidc-realm` 配置实际 HTTPS 身份和真实 OTP/LoA-2。必须在业务激活前完成实际 `archive-bucket` 初始化，IAM 文件生成不能替代归档桶创建。
+3. 正式 `bootstrap archive-iam/archive-bucket` 建立四职责凭据、TLS、版本化 COMPLIANCE 365 天归档。必须在业务激活前完成实际 `archive-bucket` 初始化，IAM 文件生成不能替代归档桶创建。当前原生认证不运行 `bootstrap oidc-realm` 或部署身份服务器。
 4. 注册实际 workload identity、公共 CA、Context 签名和 source credentials 的最小 Secret 投影，通过 `bootstrap graph-leases` 创建本次 Graph Lease。
-5. `install --stage bootstrap-api` 启动初始化 API；通过正式 `bootstrap first-tenant` 及 API/Registry 发布激活 Tenant、Cluster、Source、RoleBinding、签名 Policy/Recipe/Tool，并取得实际来源 scope 证明。
-6. 新鲜 LoA-2 bearer 与正式 source IDs 输入 `install --stage business --registration-token-file ... --offline`，启动两个 Worker 和锁定 investigator。调查网络只允许确切内网模型及标准 MCP；禁止 investigator 直连数据库/事实源。
+5. `install --stage bootstrap-api --license-file /secure/cluster.lic` 启动初始化 API；通过正式 `bootstrap first-tenant-native` 初始化租户和管理员，完成改密/MFA，并通过 API/Registry 发布激活 Cluster、Source、RoleBinding、签名 Policy/Recipe/Tool，取得实际来源 scope 证明。管理员和 operator 角色分别授权。
+6. 原生会话文件与正式 source IDs 输入 `install --stage business --license-file /secure/cluster.lic --registration-token-file ... --offline`，启动两个 Worker 及显式配置的业务能力。模型待配置时保持相应能力待配置，不启动模型运行服务；已配置模型仍需独立准入和实际调用验收。调查网络只允许声明端点及标准 MCP，禁止 investigator 直连数据库/事实源。
 
 两次业务阶段使用同一签名 Bundle、Profile、namespace/installation UID 和业务配置，checkpoint 不能手工改写。模型可用性检查只访问固定 `/models`，不会替代实模型调查或用户豁免的验收。
+
+## 残留与全新重装
+
+先运行 `opsctl environment check --context target-k8s --namespace 实际命名空间`。只有 `CLEAN` 才能直接初始化；`RESIDUAL` 不等于允许接管。明确重装时，向正式环境 bootstrap 提供 `--reset-existing`、精确旧 namespace UID、旧 installation ID，以及新签名包和同集群许可。入口先验包和授权，再核对归属并清理，重新生成账户、业务数据和静态密钥，不恢复旧历史。
+
+当前清理仅支持实际 provisioner 为 `rancher.io/local-path`、路径根为 `/var/lib/rancher/k3s/storage` 或 `/var/local-path-provisioner` 的受管本地卷；存储类名称本身不作为来源证明。外部 CSI、共享/未知路径、未绑定或归属不符的卷继续拒绝。初始化失败后修复同次 checkpoint 的恢复，与清空数据的全新重装是两种明确操作。
 
 ## 5. 必要验收和维护
 

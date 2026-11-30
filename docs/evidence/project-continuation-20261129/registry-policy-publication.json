@@ -1,0 +1,34 @@
+{
+  "data": {
+    "referenceCount": 0,
+    "referenceCountScope": "",
+    "signatureVerified": false,
+    "digestVerified": false,
+    "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+    "versionId": "01a229e4-0a13-7ef4-8cfc-42ec931855d1",
+    "draftId": "01a229e3-94dd-7ac1-9e56-b9746dabf0c5",
+    "kind": "policy",
+    "logicalName": "current-read-only",
+    "versionNumber": 1,
+    "content": {
+      "name": "current-read-only",
+      "modules": [
+        {
+          "id": "tool/v1/tool.rego",
+          "content": "package ops.policy\n\ndefault tool_decision := {\n\t\"allow\": false,\n\t\"risk\": \"high\",\n\t\"reasons\": [\"tool_default_deny\"],\n\t\"requiresStepUp\": false,\n}\n\ntool_decision := {\n\t\"allow\": true,\n\t\"risk\": input.risk,\n\t\"reasons\": [],\n\t\"requiresStepUp\": false,\n} if {\n\tinput.requestType == \"tool\"\n\tinput.tenantMatched\n\tinput.scopeAllowed\n\tinput.toolAllowed\n\tinput.toolReadOnly\n\truntime_principal\n}\n\nruntime_principal if {\n\tinput.principalType == \"operator\"\n}\n\nruntime_principal if {\n\tinput.principalType == \"agent\"\n}\n\n# Audit assistant permission is distinct from operational tool access. Existing\n# admin requests without a v3 binding remain denied.\nruntime_principal if {\n input.principalType == \"platform_admin\"\n input.taskKind == \"data_query\"\n input.authorizationDomain == \"audit\"\n input.toolName in {\"get_assistant_context\", \"describe_analysis_dataset\", \"execute_analysis_query\"}\n audit_dataset\n}\n\naudit_dataset if { input.datasetId == \"\" }\naudit_dataset if { input.datasetId == \"audit.events\" }\n"
+        },
+        {
+          "id": "action/v1/action.rego",
+          "content": "package ops.policy\n\ndefault action_decision := {\n\t\"allow\": false,\n\t\"risk\": \"high\",\n\t\"reasons\": [\"action_default_deny\"],\n\t\"requiresStepUp\": false,\n}\n\naction_decision := {\n\t\"allow\": false,\n\t\"risk\": input.risk,\n\t\"reasons\": [\"step_up_required\"],\n\t\"requiresStepUp\": true,\n} if {\n\tinput.requestType == \"action\"\n\tinput.tenantMatched\n\tinput.scopeAllowed\n\tinput.actionAllowed\n\tinput.requiresStepUp\n\tnot input.stepUpVerified\n}\n\naction_decision := {\n\t\"allow\": true,\n\t\"risk\": input.risk,\n\t\"reasons\": [],\n\t\"requiresStepUp\": input.requiresStepUp,\n} if {\n\tinput.requestType == \"action\"\n\tinput.tenantMatched\n\tinput.scopeAllowed\n\tinput.actionAllowed\n\tinput.commandDigestMatched\n\tinput.riskAcknowledged\n\tstepUpSatisfied\n}\n\nstepUpSatisfied if {\n\tnot input.requiresStepUp\n}\n\nstepUpSatisfied if {\n\tinput.requiresStepUp\n\tinput.stepUpVerified\n}\n"
+        }
+      ],
+      "schemaVersion": "policy-registry/v1"
+    },
+    "digest": "sha256:175e9867281d106b9c9f430ccdca65f37d38f084b49a9f3f64cd26c2b82a4f7c",
+    "signature": "I5nLCSG/aB6QaxjiJjb9aAk+2gEoplLUMkZNGnlzcw7UNgAakTScGFX4ldRWCMAHuM6PEE36l+OmBiBg4nS6CQ==",
+    "signerKeyId": "owned-acceptance",
+    "publishedBy": "user:01a229de-0863-7708-bc3e-dc77e6ba693a",
+    "publishedAt": "2026-11-30T00:39:00.372084Z"
+  },
+  "requestId": "01a229e4-0a08-7e92-af35-307243325bba"
+}

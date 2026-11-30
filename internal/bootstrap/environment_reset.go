@@ -214,6 +214,7 @@ func PlanEnvironmentReset(ctx context.Context, contextName, namespace, namespace
 		}
 		p.Resources = append(p.Resources, ResetResource{Kind: v.kind, Name: m.Name, Namespace: namespace, UID: m.UID})
 	}
+	localClasses := map[string]bool{}
 	for _, finding := range check.Findings {
 		if finding.Kind == "Namespace" {
 			continue
@@ -257,6 +258,14 @@ func PlanEnvironmentReset(ctx context.Context, contextName, namespace, namespace
 			continue
 		}
 		s := obj.Spec
+		if !localClasses[s.StorageClass] {
+			raw, err := resetRun(ctx, run, contextName, "get", "storageclass", s.StorageClass, "-o", "json")
+			var class struct{ Provisioner string }
+			if err != nil || json.Unmarshal(raw, &class) != nil || class.Provisioner != "rancher.io/local-path" {
+				return p, errors.New("reset refuses unavailable or non-local-path storage provisioner")
+			}
+			localClasses[s.StorageClass] = true
+		}
 		localPath := s.HostPath.Path
 		if localPath == "" {
 			localPath = s.Local.Path
@@ -267,7 +276,8 @@ func PlanEnvironmentReset(ctx context.Context, contextName, namespace, namespace
 				claimOwned = true
 			}
 		}
-		if !claimOwned || s.Claim.Namespace != namespace || s.StorageClass != "local-path" || s.CSI != nil || path.Dir(localPath) != "/var/lib/rancher/k3s/storage" || !strings.HasPrefix(path.Base(localPath), "pvc-"+s.Claim.UID+"_"+namespace+"_") || (s.Policy != "Retain" && s.Policy != "Delete") {
+		base := path.Dir(localPath)
+		if !claimOwned || s.Claim.Namespace != namespace || s.StorageClass == "" || s.CSI != nil || (base != "/var/lib/rancher/k3s/storage" && base != "/var/local-path-provisioner") || !strings.HasPrefix(path.Base(localPath), "pvc-"+s.Claim.UID+"_"+namespace+"_") || (s.Policy != "Retain" && s.Policy != "Delete") {
 			return p, errors.New("reset refuses external/shared/unbound or unowned storage")
 		}
 		p.Volumes = append(p.Volumes, ResetVolume{ResetResource: resource, ClaimUID: s.Claim.UID, LocalPath: localPath, ReclaimPolicy: s.Policy})

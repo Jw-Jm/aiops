@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "clusterUID": "7d3082a2-6333-46de-916c-2cba2c8c1495",
+  "payloadDigest": "sha256:80b7003384ac8cb9dda1746b2bc105544ed3e18ffbd1520d3032c6c02b78c5c4",
+  "distinctSignedActiveImages": 11,
+  "allImagesNeverPull": true,
+  "multiarchIndexesValidatedAgainstTheirSignedArm64Children": true,
+  "modelInvestigatorNotStarted": true,
+  "containers": [
+    {
+      "pod": "ops-api-5bbbcc65d-q8znk",
+      "container": "api",
+      "image": "ops.local/task27/platform-api@sha256:aa0978e2a59e1daf009d567a6f9da1f936c102b821d0faf92c741c30186959b8",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-kube-state-metrics-84cc868f6f-dddj2",
+      "container": "collector",
+      "image": "ops.local/ops-current/kube-state-metrics@sha256:e17a48f49d2bc487f2af524d628ae2d78a233389a83c56824209740856c8f3ba",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-kube-state-metrics-84cc868f6f-dddj2",
+      "container": "native-stats",
+      "image": "ops.local/task27/platform-worker@sha256:8bbb770352d5fdd4570849e3d9cbbec7a2cbeb01fe6c557a766b85bea8daf437",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-log-collector-0",
+      "container": "collector",
+      "image": "ops.local/ops-current/vlagent@sha256:ea5ae66a633169dcfe953c8f66a9eb48e0e8bdaa2721c9775fdcd4686ec50dd8",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-openbao-0",
+      "container": "openbao",
+      "image": "ghcr.io/openbao/openbao@sha256:4ca9310dd2a50c746d4227f44058088ee0470a8470031ee3f09cc8b1a69dd7f6",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-postgresql-0",
+      "container": "postgresql",
+      "image": "docker.io/library/postgres@sha256:75731e2765e7d0c8bb7dea960ef3bdcde68d16314991ab2057a2a74ea0fff257",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-seaweedfs-0",
+      "container": "seaweedfs",
+      "image": "docker.io/chrislusf/seaweedfs@sha256:d4cf67729aa8777e1a43a5b61d72e5b96179e4b7bac9a221cb14cbc2036cb32e",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-victoria-logs-0",
+      "container": "vlogs",
+      "image": "victoriametrics/victoria-logs@sha256:47b820890d64c4575a2a0a46415dcd8a4fd59a0f1fcd6a377693d7aea639442e",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-victoria-metrics-0",
+      "container": "vmsingle",
+      "image": "victoriametrics/victoria-metrics@sha256:b10c78f4bd9b52554b7f863ff416e480d931b1811f591049d166eea1fb247638",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-vmalert-7cb746ccb-sc76p",
+      "container": "vmalert",
+      "image": "docker.io/victoriametrics/vmalert@sha256:48e01bd36d098b9c8a1537d38235e0194013e38853196b446cb0eb1f17057311",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-web-6657f65448-4jn2j",
+      "container": "web",
+      "image": "ops.local/task27/platform-web@sha256:d24740abbf330b37bed6ac4554310c7a83e8a806507c371083b5a53d691f4dd9",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-worker-799b566f5c-9jvmh",
+      "container": "worker",
+      "image": "ops.local/task27/platform-worker@sha256:8bbb770352d5fdd4570849e3d9cbbec7a2cbeb01fe6c557a766b85bea8daf437",
+      "pullPolicy": "Never"
+    },
+    {
+      "pod": "ops-worker-799b566f5c-p8qzx",
+      "container": "worker",
+      "image": "ops.local/task27/platform-worker@sha256:8bbb770352d5fdd4570849e3d9cbbec7a2cbeb01fe6c557a766b85bea8daf437",
+      "pullPolicy": "Never"
+    }
+  ]
+}

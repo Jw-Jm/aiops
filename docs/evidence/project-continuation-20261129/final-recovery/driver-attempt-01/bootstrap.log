@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/mssc/Documents/Code/ops/platform/docs/evidence/project-continuation-20261129/final-recovery/run-install-stage.py", line 24, in <module>
+    check = subprocess.run([tool, 'environment', 'check', '--context', CTX, '--namespace', 'ops-system'], env=env, capture_output=True, check=True, cwd=P / 'installer-source')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/Users/mssc/.local/share/ops-platform/acceptance-20261130-5h/installer-source')

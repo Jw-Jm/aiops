@@ -357,6 +357,9 @@ func planCharts(ctx context.Context, installationNamespace string, v *verifiedPa
 		}
 	}
 	for _, name := range []string{"postgresql", "keycloak", "seaweedfs", "openbao", "victoria-metrics", "victoria-logs", "vmalert"} {
+		if name == "keycloak" && business != nil && business.NativeIdentity() && p.Components[name].Mode == "disabled" {
+			continue
+		}
 		if !imageMaterials[name] {
 			return nil, fmt.Errorf("missing core or standard fallback OCI material %s", name)
 		}

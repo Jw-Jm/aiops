@@ -1,0 +1,507 @@
+{
+  "status": "driver_restarted_for_failure_response_type_guard",
+  "payloadDigest": "sha256:80b7003384ac8cb9dda1746b2bc105544ed3e18ffbd1520d3032c6c02b78c5c4",
+  "clusterUID": "7d3082a2-6333-46de-916c-2cba2c8c1495",
+  "strictSteadyGatePassed": false,
+  "initialFailure": {
+    "at": "2026-11-30T03:04:03.289846+00:00",
+    "stage": "capabilities_assertion",
+    "reason": "apiReady && graphReady && !sourceDegraded was false; original driver did not persist the failing response",
+    "exactFlagAndUnderlyingCause": "not_recorded_not_inferred",
+    "automaticRecoveryObservedAt": "2026-11-30T03:04:26.356077+00:00",
+    "recoveryEvidence": "steady-failure-current-capabilities.json",
+    "healthySamplesBeforeFailure": 24,
+    "strictGatePassed": false
+  },
+  "samples": [
+    {
+      "at": "2026-11-30T03:06:33.137683+00:00",
+      "capability": {
+        "status": 200,
+        "requestId": "01a22a6b-1f33-7222-8d20-f46a240005c6",
+        "code": null,
+        "meta": null,
+        "data": {
+          "apiReady": true,
+          "cdi": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "commandExecution": {
+            "reason": "SP07-runtime-not-configured",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "graphReady": true,
+          "investigation": {
+            "enabled": true,
+            "readOnly": true,
+            "reason": "configured-awaiting-successful-job",
+            "status": "unverified"
+          },
+          "kubevirt": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "pyrca": {
+            "reason": "ADR0020-not-admitted",
+            "status": "disabled"
+          },
+          "schemaVersion": "platform-capabilities/v1",
+          "sourceDegraded": false
+        }
+      },
+      "resource": {
+        "status": 200,
+        "requestId": "01a22a6b-1fae-7d61-be34-cc4e5dbf5615",
+        "code": null,
+        "meta": {
+          "collectedAt": "2026-11-30T03:06:34.064914651Z",
+          "degradedSources": [],
+          "freshness": "fresh",
+          "graphRevision": {
+            "ownerEpoch": 5,
+            "graphGeneration": 76
+          },
+          "nextCursor": "eyJzb3VyY2UiOiJsZWdhY3kiLCJhdWRpZW5jZSI6InBsYXRmb3JtLWdyYXBoLWN1cnNvciIsInN1YmplY3QiOiJjdXJzb3IiLCJzY29wZSI6eyJ0ZW5hbnRJZCI6IiIsImNsdXN0ZXJVaWQiOiIiLCJuYW1lc3BhY2VzIjpbXSwicmVzb3VyY2VzIjpbImV5SnpZMjl3WlVScFoyVnpkQ0k2SW5Ob1lUSTFOam8yWVdNMk5tSmhZMlJtTm1GbVlXTXlOekJoTVdFMk4yUTBZVE5pTVRRd05qY3lNVGhoTldGbU9ERmtZVGc0TWpjNVltTTBPVGhqWW1NNVpURXdZMkV4SWl3aWNYVmxjbmxFYVdkbGMzUWlPaUp6YUdFeU5UWTZOVEF5TldFNU1HWXlOMkV6TlRoak56WTRZalJrWXpnNU5UVXlZV0pqWmpFNU1EYzRNak5qTVdJNE5qRmpaamczTVdVME9UYzVNamxqTm1VeU4yRmxOeUlzSW5KbGRtbHphVzl1SWpwN0ltOTNibVZ5UlhCdlkyZ2lPalVzSW1keVlYQm9SMlZ1WlhKaGRHbHZiaUk2TnpaOUxDSmhablJsY2lJNkltczRjeXQyTVRvdkwyTmlOMkpsWkdKaUxUWTROVGt0TkdJNU1pMDRaalUyTFRWa1pHRmtaVGt6TVRKbVl5ODNaRE13T0RKaE1pMDJNek16TFRRMlpHVXRPVEUyWXkweVkySmhNbU00WXpFME9UVXZZWEJ3Y3k5RVlXVnRiMjVUWlhRdk1ESTVOamc0TkRFdE5qZ3lOUzAwWm1KaExXRTNPVE10TkdOak16SmpNV013TWpneUluMCJdLCJjbHVzdGVyU2NvcGVkIjpmYWxzZSwiYXV0aG9yaXphdGlvblJldmlzaW9uIjoiIn0sImRlYWRsaW5lIjoiMjAyNi0xMS0zMFQwMzowNjo1OS4wNzkwMTE5MjJaIiwicXVlcnlEaWdlc3QiOiJzaGEyNTY6YjYyODliMmNmOWZhNTM4MTcxMGI3NTQ4MmYzZTYxM2U3Y2IxYmY4OTRmMDlkMTgzNWQ1NzZkMDZhZGM2ZWZkZSJ9.9CKlb7naDSnVJpZki59Gh1uv9MoiVzhjuGHejmMAs8bWWdwVSS5cN-i2FnOnGdfmEzj_PUXDCLmkMJ34qTS5Dg",
+          "partial": true,
+          "schemaVersion": "resource-graph/v2",
+          "summary": {
+            "total": 538,
+            "byKind": {
+              "ConfigMap": 22,
+              "DaemonSet": 2,
+              "Deployment": 6,
+              "EndpointSlice": 12,
+              "Event": 439,
+              "PersistentVolumeClaim": 6,
+              "Pod": 20,
+              "ReplicaSet": 13,
+              "Service": 12,
+              "StatefulSet": 6
+            },
+            "byHealth": {
+              "normal": 26,
+              "unknown": 512
+            }
+          },
+          "warnings": [
+            "scope_limited"
+          ]
+        },
+        "message": null,
+        "error": null
+      }
+    },
+    {
+      "at": "2026-11-30T03:06:39.085455+00:00",
+      "capability": {
+        "status": 200,
+        "requestId": "01a22a6b-3675-7176-9b9e-f9cd1710737d",
+        "code": null,
+        "meta": null,
+        "data": {
+          "apiReady": true,
+          "cdi": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "commandExecution": {
+            "reason": "SP07-runtime-not-configured",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "graphReady": true,
+          "investigation": {
+            "enabled": true,
+            "readOnly": true,
+            "reason": "configured-awaiting-successful-job",
+            "status": "unverified"
+          },
+          "kubevirt": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "pyrca": {
+            "reason": "ADR0020-not-admitted",
+            "status": "disabled"
+          },
+          "schemaVersion": "platform-capabilities/v1",
+          "sourceDegraded": false
+        }
+      },
+      "resource": {
+        "status": 200,
+        "requestId": "01a22a6b-3701-7555-9b52-63eee2ca76a3",
+        "code": null,
+        "meta": {
+          "collectedAt": "2026-11-30T03:06:39.615940587Z",
+          "degradedSources": [],
+          "freshness": "fresh",
+          "graphRevision": {
+            "ownerEpoch": 5,
+            "graphGeneration": 76
+          },
+          "nextCursor": "eyJzb3VyY2UiOiJsZWdhY3kiLCJhdWRpZW5jZSI6InBsYXRmb3JtLWdyYXBoLWN1cnNvciIsInN1YmplY3QiOiJjdXJzb3IiLCJzY29wZSI6eyJ0ZW5hbnRJZCI6IiIsImNsdXN0ZXJVaWQiOiIiLCJuYW1lc3BhY2VzIjpbXSwicmVzb3VyY2VzIjpbImV5SnpZMjl3WlVScFoyVnpkQ0k2SW5Ob1lUSTFOam8yWVdNMk5tSmhZMlJtTm1GbVlXTXlOekJoTVdFMk4yUTBZVE5pTVRRd05qY3lNVGhoTldGbU9ERmtZVGc0TWpjNVltTTBPVGhqWW1NNVpURXdZMkV4SWl3aWNYVmxjbmxFYVdkbGMzUWlPaUp6YUdFeU5UWTZOVEF5TldFNU1HWXlOMkV6TlRoak56WTRZalJrWXpnNU5UVXlZV0pqWmpFNU1EYzRNak5qTVdJNE5qRmpaamczTVdVME9UYzVNamxqTm1VeU4yRmxOeUlzSW5KbGRtbHphVzl1SWpwN0ltOTNibVZ5UlhCdlkyZ2lPalVzSW1keVlYQm9SMlZ1WlhKaGRHbHZiaUk2TnpaOUxDSmhablJsY2lJNkltczRjeXQyTVRvdkwyTmlOMkpsWkdKaUxUWTROVGt0TkdJNU1pMDRaalUyTFRWa1pHRmtaVGt6TVRKbVl5ODNaRE13T0RKaE1pMDJNek16TFRRMlpHVXRPVEUyWXkweVkySmhNbU00WXpFME9UVXZZWEJ3Y3k5RVlXVnRiMjVUWlhRdk1ESTVOamc0TkRFdE5qZ3lOUzAwWm1KaExXRTNPVE10TkdOak16SmpNV013TWpneUluMCJdLCJjbHVzdGVyU2NvcGVkIjpmYWxzZSwiYXV0aG9yaXphdGlvblJldmlzaW9uIjoiIn0sImRlYWRsaW5lIjoiMjAyNi0xMS0zMFQwMzowNzowNC42MjM5NTQyOTVaIiwicXVlcnlEaWdlc3QiOiJzaGEyNTY6YjYyODliMmNmOWZhNTM4MTcxMGI3NTQ4MmYzZTYxM2U3Y2IxYmY4OTRmMDlkMTgzNWQ1NzZkMDZhZGM2ZWZkZSJ9.WxDBjNqTPkT75j00-Bodf-OryRXSr1AQ05Lg70Vn9V5WzoJniiNWY8EejGlf8bUa-LS0siYHtDN6Sjr17INxBA",
+          "partial": true,
+          "schemaVersion": "resource-graph/v2",
+          "summary": {
+            "total": 538,
+            "byKind": {
+              "ConfigMap": 22,
+              "DaemonSet": 2,
+              "Deployment": 6,
+              "EndpointSlice": 12,
+              "Event": 439,
+              "PersistentVolumeClaim": 6,
+              "Pod": 20,
+              "ReplicaSet": 13,
+              "Service": 12,
+              "StatefulSet": 6
+            },
+            "byHealth": {
+              "normal": 26,
+              "unknown": 512
+            }
+          },
+          "warnings": [
+            "scope_limited"
+          ]
+        },
+        "message": null,
+        "error": null
+      }
+    },
+    {
+      "at": "2026-11-30T03:06:44.627215+00:00",
+      "capability": {
+        "status": 200,
+        "requestId": "01a22a6b-4c15-7276-a24c-a3b2fb1a425b",
+        "code": null,
+        "meta": null,
+        "data": {
+          "apiReady": true,
+          "cdi": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "commandExecution": {
+            "reason": "SP07-runtime-not-configured",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "graphReady": true,
+          "investigation": {
+            "enabled": true,
+            "readOnly": true,
+            "reason": "configured-awaiting-successful-job",
+            "status": "unverified"
+          },
+          "kubevirt": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "pyrca": {
+            "reason": "ADR0020-not-admitted",
+            "status": "disabled"
+          },
+          "schemaVersion": "platform-capabilities/v1",
+          "sourceDegraded": false
+        }
+      },
+      "resource": {
+        "status": 200,
+        "requestId": "01a22a6b-4d36-743f-9827-4912190a8672",
+        "code": null,
+        "meta": {
+          "collectedAt": "2026-11-30T03:06:45.310269217Z",
+          "degradedSources": [],
+          "freshness": "fresh",
+          "graphRevision": {
+            "ownerEpoch": 5,
+            "graphGeneration": 76
+          },
+          "nextCursor": "eyJzb3VyY2UiOiJsZWdhY3kiLCJhdWRpZW5jZSI6InBsYXRmb3JtLWdyYXBoLWN1cnNvciIsInN1YmplY3QiOiJjdXJzb3IiLCJzY29wZSI6eyJ0ZW5hbnRJZCI6IiIsImNsdXN0ZXJVaWQiOiIiLCJuYW1lc3BhY2VzIjpbXSwicmVzb3VyY2VzIjpbImV5SnpZMjl3WlVScFoyVnpkQ0k2SW5Ob1lUSTFOam8yWVdNMk5tSmhZMlJtTm1GbVlXTXlOekJoTVdFMk4yUTBZVE5pTVRRd05qY3lNVGhoTldGbU9ERmtZVGc0TWpjNVltTTBPVGhqWW1NNVpURXdZMkV4SWl3aWNYVmxjbmxFYVdkbGMzUWlPaUp6YUdFeU5UWTZOVEF5TldFNU1HWXlOMkV6TlRoak56WTRZalJrWXpnNU5UVXlZV0pqWmpFNU1EYzRNak5qTVdJNE5qRmpaamczTVdVME9UYzVNamxqTm1VeU4yRmxOeUlzSW5KbGRtbHphVzl1SWpwN0ltOTNibVZ5UlhCdlkyZ2lPalVzSW1keVlYQm9SMlZ1WlhKaGRHbHZiaUk2TnpaOUxDSmhablJsY2lJNkltczRjeXQyTVRvdkwyTmlOMkpsWkdKaUxUWTROVGt0TkdJNU1pMDRaalUyTFRWa1pHRmtaVGt6TVRKbVl5ODNaRE13T0RKaE1pMDJNek16TFRRMlpHVXRPVEUyWXkweVkySmhNbU00WXpFME9UVXZZWEJ3Y3k5RVlXVnRiMjVUWlhRdk1ESTVOamc0TkRFdE5qZ3lOUzAwWm1KaExXRTNPVE10TkdOak16SmpNV013TWpneUluMCJdLCJjbHVzdGVyU2NvcGVkIjpmYWxzZSwiYXV0aG9yaXphdGlvblJldmlzaW9uIjoiIn0sImRlYWRsaW5lIjoiMjAyNi0xMS0zMFQwMzowNzoxMC4zMjU3MTI4NzdaIiwicXVlcnlEaWdlc3QiOiJzaGEyNTY6YjYyODliMmNmOWZhNTM4MTcxMGI3NTQ4MmYzZTYxM2U3Y2IxYmY4OTRmMDlkMTgzNWQ1NzZkMDZhZGM2ZWZkZSJ9.pHAgvSHeWVi__jNwhq1sMlLS5baVUVw92QfNrQtUodqLUsgdPBKyr_lVyiQ7LkwemnnVY9sEupW4egF7IeZ9Ag",
+          "partial": true,
+          "schemaVersion": "resource-graph/v2",
+          "summary": {
+            "total": 538,
+            "byKind": {
+              "ConfigMap": 22,
+              "DaemonSet": 2,
+              "Deployment": 6,
+              "EndpointSlice": 12,
+              "Event": 439,
+              "PersistentVolumeClaim": 6,
+              "Pod": 20,
+              "ReplicaSet": 13,
+              "Service": 12,
+              "StatefulSet": 6
+            },
+            "byHealth": {
+              "normal": 26,
+              "unknown": 512
+            }
+          },
+          "warnings": [
+            "scope_limited"
+          ]
+        },
+        "message": null,
+        "error": null
+      }
+    },
+    {
+      "at": "2026-11-30T03:06:50.333091+00:00",
+      "capability": {
+        "status": 200,
+        "requestId": "01a22a6b-6262-70e7-8a8b-280fac7952f7",
+        "code": null,
+        "meta": null,
+        "data": {
+          "apiReady": true,
+          "cdi": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "commandExecution": {
+            "reason": "SP07-runtime-not-configured",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "graphReady": true,
+          "investigation": {
+            "enabled": true,
+            "readOnly": true,
+            "reason": "configured-awaiting-successful-job",
+            "status": "unverified"
+          },
+          "kubevirt": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "pyrca": {
+            "reason": "ADR0020-not-admitted",
+            "status": "disabled"
+          },
+          "schemaVersion": "platform-capabilities/v1",
+          "sourceDegraded": false
+        }
+      },
+      "resource": {
+        "status": 200,
+        "requestId": "01a22a6b-62e4-7748-9268-664570a19828",
+        "code": null,
+        "meta": {
+          "collectedAt": "2026-11-30T03:06:50.658778513Z",
+          "degradedSources": [],
+          "freshness": "fresh",
+          "graphRevision": {
+            "ownerEpoch": 5,
+            "graphGeneration": 76
+          },
+          "nextCursor": "eyJzb3VyY2UiOiJsZWdhY3kiLCJhdWRpZW5jZSI6InBsYXRmb3JtLWdyYXBoLWN1cnNvciIsInN1YmplY3QiOiJjdXJzb3IiLCJzY29wZSI6eyJ0ZW5hbnRJZCI6IiIsImNsdXN0ZXJVaWQiOiIiLCJuYW1lc3BhY2VzIjpbXSwicmVzb3VyY2VzIjpbImV5SnpZMjl3WlVScFoyVnpkQ0k2SW5Ob1lUSTFOam8yWVdNMk5tSmhZMlJtTm1GbVlXTXlOekJoTVdFMk4yUTBZVE5pTVRRd05qY3lNVGhoTldGbU9ERmtZVGc0TWpjNVltTTBPVGhqWW1NNVpURXdZMkV4SWl3aWNYVmxjbmxFYVdkbGMzUWlPaUp6YUdFeU5UWTZOVEF5TldFNU1HWXlOMkV6TlRoak56WTRZalJrWXpnNU5UVXlZV0pqWmpFNU1EYzRNak5qTVdJNE5qRmpaamczTVdVME9UYzVNamxqTm1VeU4yRmxOeUlzSW5KbGRtbHphVzl1SWpwN0ltOTNibVZ5UlhCdlkyZ2lPalVzSW1keVlYQm9SMlZ1WlhKaGRHbHZiaUk2TnpaOUxDSmhablJsY2lJNkltczRjeXQyTVRvdkwyTmlOMkpsWkdKaUxUWTROVGt0TkdJNU1pMDRaalUyTFRWa1pHRmtaVGt6TVRKbVl5ODNaRE13T0RKaE1pMDJNek16TFRRMlpHVXRPVEUyWXkweVkySmhNbU00WXpFME9UVXZZWEJ3Y3k5RVlXVnRiMjVUWlhRdk1ESTVOamc0TkRFdE5qZ3lOUzAwWm1KaExXRTNPVE10TkdOak16SmpNV013TWpneUluMCJdLCJjbHVzdGVyU2NvcGVkIjpmYWxzZSwiYXV0aG9yaXphdGlvblJldmlzaW9uIjoiIn0sImRlYWRsaW5lIjoiMjAyNi0xMS0zMFQwMzowNzoxNS42NzY1MjE1M1oiLCJxdWVyeURpZ2VzdCI6InNoYTI1NjpiNjI4OWIyY2Y5ZmE1MzgxNzEwYjc1NDgyZjNlNjEzZTdjYjFiZjg5NGYwOWQxODM1ZDU3NmQwNmFkYzZlZmRlIn0.Bh4hdNm61oBVqj9PGb7NzwkKKXTIsi2VMw-CBevdCE-ZR2Xd66L8A3PhwB-1sIXHvYQ4JK2LmaeBRv7dZjWZDg",
+          "partial": true,
+          "schemaVersion": "resource-graph/v2",
+          "summary": {
+            "total": 538,
+            "byKind": {
+              "ConfigMap": 22,
+              "DaemonSet": 2,
+              "Deployment": 6,
+              "EndpointSlice": 12,
+              "Event": 439,
+              "PersistentVolumeClaim": 6,
+              "Pod": 20,
+              "ReplicaSet": 13,
+              "Service": 12,
+              "StatefulSet": 6
+            },
+            "byHealth": {
+              "normal": 26,
+              "unknown": 512
+            }
+          },
+          "warnings": [
+            "scope_limited"
+          ]
+        },
+        "message": null,
+        "error": null
+      }
+    },
+    {
+      "at": "2026-11-30T03:06:55.682370+00:00",
+      "capability": {
+        "status": 200,
+        "requestId": "01a22a6b-7745-73b7-a3df-9fd5ebbf218f",
+        "code": null,
+        "meta": null,
+        "data": {
+          "apiReady": true,
+          "cdi": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "commandExecution": {
+            "reason": "SP07-runtime-not-configured",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "graphReady": true,
+          "investigation": {
+            "enabled": true,
+            "readOnly": true,
+            "reason": "configured-awaiting-successful-job",
+            "status": "unverified"
+          },
+          "kubevirt": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "pyrca": {
+            "reason": "ADR0020-not-admitted",
+            "status": "disabled"
+          },
+          "schemaVersion": "platform-capabilities/v1",
+          "sourceDegraded": false
+        }
+      },
+      "resource": {
+        "status": 200,
+        "requestId": "01a22a6b-78ac-741d-9a32-217600dfb2f3",
+        "code": null,
+        "meta": {
+          "collectedAt": "2026-11-30T03:06:56.428329464Z",
+          "degradedSources": [],
+          "freshness": "fresh",
+          "graphRevision": {
+            "ownerEpoch": 5,
+            "graphGeneration": 76
+          },
+          "nextCursor": "eyJzb3VyY2UiOiJsZWdhY3kiLCJhdWRpZW5jZSI6InBsYXRmb3JtLWdyYXBoLWN1cnNvciIsInN1YmplY3QiOiJjdXJzb3IiLCJzY29wZSI6eyJ0ZW5hbnRJZCI6IiIsImNsdXN0ZXJVaWQiOiIiLCJuYW1lc3BhY2VzIjpbXSwicmVzb3VyY2VzIjpbImV5SnpZMjl3WlVScFoyVnpkQ0k2SW5Ob1lUSTFOam8yWVdNMk5tSmhZMlJtTm1GbVlXTXlOekJoTVdFMk4yUTBZVE5pTVRRd05qY3lNVGhoTldGbU9ERmtZVGc0TWpjNVltTTBPVGhqWW1NNVpURXdZMkV4SWl3aWNYVmxjbmxFYVdkbGMzUWlPaUp6YUdFeU5UWTZOVEF5TldFNU1HWXlOMkV6TlRoak56WTRZalJrWXpnNU5UVXlZV0pqWmpFNU1EYzRNak5qTVdJNE5qRmpaamczTVdVME9UYzVNamxqTm1VeU4yRmxOeUlzSW5KbGRtbHphVzl1SWpwN0ltOTNibVZ5UlhCdlkyZ2lPalVzSW1keVlYQm9SMlZ1WlhKaGRHbHZiaUk2TnpaOUxDSmhablJsY2lJNkltczRjeXQyTVRvdkwyTmlOMkpsWkdKaUxUWTROVGt0TkdJNU1pMDRaalUyTFRWa1pHRmtaVGt6TVRKbVl5ODNaRE13T0RKaE1pMDJNek16TFRRMlpHVXRPVEUyWXkweVkySmhNbU00WXpFME9UVXZZWEJ3Y3k5RVlXVnRiMjVUWlhRdk1ESTVOamc0TkRFdE5qZ3lOUzAwWm1KaExXRTNPVE10TkdOak16SmpNV013TWpneUluMCJdLCJjbHVzdGVyU2NvcGVkIjpmYWxzZSwiYXV0aG9yaXphdGlvblJldmlzaW9uIjoiIn0sImRlYWRsaW5lIjoiMjAyNi0xMS0zMFQwMzowNzoyMS40Mzg2NjE0NDZaIiwicXVlcnlEaWdlc3QiOiJzaGEyNTY6YjYyODliMmNmOWZhNTM4MTcxMGI3NTQ4MmYzZTYxM2U3Y2IxYmY4OTRmMDlkMTgzNWQ1NzZkMDZhZGM2ZWZkZSJ9.81w6LN__Ap0q_cGKDqiONiDerOXBZff7oMpv_pnKU9MRxFFMqUt5i6uToZU3a81QTIC9UNhldE-WiwP6dtMZAA",
+          "partial": true,
+          "schemaVersion": "resource-graph/v2",
+          "summary": {
+            "total": 538,
+            "byKind": {
+              "ConfigMap": 22,
+              "DaemonSet": 2,
+              "Deployment": 6,
+              "EndpointSlice": 12,
+              "Event": 439,
+              "PersistentVolumeClaim": 6,
+              "Pod": 20,
+              "ReplicaSet": 13,
+              "Service": 12,
+              "StatefulSet": 6
+            },
+            "byHealth": {
+              "normal": 26,
+              "unknown": 512
+            }
+          },
+          "warnings": [
+            "scope_limited"
+          ]
+        },
+        "message": null,
+        "error": null
+      }
+    },
+    {
+      "at": "2026-11-30T03:07:01.442335+00:00",
+      "capability": {
+        "status": 200,
+        "requestId": "01a22a6b-8dc8-7475-84b1-5047b5ac0a83",
+        "code": null,
+        "meta": null,
+        "data": {
+          "apiReady": true,
+          "cdi": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "commandExecution": {
+            "reason": "SP07-runtime-not-configured",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "graphReady": true,
+          "investigation": {
+            "enabled": true,
+            "readOnly": true,
+            "reason": "configured-awaiting-successful-job",
+            "status": "unverified"
+          },
+          "kubevirt": {
+            "reason": "ADR0008-development-deferred",
+            "status": "disabled",
+            "verification": "unverified"
+          },
+          "pyrca": {
+            "reason": "ADR0020-not-admitted",
+            "status": "disabled"
+          },
+          "schemaVersion": "platform-capabilities/v1",
+          "sourceDegraded": false
+        }
+      },
+      "resource": {
+        "status": 200,
+        "requestId": "01a22a6b-8f1d-7aa0-9aa3-e2f1fd85c13a",
+        "code": null,
+        "meta": {
+          "collectedAt": "2026-11-30T03:07:01.976275285Z",
+          "degradedSources": [],
+          "freshness": "fresh",
+          "graphRevision": {
+            "ownerEpoch": 5,
+            "graphGeneration": 76
+          },
+          "nextCursor": "eyJzb3VyY2UiOiJsZWdhY3kiLCJhdWRpZW5jZSI6InBsYXRmb3JtLWdyYXBoLWN1cnNvciIsInN1YmplY3QiOiJjdXJzb3IiLCJzY29wZSI6eyJ0ZW5hbnRJZCI6IiIsImNsdXN0ZXJVaWQiOiIiLCJuYW1lc3BhY2VzIjpbXSwicmVzb3VyY2VzIjpbImV5SnpZMjl3WlVScFoyVnpkQ0k2SW5Ob1lUSTFOam8yWVdNMk5tSmhZMlJtTm1GbVlXTXlOekJoTVdFMk4yUTBZVE5pTVRRd05qY3lNVGhoTldGbU9ERmtZVGc0TWpjNVltTTBPVGhqWW1NNVpURXdZMkV4SWl3aWNYVmxjbmxFYVdkbGMzUWlPaUp6YUdFeU5UWTZOVEF5TldFNU1HWXlOMkV6TlRoak56WTRZalJrWXpnNU5UVXlZV0pqWmpFNU1EYzRNak5qTVdJNE5qRmpaamczTVdVME9UYzVNamxqTm1VeU4yRmxOeUlzSW5KbGRtbHphVzl1SWpwN0ltOTNibVZ5UlhCdlkyZ2lPalVzSW1keVlYQm9SMlZ1WlhKaGRHbHZiaUk2TnpaOUxDSmhablJsY2lJNkltczRjeXQyTVRvdkwyTmlOMkpsWkdKaUxUWTROVGt0TkdJNU1pMDRaalUyTFRWa1pHRmtaVGt6TVRKbVl5ODNaRE13T0RKaE1pMDJNek16TFRRMlpHVXRPVEUyWXkweVkySmhNbU00WXpFME9UVXZZWEJ3Y3k5RVlXVnRiMjVUWlhRdk1ESTVOamc0TkRFdE5qZ3lOUzAwWm1KaExXRTNPVE10TkdOak16SmpNV013TWpneUluMCJdLCJjbHVzdGVyU2NvcGVkIjpmYWxzZSwiYXV0aG9yaXphdGlvblJldmlzaW9uIjoiIn0sImRlYWRsaW5lIjoiMjAyNi0xMS0zMFQwMzowNzoyNi45ODc5OTA0NDhaIiwicXVlcnlEaWdlc3QiOiJzaGEyNTY6YjYyODliMmNmOWZhNTM4MTcxMGI3NTQ4MmYzZTYxM2U3Y2IxYmY4OTRmMDlkMTgzNWQ1NzZkMDZhZGM2ZWZkZSJ9.F9-Kdgh4ZCm3qwYTuM_wt5lwi0OGVuoNY6U7el8_FwuX4zK64-I4vNjTeaGACNVW7ybuulJ22ILOl2V6a4LPBQ",
+          "partial": true,
+          "schemaVersion": "resource-graph/v2",
+          "summary": {
+            "total": 538,
+            "byKind": {
+              "ConfigMap": 22,
+              "DaemonSet": 2,
+              "Deployment": 6,
+              "EndpointSlice": 12,
+              "Event": 439,
+              "PersistentVolumeClaim": 6,
+              "Pod": 20,
+              "ReplicaSet": 13,
+              "Service": 12,
+              "StatefulSet": 6
+            },
+            "byHealth": {
+              "normal": 26,
+              "unknown": 512
+            }
+          },
+          "warnings": [
+            "scope_limited"
+          ]
+        },
+        "message": null,
+        "error": null
+      }
+    }
+  ],
+  "scope": "read-only capability/resource sampling after strict gate failure; no source of acceptance promotion",
+  "observedSamples": 6,
+  "capabilityNotFullyReadySamples": 0
+}

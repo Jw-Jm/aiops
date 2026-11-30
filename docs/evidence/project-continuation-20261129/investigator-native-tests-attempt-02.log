@@ -1,0 +1,378 @@
+{"architecture": "aarch64", "importedSource": "/app/src/investigator/assistant_binding.py", "network": "none"}
+........................................................................ [ 42%]
+............F..........................................................F [ 84%]
+FFFFFFFF..................                                               [100%]
+=================================== FAILURES ===================================
+_ HistoricalContextProjection.test_profile_accepts_one_million_and_rejects_larger_or_boolean_context _
+
+self = <test_context_projection_unittest.HistoricalContextProjection testMethod=test_profile_accepts_one_million_and_rejects_larger_or_boolean_context>
+
+    def test_profile_accepts_one_million_and_rejects_larger_or_boolean_context(self):
+        from pathlib import Path
+        from investigator.model_profile import AssistantModelProfile
+>       raw = json.loads((Path(__file__).resolve().parents[3] / "test/fixtures/assistant/model-profile.fixture.json").read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/repo/services/investigator/tests/test_context_projection_unittest.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/repo/test/fixtures/assistant/model-profile.fixture.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/repo/test/fixtures/assistant/model-profile.fixture.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+___________________ test_profile_digest_and_fixture_boundary ___________________
+
+    def test_profile_digest_and_fixture_boundary():
+>       p=AssistantModelProfile.model_validate(material())
+                                               ^^^^^^^^^^
+
+/repo/services/investigator/tests/test_model_profile.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/repo/services/investigator/tests/test_model_profile.py:11: in material
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/repo/test/fixtures/assistant/model-profile.fixture.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/repo/test/fixtures/assistant/model-profile.fixture.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_________________ test_profile_closed_bounds_and_capabilities __________________
+
+    def test_profile_closed_bounds_and_capabilities():
+        for key,value in [('costPolicy','paid'),('retries',1),('retries',False),('baseURL','https://example.com/v1'),('apiKeyRef','secret://other/key'),('taskKinds',['data_query','data_query']),('contextWindow',True),('toolCalling',False),('toolCalling',1),('structuredOutput',1),('outputTokenLimit',16384),('unknown','injected')]:
+>           obj=material();obj[key]=value
+                ^^^^^^^^^^
+
+/repo/services/investigator/tests/test_model_profile.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/repo/services/investigator/tests/test_model_profile.py:11: in material
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/repo/test/fixtures/assistant/model-profile.fixture.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/repo/test/fixtures/assistant/model-profile.fixture.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+__________ test_provider_uses_profile_context_output_and_zero_retries __________
+
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_provider_uses_profile_con0')
+
+    def test_provider_uses_profile_context_output_and_zero_retries(tmp_path):
+        class Provider:
+            def __init__(self,**kwargs):self.arguments=kwargs
+        key=tmp_path/'key';key.write_text('unit-key')
+>       p=AssistantModelProfile.model_validate(material());p.contextWindow=32768
+                                               ^^^^^^^^^^
+
+/repo/services/investigator/tests/test_model_profile.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/repo/services/investigator/tests/test_model_profile.py:11: in material
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/repo/test/fixtures/assistant/model-profile.fixture.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/repo/test/fixtures/assistant/model-profile.fixture.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+__________ test_runtime_rejects_missing_changed_or_unapproved_profile __________
+
+    def test_runtime_rejects_missing_changed_or_unapproved_profile():
+        from investigator.runtime_config import RuntimeConfig
+>       p=AssistantModelProfile.model_validate(material())
+                                               ^^^^^^^^^^
+
+/repo/services/investigator/tests/test_model_profile.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/repo/services/investigator/tests/test_model_profile.py:11: in material
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/repo/test/fixtures/assistant/model-profile.fixture.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/repo/test/fixtures/assistant/model-profile.fixture.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+______ test_profile_uses_real_holmes_formatting_without_duplicate_timeout ______
+
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_profile_uses_real_holmes_0')
+
+    def test_profile_uses_real_holmes_formatting_without_duplicate_timeout(tmp_path):
+        from unittest.mock import patch
+        from investigator.budget import BudgetedLLM
+        from litellm import ModelResponse
+        class Ledger:
+            def allocate(self,name,args,model,reserve):self.reserve=reserve;return {'stepId':'profile-unit'}
+            def settle(self,*args):pass
+>       p=AssistantModelProfile.model_validate(material());p.contextWindow=32768
+                                               ^^^^^^^^^^
+
+/repo/services/investigator/tests/test_model_profile.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/repo/services/investigator/tests/test_model_profile.py:11: in material
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/repo/test/fixtures/assistant/model-profile.fixture.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/repo/test/fixtures/assistant/model-profile.fixture.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+___________ test_hosted_profile_cannot_borrow_self_hosted_admission ____________
+
+    def test_hosted_profile_cannot_borrow_self_hosted_admission():
+>       p=AssistantModelProfile.model_validate(hosted_material())
+                                               ^^^^^^^^^^^^^^^^^
+
+/repo/services/investigator/tests/test_model_profile.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/repo/services/investigator/tests/test_model_profile.py:76: in hosted_material
+    return json.loads(path.read_text())
+                      ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/repo/test/fixtures/assistant/model-profile-hosted.fixture.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/repo/test/fixtures/assistant/model-profile-hosted.fixture.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+______________ test_hosted_provider_is_bounded_and_uses_json_mode ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_hosted_provider_is_bounde0')
+
+    def test_hosted_provider_is_bounded_and_uses_json_mode(tmp_path):
+        class Provider:
+            def __init__(self,**kwargs):self.arguments=kwargs
+        key=tmp_path/'key';key.write_text('unit-not-a-real-key')
+>       p=AssistantModelProfile.model_validate(hosted_material())
+                                               ^^^^^^^^^^^^^^^^^
+
+/repo/services/investigator/tests/test_model_profile.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/repo/services/investigator/tests/test_model_profile.py:76: in hosted_material
+    return json.loads(path.read_text())
+                      ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/repo/test/fixtures/assistant/model-profile-hosted.fixture.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/repo/test/fixtures/assistant/model-profile-hosted.fixture.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+___ test_hosted_runtime_requires_exact_frozen_profile_and_no_legacy_fallback ___
+
+    def test_hosted_runtime_requires_exact_frozen_profile_and_no_legacy_fallback():
+        from investigator.runtime_config import RuntimeConfig
+>       p=AssistantModelProfile.model_validate(hosted_material());p.admissionState='admitted'
+                                               ^^^^^^^^^^^^^^^^^
+
+/repo/services/investigator/tests/test_model_profile.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/repo/services/investigator/tests/test_model_profile.py:76: in hosted_material
+    return json.loads(path.read_text())
+                      ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/repo/test/fixtures/assistant/model-profile-hosted.fixture.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/repo/test/fixtures/assistant/model-profile-hosted.fixture.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_____ test_hosted_real_holmes_formatting_keeps_ledger_and_json_validation ______
+
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_hosted_real_holmes_format0')
+
+    def test_hosted_real_holmes_formatting_keeps_ledger_and_json_validation(tmp_path):
+        from unittest.mock import patch
+        from investigator.budget import BudgetedLLM
+        from litellm import ModelResponse
+        class Ledger:
+            def allocate(self,name,args,model,reserve):self.reserve=reserve;return {'stepId':'hosted-unit'}
+            def settle(self,*args):pass
+            def request(self,path):assert path=='/steps';return []
+>       p=AssistantModelProfile.model_validate(hosted_material())
+                                               ^^^^^^^^^^^^^^^^^
+
+/repo/services/investigator/tests/test_model_profile.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/repo/services/investigator/tests/test_model_profile.py:76: in hosted_material
+    return json.loads(path.read_text())
+                      ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/repo/test/fixtures/assistant/model-profile-hosted.fixture.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/repo/test/fixtures/assistant/model-profile-hosted.fixture.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/typer/__init__.py:24
+  /usr/local/lib/python3.12/site-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../usr/local/lib/python3.12/site-packages/typer/__init__.py:25
+  /usr/local/lib/python3.12/site-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../repo/services/investigator/tests/test_context_projection_unittest.py::HistoricalContextProjection::test_profile_accepts_one_million_and_rejects_larger_or_boolean_context
+FAILED ../repo/services/investigator/tests/test_model_profile.py::test_profile_digest_and_fixture_boundary
+FAILED ../repo/services/investigator/tests/test_model_profile.py::test_profile_closed_bounds_and_capabilities
+FAILED ../repo/services/investigator/tests/test_model_profile.py::test_provider_uses_profile_context_output_and_zero_retries
+FAILED ../repo/services/investigator/tests/test_model_profile.py::test_runtime_rejects_missing_changed_or_unapproved_profile
+FAILED ../repo/services/investigator/tests/test_model_profile.py::test_profile_uses_real_holmes_formatting_without_duplicate_timeout
+FAILED ../repo/services/investigator/tests/test_model_profile.py::test_hosted_profile_cannot_borrow_self_hosted_admission
+FAILED ../repo/services/investigator/tests/test_model_profile.py::test_hosted_provider_is_bounded_and_uses_json_mode
+FAILED ../repo/services/investigator/tests/test_model_profile.py::test_hosted_runtime_requires_exact_frozen_profile_and_no_legacy_fallback
+FAILED ../repo/services/investigator/tests/test_model_profile.py::test_hosted_real_holmes_formatting_keeps_ledger_and_json_validation
+10 failed, 160 passed, 2 warnings in 3.73s

@@ -1,0 +1,7 @@
+go vet ./cmd/... ./internal/... ./gen/... ./api/... ./bundle/... ./policies/... ./test/... ./scripts/deepflow-dev/...
+# ops-platform/test/e2e_test
+# [ops-platform/test/e2e_test]
+vet: test/e2e/openbao_bootstrap_test.go:38:48: not enough arguments in call to client.Initialize
+	have (context.Context, string)
+	want (context.Context, string, string)
+make: *** [lint] Error 1

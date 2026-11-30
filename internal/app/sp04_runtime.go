@@ -248,7 +248,7 @@ func NewSP04API(ctx context.Context, pool *pgxpool.Pool) (*httpapi.SP04Handlers,
 		return nil, errors.New("SP04 scope signing key invalid")
 	}
 	h.SigningKey = key
-	h.Client = &http.Client{Transport: &http.Transport{TLSClientConfig: config}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	h.Client = &http.Client{Transport: newWorkloadTransport(config), CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	h.EndpointAllowed = c.endpointAllowed
 	h.AuditEndpoint = "https://ops-worker." + c.Namespace + ".svc.cluster.local:8082"
 	h.AuditEndpointAllowed = c.auditEndpointAllowed

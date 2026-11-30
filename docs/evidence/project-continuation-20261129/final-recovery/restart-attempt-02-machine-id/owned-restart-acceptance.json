@@ -1,0 +1,124 @@
+{
+  "status": "failed",
+  "payloadDigest": "sha256:80b7003384ac8cb9dda1746b2bc105544ed3e18ffbd1520d3032c6c02b78c5c4",
+  "clusterUID": "7d3082a2-6333-46de-916c-2cba2c8c1495",
+  "scope": "owned kind target only; not host reboot, main environment or production HA",
+  "cases": [
+    {
+      "case": "OpenBao Pod replacement",
+      "startedAt": "2026-11-30T02:03:07.398880+00:00",
+      "status": "passed",
+      "otherPodUIDsAndRestartCountsUnchanged": true,
+      "podsReadyObservedWithinSeconds": 14.558,
+      "businessReadyObservedWithinSeconds": 20.632,
+      "initialized": true,
+      "sealed": false,
+      "manualUnsealCalls": 0,
+      "sameLicenseKeyStorageAndNamespaceIdentities": true,
+      "priorNativeSessionStillValid": true,
+      "apiAndGraphReady": true,
+      "sourceDegraded": false,
+      "observedStableSeconds": 302.205,
+      "restartCounts": {
+        "8e98c910-cdaa-45b9-baf5-b55ab16f90c4": {
+          "api": 1
+        },
+        "b405ef6f-9a53-4544-9ce9-589ffbafbf34": {
+          "collector": 0,
+          "native-stats": 0
+        },
+        "b854bb0e-0298-4d68-8001-8f71293fa3fa": {
+          "collector": 0
+        },
+        "28ea319e-b1f2-4530-8366-6b3e7dbd28bd": {
+          "openbao": 0
+        },
+        "1c92c7ac-2336-416d-b1b5-74a7f81e8166": {
+          "postgresql": 0
+        },
+        "f30a32e3-2324-4f87-bf76-64805d453e17": {
+          "seaweedfs": 0
+        },
+        "59d7eb2b-d4f3-44ec-b4de-9f9aefcdd788": {
+          "vlogs": 0
+        },
+        "697ce8b2-12a8-419c-ab49-29e6104ff025": {
+          "vmsingle": 0
+        },
+        "abb33141-0c09-46d8-90e6-8bb443191efa": {
+          "vmalert": 0
+        },
+        "fd70e2c6-2752-4ca0-b05f-59ca7de57d7d": {
+          "web": 0
+        },
+        "156f7e2a-2a73-4503-b71e-877f905e9e6d": {
+          "worker": 1
+        },
+        "73552096-c6be-44b8-a3e2-a033c577f57d": {
+          "worker": 1
+        }
+      }
+    },
+    {
+      "case": "API Worker Web rollout",
+      "startedAt": "2026-11-30T02:08:30.347642+00:00",
+      "status": "passed",
+      "podsReadyObservedWithinSeconds": 18.869,
+      "businessReadyObservedWithinSeconds": 34.413,
+      "initialized": true,
+      "sealed": false,
+      "manualUnsealCalls": 0,
+      "sameLicenseKeyStorageAndNamespaceIdentities": true,
+      "priorNativeSessionStillValid": true,
+      "apiAndGraphReady": true,
+      "sourceDegraded": false,
+      "observedStableSeconds": 302.693,
+      "restartCounts": {
+        "90d740d7-44d7-4dd3-84d9-bb0f5354548b": {
+          "api": 2
+        },
+        "b405ef6f-9a53-4544-9ce9-589ffbafbf34": {
+          "collector": 0,
+          "native-stats": 0
+        },
+        "b854bb0e-0298-4d68-8001-8f71293fa3fa": {
+          "collector": 0
+        },
+        "28ea319e-b1f2-4530-8366-6b3e7dbd28bd": {
+          "openbao": 0
+        },
+        "1c92c7ac-2336-416d-b1b5-74a7f81e8166": {
+          "postgresql": 0
+        },
+        "f30a32e3-2324-4f87-bf76-64805d453e17": {
+          "seaweedfs": 0
+        },
+        "59d7eb2b-d4f3-44ec-b4de-9f9aefcdd788": {
+          "vlogs": 0
+        },
+        "697ce8b2-12a8-419c-ab49-29e6104ff025": {
+          "vmsingle": 0
+        },
+        "abb33141-0c09-46d8-90e6-8bb443191efa": {
+          "vmalert": 0
+        },
+        "451b9195-c203-4211-a80f-77d9cbde0865": {
+          "web": 0
+        },
+        "17d2a37d-3f0e-4937-880c-b0948b62a600": {
+          "worker": 1
+        },
+        "31beb41f-57b4-4b51-8d97-62b0cdf6fefd": {
+          "worker": 2
+        }
+      }
+    },
+    {
+      "case": "owned cluster container restart",
+      "startedAt": "2026-11-30T02:14:07.569907+00:00",
+      "status": "failed",
+      "podsReadyObservedWithinSeconds": 67.228,
+      "failure": "kind ARM64 machine-id changed under the same Node UID; platform correctly refused identity conflict"
+    }
+  ]
+}

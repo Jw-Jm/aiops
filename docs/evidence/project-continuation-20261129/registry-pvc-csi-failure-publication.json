@@ -1,0 +1,79 @@
+{
+  "data": {
+    "referenceCount": 0,
+    "referenceCountScope": "",
+    "signatureVerified": false,
+    "digestVerified": false,
+    "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+    "versionId": "01a229eb-5ce7-7630-85b7-bc1bb49e42fc",
+    "draftId": "01a229ea-e7c8-71af-a762-c733963fee04",
+    "kind": "recipe",
+    "logicalName": "pvc-csi-failure",
+    "versionNumber": 1,
+    "content": {
+      "name": "pvc-csi-failure",
+      "entry": [
+        "PersistentVolumeClaim",
+        "Pod"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "pvc-pending",
+        "csi-error",
+        "storage-path"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v2",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "csi_provisioner_failure",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "pvc-pending",
+          "required": true,
+          "predicate": "pvc-pending/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "csi-error",
+          "required": true,
+          "predicate": "csi-error/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "storage-path",
+          "required": true,
+          "predicate": "storage-path/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "digest": "sha256:782b65be55369e9104df3c42b0b50361f8f9aea9413302d04411baeee45751d6",
+    "signature": "cJGfm3J6SCo/P99aZKpK5z01hjaGbdo+/FazLoGRvS4iqcnDeUQoiaJP4y0l8zk9xAbTmiDETkt0kG4HLvIiCw==",
+    "signerKeyId": "owned-acceptance",
+    "publishedBy": "user:01a229de-0863-7708-bc3e-dc77e6ba693a",
+    "publishedAt": "2026-11-30T00:47:00.327516Z"
+  },
+  "requestId": "01a229eb-5ce2-7c85-93f1-6fd35fb539a2"
+}

@@ -10,10 +10,24 @@ import argparse, concurrent.futures, email, hashlib, json, pathlib, tarfile, tom
 def sha(data): return 'sha256:'+hashlib.sha256(data).hexdigest()
 def canonical(name): return name.lower().replace('_','-').replace('.','-')
 
+def reviewed_cached_source(root, out, name, version, architecture):
+    suffix = '-amd64' if architecture == 'amd64' else ''
+    review = json.loads((root/'third_party/admission'/('sp06-investigator-license-review'+suffix+'.json')).read_text())
+    matches = [row['source'] for row in review['pythonPackages'] if row['name'] == name and row['version'] == version
+               and row['source']['name'] == name and row['source']['version'] == version]
+    if len(matches) != 1:
+        raise ValueError('no exact reviewed offline source: '+name+'@'+version)
+    source = matches[0]
+    path = out/source['path']
+    if not path.resolve().is_relative_to((out/'sources').resolve()) or not path.is_file() or sha(path.read_bytes()) != source['sha256']:
+        raise ValueError('reviewed offline source missing or changed: '+name)
+    return dict(source)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',type=pathlib.Path,required=True)
     p.add_argument('--architecture',choices=['arm64','amd64'],default='arm64')
+    p.add_argument('--offline',action='store_true',help='Require cached exact source/notice material; never query publisher metadata')
     a=p.parse_args();root=pathlib.Path(__file__).resolve().parents[1]
     out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     source=out/'sources';source.mkdir(exist_ok=True)
@@ -81,6 +95,8 @@ def main():
             with zipfile.ZipFile(original) as archive:
                 compiled=any(x.endswith(('.so','.dylib','.dll','.pyd')) for x in archive.namelist())
             if compiled:
+                if a.offline:
+                    return reviewed_cached_source(root,out,canonical(pkg['name']),pkg['version'],a.architecture)
                 with urllib.request.urlopen('https://pypi.org/pypi/'+pkg['name']+'/'+pkg['version']+'/json',timeout=60) as response:published=json.load(response)
                 candidates=[x for x in published['urls'] if x['packagetype']=='sdist']
                 if len(candidates)!=1:raise ValueError('compiled package has no unique original source: '+pkg['name'])
@@ -91,6 +107,7 @@ def main():
             return {'name':pkg['name'],'version':pkg['version'],'url':wheel['sourceURL'],'path':str(target.relative_to(out)),'sha256':wheel['sha256'],'sourceForm':'original-pure-python-wheel'}
         file=source/(pkg['name']+'-'+pkg['version']+'-'+pathlib.PurePosixPath(s['url']).name)
         if not file.exists():
+            if a.offline:raise ValueError('offline source missing: '+pkg['name'])
             with urllib.request.urlopen(s['url'],timeout=60) as response:data=response.read()
             if sha(data)!=s['hash']:raise ValueError('source hash mismatch')
             file.write_bytes(data)
@@ -117,6 +134,7 @@ def main():
             target=notices/wheel['name']/'upstream'/'LICENSE'
             if target.exists():data=target.read_bytes()
             else:
+                if a.offline:raise ValueError('offline publisher notice missing: '+url)
                 with urllib.request.urlopen(url,timeout=60) as response:data=response.read()
             if sha(data)!=digest:raise ValueError('exact upstream notice changed')
             target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)

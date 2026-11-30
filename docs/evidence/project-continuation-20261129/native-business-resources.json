@@ -1,0 +1,4696 @@
+{
+  "data": [
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/DaemonSet/0c7acaf6-fdfc-4310-abb1-42cd4d6e835e",
+      "kind": "DaemonSet",
+      "name": "kindnet",
+      "updatedAt": "2026-11-30T00:40:17.801389968Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "0c7acaf6-fdfc-4310-abb1-42cd4d6e835e",
+      "namespace": "kube-system",
+      "labels": {
+        "app": "kindnet",
+        "k8s-app": "kindnet",
+        "tier": "node"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.801389968Z",
+      "lastObservedAt": "2026-11-30T00:40:17.801389968Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/DaemonSet/8367c23a-4d31-4317-ac97-c395f0f6e91e",
+      "kind": "DaemonSet",
+      "name": "kube-proxy",
+      "updatedAt": "2026-11-30T00:40:17.80146372Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "8367c23a-4d31-4317-ac97-c395f0f6e91e",
+      "namespace": "kube-system",
+      "labels": {
+        "k8s-app": "kube-proxy"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.80146372Z",
+      "lastObservedAt": "2026-11-30T00:40:17.80146372Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/Deployment/6891f5c0-d074-45cd-b105-42be2b639600",
+      "kind": "Deployment",
+      "name": "ops-worker",
+      "updatedAt": "2026-11-30T00:40:22.170401373Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "6891f5c0-d074-45cd-b105-42be2b639600",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/component": "worker",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-30T00:40:19Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-11-30T00:40:04Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:22.170401373Z",
+      "lastObservedAt": "2026-11-30T00:40:22.170401373Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/Deployment/7fab702e-116f-4bd3-9da3-a4924a269595",
+      "kind": "Deployment",
+      "name": "ops-api",
+      "updatedAt": "2026-11-30T00:40:19.325319742Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "7fab702e-116f-4bd3-9da3-a4924a269595",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/component": "api",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-30T00:34:33Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-11-30T00:34:26Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.325319742Z",
+      "lastObservedAt": "2026-11-30T00:40:19.325319742Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/Deployment/cdb6fb26-5dee-4db3-b6a2-c1e92377f740",
+      "kind": "Deployment",
+      "name": "coredns",
+      "updatedAt": "2026-11-30T00:40:19.422946286Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "cdb6fb26-5dee-4db3-b6a2-c1e92377f740",
+      "namespace": "kube-system",
+      "labels": {
+        "k8s-app": "kube-dns"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-29T16:16:07Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-11-29T16:15:54Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.422946286Z",
+      "lastObservedAt": "2026-11-30T00:40:19.422946286Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/Deployment/d899883a-d43c-41a1-9bf7-cb9ea07c80d8",
+      "kind": "Deployment",
+      "name": "ops-vmalert",
+      "updatedAt": "2026-11-30T00:40:19.325599205Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "d899883a-d43c-41a1-9bf7-cb9ea07c80d8",
+      "namespace": "ops-system",
+      "labels": {
+        "app": "server",
+        "app.kubernetes.io/instance": "vmalert",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-metrics-alert",
+        "app.kubernetes.io/version": "v1.116.0",
+        "helm.sh/chart": "victoria-metrics-alert-0.18.0",
+        "ops.platform.io/component": "vmalert",
+        "ops.platform.io/release": "vmalert"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-30T00:32:10Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-11-30T00:31:54Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.325599205Z",
+      "lastObservedAt": "2026-11-30T00:40:19.325599205Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/Deployment/f6b61909-ad53-4179-afce-b0133d564a2c",
+      "kind": "Deployment",
+      "name": "ops-web",
+      "updatedAt": "2026-11-30T00:40:19.325715665Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "f6b61909-ad53-4179-afce-b0133d564a2c",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/component": "web",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-30T00:40:11Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-11-30T00:40:04Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.325715665Z",
+      "lastObservedAt": "2026-11-30T00:40:19.325715665Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/Deployment/f8992b42-7b01-4469-9a2f-866ba87a9022",
+      "kind": "Deployment",
+      "name": "ops-kube-state-metrics",
+      "updatedAt": "2026-11-30T00:40:19.325475203Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "f8992b42-7b01-4469-9a2f-866ba87a9022",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-collection"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-30T00:31:14Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-11-30T00:31:11Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.325475203Z",
+      "lastObservedAt": "2026-11-30T00:40:19.325475203Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/ReplicaSet/342d2706-e05d-4a9d-bb3a-2e693ae57975",
+      "kind": "ReplicaSet",
+      "name": "ops-api-bbb4664fc",
+      "updatedAt": "2026-11-30T00:40:19.527134893Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "342d2706-e05d-4a9d-bb3a-2e693ae57975",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/component": "api",
+        "ops.platform.io/release": "ops-platform",
+        "pod-template-hash": "bbb4664fc"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.527134893Z",
+      "lastObservedAt": "2026-11-30T00:40:19.527134893Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/ReplicaSet/3fa19ab6-7da4-4251-b386-3a1cf360f248",
+      "kind": "ReplicaSet",
+      "name": "ops-api-585444d946",
+      "updatedAt": "2026-11-30T00:40:19.526817179Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "3fa19ab6-7da4-4251-b386-3a1cf360f248",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/component": "api",
+        "ops.platform.io/release": "ops-platform",
+        "pod-template-hash": "585444d946"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.526817179Z",
+      "lastObservedAt": "2026-11-30T00:40:19.526817179Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/ReplicaSet/621a4788-ff99-4329-951b-e9606657581c",
+      "kind": "ReplicaSet",
+      "name": "ops-worker-849f965475",
+      "updatedAt": "2026-11-30T00:40:22.370971629Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "621a4788-ff99-4329-951b-e9606657581c",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/component": "worker",
+        "ops.platform.io/release": "ops-platform",
+        "pod-template-hash": "849f965475"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:22.370971629Z",
+      "lastObservedAt": "2026-11-30T00:40:22.370971629Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/ReplicaSet/6a70d037-b933-47bb-ace1-8618165a10bd",
+      "kind": "ReplicaSet",
+      "name": "ops-vmalert-7cb746ccb",
+      "updatedAt": "2026-11-30T00:40:19.527554691Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "6a70d037-b933-47bb-ace1-8618165a10bd",
+      "namespace": "ops-system",
+      "labels": {
+        "app": "server",
+        "app.kubernetes.io/instance": "vmalert",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-metrics-alert",
+        "ops.platform.io/component": "vmalert",
+        "ops.platform.io/release": "vmalert",
+        "pod-template-hash": "7cb746ccb"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.527554691Z",
+      "lastObservedAt": "2026-11-30T00:40:19.527554691Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/ReplicaSet/7e802735-0183-439a-bb98-c01d7c6d3eaa",
+      "kind": "ReplicaSet",
+      "name": "coredns-7d764666f9",
+      "updatedAt": "2026-11-30T00:40:19.626454422Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "7e802735-0183-439a-bb98-c01d7c6d3eaa",
+      "namespace": "kube-system",
+      "labels": {
+        "k8s-app": "kube-dns",
+        "pod-template-hash": "7d764666f9"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.626454422Z",
+      "lastObservedAt": "2026-11-30T00:40:19.626454422Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/ReplicaSet/b86c497a-e3d2-48ef-a141-b157001b6313",
+      "kind": "ReplicaSet",
+      "name": "ops-web-6fc7c89f45",
+      "updatedAt": "2026-11-30T00:40:19.527718277Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "b86c497a-e3d2-48ef-a141-b157001b6313",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/component": "web",
+        "ops.platform.io/release": "ops-platform",
+        "pod-template-hash": "6fc7c89f45"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.527718277Z",
+      "lastObservedAt": "2026-11-30T00:40:19.527718277Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/ReplicaSet/f6f66cf9-7039-4e22-9f5e-8195cd6f6725",
+      "kind": "ReplicaSet",
+      "name": "ops-kube-state-metrics-547f4f587f",
+      "updatedAt": "2026-11-30T00:40:19.527368271Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "f6f66cf9-7039-4e22-9f5e-8195cd6f6725",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/name": "ops-kube-state-metrics",
+        "ops.platform.io/release": "ops-collection",
+        "pod-template-hash": "547f4f587f"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:19.527368271Z",
+      "lastObservedAt": "2026-11-30T00:40:19.527368271Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/StatefulSet/265e0b5b-42e1-49b1-a6af-94432c99e1b4",
+      "kind": "StatefulSet",
+      "name": "ops-victoria-logs",
+      "updatedAt": "2026-11-30T00:40:17.295451923Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "265e0b5b-42e1-49b1-a6af-94432c99e1b4",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/component": "server",
+        "app.kubernetes.io/instance": "victoria-logs",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-logs-single",
+        "app.kubernetes.io/version": "v1.52.0",
+        "helm.sh/chart": "victoria-logs-single-0.13.9",
+        "ops.platform.io/component": "victoria-logs",
+        "ops.platform.io/release": "victoria-logs"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.295451923Z",
+      "lastObservedAt": "2026-11-30T00:40:17.295451923Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/StatefulSet/7468fe19-3063-4524-a132-ee67dfecf952",
+      "kind": "StatefulSet",
+      "name": "ops-seaweedfs",
+      "updatedAt": "2026-11-30T00:40:17.295353422Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "7468fe19-3063-4524-a132-ee67dfecf952",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "ops-seaweedfs",
+        "ops.platform.io/component": "seaweedfs",
+        "ops.platform.io/mode": "bundled",
+        "ops.platform.io/release": "ops-dependencies"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.295353422Z",
+      "lastObservedAt": "2026-11-30T00:40:17.295353422Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/StatefulSet/9630588c-457c-4f2b-8529-b866516a8cde",
+      "kind": "StatefulSet",
+      "name": "ops-log-collector",
+      "updatedAt": "2026-11-30T00:40:17.295069001Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "9630588c-457c-4f2b-8529-b866516a8cde",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-collection"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.295069001Z",
+      "lastObservedAt": "2026-11-30T00:40:17.295069001Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/StatefulSet/cec8450e-33d7-42fd-9bd1-c069762705c0",
+      "kind": "StatefulSet",
+      "name": "ops-victoria-metrics",
+      "updatedAt": "2026-11-30T00:40:17.29553755Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "cec8450e-33d7-42fd-9bd1-c069762705c0",
+      "namespace": "ops-system",
+      "labels": {
+        "app": "server",
+        "app.kubernetes.io/instance": "victoria-metrics",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-metrics-single",
+        "app.kubernetes.io/version": "v1.116.0",
+        "helm.sh/chart": "victoria-metrics-single-0.18.0",
+        "ops.platform.io/component": "victoria-metrics",
+        "ops.platform.io/release": "victoria-metrics"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.29553755Z",
+      "lastObservedAt": "2026-11-30T00:40:17.29553755Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/StatefulSet/e90bbcfb-e7fe-4665-a545-22e0544c1232",
+      "kind": "StatefulSet",
+      "name": "ops-openbao",
+      "updatedAt": "2026-11-30T00:40:17.295181377Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "e90bbcfb-e7fe-4665-a545-22e0544c1232",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "ops-openbao",
+        "ops.platform.io/component": "openbao",
+        "ops.platform.io/mode": "bundled",
+        "ops.platform.io/release": "ops-dependencies"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.295181377Z",
+      "lastObservedAt": "2026-11-30T00:40:17.295181377Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/apps/StatefulSet/fa9d92ed-04f3-46e2-8baf-c2bcb142be48",
+      "kind": "StatefulSet",
+      "name": "ops-postgresql",
+      "updatedAt": "2026-11-30T00:40:17.295265462Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "apps",
+      "stableId": "fa9d92ed-04f3-46e2-8baf-c2bcb142be48",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "ops-postgresql",
+        "ops.platform.io/component": "postgresql",
+        "ops.platform.io/mode": "bundled",
+        "ops.platform.io/release": "ops-dependencies"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.295265462Z",
+      "lastObservedAt": "2026-11-30T00:40:17.295265462Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/15591774-4b8d-41a5-8781-c06c6f0d944f",
+      "kind": "ConfigMap",
+      "name": "ops-web-runtime",
+      "updatedAt": "2026-11-30T00:40:17.093286809Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "15591774-4b8d-41a5-8781-c06c6f0d944f",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/component": "web",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093286809Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093286809Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/1e753ade-19d0-4f9c-9502-f34745371909",
+      "kind": "ConfigMap",
+      "name": "kube-root-ca.crt",
+      "updatedAt": "2026-11-30T00:40:17.092844593Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "1e753ade-19d0-4f9c-9502-f34745371909",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.092844593Z",
+      "lastObservedAt": "2026-11-30T00:40:17.092844593Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/1ec8da04-72a8-4b66-9119-04e79b61fb80",
+      "kind": "ConfigMap",
+      "name": "ops-seaweedfs-master-config",
+      "updatedAt": "2026-11-30T00:40:17.093142806Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "1ec8da04-72a8-4b66-9119-04e79b61fb80",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/component": "seaweedfs",
+        "ops.platform.io/mode": "bundled",
+        "ops.platform.io/release": "ops-dependencies"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093142806Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093142806Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/2daa99d1-5f71-4374-8278-c3a24f4fbf87",
+      "kind": "ConfigMap",
+      "name": "ops-collection-trust",
+      "updatedAt": "2026-11-30T00:40:17.092947345Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "2daa99d1-5f71-4374-8278-c3a24f4fbf87",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-collection"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.092947345Z",
+      "lastObservedAt": "2026-11-30T00:40:17.092947345Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/424a0d79-2ce0-4b42-9d77-2b345e7d817f",
+      "kind": "ConfigMap",
+      "name": "ops-platform-license",
+      "updatedAt": "2026-11-30T00:40:17.093122056Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "424a0d79-2ce0-4b42-9d77-2b345e7d817f",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/installation-id": "5cf956ad-2250-4f61-a9f8-b67cb2ce95ef",
+        "ops.platform.io/managed-by": "opsctl-bootstrap"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093122056Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093122056Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/5ba7be3a-70a3-4c91-8988-c49caa82851c",
+      "kind": "ConfigMap",
+      "name": "kube-root-ca.crt",
+      "updatedAt": "2026-11-30T00:40:17.193392976Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "5ba7be3a-70a3-4c91-8988-c49caa82851c",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.193392976Z",
+      "lastObservedAt": "2026-11-30T00:40:17.193392976Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/5fcee1a7-23f8-4c05-a599-0919a25f7a84",
+      "kind": "ConfigMap",
+      "name": "ops-victoria-metrics-scrapeconfig",
+      "updatedAt": "2026-11-30T00:40:17.093227891Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "5fcee1a7-23f8-4c05-a599-0919a25f7a84",
+      "namespace": "ops-system",
+      "labels": {
+        "app": "server",
+        "app.kubernetes.io/instance": "victoria-metrics",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-metrics-single",
+        "app.kubernetes.io/version": "v1.116.0",
+        "helm.sh/chart": "victoria-metrics-single-0.18.0",
+        "ops.platform.io/component": "victoria-metrics",
+        "ops.platform.io/release": "victoria-metrics"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093227891Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093227891Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/62c224ce-b5bc-41c5-92d1-322b45949db0",
+      "kind": "ConfigMap",
+      "name": "ops-core-profile",
+      "updatedAt": "2026-11-30T00:40:17.092990846Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "62c224ce-b5bc-41c5-92d1-322b45949db0",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.092990846Z",
+      "lastObservedAt": "2026-11-30T00:40:17.092990846Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/6321a264-addc-4f0a-8458-b0ddfd304c59",
+      "kind": "ConfigMap",
+      "name": "ops-graph-lease-bootstrap-checkpoint",
+      "updatedAt": "2026-11-30T00:40:17.093006471Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6321a264-addc-4f0a-8458-b0ddfd304c59",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/installation-id": "5cf956ad-2250-4f61-a9f8-b67cb2ce95ef"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093006471Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093006471Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/64e113d4-f753-4527-bc9f-d387b95d5f85",
+      "kind": "ConfigMap",
+      "name": "ops-platform-bootstrap",
+      "updatedAt": "2026-11-30T00:40:17.093110139Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "64e113d4-f753-4527-bc9f-d387b95d5f85",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/installation-id": "5cf956ad-2250-4f61-a9f8-b67cb2ce95ef",
+        "ops.platform.io/managed-by": "opsctl-bootstrap"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093110139Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093110139Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/6676b64d-2f8a-485d-878a-e6c2d99d88ba",
+      "kind": "ConfigMap",
+      "name": "extension-apiserver-authentication",
+      "updatedAt": "2026-11-30T00:40:17.193351017Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6676b64d-2f8a-485d-878a-e6c2d99d88ba",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.193351017Z",
+      "lastObservedAt": "2026-11-30T00:40:17.193351017Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/672ff610-a78f-4329-a905-21066667c837",
+      "kind": "ConfigMap",
+      "name": "ops-vmalert-alert-rules-config",
+      "updatedAt": "2026-11-30T00:40:17.093254641Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "672ff610-a78f-4329-a905-21066667c837",
+      "namespace": "ops-system",
+      "labels": {
+        "app": "server",
+        "app.kubernetes.io/instance": "vmalert",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-metrics-alert",
+        "app.kubernetes.io/version": "v1.116.0",
+        "helm.sh/chart": "victoria-metrics-alert-0.18.0",
+        "ops.platform.io/component": "vmalert",
+        "ops.platform.io/release": "vmalert"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093254641Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093254641Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/6c6086f7-8a04-41f2-bd89-1f2daf22bd66",
+      "kind": "ConfigMap",
+      "name": "kube-proxy",
+      "updatedAt": "2026-11-30T00:40:17.193376975Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6c6086f7-8a04-41f2-bd89-1f2daf22bd66",
+      "namespace": "kube-system",
+      "labels": {
+        "app": "kube-proxy"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.193376975Z",
+      "lastObservedAt": "2026-11-30T00:40:17.193376975Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/6e9b0629-cc51-4dcc-9ffe-2b62180a54d6",
+      "kind": "ConfigMap",
+      "name": "ops-sp04-runtime",
+      "updatedAt": "2026-11-30T00:40:17.093185724Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6e9b0629-cc51-4dcc-9ffe-2b62180a54d6",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093185724Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093185724Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/78a575f5-7254-4628-8548-a26faec09c6c",
+      "kind": "ConfigMap",
+      "name": "ops-installation-checkpoint",
+      "updatedAt": "2026-11-30T00:40:17.093063722Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "78a575f5-7254-4628-8548-a26faec09c6c",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/installation-id": "5cf956ad-2250-4f61-a9f8-b67cb2ce95ef"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093063722Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093063722Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/7a1c528d-92cc-4501-b57b-7738a5dbe9b1",
+      "kind": "ConfigMap",
+      "name": "kubeadm-config",
+      "updatedAt": "2026-11-30T00:40:17.193403434Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7a1c528d-92cc-4501-b57b-7738a5dbe9b1",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.193403434Z",
+      "lastObservedAt": "2026-11-30T00:40:17.193403434Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/8a46bf93-9864-42cb-af77-de679a00494d",
+      "kind": "ConfigMap",
+      "name": "ops-api-bootstrap-checkpoint",
+      "updatedAt": "2026-11-30T00:40:17.092928761Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "8a46bf93-9864-42cb-af77-de679a00494d",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/installation-id": "5cf956ad-2250-4f61-a9f8-b67cb2ce95ef"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.092928761Z",
+      "lastObservedAt": "2026-11-30T00:40:17.092928761Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/99686351-628c-4f84-a91b-088679171920",
+      "kind": "ConfigMap",
+      "name": "coredns",
+      "updatedAt": "2026-11-30T00:40:17.193320683Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "99686351-628c-4f84-a91b-088679171920",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.193320683Z",
+      "lastObservedAt": "2026-11-30T00:40:17.193320683Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/b59f235a-6a8f-46f6-b2b6-c2a44e45e49c",
+      "kind": "ConfigMap",
+      "name": "ops-openbao-config",
+      "updatedAt": "2026-11-30T00:40:17.093080555Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "b59f235a-6a8f-46f6-b2b6-c2a44e45e49c",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "ops-openbao",
+        "ops.platform.io/component": "openbao",
+        "ops.platform.io/mode": "bundled",
+        "ops.platform.io/release": "ops-dependencies"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093080555Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093080555Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/c396735e-7c8e-4c49-afda-2ecd348ebeb9",
+      "kind": "ConfigMap",
+      "name": "kube-apiserver-legacy-service-account-token-tracking",
+      "updatedAt": "2026-11-30T00:40:17.193358517Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "c396735e-7c8e-4c49-afda-2ecd348ebeb9",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.193358517Z",
+      "lastObservedAt": "2026-11-30T00:40:17.193358517Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/d454c3e2-f5d1-4e5a-bce2-9b3c99ef6df5",
+      "kind": "ConfigMap",
+      "name": "ops-sp06-runtime",
+      "updatedAt": "2026-11-30T00:40:17.093205932Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "d454c3e2-f5d1-4e5a-bce2-9b3c99ef6df5",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.093205932Z",
+      "lastObservedAt": "2026-11-30T00:40:17.093205932Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/ConfigMap/fd64d6f1-daae-4cb3-8f61-45b25bfaf8a3",
+      "kind": "ConfigMap",
+      "name": "kubelet-config",
+      "updatedAt": "2026-11-30T00:40:17.193421226Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "fd64d6f1-daae-4cb3-8f61-45b25bfaf8a3",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:17.193421226Z",
+      "lastObservedAt": "2026-11-30T00:40:17.193421226Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/00b32873-253d-4a4e-b7f7-889107aac9d0",
+      "kind": "Event",
+      "name": "ops-api-585444d946-rwfcb.18ecabc2e3f3ef6d",
+      "updatedAt": "2026-11-30T00:40:18.218046226Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "00b32873-253d-4a4e-b7f7-889107aac9d0",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218046226Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218046226Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/00bb36ab-e38a-4f1c-9416-23e7b3208e37",
+      "kind": "Event",
+      "name": "kube-scheduler-ops-acceptance-20261129-control-plane.18ec903d3624d9b9",
+      "updatedAt": "2026-11-30T00:40:18.317277921Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "00bb36ab-e38a-4f1c-9416-23e7b3208e37",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317277921Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317277921Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/03b74c74-9042-4e3b-be27-1e82dbda9e3e",
+      "kind": "Event",
+      "name": "kube-controller-manager-ops-acceptance-20261129-control-plane.18ec903cfd32f23b",
+      "updatedAt": "2026-11-30T00:40:18.316620202Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "03b74c74-9042-4e3b-be27-1e82dbda9e3e",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316620202Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316620202Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/060c1afa-e78c-4451-be77-ab8126bd910a",
+      "kind": "Event",
+      "name": "coredns.18ec903fa1cd74ef",
+      "updatedAt": "2026-11-30T00:40:18.315654187Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "060c1afa-e78c-4451-be77-ab8126bd910a",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315654187Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315654187Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/06b49994-ed1d-45dd-992d-056fe6cec5be",
+      "kind": "Event",
+      "name": "ops-kube-state-metrics-547f4f587f-btwj4.18ecab46ed14f8d5",
+      "updatedAt": "2026-11-30T00:40:18.218659361Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "06b49994-ed1d-45dd-992d-056fe6cec5be",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218659361Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218659361Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/074d7179-4fd5-4ebc-9e12-acd2af6587e1",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-f6c8g.18ecaab45e3f00c8",
+      "updatedAt": "2026-11-30T00:40:18.31514297Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "074d7179-4fd5-4ebc-9e12-acd2af6587e1",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.31514297Z",
+      "lastObservedAt": "2026-11-30T00:40:18.31514297Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/08b9d911-5697-4310-8528-bf7e1867b420",
+      "kind": "Event",
+      "name": "ops-openbao.18ecab428af546ef",
+      "updatedAt": "2026-11-30T00:40:18.219705002Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "08b9d911-5697-4310-8528-bf7e1867b420",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219705002Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219705002Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/094b6e6c-7076-4bf6-9d1e-8fd739e8fa39",
+      "kind": "Event",
+      "name": "ops-vmalert-7cb746ccb.18ecab50b41e66c3",
+      "updatedAt": "2026-11-30T00:40:18.22050864Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "094b6e6c-7076-4bf6-9d1e-8fd739e8fa39",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.22050864Z",
+      "lastObservedAt": "2026-11-30T00:40:18.22050864Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/0a822bc8-b1ae-415d-8ab3-180335c8feab",
+      "kind": "Event",
+      "name": "kube-scheduler-ops-acceptance-20261129-control-plane.18ecaab3ff47150d",
+      "updatedAt": "2026-11-30T00:40:18.317453882Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "0a822bc8-b1ae-415d-8ab3-180335c8feab",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317453882Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317453882Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/0dbccac2-6576-4b85-a5bf-ce4429828c0e",
+      "kind": "Event",
+      "name": "data-ops-postgresql-0.18ecab428cf55e7c",
+      "updatedAt": "2026-11-30T00:40:18.217584094Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "0dbccac2-6576-4b85-a5bf-ce4429828c0e",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217584094Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217584094Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/0e457219-192d-4c3b-b814-c1d7ca52bafb",
+      "kind": "Event",
+      "name": "ops-postgresql.18ecab42891fd656",
+      "updatedAt": "2026-11-30T00:40:18.219840754Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "0e457219-192d-4c3b-b814-c1d7ca52bafb",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219840754Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219840754Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/10ef4f10-b3b6-4f14-b7da-9eb27bc3a00e",
+      "kind": "Event",
+      "name": "data-ops-postgresql-0.18ecab428908cb27",
+      "updatedAt": "2026-11-30T00:40:18.217547593Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "10ef4f10-b3b6-4f14-b7da-9eb27bc3a00e",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217547593Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217547593Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/141d6e47-4520-42fe-adb6-b8fa0e308826",
+      "kind": "Event",
+      "name": "ops-kube-state-metrics.18ecab46c9212e10",
+      "updatedAt": "2026-11-30T00:40:18.218756487Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "141d6e47-4520-42fe-adb6-b8fa0e308826",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218756487Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218756487Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/17084788-443f-4e35-9764-a41a4f3f12c7",
+      "kind": "Event",
+      "name": "kube-apiserver-ops-acceptance-20261129-control-plane.18ec903cfd11baa0",
+      "updatedAt": "2026-11-30T00:40:18.316267988Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "17084788-443f-4e35-9764-a41a4f3f12c7",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316267988Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316267988Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/17a9b8e1-67e7-4df7-b375-b4fd87cd4090",
+      "kind": "Event",
+      "name": "ops-worker-849f965475.18ecabc2c235a541",
+      "updatedAt": "2026-11-30T00:40:18.220965439Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "17a9b8e1-67e7-4df7-b375-b4fd87cd4090",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220965439Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220965439Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/18082c0d-76a3-4648-9ae2-014f26713119",
+      "kind": "Event",
+      "name": "kube-scheduler-ops-acceptance-20261129-control-plane.18ecaab3f5f718c2",
+      "updatedAt": "2026-11-30T00:40:18.317372089Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "18082c0d-76a3-4648-9ae2-014f26713119",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317372089Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317372089Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/1a6bf247-11c0-4ae5-8a8b-f513b1ebcdf2",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-wmfx4.18ec9042a8073393",
+      "updatedAt": "2026-11-30T00:40:18.315410475Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "1a6bf247-11c0-4ae5-8a8b-f513b1ebcdf2",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315410475Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315410475Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/1e522948-193c-4e58-8829-6dedf5970d80",
+      "kind": "Event",
+      "name": "ops-worker-849f965475-r6pvw.18ecabc2ec16abe5",
+      "updatedAt": "2026-11-30T00:40:18.220938272Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "1e522948-193c-4e58-8829-6dedf5970d80",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220938272Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220938272Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/1f8561c3-e7e5-40b0-949e-683361db4d42",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-f6c8g.18ecaab47dcd3068",
+      "updatedAt": "2026-11-30T00:40:18.315176971Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "1f8561c3-e7e5-40b0-949e-683361db4d42",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315176971Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315176971Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/1fbb9576-9a39-404c-ac44-81b469657c5c",
+      "kind": "Event",
+      "name": "ops-offline-policy-18ecabc105246798.18ecabc10bf26cef",
+      "updatedAt": "2026-11-30T00:40:18.219402122Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "1fbb9576-9a39-404c-ac44-81b469657c5c",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219402122Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219402122Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/208d9f88-c41f-4977-970f-ee1d95b1896c",
+      "kind": "Event",
+      "name": "ops-web-6fc7c89f45-pnc2n.18ecabc2e69948c4",
+      "updatedAt": "2026-11-30T00:40:18.220617558Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "208d9f88-c41f-4977-970f-ee1d95b1896c",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220617558Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220617558Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/20e61881-01fa-4420-896a-b9cf101528b8",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-f6c8g.18ecaab49286a435",
+      "updatedAt": "2026-11-30T00:40:18.315242764Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "20e61881-01fa-4420-896a-b9cf101528b8",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315242764Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315242764Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/21b416e5-cf96-4efb-884d-6ad26610b369",
+      "kind": "Event",
+      "name": "ops-kube-state-metrics-547f4f587f.18ecab46c9c7154b",
+      "updatedAt": "2026-11-30T00:40:18.218724862Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "21b416e5-cf96-4efb-884d-6ad26610b369",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218724862Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218724862Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/2372365e-437a-4600-be2f-b7f5cb8432cd",
+      "kind": "Event",
+      "name": "ops-kube-state-metrics-547f4f587f-btwj4.18ecab46e3e928cb",
+      "updatedAt": "2026-11-30T00:40:18.218523567Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "2372365e-437a-4600-be2f-b7f5cb8432cd",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218523567Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218523567Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/24650f42-6b70-4f01-9f98-c3abc71fc44f",
+      "kind": "Event",
+      "name": "kindnet-zbrvj.18ec903fc5714952",
+      "updatedAt": "2026-11-30T00:40:18.315963233Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "24650f42-6b70-4f01-9f98-c3abc71fc44f",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315963233Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315963233Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/26fe697b-751e-4a7e-b0d2-46d86fb82f4c",
+      "kind": "Event",
+      "name": "ops-worker-849f965475-6gb8n.18ecabc2e6c811d8",
+      "updatedAt": "2026-11-30T00:40:18.220777061Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "26fe697b-751e-4a7e-b0d2-46d86fb82f4c",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220777061Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220777061Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/28cca78a-8067-47b0-8032-42e8121df530",
+      "kind": "Event",
+      "name": "ops-offline-install-canary.18ecab3cbe601406",
+      "updatedAt": "2026-11-30T00:40:18.219090034Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "28cca78a-8067-47b0-8032-42e8121df530",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219090034Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219090034Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/28dfc03c-5136-46d6-8ec6-5c1dcc736bbf",
+      "kind": "Event",
+      "name": "server-volume-ops-victoria-metrics-0.18ecab48b14ae8c0",
+      "updatedAt": "2026-11-30T00:40:18.221277485Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "28dfc03c-5136-46d6-8ec6-5c1dcc736bbf",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.221277485Z",
+      "lastObservedAt": "2026-11-30T00:40:18.221277485Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/29770b88-d088-4654-8fcd-6acaba1ae8ae",
+      "kind": "Event",
+      "name": "server-volume-ops-victoria-logs-0.18ecab4e964e92e1",
+      "updatedAt": "2026-11-30T00:40:18.221251568Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "29770b88-d088-4654-8fcd-6acaba1ae8ae",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.221251568Z",
+      "lastObservedAt": "2026-11-30T00:40:18.221251568Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/29d6bb1c-500a-424d-b784-11b1bef7ba17",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-f6c8g.18ec904254344f4f",
+      "updatedAt": "2026-11-30T00:40:18.314985843Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "29d6bb1c-500a-424d-b784-11b1bef7ba17",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.314985843Z",
+      "lastObservedAt": "2026-11-30T00:40:18.314985843Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/2b085c54-f19e-4e5b-ae32-51d663713fc8",
+      "kind": "Event",
+      "name": "ops-worker-849f965475.18ecabc2c339a3ed",
+      "updatedAt": "2026-11-30T00:40:18.220998523Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "2b085c54-f19e-4e5b-ae32-51d663713fc8",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220998523Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220998523Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/2b3c9ef2-fd6a-45d0-ae85-0824c029178a",
+      "kind": "Event",
+      "name": "ops-postgresql.18ecab428af5e3ff",
+      "updatedAt": "2026-11-30T00:40:18.219866213Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "2b3c9ef2-fd6a-45d0-ae85-0824c029178a",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219866213Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219866213Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/2d39f1a8-941e-4bff-8104-72e5e3d0f674",
+      "kind": "Event",
+      "name": "kindnet-zbrvj.18ec903fab64c611",
+      "updatedAt": "2026-11-30T00:40:18.315925483Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "2d39f1a8-941e-4bff-8104-72e5e3d0f674",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315925483Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315925483Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/2da8460f-a33e-4119-a74c-e198e37da1dc",
+      "kind": "Event",
+      "name": "data-ops-postgresql-0.18ecab428f917bef",
+      "updatedAt": "2026-11-30T00:40:18.217628678Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "2da8460f-a33e-4119-a74c-e198e37da1dc",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217628678Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217628678Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/2ff2f3a4-3627-4ce4-a6b2-7eaba813967b",
+      "kind": "Event",
+      "name": "ops-vmalert-7cb746ccb-62mgz.18ecab50cd7bf6a4",
+      "updatedAt": "2026-11-30T00:40:18.220408555Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "2ff2f3a4-3627-4ce4-a6b2-7eaba813967b",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220408555Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220408555Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/32849047-f840-46c2-8495-669ae5532404",
+      "kind": "Event",
+      "name": "ops-victoria-logs.18ecab4dda26e3d2",
+      "updatedAt": "2026-11-30T00:40:18.22016626Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "32849047-f840-46c2-8495-669ae5532404",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.22016626Z",
+      "lastObservedAt": "2026-11-30T00:40:18.22016626Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/34ea0d4e-0e42-4c26-9b88-2dcbfa1342bf",
+      "kind": "Event",
+      "name": "ops-seaweedfs-0.18ecab43d37a764c",
+      "updatedAt": "2026-11-30T00:40:18.219977382Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "34ea0d4e-0e42-4c26-9b88-2dcbfa1342bf",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219977382Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219977382Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/35b7ce21-fd01-4493-a22d-e214c64ab367",
+      "kind": "Event",
+      "name": "ops-openbao-0.18ecab56b31028d1",
+      "updatedAt": "2026-11-30T00:40:18.219649751Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "35b7ce21-fd01-4493-a22d-e214c64ab367",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219649751Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219649751Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/37025e92-1451-43b1-a15d-806bbb1d3631",
+      "kind": "Event",
+      "name": "server-volume-ops-victoria-logs-0.18ecab4ddb822623",
+      "updatedAt": "2026-11-30T00:40:18.221195776Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "37025e92-1451-43b1-a15d-806bbb1d3631",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.221195776Z",
+      "lastObservedAt": "2026-11-30T00:40:18.221195776Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/381f6b18-1374-443e-8e86-e38977c65c49",
+      "kind": "Event",
+      "name": "ops-api-585444d946-rwfcb.18ecabc2c254a49a",
+      "updatedAt": "2026-11-30T00:40:18.217920974Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "381f6b18-1374-443e-8e86-e38977c65c49",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217920974Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217920974Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/3884b215-99ba-4818-a86c-6862c688b495",
+      "kind": "Event",
+      "name": "ops-worker-849f965475-6gb8n.18ecabc2c308c044",
+      "updatedAt": "2026-11-30T00:40:18.220722352Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "3884b215-99ba-4818-a86c-6862c688b495",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220722352Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220722352Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/3a5b1dc8-3d30-4485-a91e-7e5c6519fe0f",
+      "kind": "Event",
+      "name": "ops-api-bbb4664fc.18ecab7430c6ff71",
+      "updatedAt": "2026-11-30T00:40:18.218317314Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "3a5b1dc8-3d30-4485-a91e-7e5c6519fe0f",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218317314Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218317314Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/3a646956-ead1-4aa5-8a95-fbf3158fcefe",
+      "kind": "Event",
+      "name": "kube-scheduler.18ec903e81c425bb",
+      "updatedAt": "2026-11-30T00:40:18.317486716Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "3a646956-ead1-4aa5-8a95-fbf3158fcefe",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317486716Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317486716Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/3c8f696a-ac85-4ea8-bb66-81be16f50b9b",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-wmfx4.18ecaab492875a80",
+      "updatedAt": "2026-11-30T00:40:18.315558269Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "3c8f696a-ac85-4ea8-bb66-81be16f50b9b",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315558269Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315558269Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/3d02071a-d8c9-4cf8-a883-0e5cfd329978",
+      "kind": "Event",
+      "name": "ops-offline-policy-18ecab720aec40f0.18ecab7216fd42ac",
+      "updatedAt": "2026-11-30T00:40:18.219305996Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "3d02071a-d8c9-4cf8-a883-0e5cfd329978",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219305996Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219305996Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/3d87f211-c1d1-4f14-aee5-988098ed44a8",
+      "kind": "Event",
+      "name": "ops-worker-849f965475-r6pvw.18ecabc2c47473db",
+      "updatedAt": "2026-11-30T00:40:18.220856729Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "3d87f211-c1d1-4f14-aee5-988098ed44a8",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220856729Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220856729Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/3e179631-c29c-486a-ac43-850a755604a1",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-f6c8g.18ec903fb999fd13",
+      "updatedAt": "2026-11-30T00:40:18.314913883Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "3e179631-c29c-486a-ac43-850a755604a1",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.314913883Z",
+      "lastObservedAt": "2026-11-30T00:40:18.314913883Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/3f6e57ea-1141-4cfb-830a-723a7290fb1c",
+      "kind": "Event",
+      "name": "ops-kube-state-metrics-547f4f587f-btwj4.18ecab46f4a17b3a",
+      "updatedAt": "2026-11-30T00:40:18.218694111Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "3f6e57ea-1141-4cfb-830a-723a7290fb1c",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218694111Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218694111Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/400b4db3-dc21-4e84-bfa3-be841d1e74f6",
+      "kind": "Event",
+      "name": "ops-victoria-metrics-0.18ecab49ba9a832b",
+      "updatedAt": "2026-11-30T00:40:18.220248803Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "400b4db3-dc21-4e84-bfa3-be841d1e74f6",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220248803Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220248803Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/4119f2f7-5aff-4faa-bc27-57bebb032f88",
+      "kind": "Event",
+      "name": "ops-log-collector-0.18ecab47d53965e0",
+      "updatedAt": "2026-11-30T00:40:18.218890281Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "4119f2f7-5aff-4faa-bc27-57bebb032f88",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218890281Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218890281Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/42123efb-3d4f-4323-832d-fb430c320665",
+      "kind": "Event",
+      "name": "server-volume-ops-victoria-logs-0.18ecab4dda24044a",
+      "updatedAt": "2026-11-30T00:40:18.2211679Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "42123efb-3d4f-4323-832d-fb430c320665",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.2211679Z",
+      "lastObservedAt": "2026-11-30T00:40:18.2211679Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/425e214c-f9df-4393-b09e-0bd9ae5536cf",
+      "kind": "Event",
+      "name": "data-ops-postgresql-0.18ecab434def079a",
+      "updatedAt": "2026-11-30T00:40:18.217668262Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "425e214c-f9df-4393-b09e-0bd9ae5536cf",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217668262Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217668262Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/42a875f1-007e-4192-93e2-5d1a2a64c942",
+      "kind": "Event",
+      "name": "ops-victoria-logs-0.18ecab4ec9ff2bab",
+      "updatedAt": "2026-11-30T00:40:18.220057383Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "42a875f1-007e-4192-93e2-5d1a2a64c942",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220057383Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220057383Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/42ac1541-9543-4647-b669-6af90f0b6ac3",
+      "kind": "Event",
+      "name": "server-volume-ops-victoria-logs-0.18ecab4ddbb74724",
+      "updatedAt": "2026-11-30T00:40:18.22122411Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "42ac1541-9543-4647-b669-6af90f0b6ac3",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.22122411Z",
+      "lastObservedAt": "2026-11-30T00:40:18.22122411Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/4363b691-4ffc-499a-b9ba-97a44938d86a",
+      "kind": "Event",
+      "name": "server-volume-ops-victoria-metrics-0.18ecab496804db04",
+      "updatedAt": "2026-11-30T00:40:18.221365862Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "4363b691-4ffc-499a-b9ba-97a44938d86a",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.221365862Z",
+      "lastObservedAt": "2026-11-30T00:40:18.221365862Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/44921a4f-74aa-4293-966f-b9117d8650be",
+      "kind": "Event",
+      "name": "coredns-7d764666f9.18ec903fba125cc7",
+      "updatedAt": "2026-11-30T00:40:18.31562402Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "44921a4f-74aa-4293-966f-b9117d8650be",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.31562402Z",
+      "lastObservedAt": "2026-11-30T00:40:18.31562402Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/453462e7-a95f-4a41-8c30-2f1a9c6e5158",
+      "kind": "Event",
+      "name": "etcd-ops-acceptance-20261129-control-plane.18ecaab3fc09e5e5",
+      "updatedAt": "2026-11-30T00:40:18.315886649Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "453462e7-a95f-4a41-8c30-2f1a9c6e5158",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315886649Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315886649Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/4578b53a-6169-4240-ba8f-c8672c96983c",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-wmfx4.18ecaab47c6385d1",
+      "updatedAt": "2026-11-30T00:40:18.315494726Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "4578b53a-6169-4240-ba8f-c8672c96983c",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315494726Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315494726Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/45b04f19-cd52-48d9-b704-0c02e69a3508",
+      "kind": "Event",
+      "name": "kube-apiserver-ops-acceptance-20261129-control-plane.18ec91d6910eff53",
+      "updatedAt": "2026-11-30T00:40:18.316442324Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "45b04f19-cd52-48d9-b704-0c02e69a3508",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316442324Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316442324Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/46b81950-6d3f-4e1e-adab-59881ddeb550",
+      "kind": "Event",
+      "name": "kube-proxy-2k6mk.18ecaab45d98cfb2",
+      "updatedAt": "2026-11-30T00:40:18.317055834Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "46b81950-6d3f-4e1e-adab-59881ddeb550",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317055834Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317055834Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/48b20049-273d-40b4-adf6-2c78dee4555c",
+      "kind": "Event",
+      "name": "ops-postgresql-0.18ecab43979bd0ee",
+      "updatedAt": "2026-11-30T00:40:18.219786962Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "48b20049-273d-40b4-adf6-2c78dee4555c",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219786962Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219786962Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/4a1e2d1f-4af9-4ded-9627-0e3d0b8aba92",
+      "kind": "Event",
+      "name": "ops-offline-policy-18ecab409eb486a8.18ecab40ad76359c",
+      "updatedAt": "2026-11-30T00:40:18.219243745Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "4a1e2d1f-4af9-4ded-9627-0e3d0b8aba92",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219243745Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219243745Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/4d3f7ce1-4504-45a8-99a5-b871a09f1ffb",
+      "kind": "Event",
+      "name": "ops-offline-install-canary.18ecab3c9a179a07",
+      "updatedAt": "2026-11-30T00:40:18.218987533Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "4d3f7ce1-4504-45a8-99a5-b871a09f1ffb",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218987533Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218987533Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/4f88d8da-5919-4390-ab50-37e1f8174310",
+      "kind": "Event",
+      "name": "kube-proxy-2k6mk.18ec903fd516631d",
+      "updatedAt": "2026-11-30T00:40:18.316992583Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "4f88d8da-5919-4390-ab50-37e1f8174310",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316992583Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316992583Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/4fe83e57-db63-4ad5-a140-cfa4e0d72e63",
+      "kind": "Event",
+      "name": "ops-log-collector.18ecab46c943d4fa",
+      "updatedAt": "2026-11-30T00:40:18.21895649Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "4fe83e57-db63-4ad5-a140-cfa4e0d72e63",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.21895649Z",
+      "lastObservedAt": "2026-11-30T00:40:18.21895649Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/53477896-4039-4c24-9d88-b013ff90cfc7",
+      "kind": "Event",
+      "name": "ops-seaweedfs.18ecab428b1ab7b9",
+      "updatedAt": "2026-11-30T00:40:18.220032466Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "53477896-4039-4c24-9d88-b013ff90cfc7",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220032466Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220032466Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/5356e34d-e88c-48bf-b32b-2ea375bfa28c",
+      "kind": "Event",
+      "name": "ops-kube-state-metrics-547f4f587f-btwj4.18ecab46e8e2d280",
+      "updatedAt": "2026-11-30T00:40:18.218625485Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "5356e34d-e88c-48bf-b32b-2ea375bfa28c",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218625485Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218625485Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/547c2625-0ab9-474f-985e-360bac198aff",
+      "kind": "Event",
+      "name": "etcd-ops-acceptance-20261129-control-plane.18ec903d36243e22",
+      "updatedAt": "2026-11-30T00:40:18.315758105Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "547c2625-0ab9-474f-985e-360bac198aff",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315758105Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315758105Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/55dd0c9d-1319-48b9-8df4-d3ac2a54be04",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-wmfx4.18ec9042543b5fa4",
+      "updatedAt": "2026-11-30T00:40:18.315310265Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "55dd0c9d-1319-48b9-8df4-d3ac2a54be04",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315310265Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315310265Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/565a4087-f1cc-485a-b009-315be701161e",
+      "kind": "Event",
+      "name": "queue-ops-log-collector-0.18ecab46ca776afa",
+      "updatedAt": "2026-11-30T00:40:18.221086482Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "565a4087-f1cc-485a-b009-315be701161e",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.221086482Z",
+      "lastObservedAt": "2026-11-30T00:40:18.221086482Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/577dec61-6bd4-49ec-beed-fcae59215478",
+      "kind": "Event",
+      "name": "kube-controller-manager-ops-acceptance-20261129-control-plane.18ec903d31a779bb",
+      "updatedAt": "2026-11-30T00:40:18.316653744Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "577dec61-6bd4-49ec-beed-fcae59215478",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316653744Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316653744Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/5853a5a6-a35f-458f-8d0c-71b67818021f",
+      "kind": "Event",
+      "name": "ops-api.18ecab742fc986b7",
+      "updatedAt": "2026-11-30T00:40:18.218382148Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "5853a5a6-a35f-458f-8d0c-71b67818021f",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218382148Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218382148Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/5892f8ca-f314-4d7d-9334-1804d0dadbcd",
+      "kind": "Event",
+      "name": "ops-openbao-0.18ecab437b42a279",
+      "updatedAt": "2026-11-30T00:40:18.219532416Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "5892f8ca-f314-4d7d-9334-1804d0dadbcd",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219532416Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219532416Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/59370ccf-5075-48e3-ae10-a094cd2d9777",
+      "kind": "Event",
+      "name": "ops-api.18ecabc37f1b9572",
+      "updatedAt": "2026-11-30T00:40:18.218453691Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "59370ccf-5075-48e3-ae10-a094cd2d9777",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218453691Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218453691Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/59b2cc01-f30a-425f-8798-c459242d8d55",
+      "kind": "Event",
+      "name": "kube-controller-manager-ops-acceptance-20261129-control-plane.18ec903d3613067f",
+      "updatedAt": "2026-11-30T00:40:18.316685161Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "59b2cc01-f30a-425f-8798-c459242d8d55",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316685161Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316685161Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/5cbc01d5-4537-4f2e-87e2-67a35ea7cb24",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-f6c8g.18ec9042771af153",
+      "updatedAt": "2026-11-30T00:40:18.315032135Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "5cbc01d5-4537-4f2e-87e2-67a35ea7cb24",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315032135Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315032135Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/5e7b1a55-1dcc-454a-bc28-1ec700c2fc89",
+      "kind": "Event",
+      "name": "data-ops-openbao-0.18ecab428f8c5922",
+      "updatedAt": "2026-11-30T00:40:18.217471134Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "5e7b1a55-1dcc-454a-bc28-1ec700c2fc89",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217471134Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217471134Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/5f79a1c3-508f-449f-9395-9ba4128ee45d",
+      "kind": "Event",
+      "name": "kube-controller-manager.18ecaab87123ef24",
+      "updatedAt": "2026-11-30T00:40:18.316885248Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "5f79a1c3-508f-449f-9395-9ba4128ee45d",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316885248Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316885248Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/6028f4cb-bb65-4269-b822-78a207f19a39",
+      "kind": "Event",
+      "name": "queue-ops-log-collector-0.18ecab46c8db943b",
+      "updatedAt": "2026-11-30T00:40:18.221057815Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6028f4cb-bb65-4269-b822-78a207f19a39",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.221057815Z",
+      "lastObservedAt": "2026-11-30T00:40:18.221057815Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/6180c0e1-494c-432f-b9a9-f78883b78469",
+      "kind": "Event",
+      "name": "ops-worker.18ecabc2c168000e",
+      "updatedAt": "2026-11-30T00:40:18.221030065Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6180c0e1-494c-432f-b9a9-f78883b78469",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.221030065Z",
+      "lastObservedAt": "2026-11-30T00:40:18.221030065Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/61d58ea2-7366-4e3e-b79f-c73a5d45be3b",
+      "kind": "Event",
+      "name": "kindnet-zbrvj.18ecaab48ac2400d",
+      "updatedAt": "2026-11-30T00:40:18.316199029Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "61d58ea2-7366-4e3e-b79f-c73a5d45be3b",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316199029Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316199029Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/6264b4e2-3838-418e-afce-06ce6385ce35",
+      "kind": "Event",
+      "name": "kube-proxy-2k6mk.18ecaab47b888316",
+      "updatedAt": "2026-11-30T00:40:18.317151377Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6264b4e2-3838-418e-afce-06ce6385ce35",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317151377Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317151377Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/62ca3231-0b9e-4fee-be23-9150c8755803",
+      "kind": "Event",
+      "name": "ops-offline-policy-18ecab409eb486a8.18ecab40a17df42e",
+      "updatedAt": "2026-11-30T00:40:18.219121701Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "62ca3231-0b9e-4fee-be23-9150c8755803",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219121701Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219121701Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/67148aff-1a45-4412-a734-b121f110ad33",
+      "kind": "Event",
+      "name": "data-ops-seaweedfs-0.18ecab428c8d662b",
+      "updatedAt": "2026-11-30T00:40:18.217760138Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "67148aff-1a45-4412-a734-b121f110ad33",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217760138Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217760138Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/6719a716-4ae7-45bf-bd18-90c52b598db4",
+      "kind": "Event",
+      "name": "kube-proxy-2k6mk.18ecaab47964afec",
+      "updatedAt": "2026-11-30T00:40:18.317120543Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6719a716-4ae7-45bf-bd18-90c52b598db4",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317120543Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317120543Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/6903b6d3-3f1b-45e5-b16c-64250a0c40a9",
+      "kind": "Event",
+      "name": "ops-postgresql-0.18ecab437b661bd7",
+      "updatedAt": "2026-11-30T00:40:18.219730669Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6903b6d3-3f1b-45e5-b16c-64250a0c40a9",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219730669Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219730669Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/69a5d71f-369d-4e1c-ae52-601710bc3bb1",
+      "kind": "Event",
+      "name": "ops-web-6fc7c89f45.18ecabc2c2689a8c",
+      "updatedAt": "2026-11-30T00:40:18.220671684Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "69a5d71f-369d-4e1c-ae52-601710bc3bb1",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220671684Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220671684Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/6a4572ff-3f58-43f8-a7e7-72f11850d865",
+      "kind": "Event",
+      "name": "ops-worker-849f965475-6gb8n.18ecabc2ec13839d",
+      "updatedAt": "2026-11-30T00:40:18.220803728Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6a4572ff-3f58-43f8-a7e7-72f11850d865",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220803728Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220803728Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/6aff0909-2dc6-45c4-b6c1-821d135fc290",
+      "kind": "Event",
+      "name": "ops-web-6fc7c89f45-pnc2n.18ecabc2e9ce2fb7",
+      "updatedAt": "2026-11-30T00:40:18.2206461Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6aff0909-2dc6-45c4-b6c1-821d135fc290",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.2206461Z",
+      "lastObservedAt": "2026-11-30T00:40:18.2206461Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/6b43e55d-26d6-416c-ac7e-6eaaf2979e89",
+      "kind": "Event",
+      "name": "kube-scheduler.18ecaab7cef99ccb",
+      "updatedAt": "2026-11-30T00:40:18.317518716Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6b43e55d-26d6-416c-ac7e-6eaaf2979e89",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317518716Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317518716Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/6d58c65d-485d-4c4e-a2f3-3602ffb77e61",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-wmfx4.18ecaab45ebb6940",
+      "updatedAt": "2026-11-30T00:40:18.315460225Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6d58c65d-485d-4c4e-a2f3-3602ffb77e61",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315460225Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315460225Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/6de10db5-1b65-4242-9a1a-d0d3d71359dc",
+      "kind": "Event",
+      "name": "kube-scheduler-ops-acceptance-20261129-control-plane.18ec903e2c98b161",
+      "updatedAt": "2026-11-30T00:40:18.317310088Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "6de10db5-1b65-4242-9a1a-d0d3d71359dc",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317310088Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317310088Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7005ee95-d763-4be1-84bc-94a63eed4408",
+      "kind": "Event",
+      "name": "ops-api-585444d946-rwfcb.18ecabc2defbabf0",
+      "updatedAt": "2026-11-30T00:40:18.217965266Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7005ee95-d763-4be1-84bc-94a63eed4408",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217965266Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217965266Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/704ceb61-77f4-4a1f-8bd0-8f62ea39afcf",
+      "kind": "Event",
+      "name": "ops-worker-849f965475-6gb8n.18ecabc2e1cc5d28",
+      "updatedAt": "2026-11-30T00:40:18.220750352Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "704ceb61-77f4-4a1f-8bd0-8f62ea39afcf",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220750352Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220750352Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/72269efe-3624-45af-b1fa-026168e3d0e1",
+      "kind": "Event",
+      "name": "ops-openbao-0.18ecab43986fdc87",
+      "updatedAt": "2026-11-30T00:40:18.219590667Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "72269efe-3624-45af-b1fa-026168e3d0e1",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219590667Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219590667Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/726a7549-26cc-4eae-8a81-05e5da7f2044",
+      "kind": "Event",
+      "name": "ops-victoria-logs-0.18ecab4ee3a78664",
+      "updatedAt": "2026-11-30T00:40:18.220111842Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "726a7549-26cc-4eae-8a81-05e5da7f2044",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220111842Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220111842Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7436c4e6-559f-4ce0-a258-4505750ec638",
+      "kind": "Event",
+      "name": "kube-scheduler-ops-acceptance-20261129-control-plane.18ec903cfd381c6d",
+      "updatedAt": "2026-11-30T00:40:18.317213795Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7436c4e6-559f-4ce0-a258-4505750ec638",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317213795Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317213795Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7588a82c-87e0-41d1-bf4e-e89032969bea",
+      "kind": "Event",
+      "name": "kube-apiserver-ops-acceptance-20261129-control-plane.18ecaab3f873a306",
+      "updatedAt": "2026-11-30T00:40:18.316585118Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7588a82c-87e0-41d1-bf4e-e89032969bea",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316585118Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316585118Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/761b3585-ffa7-4da3-827f-68908cf127a6",
+      "kind": "Event",
+      "name": "ops-offline-install-canary.18ecab3cb5f53c33",
+      "updatedAt": "2026-11-30T00:40:18.219055325Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "761b3585-ffa7-4da3-827f-68908cf127a6",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219055325Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219055325Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7741bc6f-36ed-418e-8aa6-31906888b759",
+      "kind": "Event",
+      "name": "ops-web.18ecabc2c16bfe5e",
+      "updatedAt": "2026-11-30T00:40:18.220696768Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7741bc6f-36ed-418e-8aa6-31906888b759",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220696768Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220696768Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7781691d-5589-4f72-851d-c0f3b72dcf03",
+      "kind": "Event",
+      "name": "kube-proxy-2k6mk.18ec903fabae2d86",
+      "updatedAt": "2026-11-30T00:40:18.316924415Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7781691d-5589-4f72-851d-c0f3b72dcf03",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316924415Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316924415Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/79b4ecc0-f291-4fca-a5cb-141a629f819d",
+      "kind": "Event",
+      "name": "ops-web-6fc7c89f45-pnc2n.18ecabc2c2eb2341",
+      "updatedAt": "2026-11-30T00:40:18.220561141Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "79b4ecc0-f291-4fca-a5cb-141a629f819d",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220561141Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220561141Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7b8adcac-40bd-462a-ade3-525148d88971",
+      "kind": "Event",
+      "name": "data-ops-seaweedfs-0.18ecab428a8b4d6c",
+      "updatedAt": "2026-11-30T00:40:18.217716762Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7b8adcac-40bd-462a-ade3-525148d88971",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217716762Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217716762Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7c10a1c7-ffd0-4382-b9d2-f8d331e809ac",
+      "kind": "Event",
+      "name": "ops-openbao.18ecab42894d94a7",
+      "updatedAt": "2026-11-30T00:40:18.219678502Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7c10a1c7-ffd0-4382-b9d2-f8d331e809ac",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219678502Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219678502Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7c445600-2276-4040-ace9-0b27b471f217",
+      "kind": "Event",
+      "name": "ops-postgresql-0.18ecab4394d5bc25",
+      "updatedAt": "2026-11-30T00:40:18.21975917Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7c445600-2276-4040-ace9-0b27b471f217",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.21975917Z",
+      "lastObservedAt": "2026-11-30T00:40:18.21975917Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7d0c724f-a209-4721-8132-02a2da5b8fdb",
+      "kind": "Event",
+      "name": "kube-apiserver-ops-acceptance-20261129-control-plane.18ec90c0c202fa94",
+      "updatedAt": "2026-11-30T00:40:18.316364865Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7d0c724f-a209-4721-8132-02a2da5b8fdb",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316364865Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316364865Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7f4360d0-3c59-4ffa-b56e-1c484f8cb6e7",
+      "kind": "Event",
+      "name": "coredns-7d764666f9.18ec903fb9a8178e",
+      "updatedAt": "2026-11-30T00:40:18.315590061Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7f4360d0-3c59-4ffa-b56e-1c484f8cb6e7",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315590061Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315590061Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/7f7af4b5-1f52-483a-9c2e-da435ea80348",
+      "kind": "Event",
+      "name": "server-volume-ops-victoria-metrics-0.18ecab48b29f916c",
+      "updatedAt": "2026-11-30T00:40:18.221338278Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "7f7af4b5-1f52-483a-9c2e-da435ea80348",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.221338278Z",
+      "lastObservedAt": "2026-11-30T00:40:18.221338278Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/80674acd-688e-4d1f-907f-eac00979b287",
+      "kind": "Event",
+      "name": "ops-offline-policy-18ecabc105246798.18ecabc11e9b24eb",
+      "updatedAt": "2026-11-30T00:40:18.219479374Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "80674acd-688e-4d1f-907f-eac00979b287",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219479374Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219479374Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/80ced248-e4ce-45bf-83dc-cfb9aa0c58bb",
+      "kind": "Event",
+      "name": "ops-victoria-metrics-0.18ecab49bcbf5252",
+      "updatedAt": "2026-11-30T00:40:18.22027497Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "80ced248-e4ce-45bf-83dc-cfb9aa0c58bb",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.22027497Z",
+      "lastObservedAt": "2026-11-30T00:40:18.22027497Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/842cf4d9-cd5e-428c-a426-bb6f8f6ff891",
+      "kind": "Event",
+      "name": "ops-api-bbb4664fc-nswjd.18ecab743180b178",
+      "updatedAt": "2026-11-30T00:40:18.218113144Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "842cf4d9-cd5e-428c-a426-bb6f8f6ff891",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218113144Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218113144Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/84f9be0f-d602-4487-a7f7-36e5b6dd1478",
+      "kind": "Event",
+      "name": "ops-api-585444d946-rwfcb.18ecabc2e18f42fc",
+      "updatedAt": "2026-11-30T00:40:18.218008892Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "84f9be0f-d602-4487-a7f7-36e5b6dd1478",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218008892Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218008892Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/850ca129-ed72-498c-a120-e9e725c14b3e",
+      "kind": "Event",
+      "name": "ops-offline-policy-18ecabc105246798.18ecabc11bf8c2b3",
+      "updatedAt": "2026-11-30T00:40:18.219440206Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "850ca129-ed72-498c-a120-e9e725c14b3e",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219440206Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219440206Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/8704d2f1-754a-4aac-ac24-60c68a200a23",
+      "kind": "Event",
+      "name": "ops-web-6fc7c89f45-pnc2n.18ecabc2e08bfe30",
+      "updatedAt": "2026-11-30T00:40:18.220588058Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "8704d2f1-754a-4aac-ac24-60c68a200a23",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220588058Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220588058Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/87c036af-bea3-4061-afa8-902c2a522bc1",
+      "kind": "Event",
+      "name": "ops-log-collector-0.18ecab47d35b2c62",
+      "updatedAt": "2026-11-30T00:40:18.218858489Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "87c036af-bea3-4061-afa8-902c2a522bc1",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218858489Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218858489Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/88b34c5c-dbf7-42b4-b88d-bdd97a03d4f2",
+      "kind": "Event",
+      "name": "ops-offline-policy-18ecab720aec40f0.18ecab721963831b",
+      "updatedAt": "2026-11-30T00:40:18.219338121Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "88b34c5c-dbf7-42b4-b88d-bdd97a03d4f2",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219338121Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219338121Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/89a23570-991c-49ca-9bf1-11e3d82cf93c",
+      "kind": "Event",
+      "name": "ops-seaweedfs-0.18ecab43ceea0781",
+      "updatedAt": "2026-11-30T00:40:18.219922131Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "89a23570-991c-49ca-9bf1-11e3d82cf93c",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219922131Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219922131Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/8a4f4c2c-cb82-42ea-b889-e784e464ae1b",
+      "kind": "Event",
+      "name": "kube-controller-manager-ops-acceptance-20261129-control-plane.18ecaab3f479f960",
+      "updatedAt": "2026-11-30T00:40:18.316751246Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "8a4f4c2c-cb82-42ea-b889-e784e464ae1b",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316751246Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316751246Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/8cc8ac85-af9c-4075-a93d-e7c1e9558409",
+      "kind": "Event",
+      "name": "ops-openbao-0.18ecab439a848330",
+      "updatedAt": "2026-11-30T00:40:18.219617418Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "8cc8ac85-af9c-4075-a93d-e7c1e9558409",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219617418Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219617418Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/8e017126-73c4-4716-a8f1-637554c52146",
+      "kind": "Event",
+      "name": "ops-api-bbb4664fc-nswjd.18ecab744cc5fe50",
+      "updatedAt": "2026-11-30T00:40:18.218181478Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "8e017126-73c4-4716-a8f1-637554c52146",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218181478Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218181478Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/8fbf73a1-bd1c-4fcd-9272-2c971c7cd19a",
+      "kind": "Event",
+      "name": "ops-vmalert-7cb746ccb-62mgz.18ecab50d01dbd48",
+      "updatedAt": "2026-11-30T00:40:18.220453389Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "8fbf73a1-bd1c-4fcd-9272-2c971c7cd19a",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220453389Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220453389Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/9005849c-ce64-4f8d-9cfd-842a49a196e2",
+      "kind": "Event",
+      "name": "ops-log-collector.18ecab46c8dd5933",
+      "updatedAt": "2026-11-30T00:40:18.218923407Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "9005849c-ce64-4f8d-9cfd-842a49a196e2",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218923407Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218923407Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/93c334a0-94ef-44b9-9136-94abf1821bfb",
+      "kind": "Event",
+      "name": "ops-api-bbb4664fc-nswjd.18ecab7449a6f34d",
+      "updatedAt": "2026-11-30T00:40:18.218147936Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "93c334a0-94ef-44b9-9136-94abf1821bfb",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218147936Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218147936Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/96c498e0-f402-4297-9f8c-665ac17e5d24",
+      "kind": "Event",
+      "name": "ops-seaweedfs-0.18ecab43d017f8a9",
+      "updatedAt": "2026-11-30T00:40:18.219951256Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "96c498e0-f402-4297-9f8c-665ac17e5d24",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219951256Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219951256Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/9a50af14-6bad-420d-9934-14b4ee25d38b",
+      "kind": "Event",
+      "name": "data-ops-openbao-0.18ecab428cf512cd",
+      "updatedAt": "2026-11-30T00:40:18.217424216Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "9a50af14-6bad-420d-9934-14b4ee25d38b",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217424216Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217424216Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/9dd880b1-383b-4867-9b79-ee8335293df8",
+      "kind": "Event",
+      "name": "kube-apiserver-ops-acceptance-20261129-control-plane.18ecaab3ec881edf",
+      "updatedAt": "2026-11-30T00:40:18.316483908Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "9dd880b1-383b-4867-9b79-ee8335293df8",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316483908Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316483908Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/9ec3f5cb-0f2d-4d44-b829-a72824e31ea8",
+      "kind": "Event",
+      "name": "ops-offline-policy-18ecabc105246798.18ecabc1214c4284",
+      "updatedAt": "2026-11-30T00:40:18.219506791Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "9ec3f5cb-0f2d-4d44-b829-a72824e31ea8",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219506791Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219506791Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/a0b4cc7b-b102-4cef-9a35-211480029b96",
+      "kind": "Event",
+      "name": "ops-victoria-metrics-0.18ecab49be72ac02",
+      "updatedAt": "2026-11-30T00:40:18.220301387Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "a0b4cc7b-b102-4cef-9a35-211480029b96",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220301387Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220301387Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/a2b6ee52-0f9e-4e1d-a49c-4189bd79a403",
+      "kind": "Event",
+      "name": "ops-victoria-metrics.18ecab48b1a4cf2e",
+      "updatedAt": "2026-11-30T00:40:18.220355346Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "a2b6ee52-0f9e-4e1d-a49c-4189bd79a403",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220355346Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220355346Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/a4459ab7-23ea-4434-bafd-7d12f4c1064f",
+      "kind": "Event",
+      "name": "kube-scheduler-ops-acceptance-20261129-control-plane.18ecaab3f846a3d1",
+      "updatedAt": "2026-11-30T00:40:18.317404048Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "a4459ab7-23ea-4434-bafd-7d12f4c1064f",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317404048Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317404048Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/a76563bd-67f2-4397-86f7-81c10d0b89de",
+      "kind": "Event",
+      "name": "kube-proxy-2k6mk.18ec903fc5a86352",
+      "updatedAt": "2026-11-30T00:40:18.316960249Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "a76563bd-67f2-4397-86f7-81c10d0b89de",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316960249Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316960249Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/a7c00812-9d63-4923-9731-b55404695bd3",
+      "kind": "Event",
+      "name": "kube-scheduler-ops-acceptance-20261129-control-plane.18ec903d31d0d2ee",
+      "updatedAt": "2026-11-30T00:40:18.317246629Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "a7c00812-9d63-4923-9731-b55404695bd3",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317246629Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317246629Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/a82a0d3a-445d-43fd-a8c3-3b52d7c7c0f1",
+      "kind": "Event",
+      "name": "kindnet-zbrvj.18ecaab486dddcdb",
+      "updatedAt": "2026-11-30T00:40:18.316154361Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "a82a0d3a-445d-43fd-a8c3-3b52d7c7c0f1",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316154361Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316154361Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/ac3be1b9-3c4f-4c57-b5c6-59cc75591c83",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-wmfx4.18ecaab48dc4c8b9",
+      "updatedAt": "2026-11-30T00:40:18.315526685Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "ac3be1b9-3c4f-4c57-b5c6-59cc75591c83",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315526685Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315526685Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/aee5d0bd-5f7a-4145-be08-7ec4c8bbe47b",
+      "kind": "Event",
+      "name": "data-ops-openbao-0.18ecab4344c9c5f9",
+      "updatedAt": "2026-11-30T00:40:18.217511551Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "aee5d0bd-5f7a-4145-be08-7ec4c8bbe47b",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217511551Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217511551Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/b03e46c1-7daf-4756-9fcc-688acd161237",
+      "kind": "Event",
+      "name": "kube-controller-manager-ops-acceptance-20261129-control-plane.18ecaab3f9f0c5fd",
+      "updatedAt": "2026-11-30T00:40:18.316822664Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "b03e46c1-7daf-4756-9fcc-688acd161237",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316822664Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316822664Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/b26b65fd-b0c0-474e-92b1-8376aedc9834",
+      "kind": "Event",
+      "name": "kube-apiserver-ops-acceptance-20261129-control-plane.18ecaab3f34237f8",
+      "updatedAt": "2026-11-30T00:40:18.316519075Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "b26b65fd-b0c0-474e-92b1-8376aedc9834",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316519075Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316519075Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/b443f820-678b-4fcf-88e8-6ca961025a11",
+      "kind": "Event",
+      "name": "etcd-ops-acceptance-20261129-control-plane.18ecaab3f78cebb6",
+      "updatedAt": "2026-11-30T00:40:18.315854398Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "b443f820-678b-4fcf-88e8-6ca961025a11",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315854398Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315854398Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/b73dcd7c-1cf9-40fa-add4-45d06f1b4adb",
+      "kind": "Event",
+      "name": "ops-worker-849f965475-r6pvw.18ecabc2e253cba1",
+      "updatedAt": "2026-11-30T00:40:18.220883813Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "b73dcd7c-1cf9-40fa-add4-45d06f1b4adb",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220883813Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220883813Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/b7fcc200-581b-4c46-acd6-54bb79f42e95",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-wmfx4.18ec9042a5557fa0",
+      "updatedAt": "2026-11-30T00:40:18.315379224Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "b7fcc200-581b-4c46-acd6-54bb79f42e95",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315379224Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315379224Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/b831c1e6-323a-4b83-8ab3-c2244fa9dea7",
+      "kind": "Event",
+      "name": "coredns-7d764666f9-f6c8g.18ecaab48ccd9e4f",
+      "updatedAt": "2026-11-30T00:40:18.315209555Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "b831c1e6-323a-4b83-8ab3-c2244fa9dea7",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315209555Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315209555Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/b86137bf-c5f2-4778-b883-c090ae5505e5",
+      "kind": "Event",
+      "name": "ops-log-collector-0.18ecab47d10933e0",
+      "updatedAt": "2026-11-30T00:40:18.218824447Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "b86137bf-c5f2-4778-b883-c090ae5505e5",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218824447Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218824447Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/b9a403ed-ea57-4f44-abef-c85968d41d38",
+      "kind": "Event",
+      "name": "kube-controller-manager-ops-acceptance-20261129-control-plane.18ecaab3f6e6a648",
+      "updatedAt": "2026-11-30T00:40:18.316791205Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "b9a403ed-ea57-4f44-abef-c85968d41d38",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316791205Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316791205Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/bb545770-ee3e-49c7-9b7e-d44f053eac49",
+      "kind": "Event",
+      "name": "ops-api-bbb4664fc.18ecabc37fa4c5f5",
+      "updatedAt": "2026-11-30T00:40:18.218349147Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "bb545770-ee3e-49c7-9b7e-d44f053eac49",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218349147Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218349147Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/bda3ec37-3fc7-47a9-93f1-77865a276377",
+      "kind": "Event",
+      "name": "etcd-ops-acceptance-20261129-control-plane.18ecaab3edbe30f7",
+      "updatedAt": "2026-11-30T00:40:18.315788772Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "bda3ec37-3fc7-47a9-93f1-77865a276377",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.315788772Z",
+      "lastObservedAt": "2026-11-30T00:40:18.315788772Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/beda21f2-135f-466b-9abf-b32c8573adff",
+      "kind": "Event",
+      "name": "kube-apiserver-ops-acceptance-20261129-control-plane.18ec903d31561ba6",
+      "updatedAt": "2026-11-30T00:40:18.316300155Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "beda21f2-135f-466b-9abf-b32c8573adff",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316300155Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316300155Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/c0885100-3bdb-4852-b25b-841118b3344e",
+      "kind": "Event",
+      "name": "ops-offline-policy-18ecab409eb486a8.18ecab40ab5912b7",
+      "updatedAt": "2026-11-30T00:40:18.219208203Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "c0885100-3bdb-4852-b25b-841118b3344e",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219208203Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219208203Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/c18309a2-dc80-47b5-b879-4963feaa7479",
+      "kind": "Event",
+      "name": "ops-victoria-logs-0.18ecab4ee5f531dd",
+      "updatedAt": "2026-11-30T00:40:18.220140759Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "c18309a2-dc80-47b5-b879-4963feaa7479",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.220140759Z",
+      "lastObservedAt": "2026-11-30T00:40:18.220140759Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/c36b2544-93d1-40e7-b398-295ba5707715",
+      "kind": "Event",
+      "name": "ops-kube-state-metrics-547f4f587f-btwj4.18ecab46ca34ce9e",
+      "updatedAt": "2026-11-30T00:40:18.218486191Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "c36b2544-93d1-40e7-b398-295ba5707715",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.218486191Z",
+      "lastObservedAt": "2026-11-30T00:40:18.218486191Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/c5275e84-67eb-43bd-b786-734ca55569e5",
+      "kind": "Event",
+      "name": "kube-proxy-2k6mk.18ecaab465e92272",
+      "updatedAt": "2026-11-30T00:40:18.317088668Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "c5275e84-67eb-43bd-b786-734ca55569e5",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.317088668Z",
+      "lastObservedAt": "2026-11-30T00:40:18.317088668Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/c56fe249-c0ed-49e4-850f-11ec1ccd36ca",
+      "kind": "Event",
+      "name": "ops-seaweedfs-0.18ecab43b87d4a7c",
+      "updatedAt": "2026-11-30T00:40:18.219892714Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "c56fe249-c0ed-49e4-850f-11ec1ccd36ca",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219892714Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219892714Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/c67401b1-10ff-4730-ac4c-b9f3c565acfd",
+      "kind": "Event",
+      "name": "ops-offline-policy-18ecab720aec40f0.18ecab720de3da03",
+      "updatedAt": "2026-11-30T00:40:18.219273412Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "c67401b1-10ff-4730-ac4c-b9f3c565acfd",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.219273412Z",
+      "lastObservedAt": "2026-11-30T00:40:18.219273412Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/c8705b57-682b-4785-90a1-991efd992945",
+      "kind": "Event",
+      "name": "data-ops-seaweedfs-0.18ecab428f7626e9",
+      "updatedAt": "2026-11-30T00:40:18.217805306Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "c8705b57-682b-4785-90a1-991efd992945",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217805306Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217805306Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/ca2a8185-ea5b-41ed-ac81-fa70b997299c",
+      "kind": "Event",
+      "name": "data-ops-seaweedfs-0.18ecab43960181f3",
+      "updatedAt": "2026-11-30T00:40:18.217878015Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "ca2a8185-ea5b-41ed-ac81-fa70b997299c",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217878015Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217878015Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/caee2a8c-f847-483d-bc6c-b6a14746de1c",
+      "kind": "Event",
+      "name": "server-volume-ops-victoria-metrics-0.18ecab48b276e765",
+      "updatedAt": "2026-11-30T00:40:18.221306653Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "caee2a8c-f847-483d-bc6c-b6a14746de1c",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.221306653Z",
+      "lastObservedAt": "2026-11-30T00:40:18.221306653Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/cd91aec8-9916-4551-8ab9-8399c4eb23c1",
+      "kind": "Event",
+      "name": "data-ops-openbao-0.18ecab42891ce0d6",
+      "updatedAt": "2026-11-30T00:40:18.217340673Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "cd91aec8-9916-4551-8ab9-8399c4eb23c1",
+      "namespace": "ops-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.217340673Z",
+      "lastObservedAt": "2026-11-30T00:40:18.217340673Z"
+    },
+    {
+      "canonicalId": "k8s+v1://6db599a2-e4b2-4c92-831e-eccaa4862f65/71249c9a-e780-42f8-9fac-f925d82bd2ba/core/Event/ce10b51f-26c3-4e4a-95a1-7790a0dc55dd",
+      "kind": "Event",
+      "name": "kindnet.18ec903fab02e5d1",
+      "updatedAt": "2026-11-30T00:40:18.316230238Z",
+      "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+      "domain": "k8s",
+      "scope": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+      "apiGroup": "core",
+      "stableId": "ce10b51f-26c3-4e4a-95a1-7790a0dc55dd",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a229e1-4adb-7e6a-889d-7221b0585c54"
+      ],
+      "firstObservedAt": "2026-11-30T00:40:18.316230238Z",
+      "lastObservedAt": "2026-11-30T00:40:18.316230238Z"
+    }
+  ],
+  "meta": {
+    "collectedAt": "2026-11-30T00:43:47.563010676Z",
+    "degradedSources": [],
+    "freshness": "fresh",
+    "graphRevision": {
+      "ownerEpoch": 1,
+      "graphGeneration": 4
+    },
+    "nextCursor": "eyJzb3VyY2UiOiJsZWdhY3kiLCJhdWRpZW5jZSI6InBsYXRmb3JtLWdyYXBoLWN1cnNvciIsInN1YmplY3QiOiJjdXJzb3IiLCJzY29wZSI6eyJ0ZW5hbnRJZCI6IiIsImNsdXN0ZXJVaWQiOiIiLCJuYW1lc3BhY2VzIjpbXSwicmVzb3VyY2VzIjpbImV5SnpZMjl3WlVScFoyVnpkQ0k2SW5Ob1lUSTFOam93TldZNVlUQmxOVFJsTURJM05tTXpaREpqTVRWalpEaG1Nak5tTjJSallUWTVabVJrTm1KbE5qTTJOak14T0Rrek9XRmlZalV3TTJJNFl6YzJNakpoSWl3aWNYVmxjbmxFYVdkbGMzUWlPaUp6YUdFeU5UWTZNVFpqTnpnek5qVXlORFE0TXpneU9XSTRaRFZqTURNMk1XTmtabVppTVdKbE16UmlaR0poTnpBMk16UTFOREl6TmpneVlUWXpOV1E0T0RjellqTmxNQ0lzSW5KbGRtbHphVzl1SWpwN0ltOTNibVZ5UlhCdlkyZ2lPakVzSW1keVlYQm9SMlZ1WlhKaGRHbHZiaUk2Tkgwc0ltRm1kR1Z5SWpvaWF6aHpLM1l4T2k4dk5tUmlOVGs1WVRJdFpUUmlNaTAwWXpreUxUZ3pNV1V0WldOallXRTBPRFl5WmpZMUx6Y3hNalE1WXpsaExXVTNPREF0TkRKbU9DMDVabUZqTFdZNU1qVmtPREppWkRKaVlTOWpiM0psTDBWMlpXNTBMMk5sTVRCaU5URm1MVEkyWXpNdE5HVTBZUzA1TldFeExUYzNPVEJoTUdSak5UVmtaQ0o5Il0sImNsdXN0ZXJTY29wZWQiOmZhbHNlLCJhdXRob3JpemF0aW9uUmV2aXNpb24iOiIifSwiZGVhZGxpbmUiOiIyMDI2LTExLTMwVDAwOjQ0OjEyLjU4ODUzMzA4NloiLCJxdWVyeURpZ2VzdCI6InNoYTI1Njo2NGFkNDQzMWZlMzE3NTMyMDI0NjA5OTdkOTIyY2JiNDZjODdlZDFjNzY3YWZkMjc5ODg3ODk1ZmNjMTRiMjQ0In0.CesNMVB3n0osuIopUpAq0N0X8VAqRWTmdqmfuNb04pzjREkpAQB5PKYjkjR4WleIGjpEuKVC_CIxudELz1WBBw",
+    "partial": true,
+    "schemaVersion": "resource-graph/v2",
+    "summary": {
+      "total": 295,
+      "byKind": {
+        "ConfigMap": 22,
+        "DaemonSet": 2,
+        "Deployment": 6,
+        "EndpointSlice": 12,
+        "Event": 201,
+        "PersistentVolumeClaim": 6,
+        "Pod": 21,
+        "ReplicaSet": 7,
+        "Service": 12,
+        "StatefulSet": 6
+      },
+      "byHealth": {
+        "normal": 27,
+        "unknown": 268
+      }
+    },
+    "warnings": [
+      "scope_limited"
+    ]
+  },
+  "requestId": "01a229e8-6b34-7a90-9155-46f7db6451fe"
+}

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/mssc/Documents/Code/ops/platform/docs/evidence/project-continuation-20261129/prepare-isolated-target.py", line 61, in <module>
+    subprocess.run(['kind', 'create', 'cluster', '--name', NAME, '--image', REF, '--config', str(PRIVATE / 'kind.yaml'),
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['kind', 'create', 'cluster', '--name', 'ops-acceptance-20261129', '--image', 'kindest/node:v1.35.5@sha256:ce977ae6d65918d0b58a5f8b5e940429c2ce42fa3a5619ec2bbc60b949c0ac95', '--config', '/Users/mssc/.local/share/ops-platform/acceptance-20261129-5h/kind.yaml', '--kubeconfig', '/Users/mssc/.local/share/ops-platform/acceptance-20261129-5h/kubeconfig', '--wait', '120s']' returned non-zero exit status 1.

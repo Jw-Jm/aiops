@@ -1,0 +1,73 @@
+{
+  "data": {
+    "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+    "draftId": "01a229e6-c95e-7816-a71e-e05f00e85c2d",
+    "kind": "recipe",
+    "logicalName": "pod-probe-failure",
+    "revision": 1,
+    "content": {
+      "name": "pod-probe-failure",
+      "entry": [
+        "Pod",
+        "Event"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "probe-failing",
+        "probe-kind-observed",
+        "pod-path"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v1",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "pod_probe_failure",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "probe-failing",
+          "required": true,
+          "predicate": "probe-failing/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "probe-kind-observed",
+          "required": true,
+          "predicate": "probe-kind-observed/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "pod-path",
+          "required": true,
+          "predicate": "pod-path/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "status": "draft",
+    "updatedBy": "user:01a229de-0863-7708-bc3e-dc77e6ba693a",
+    "createdAt": "2026-11-30T00:42:00.414638Z",
+    "updatedAt": "2026-11-30T00:42:00.414639Z"
+  },
+  "requestId": "01a229e6-c959-7a0f-a841-a27e85934bd3"
+}

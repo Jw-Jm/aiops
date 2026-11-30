@@ -1,7 +1,7 @@
 {
   "schemaVersion": "project-ledger/v1",
-  "asOf": "2026-11-29",
-  "baselineCommit": "26c173315b0ee0eef67eeb2e281184d636a3d0ec",
+  "asOf": "2026-11-30",
+  "baselineCommit": "744faf6c4a7c5aa28fc5337c13447e5c6652d95d",
   "mode": "repository_inventory_no_runtime_reexecution",
   "rules": [
     "根目录00～10是最终方案依据；后续专项单独标明，不用页面计划替换正式需求。",
@@ -10,15 +10,19 @@
     "tasks.csv是初始任务定义；任务进度取task-progress.csv；切片六维状态取acceptance.csv。",
     "主题关联只用于导航，不是逐项等价映射或完成证明。",
     "旧证据保留原版本、环境、窗口和结论；关联新证据不自动提升需求或切片状态。",
-    "本轮40项通过只覆盖授权、自动解封及ARM64交付方案；按原材料差异证明复用安装重启证据。",
+    "2026-11-25历史40项通过只覆盖当时授权、自动解封及ARM64交付材料；不能提升本轮失败候选或未制包的新修复。",
     "一集群一授权环境；同集群重装可复用许可。重装清空业务历史，正常重启保留数据并自动恢复。",
     "只维护一套发布版本和流程；按架构产出物料，不另维护开发安装包。AMD64完整物料及原生验收延期。",
     "KubeVirt/CDI、网络Trace补全、PyRCA运行启用和生产HA/灾备沿用原延期或禁用裁决，不自动恢复。",
     "当前依赖OrbStack Kubernetes；无Kubernetes部署没有验收，也不是现有交付承诺。",
-    "责任项指技术模块，不虚构人员、截止时间、质量分数或整体完成百分比。"
+    "责任项指技术模块，不虚构人员、截止时间、质量分数或整体完成百分比。",
+    "179项页面合同的技术责任任务与当前源码入口见docs/plans/contract-owners.json；128项精确公共操作声明、51项缺失。入口存在不代表行为、发布或产品验收通过。"
   ],
   "counts": {
     "additionalInternalContracts": 1,
+    "contractTechnicalOwners": 23,
+    "contractPublicDeclarationsAtOwnerSnapshot": 128,
+    "contractMissingPublicOperationsAtOwnerSnapshot": 51,
     "formalDocuments": 11,
     "formalImplementationTasks": 65,
     "requirements": 156,
@@ -95,6 +99,7 @@
     "docs/plans/ui-v12-replication-20261021/slice-map.csv",
     "docs/plans/ui-v12-replication-20261021/acceptance.csv",
     "docs/plans/ui-v12-replication-20261021/contracts.csv",
+    "docs/plans/contract-owners.json",
     "../KuberOps-V2.4-完整实施与开发交接-20261106.md",
     "docs/evidence/cluster-license-auto-unseal-20261125/acceptance-summary.json"
   ],
@@ -152,7 +157,7 @@
     "feature-matrix的2026-10-19状态保留；本总账日期不代表逐需求重新审计或验收。",
     "切片视觉按acceptance.csv记录汇总；已实测的像素失败不得继续登记为未测，其他维度局部passed保留原版本范围。",
     "后续安装/MFA/采集实测已覆盖部分旧待验描述；只关联新证据，不自动提升整个任务。",
-    "未提供Contract owner及正式需求逐任务等价映射的完整证明，列入L01剩余项。"
+    "合同技术责任任务已逐项登记；公共声明/源码入口是注明日期的快照，源文件变化单列，不等于运行验收。正式需求逐任务等价映射仍未闭合。"
   ],
   "workstreams": [
     {
@@ -168,7 +173,7 @@
         "P0-04",
         "P8-04"
       ],
-      "remaining": "保持正式需求、任务、接口、切片、版本与证据对应；补齐Contract owner、开源复用逐项物料映射及发布兼容门禁。",
+      "remaining": "179项合同已绑定23个既有技术责任任务，当前128项精确公共声明及源码符号、51项缺失已逐项登记（docs/plans/contract-owners.json）；仍需补齐缺失合同、正式需求逐任务等价映射、开源复用逐项物料映射及发布兼容门禁。材料文件映射不能代替需求验收。",
       "acceptance": "所有来源有入口、所有记录有稳定编号；零孤立引用；完成结论绑定实际范围和制品。"
     },
     {
@@ -206,7 +211,7 @@
         "P2-04",
         "P2-05"
       ],
-      "remaining": "复用已验登录/MFA/授权和冷启动成果，补全当前制品下的角色、并发、撤权迟到、历史读取及逐态视觉组合验收。",
+      "remaining": "最终80b70033候选已在干净ARM64实机通过原生改密/MFA、无授权业务拒绝、单namespace operator与platform_admin隔离、服务端固定租户、未授权集群拒绝、已删除UID历史归档回读、外namespace归档拒绝，以及账号仍有效时撤权使旧Cookie立即401，随后停用测试账号（docs/evidence/project-continuation-20261129/final-recovery/scoped-native-authority.json）；仍需并发、撤权迟到、历史主体映射及逐态视觉组合验收。",
       "acceptance": "operator与platform_admin独立；跨租户范围拒绝；撤权立即生效；历史身份映射和审计可核验。"
     },
     {
@@ -415,7 +420,7 @@
         "P8-02",
         "P8-03"
       ],
-      "remaining": "全链路、准确性盲测、容量/长期运行/故障注入、安全回归、升级兼容；关键告警与Runbook关联和恢复演练。",
+      "remaining": "全链路、准确性盲测、容量/长期运行/故障注入、安全回归、升级兼容；关键告警与Runbook关联和恢复演练。FOLLOWUP-ARCHIVE-ERROR-CLASSIFICATION仍未修复。持续调用403已复现为轮换后仍复用旧TLS连接的缺陷并完成源码/竞态/原生ARM64回归，尚未进入签名包或完成长寿命实机验收；首次能力失败原响应缺失仍保留不确定性。详见docs/evidence/project-continuation-20261129/observed-followups.json。",
       "acceptance": "范围与版本绑定；保留失败和未运行；重装清空业务历史，升级兼容与普通重启另验。"
     },
     {
@@ -431,7 +436,7 @@
         "P7-06",
         "P8-04"
       ],
-      "remaining": "保留本轮40/40方案通过；后续新增功能必须进入唯一发布包并重新验证受影响边界；最终核对清理、残留与多余服务。",
+      "remaining": "80b70033候选通过干净离线安装、权限/来源/历史归档及三类自动解封重启；6PVC清空重装按未变CLI和三个Chart摘要复用。但持续调用出现403，严格及限定运行门禁均拒绝；候选载荷已退役，唯一当前包仍为旧f0eb2cf8。TLS连接池证书轮换修复已通过竞态、全量Go与LinuxARM64原生回归，当前源码三个运行程序已完成断网空缓存重建，34项未签名材料及新镜像内程序已核验，尚须组装唯一签名包、干净安装/受影响重启和跨真实叶证书轮换/到期的持续认证调用验收；新候选物理宿主机重启、全产品及生产门禁未完成。证据：docs/evidence/project-continuation-20261129/README.md。",
       "acceptance": "当前方案通过不等于完整产品通过；新包证据绑定实际摘要，不改写历史安装/重启回执。"
     },
     {
@@ -1547,6 +1552,11 @@
       "evidence": "docs/evidence/model-management-closeout-20261126/README.md"
     }
   ],
+  "contractOwnerInventory": {
+    "source": "docs/plans/contract-owners.json",
+    "asOf": "2026-11-30",
+    "meaning": "exact 179-operation UI contract inventory; public-contract declaration and validated source symbols; no behavioral or product acceptance promotion"
+  },
   "requirements": [
     {
       "id": "FR-001",
@@ -29003,7 +29013,21 @@
       "authorization": "运维+当前资源范围",
       "request_keys": "clusterUid",
       "response_or_state": "授权结果/关系/分页",
-      "notes": "旧页面路由变化不改变这些API"
+      "notes": "旧页面路由变化不改变这些API",
+      "technicalOwnerTask": "P3-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/overview.go",
+          "symbol": "getOverview",
+          "line": 13,
+          "sha256": "sha256:7f3ada1f0e0c99d659fc6c779ebb7e25d86c64f8f71b92c4b2693161c16469fa",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-002",
@@ -29015,7 +29039,21 @@
       "authorization": "运维+当前资源范围",
       "request_keys": "clusterUid;canonicalIds;includeDomains;domain;kind;namespace;name;health;label;sort;order;limit;cursor;q;includeFilterOptions",
       "response_or_state": "授权结果/关系/分页",
-      "notes": "旧页面路由变化不改变这些API; r44 optional q searches authorized name/kind/stable UID, case-insensitive substring <=256 Unicode codepoints; same scoped summary/cursor; attributes.health/resourceDomain normalized in shared graph projection; evidence/gpt-resource-catalog-r44/README.md; r47 includeFilterOptions=true returns sorted whole-authorized snapshot kinds/namespaces/clusterScoped in meta.summary.filterOptions before filters/pagination; namespace=__cluster__ selects authorized empty namespace; flag cursor-bound and default omitted; evidence/gpt-resource-filters-r47/README.md"
+      "notes": "旧页面路由变化不改变这些API; r44 optional q searches authorized name/kind/stable UID, case-insensitive substring <=256 Unicode codepoints; same scoped summary/cursor; attributes.health/resourceDomain normalized in shared graph projection; evidence/gpt-resource-catalog-r44/README.md; r47 includeFilterOptions=true returns sorted whole-authorized snapshot kinds/namespaces/clusterScoped in meta.summary.filterOptions before filters/pagination; namespace=__cluster__ selects authorized empty namespace; flag cursor-bound and default omitted; evidence/gpt-resource-filters-r47/README.md",
+      "technicalOwnerTask": "P3-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 48,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-003",
@@ -29027,7 +29065,21 @@
       "authorization": "运维+当前资源范围",
       "request_keys": "canonicalId",
       "response_or_state": "授权结果/关系/分页",
-      "notes": "旧页面路由变化不改变这些API; r46 current-cluster entry proof uses C002(clusterUid+canonicalIds); this endpoint derives scope from the canonical identity and has no separate clusterUid parameter"
+      "notes": "旧页面路由变化不改变这些API; r46 current-cluster entry proof uses C002(clusterUid+canonicalIds); this endpoint derives scope from the canonical identity and has no separate clusterUid parameter",
+      "technicalOwnerTask": "P3-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 48,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-004",
@@ -29039,7 +29091,21 @@
       "authorization": "运维+当前资源范围",
       "request_keys": "canonicalId;direction;relationKind;depth;maxNodes;maxEdges",
       "response_or_state": "授权结果/关系/分页",
-      "notes": "旧页面路由变化不改变这些API; r46 aligned current keys to generated/OpenAPI contract; canonical self-scope, no separate clusterUid; original-plan retained"
+      "notes": "旧页面路由变化不改变这些API; r46 aligned current keys to generated/OpenAPI contract; canonical self-scope, no separate clusterUid; original-plan retained",
+      "technicalOwnerTask": "P3-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 48,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-005",
@@ -29051,7 +29117,21 @@
       "authorization": "运维+当前资源范围",
       "request_keys": "clusterUid;canonicalId;depth",
       "response_or_state": "授权结果/关系/分页",
-      "notes": "旧页面路由变化不改变这些API"
+      "notes": "旧页面路由变化不改变这些API",
+      "technicalOwnerTask": "P3-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 48,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-006",
@@ -29063,7 +29143,21 @@
       "authorization": "运维+当前资源范围",
       "request_keys": "clusterUid;canonicalId;depth;relationKinds;budget;Idempotency-Key",
       "response_or_state": "授权结果/关系/分页",
-      "notes": "旧页面路由变化不改变这些API"
+      "notes": "旧页面路由变化不改变这些API",
+      "technicalOwnerTask": "P3-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 48,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-007",
@@ -29075,7 +29169,21 @@
       "authorization": "原生登录会话",
       "request_keys": "none (verified claims and server-side session)",
       "response_or_state": "主体/角色/范围/过期",
-      "notes": "保留业务字段，替换原认证来源"
+      "notes": "保留业务字段，替换原认证来源",
+      "technicalOwnerTask": "P2-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_auth.go",
+          "symbol": "Session",
+          "line": 176,
+          "sha256": "sha256:a70e10b8fc3ace75d6cfffcd96a70aec7de132558c4b4796149dfb98107e91fc",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-008",
@@ -29087,7 +29195,21 @@
       "authorization": "本地会话+真实再次验证",
       "request_keys": "empty body (identity and ACR from verified claims)",
       "response_or_state": "绑定当前会话的短期验证记录",
-      "notes": "不得继续从旧提供方claims伪造等级"
+      "notes": "不得继续从旧提供方claims伪造等级",
+      "technicalOwnerTask": "P2-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/foundation.go",
+          "symbol": "createStepUpSession",
+          "line": 180,
+          "sha256": "sha256:d07cb2d9fdac9b0718a714772cb9c0722e27cc3e442a2f553559c08eee391b37",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-009",
@@ -29099,7 +29221,21 @@
       "authorization": "登录入口受限；其他需会话及写保护",
       "request_keys": "loginName;password",
       "response_or_state": "sessionView with csrf; revocation; administratorState",
-      "notes": "versioned by ui-v12-identity/v1#/$defs/loginRequest and sessionView"
+      "notes": "versioned by ui-v12-identity/v1#/$defs/loginRequest and sessionView",
+      "technicalOwnerTask": "P2-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_auth.go",
+          "symbol": "Login",
+          "line": 67,
+          "sha256": "sha256:a70e10b8fc3ace75d6cfffcd96a70aec7de132558c4b4796149dfb98107e91fc",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-010",
@@ -29111,7 +29247,21 @@
       "authorization": "登录入口受限；其他需会话及写保护",
       "request_keys": "expectedSessionVersion;reason",
       "response_or_state": "sessionRevocation",
-      "notes": "ui-v12-identity/v1 sessionRevocationRequest"
+      "notes": "ui-v12-identity/v1 sessionRevocationRequest",
+      "technicalOwnerTask": "P2-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_auth.go",
+          "symbol": "Logout",
+          "line": 236,
+          "sha256": "sha256:a70e10b8fc3ace75d6cfffcd96a70aec7de132558c4b4796149dfb98107e91fc",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-011",
@@ -29123,7 +29273,21 @@
       "authorization": "登录入口受限；其他需会话及写保护",
       "request_keys": "currentPassword;newPassword;expectedCredentialVersion",
       "response_or_state": "201 rotated session cookie and revocation version; wrong current password401 CURRENT_PASSWORD_INVALID with unchanged session and failure budget",
-      "notes": "ui-v12-identity/v1 passwordChangeRequest for both full and first-password-only sessions; 401 CURRENT_PASSWORD_INVALID preserves valid session; UNAUTHENTICATED still expires it; error-envelope-v1 mirror synchronized"
+      "notes": "ui-v12-identity/v1 passwordChangeRequest for both full and first-password-only sessions; 401 CURRENT_PASSWORD_INVALID preserves valid session; UNAUTHENTICATED still expires it; error-envelope-v1 mirror synchronized",
+      "technicalOwnerTask": "P2-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_auth.go",
+          "symbol": "ChangePassword",
+          "line": 290,
+          "sha256": "sha256:a70e10b8fc3ace75d6cfffcd96a70aec7de132558c4b4796149dfb98107e91fc",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-012",
@@ -29135,7 +29299,21 @@
       "authorization": "登录入口受限；其他需会话及写保护",
       "request_keys": "operation;target;expectedSessionVersion",
       "response_or_state": "challengeView with requiredMethods; remainingAttempts",
-      "notes": "ui-v12-stepup/v1 challengeCreateRequest; methods derived server-side"
+      "notes": "ui-v12-stepup/v1 challengeCreateRequest; methods derived server-side",
+      "technicalOwnerTask": "P2-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-013",
@@ -29147,7 +29325,21 @@
       "authorization": "登录入口受限；其他需会话及写保护",
       "request_keys": "method;credential;expectedChallengeRevision",
       "response_or_state": "challengeVerifyResult with completedMethods; acr; stepUpSession",
-      "notes": "ui-v12-stepup/v1 challengeVerifyRequest; loa:2 only after password+TOTP"
+      "notes": "ui-v12-stepup/v1 challengeVerifyRequest; loa:2 only after password+TOTP",
+      "technicalOwnerTask": "P2-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-014",
@@ -29159,7 +29351,21 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "cursor;limit",
       "response_or_state": "accountView list; no credential material",
-      "notes": "ui-v12-identity/v1 accountView; user_id is stable; GPT r8 source implemented; migration55 not executed; runtime not verified"
+      "notes": "ui-v12-identity/v1 accountView; user_id is stable; GPT r8 source implemented; migration55 not executed; runtime not verified",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-015",
@@ -29171,7 +29377,21 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "loginName;displayName;initialPassword",
       "response_or_state": "accountView; server forces first password change",
-      "notes": "ui-v12-identity/v1 accountCreateRequest; tenant/subject/roles are not client fields; GPT r8 source implemented; migration55 not executed; runtime not verified"
+      "notes": "ui-v12-identity/v1 accountCreateRequest; tenant/subject/roles are not client fields; GPT r8 source implemented; migration55 not executed; runtime not verified",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-016",
@@ -29183,7 +29403,21 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "displayName or status;expectedRevision",
       "response_or_state": "accountView or accountUpdateConflict",
-      "notes": "ui-v12-identity/v1 accountUpdateRequest; last-admin decision inside transaction; GPT r8 source implemented; migration55 not executed; runtime not verified"
+      "notes": "ui-v12-identity/v1 accountUpdateRequest; last-admin decision inside transaction; GPT r8 source implemented; migration55 not executed; runtime not verified",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-017",
@@ -29195,7 +29429,21 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "initialPassword;expectedRevision;expectedCredentialVersion",
       "response_or_state": "adminPasswordResetResult with credentialVersion; passwordState=change_required; sessionsRevoked; revocation",
-      "notes": "versioned by ui-v12-identity/v1#/$defs/adminPasswordResetRequest and adminPasswordResetResult; target from path; no password echo; GPT r8 source implemented; migration55 not executed; runtime not verified"
+      "notes": "versioned by ui-v12-identity/v1#/$defs/adminPasswordResetRequest and adminPasswordResetResult; target from path; no password echo; GPT r8 source implemented; migration55 not executed; runtime not verified",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-018",
@@ -29207,7 +29455,21 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "expectedSessionVersion;reason",
       "response_or_state": "sessionRevocation",
-      "notes": "ui-v12-identity/v1 sessionRevocationRequest; GPT r8 source implemented; migration55 not executed; runtime not verified"
+      "notes": "ui-v12-identity/v1 sessionRevocationRequest; GPT r8 source implemented; migration55 not executed; runtime not verified",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-019",
@@ -29219,7 +29481,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "none",
       "response_or_state": "授权绑定/新revision",
-      "notes": "不按用户名自动继承历史角色"
+      "notes": "不按用户名自动继承历史角色",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-020",
@@ -29231,7 +29507,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "userId;role;scope{clusterUids;namespaces};expectedAuthorizationVersion;reason;Idempotency-Key",
       "response_or_state": "roleGrantView",
-      "notes": "ui-v12-identity/v1 roleGrantRequest; one role per grant; no subject text"
+      "notes": "ui-v12-identity/v1 roleGrantRequest; one role per grant; no subject text",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-021",
@@ -29243,7 +29533,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "native: userId;expectedRevision(authorizationVersion);status=disabled;reason; legacy: expectedRevision;status",
       "response_or_state": "授权绑定/新revision",
-      "notes": "不按用户名自动继承历史角色; native revoke-only; regrant requires separately reviewed C-020; independent roles retained"
+      "notes": "不按用户名自动继承历史角色; native revoke-only; regrant requires separately reviewed C-020; independent roles retained",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-022",
@@ -29255,7 +29559,21 @@
       "authorization": "运维+精确资源来源授权",
       "request_keys": "resourceCanonicalId;type;queryTemplate;timeRange{from;to};budget{timeoutMs;maxBytes};sourceRegistrationId;namespace;limit;Idempotency-Key",
       "response_or_state": "evidence result with partial; freshness; degradedSources; warnings; queryHash",
-      "notes": "existing synchronous bounded evidence query; controlled browser path; not the new query lifecycle; do not map C-024 body onto this operation"
+      "notes": "existing synchronous bounded evidence query; controlled browser path; not the new query lifecycle; do not map C-024 body onto this operation",
+      "technicalOwnerTask": "P3-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "queryEvidence",
+          "line": 366,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-023",
@@ -29267,7 +29585,21 @@
       "authorization": "当前证据范围",
       "request_keys": "evidenceId",
       "response_or_state": "固定证据/保留与访问状态",
-      "notes": ""
+      "notes": "",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/resource_handlers.go",
+          "symbol": "getEvidence",
+          "line": 517,
+          "sha256": "sha256:d18453119f6ad5d71db3a62f3ee1568d1b81311eafc65890f7de68d90b584685",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-024",
@@ -29279,7 +29611,28 @@
       "authorization": "运维+个人所有者+当前来源范围",
       "request_keys": "Idempotency-Key;clusterUid;schemaVersion;queryKind;templateId;templateVersion;resource{canonicalId;uid;namespaceScope{kind;namespace;namespaceUid};clusterUid};source{registrationId;registrationRevision;credentialRevision;qualificationDigest;collectorVersion};window{from;to;timezone;bounds};budget{maxRows;maxBytes;maxDurationSeconds;maxSourceCalls};filters",
       "response_or_state": "queryView with state; coverage; resultRef; termination; reauthorization",
-      "notes": "proposed observability query lifecycle; resourceIdentity/sourceBinding/window/coverage/termination; distinct from existing C-022 synchronous query; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md"
+      "notes": "proposed observability query lifecycle; resourceIdentity/sourceBinding/window/coverage/termination; distinct from existing C-022 synchronous query; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md",
+      "technicalOwnerTask": "P3-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0",
+          "currentSourceMatchesSnapshot": true
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-025",
@@ -29291,7 +29644,28 @@
       "authorization": "运维+个人所有者+当前来源范围",
       "request_keys": "clusterUid;cursor?;limit(1..50,default20)?",
       "response_or_state": "data: queryView[]; nextCursor: uuid|null; requestId",
-      "notes": "ui-v12-observability/v1 queryView; history reauthorizes on read; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; currently latest 50 readable records, no cursor implementation yet; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md"
+      "notes": "ui-v12-observability/v1 queryView; history reauthorizes on read; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; currently latest 50 readable records, no cursor implementation yet; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md",
+      "technicalOwnerTask": "P3-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0",
+          "currentSourceMatchesSnapshot": true
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-026",
@@ -29303,7 +29677,28 @@
       "authorization": "运维+个人所有者+当前来源范围",
       "request_keys": "clusterUid;queryId",
       "response_or_state": "queryView + saved request(template/window/source/budget); authorized expired projection without resultRef",
-      "notes": "ui-v12-observability/v1 queryView; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md"
+      "notes": "ui-v12-observability/v1 queryView; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md",
+      "technicalOwnerTask": "P3-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0",
+          "currentSourceMatchesSnapshot": true
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-027",
@@ -29315,7 +29710,28 @@
       "authorization": "运维+个人所有者+当前来源范围",
       "request_keys": "clusterUid;expectedRevision;reason",
       "response_or_state": "cancelResult with termination receipt",
-      "notes": "ui-v12-observability/v1 cancelRequest and cancelResult; delivered is not stopped; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending"
+      "notes": "ui-v12-observability/v1 cancelRequest and cancelResult; delivered is not stopped; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending",
+      "technicalOwnerTask": "P3-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0",
+          "currentSourceMatchesSnapshot": true
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-028",
@@ -29327,7 +29743,28 @@
       "authorization": "运维+当前资源范围",
       "request_keys": "clusterUid;canonicalId",
       "response_or_state": "source capability projection; no credential ref",
-      "notes": "observability capability projection; ordinary operator must not read admin registration; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md"
+      "notes": "observability capability projection; ordinary operator must not read admin registration; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md",
+      "technicalOwnerTask": "P3-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0",
+          "currentSourceMatchesSnapshot": true
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-029",
@@ -29339,7 +29776,21 @@
       "authorization": "运维+故障/资源范围",
       "request_keys": "clusterUid;state;severity;observedFrom;observedTo;resourceCanonicalId;incidentId;sourceSystem;limit;cursor",
       "response_or_state": "事实/故障/时间线",
-      "notes": "Finding是否等价原型告警，P0核对生命周期与投影"
+      "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
+      "technicalOwnerTask": "P4-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-030",
@@ -29351,7 +29802,21 @@
       "authorization": "运维+故障/资源范围",
       "request_keys": "findingId",
       "response_or_state": "事实/故障/时间线",
-      "notes": "Finding是否等价原型告警，P0核对生命周期与投影"
+      "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
+      "technicalOwnerTask": "P4-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-031",
@@ -29363,7 +29828,21 @@
       "authorization": "运维+故障/资源范围",
       "request_keys": "clusterUid;state;severity;resourceCanonicalId;rcaStatus;openedFrom;openedTo;limit;cursor",
       "response_or_state": "事实/故障/时间线",
-      "notes": "Finding是否等价原型告警，P0核对生命周期与投影; r46 resource event tab uses direct canonical filter; actual runtime409 CAPABILITY_DISABLED, no event-read acceptance"
+      "notes": "Finding是否等价原型告警，P0核对生命周期与投影; r46 resource event tab uses direct canonical filter; actual runtime409 CAPABILITY_DISABLED, no event-read acceptance",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-032",
@@ -29375,7 +29854,21 @@
       "authorization": "运维+故障/资源范围",
       "request_keys": "incidentId",
       "response_or_state": "事实/故障/时间线",
-      "notes": "Finding是否等价原型告警，P0核对生命周期与投影"
+      "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-033",
@@ -29387,7 +29880,21 @@
       "authorization": "运维+故障/资源范围",
       "request_keys": "incidentId;cursor;limit",
       "response_or_state": "事实/故障/时间线",
-      "notes": "Finding是否等价原型告警，P0核对生命周期与投影"
+      "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_reads.go",
+          "symbol": "incidentPage",
+          "line": 68,
+          "sha256": "sha256:f91733963315e6fa0d2408893d3b72c143a60eb0408800bad0f560eda1c97861",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-034",
@@ -29399,7 +29906,21 @@
       "authorization": "运维+故障/资源范围",
       "request_keys": "incidentId;cursor;limit",
       "response_or_state": "事实/故障/时间线",
-      "notes": "Finding是否等价原型告警，P0核对生命周期与投影"
+      "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_reads.go",
+          "symbol": "incidentPage",
+          "line": 68,
+          "sha256": "sha256:f91733963315e6fa0d2408893d3b72c143a60eb0408800bad0f560eda1c97861",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-035",
@@ -29411,7 +29932,21 @@
       "authorization": "运维+故障/资源范围",
       "request_keys": "expectedRevision;state;reason;evidenceRefs;suppressedUntil;Idempotency-Key",
       "response_or_state": "事实/故障/时间线",
-      "notes": "Finding是否等价原型告警，P0核对生命周期与投影"
+      "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-036",
@@ -29423,7 +29958,13 @@
       "authorization": "运维+对象/目标成员范围",
       "request_keys": "expectedRevision/目标/正文或关联ID",
       "response_or_state": "新版本与协作事件",
-      "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源"
+      "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-037",
@@ -29435,7 +29976,21 @@
       "authorization": "运维+对象/目标成员范围",
       "request_keys": "expectedRevision/目标/正文或关联ID",
       "response_or_state": "新版本与协作事件",
-      "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源"
+      "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-038",
@@ -29447,7 +30002,13 @@
       "authorization": "运维+对象/目标成员范围",
       "request_keys": "expectedRevision/目标/正文或关联ID",
       "response_or_state": "新版本与协作事件",
-      "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源"
+      "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-039",
@@ -29459,7 +30020,21 @@
       "authorization": "运维+对象/目标成员范围",
       "request_keys": "expectedRevision/目标/正文或关联ID",
       "response_or_state": "新版本与协作事件",
-      "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源"
+      "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-040",
@@ -29471,7 +30046,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "cursor;limit",
       "response_or_state": "登记记录及版本",
-      "notes": "顶部运维范围独立；登记不等于真实资格"
+      "notes": "顶部运维范围独立；登记不等于真实资格",
+      "technicalOwnerTask": "P7-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/cluster_handlers.go",
+          "symbol": "getClusters",
+          "line": 26,
+          "sha256": "sha256:dcaa00d4171764309bc4754c7f0d4c5c2cbcb38f20d4be244f1f8baef83c7a65",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-041",
@@ -29483,7 +30072,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "clusterUid;displayName;apiEndpointRef;distribution;actualVersions;capabilities;expectedRevision;Idempotency-Key",
       "response_or_state": "登记记录及版本",
-      "notes": "顶部运维范围独立；登记不等于真实资格"
+      "notes": "顶部运维范围独立；登记不等于真实资格",
+      "technicalOwnerTask": "P7-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/cluster_handlers.go",
+          "symbol": "createCluster",
+          "line": 49,
+          "sha256": "sha256:dcaa00d4171764309bc4754c7f0d4c5c2cbcb38f20d4be244f1f8baef83c7a65",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-042",
@@ -29495,7 +30098,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "cursor;limit",
       "response_or_state": "登记记录及版本",
-      "notes": "顶部运维范围独立；登记不等于真实资格"
+      "notes": "顶部运维范围独立；登记不等于真实资格",
+      "technicalOwnerTask": "P7-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/source_handlers.go",
+          "symbol": "getSources",
+          "line": 43,
+          "sha256": "sha256:110828c88f4b2a478e548defc0146cf92dbf2069df1b246825e8cd5f02a1950f",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-043",
@@ -29507,7 +30124,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "sourceType;instanceKey;clusterId;authRef;allowedSchemas;backendLogicalId;dataScopeMapping;Idempotency-Key",
       "response_or_state": "登记记录及版本",
-      "notes": "顶部运维范围独立；登记不等于真实资格"
+      "notes": "顶部运维范围独立；登记不等于真实资格",
+      "technicalOwnerTask": "P7-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/source_handlers.go",
+          "symbol": "createSource",
+          "line": 66,
+          "sha256": "sha256:110828c88f4b2a478e548defc0146cf92dbf2069df1b246825e8cd5f02a1950f",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-044",
@@ -29519,7 +30150,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "expectedRevision;status;allowedSchemas;backendLogicalId;dataScopeMapping;clusterId;Idempotency-Key",
       "response_or_state": "登记记录及版本",
-      "notes": "顶部运维范围独立；登记不等于真实资格"
+      "notes": "顶部运维范围独立；登记不等于真实资格",
+      "technicalOwnerTask": "P7-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/source_handlers.go",
+          "symbol": "updateSource",
+          "line": 111,
+          "sha256": "sha256:110828c88f4b2a478e548defc0146cf92dbf2069df1b246825e8cd5f02a1950f",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-045",
@@ -29531,7 +30176,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "expectedRevision;authRef;Idempotency-Key",
       "response_or_state": "登记记录及版本",
-      "notes": "顶部运维范围独立；登记不等于真实资格"
+      "notes": "顶部运维范围独立；登记不等于真实资格",
+      "technicalOwnerTask": "P7-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/source_handlers.go",
+          "symbol": "rotateSourceCredential",
+          "line": 183,
+          "sha256": "sha256:110828c88f4b2a478e548defc0146cf92dbf2069df1b246825e8cd5f02a1950f",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-046",
@@ -29543,7 +30202,13 @@
       "authorization": "管理员；安装另需目标独立权限及再次验证",
       "request_keys": "只读范围/检查项",
       "response_or_state": "202检查任务",
-      "notes": "检查只读；物料和目标适配验证先于真实部署"
+      "notes": "检查只读；物料和目标适配验证先于真实部署",
+      "technicalOwnerTask": "P7-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-047",
@@ -29555,7 +30220,13 @@
       "authorization": "管理员；安装另需目标独立权限及再次验证",
       "request_keys": "检查ID",
       "response_or_state": "未知/缺失/不兼容/覆盖及依据",
-      "notes": "检查只读；物料和目标适配验证先于真实部署"
+      "notes": "检查只读；物料和目标适配验证先于真实部署",
+      "technicalOwnerTask": "P7-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-048",
@@ -29567,7 +30238,13 @@
       "authorization": "管理员；安装另需目标独立权限及再次验证",
       "request_keys": "检查版本/缺口方案/目标权限/确认",
       "response_or_state": "202受控任务",
-      "notes": "检查只读；物料和目标适配验证先于真实部署"
+      "notes": "检查只读；物料和目标适配验证先于真实部署",
+      "technicalOwnerTask": "P7-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-049",
@@ -29579,7 +30256,13 @@
       "authorization": "管理员；安装另需目标独立权限及再次验证",
       "request_keys": "部署ID",
       "response_or_state": "步骤/回执/失败/数据待验收",
-      "notes": "检查只读；物料和目标适配验证先于真实部署"
+      "notes": "检查只读；物料和目标适配验证先于真实部署",
+      "technicalOwnerTask": "P7-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-050",
@@ -29591,7 +30274,21 @@
       "authorization": "管理员；写/测试按策略再次验证",
       "request_keys": "cursor;limit",
       "response_or_state": "connectionView list with credentialState and admissionState",
-      "notes": "ui-v12-model/v1 connectionView; secret never returned；2026-11-26 已实现：真实列表投影（含连接/准入/启停与最近测试回执），凭据仅引用回显；测试范围 test/contract + 隔离PG集成 test/integration TestModelConnectionAdminLifecycle"
+      "notes": "ui-v12-model/v1 connectionView; secret never returned；2026-11-26 已实现：真实列表投影（含连接/准入/启停与最近测试回执），凭据仅引用回显；测试范围 test/contract + 隔离PG集成 test/integration TestModelConnectionAdminLifecycle",
+      "technicalOwnerTask": "P5-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/model_connection_handlers.go",
+          "symbol": "list",
+          "line": 118,
+          "sha256": "sha256:de8f1771605c0d5639890142e0d635c22fb82db6574e5d60864d508598473796",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-051",
@@ -29603,7 +30300,21 @@
       "authorization": "管理员；写/测试按策略再次验证",
       "request_keys": "baseURL;modelID;contextWindow(integer|null);credential{action=replace;apiKey};expectedRevision(null on create)",
       "response_or_state": "connectionView; credential stored by reference",
-      "notes": "ui-v12-model/v1 connectionUpsertRequest; create requires credential.replace; keep on create is rejected; no provider fields；2026-11-26 已实现：创建前执行有界真实探测，失败不落库；通过即启用；apiKey 经 Transit 封存不入响应/审计/明文列"
+      "notes": "ui-v12-model/v1 connectionUpsertRequest; create requires credential.replace; keep on create is rejected; no provider fields；2026-11-26 已实现：创建前执行有界真实探测，失败不落库；通过即启用；apiKey 经 Transit 封存不入响应/审计/明文列",
+      "technicalOwnerTask": "P5-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/model_connection_handlers.go",
+          "symbol": "create",
+          "line": 231,
+          "sha256": "sha256:de8f1771605c0d5639890142e0d635c22fb82db6574e5d60864d508598473796",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-052",
@@ -29615,7 +30326,21 @@
       "authorization": "管理员；写/测试按策略再次验证",
       "request_keys": "baseURL;modelID;contextWindow(integer|null);credential{action=keep}|{action=replace;apiKey};expectedRevision",
       "response_or_state": "connectionView with new revision",
-      "notes": "ui-v12-model/v1 connectionUpsertRequest; keep preserves stored secret and must not clear it; replace writes a new controlled version；2026-11-26 已实现：expectedRevision 乐观并发；keep 保密封存不清除；纯启停不改配置时不重复测试；停用不影响已冻结任务"
+      "notes": "ui-v12-model/v1 connectionUpsertRequest; keep preserves stored secret and must not clear it; replace writes a new controlled version；2026-11-26 已实现：expectedRevision 乐观并发；keep 保密封存不清除；纯启停不改配置时不重复测试；停用不影响已冻结任务",
+      "technicalOwnerTask": "P5-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/model_connection_handlers.go",
+          "symbol": "update",
+          "line": 305,
+          "sha256": "sha256:de8f1771605c0d5639890142e0d635c22fb82db6574e5d60864d508598473796",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-053",
@@ -29627,7 +30352,21 @@
       "authorization": "管理员；写/测试按策略再次验证",
       "request_keys": "expectedRevision",
       "response_or_state": "connectionTestResult with checks and protocol",
-      "notes": "ui-v12-model/v1 connectionTestRequest and connectionTestResult; no admission material；2026-11-26 已实现：对已存配置重跑真实探测，落不可变回执；只观察连通/协议，不改准入与启用"
+      "notes": "ui-v12-model/v1 connectionTestRequest and connectionTestResult; no admission material；2026-11-26 已实现：对已存配置重跑真实探测，落不可变回执；只观察连通/协议，不改准入与启用",
+      "technicalOwnerTask": "P5-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/model_connection_handlers.go",
+          "symbol": "test",
+          "line": 433,
+          "sha256": "sha256:de8f1771605c0d5639890142e0d635c22fb82db6574e5d60864d508598473796",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-054",
@@ -29639,7 +30378,21 @@
       "authorization": "管理员；写/测试按策略再次验证",
       "request_keys": "testId",
       "response_or_state": "connectionTestResult",
-      "notes": "ui-v12-model/v1 connectionTestResult；2026-11-26 已实现：按 testId 读取不可变回执，operator 403"
+      "notes": "ui-v12-model/v1 connectionTestResult；2026-11-26 已实现：按 testId 读取不可变回执，operator 403",
+      "technicalOwnerTask": "P5-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/model_connection_handlers.go",
+          "symbol": "getTest",
+          "line": 503,
+          "sha256": "sha256:de8f1771605c0d5639890142e0d635c22fb82db6574e5d60864d508598473796",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-055",
@@ -29651,7 +30404,21 @@
       "authorization": "运维+目标/固定配置；按风险真实再次验证",
       "request_keys": "actualCommand;target;shell;executionProfileId;executionProfileVersion;incidentId;actionPlanId;executionOptions;verification;relatedExecutionId;executionRelation;Idempotency-Key",
       "response_or_state": "评估/确认/任务/流/取消/独立验证",
-      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态"
+      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-056",
@@ -29663,7 +30430,21 @@
       "authorization": "运维+目标/固定配置；按风险真实再次验证",
       "request_keys": "assessmentId;executionRequestDigest;Idempotency-Key",
       "response_or_state": "评估/确认/任务/流/取消/独立验证",
-      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态"
+      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-057",
@@ -29675,7 +30456,21 @@
       "authorization": "运维+目标/固定配置；按风险真实再次验证",
       "request_keys": "actualCommand;target;shell;executionProfileId;executionProfileVersion;incidentId;actionPlanId;executionOptions;verification;riskAcknowledgementId;Idempotency-Key",
       "response_or_state": "评估/确认/任务/流/取消/独立验证",
-      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态"
+      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-058",
@@ -29687,7 +30482,21 @@
       "authorization": "运维+目标/固定配置；按风险真实再次验证",
       "request_keys": "实际命令/目标/固定版本/风险确认/幂等",
       "response_or_state": "评估/确认/任务/流/取消/独立验证",
-      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态"
+      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-059",
@@ -29699,7 +30508,21 @@
       "authorization": "运维+目标/固定配置；按风险真实再次验证",
       "request_keys": "executionId",
       "response_or_state": "评估/确认/任务/流/取消/独立验证",
-      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态"
+      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-060",
@@ -29711,7 +30534,21 @@
       "authorization": "运维+目标/固定配置；按风险真实再次验证",
       "request_keys": "executionId;Last-Event-ID",
       "response_or_state": "评估/确认/任务/流/取消/独立验证",
-      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态"
+      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "stream",
+          "line": 436,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-061",
@@ -29723,7 +30560,21 @@
       "authorization": "运维+目标/固定配置；按风险真实再次验证",
       "request_keys": "executionId;Idempotency-Key",
       "response_or_state": "评估/确认/任务/流/取消/独立验证",
-      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态"
+      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-062",
@@ -29735,7 +30586,21 @@
       "authorization": "运维+目标/固定配置；按风险真实再次验证",
       "request_keys": "executionId",
       "response_or_state": "评估/确认/任务/流/取消/独立验证",
-      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态"
+      "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-063",
@@ -29747,7 +30612,13 @@
       "authorization": "运维+执行所有者/当前目标范围",
       "request_keys": "执行ID/固定判据/expectedRevision/幂等",
       "response_or_state": "独立验证尝试及固定报告",
-      "notes": "现有GET post-check读取Worker自动验证；人工重新发起新尝试不覆盖旧报告、不重跑命令"
+      "notes": "现有GET post-check读取Worker自动验证；人工重新发起新尝试不覆盖旧报告、不重跑命令",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-064",
@@ -29759,7 +30630,13 @@
       "authorization": "运维+执行所有者/当前目标范围",
       "request_keys": "执行ID/固定判据/expectedRevision/幂等",
       "response_or_state": "独立验证尝试及固定报告",
-      "notes": "现有GET post-check读取Worker自动验证；人工重新发起新尝试不覆盖旧报告、不重跑命令"
+      "notes": "现有GET post-check读取Worker自动验证；人工重新发起新尝试不覆盖旧报告、不重跑命令",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-065",
@@ -29771,7 +30648,21 @@
       "authorization": "运维+当前故障/资源/证据范围",
       "request_keys": "incidentId;cursor;limit",
       "response_or_state": "公开步骤/部分结果/固定根因引用",
-      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json"
+      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 75,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-066",
@@ -29783,7 +30674,21 @@
       "authorization": "运维+当前故障/资源/证据范围",
       "request_keys": "triggerRevision;triggerKind;Idempotency-Key",
       "response_or_state": "公开步骤/部分结果/固定根因引用",
-      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开"
+      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 75,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-067",
@@ -29795,7 +30700,21 @@
       "authorization": "运维+当前故障/资源/证据范围",
       "request_keys": "jobId",
       "response_or_state": "公开步骤/部分结果/固定根因引用",
-      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json"
+      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 75,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-068",
@@ -29807,7 +30726,21 @@
       "authorization": "运维+当前故障/资源/证据范围",
       "request_keys": "jobId;Last-Event-ID",
       "response_or_state": "公开步骤/部分结果/固定根因引用",
-      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json"
+      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "stream",
+          "line": 263,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-069",
@@ -29819,7 +30752,21 @@
       "authorization": "运维+当前故障/资源/证据范围",
       "request_keys": "jobId",
       "response_or_state": "公开步骤/部分结果/固定根因引用",
-      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json"
+      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 75,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-070",
@@ -29831,7 +30778,21 @@
       "authorization": "运维+当前故障/资源/证据范围",
       "request_keys": "jobId;Idempotency-Key",
       "response_or_state": "公开步骤/部分结果/固定根因引用",
-      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json"
+      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/investigation_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 75,
+          "sha256": "sha256:33f0ad3a7a2df3c2f36aae15083c718040b29058eb57d1d06b946d78807b0128",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-071",
@@ -29843,7 +30804,21 @@
       "authorization": "运维+当前故障/资源/证据范围",
       "request_keys": "incidentId;revision",
       "response_or_state": "公开步骤/部分结果/固定根因引用",
-      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开"
+      "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-072",
@@ -29855,7 +30830,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "clusterUid",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留"
+      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
+      "technicalOwnerTask": "P5-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-073",
@@ -29867,7 +30856,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "limit;cursor",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留"
+      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
+      "technicalOwnerTask": "P5-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-074",
@@ -29879,7 +30882,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "title;mode;authorizationDomain;clusterUid;namespaceSelection;includeClusterScoped;incidentId;resourceCanonicalIds;symptom;timeRange;timezone;Idempotency-Key",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留"
+      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
+      "technicalOwnerTask": "P5-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-075",
@@ -29891,7 +30908,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "title;expectedConversationRevision;Idempotency-Key;CSRF",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "7c336fe实现owner+当前grant重验、revision围栏、幂等重放/冲突、标题脱敏；179ca6a现场回读，证据../../evidence/p502-live-20261109/"
+      "notes": "7c336fe实现owner+当前grant重验、revision围栏、幂等重放/冲突、标题脱敏；179ca6a现场回读，证据../../evidence/p502-live-20261109/",
+      "technicalOwnerTask": "P5-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-076",
@@ -29903,7 +30934,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "expectedConversationRevision;namespaceSelection;includeClusterScoped;resourceCanonicalId;timeRange;Idempotency-Key",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留"
+      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
+      "technicalOwnerTask": "P5-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_binding.go",
+          "symbol": "rebind",
+          "line": 51,
+          "sha256": "sha256:0b1fbab3a28471d545a1e7f36359e6dac21e378b6144b81a5d438ac327eaaca2",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-077",
@@ -29915,7 +30960,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "message;expectedConversationRevision;parentTurnId;clarificationId;referentCanonicalId;faultChainRequest;Idempotency-Key",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留"
+      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
+      "technicalOwnerTask": "P5-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-078",
@@ -29927,7 +30986,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "conversationId;Last-Event-ID",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留"
+      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
+      "technicalOwnerTask": "P5-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "stream",
+          "line": 476,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-079",
@@ -29939,7 +31012,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "conversationId;Idempotency-Key",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留"
+      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
+      "technicalOwnerTask": "P5-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-080",
@@ -29951,7 +31038,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "turnId;Idempotency-Key",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留"
+      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
+      "technicalOwnerTask": "P5-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-081",
@@ -29963,7 +31064,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "queryResultId",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留"
+      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
+      "technicalOwnerTask": "P5-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-082",
@@ -29975,7 +31090,21 @@
       "authorization": "运维+个人所有者+当前数据范围",
       "request_keys": "turnId;index",
       "response_or_state": "会话/轮次/事实/查询/引用/事件",
-      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留"
+      "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
+      "technicalOwnerTask": "P5-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-083",
@@ -29987,7 +31116,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "规范资源引用/责任成员/版本",
       "response_or_state": "业务服务及资源集合",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
+      "technicalOwnerTask": "P4-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-084",
@@ -29999,7 +31134,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "规范资源引用/责任成员/版本",
       "response_or_state": "业务服务及资源集合",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
+      "technicalOwnerTask": "P4-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-085",
@@ -30011,7 +31152,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "范围/检查项/版本/幂等",
       "response_or_state": "只读任务/固定报告",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
+      "technicalOwnerTask": "P6-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-086",
@@ -30023,7 +31170,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "范围/检查项/版本/幂等",
       "response_or_state": "只读任务/固定报告",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
+      "technicalOwnerTask": "P6-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-087",
@@ -30035,7 +31188,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "周期/时区/范围/版本",
       "response_or_state": "计划/状态/调度历史",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
+      "technicalOwnerTask": "P6-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-088",
@@ -30047,7 +31206,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "周期/时区/范围/版本",
       "response_or_state": "计划/状态/调度历史",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
+      "technicalOwnerTask": "P6-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-089",
@@ -30059,7 +31224,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "受控操作/字面量参数/版本",
       "response_or_state": "模板/参数校验/预览",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
+      "technicalOwnerTask": "P6-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-090",
@@ -30071,7 +31242,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "受控操作/字面量参数/版本",
       "response_or_state": "模板/参数校验/预览",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
+      "technicalOwnerTask": "P6-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-091",
@@ -30083,7 +31260,21 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "类型/范围/正文/状态/版本",
       "response_or_state": "文档与不可变版本",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用；P4-05 接入当前授权故障案例草稿 v1 创建/按故障分页/固定版本读取；全库检索、编辑、发布与索引仍由 P7 接续"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用；P4-05 接入当前授权故障案例草稿 v1 创建/按故障分页/固定版本读取；全库检索、编辑、发布与索引仍由 P7 接续",
+      "technicalOwnerTask": "P7-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/incident_case_drafts.go",
+          "symbol": "serveCaseDrafts",
+          "line": 41,
+          "sha256": "sha256:7e10578566981dbbccf9e8b2e2a853636f81e931a7293a3dea7765db6ebb6a82",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-092",
@@ -30095,7 +31286,21 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "类型/范围/正文/状态/版本",
       "response_or_state": "文档与不可变版本",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用；P4-05 接入当前授权故障案例草稿 v1 创建/按故障分页/固定版本读取；全库检索、编辑、发布与索引仍由 P7 接续"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用；P4-05 接入当前授权故障案例草稿 v1 创建/按故障分页/固定版本读取；全库检索、编辑、发布与索引仍由 P7 接续",
+      "technicalOwnerTask": "P7-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/incident_case_drafts.go",
+          "symbol": "serveCaseDrafts",
+          "line": 41,
+          "sha256": "sha256:7e10578566981dbbccf9e8b2e2a853636f81e931a7293a3dea7765db6ebb6a82",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-093",
@@ -30107,7 +31312,13 @@
       "authorization": "管理员",
       "request_keys": "受控地址/凭据引用/版本",
       "response_or_state": "渠道及真实回执",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-094",
@@ -30119,7 +31330,13 @@
       "authorization": "管理员",
       "request_keys": "受控地址/凭据引用/版本",
       "response_or_state": "渠道及真实回执",
-      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用"
+      "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-095",
@@ -30131,7 +31348,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "任务ID",
       "response_or_state": "进度/各项状态/固定报告",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P6-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-096",
@@ -30143,7 +31366,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "任务ID/版本",
       "response_or_state": "取消请求或终态",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P6-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-097",
@@ -30155,7 +31384,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "expectedRevision/周期/范围/启停",
       "response_or_state": "新计划版本",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P6-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-098",
@@ -30167,7 +31402,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "显式手动触发/版本",
       "response_or_state": "独立派发实例",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P6-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-099",
@@ -30179,7 +31420,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "计划ID/游标",
       "response_or_state": "固定历史",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P6-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-100",
@@ -30191,7 +31438,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "目标/固定模板/字面参数",
       "response_or_state": "安全命令预览",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P6-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-101",
@@ -30203,7 +31456,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "expectedRevision/责任及资源集合",
       "response_or_state": "更新的业务归属",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P4-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-102",
@@ -30215,7 +31474,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "expectedRevision/草稿",
       "response_or_state": "新草稿版本",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-103",
@@ -30227,7 +31492,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "受限文档/类型/范围",
       "response_or_state": "导入任务",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-104",
@@ -30239,7 +31510,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "固定版本/确认",
       "response_or_state": "不可变发布版本",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-105",
@@ -30251,7 +31528,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "expectedRevision",
       "response_or_state": "归档状态",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-106",
@@ -30263,7 +31546,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "已发布固定版本",
       "response_or_state": "索引任务",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-107",
@@ -30275,7 +31564,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "问题/范围/检索配置",
       "response_or_state": "命中/口径/固定引用",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-108",
@@ -30287,7 +31582,21 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "固定版本ID",
       "response_or_state": "授权原文",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果；P4-05 接入当前授权故障案例草稿 v1 创建/按故障分页/固定版本读取；全库检索、编辑、发布与索引仍由 P7 接续"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果；P4-05 接入当前授权故障案例草稿 v1 创建/按故障分页/固定版本读取；全库检索、编辑、发布与索引仍由 P7 接续",
+      "technicalOwnerTask": "P7-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/incident_case_drafts.go",
+          "symbol": "serveCaseDrafts",
+          "line": 41,
+          "sha256": "sha256:7e10578566981dbbccf9e8b2e2a853636f81e931a7293a3dea7765db6ebb6a82",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-109",
@@ -30299,7 +31608,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "expectedRevision/渠道配置",
       "response_or_state": "更新渠道",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-110",
@@ -30311,7 +31626,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "指定隔离接收端/确认",
       "response_or_state": "真实测试投递任务",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-111",
@@ -30323,7 +31644,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "范围/游标",
       "response_or_state": "投递回执",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-112",
@@ -30335,7 +31662,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "原记录/幂等/确认",
       "response_or_state": "新尝试，保留未知或失败事实",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-113",
@@ -30347,7 +31680,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "范围/规则关联/渠道/版本",
       "response_or_state": "路由",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-114",
@@ -30359,7 +31698,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "范围/游标",
       "response_or_state": "路由列表",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-115",
@@ -30371,7 +31716,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "范围/起止时间/原因",
       "response_or_state": "静默窗口",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-116",
@@ -30383,7 +31734,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "范围/状态",
       "response_or_state": "静默列表",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-117",
@@ -30395,7 +31752,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "expectedRevision/确认",
       "response_or_state": "结束静默",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-118",
@@ -30407,7 +31770,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "来源规则/受控匹配/范围",
       "response_or_state": "规则关联",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-119",
@@ -30419,7 +31788,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "范围/状态",
       "response_or_state": "规则关联列表",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-120",
@@ -30431,7 +31806,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "expectedRevision/启停",
       "response_or_state": "关联状态，不改来源事实",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-121",
@@ -30443,7 +31824,13 @@
       "authorization": "管理员；敏感写再次验证",
       "request_keys": "当前授权/请求预算",
       "response_or_state": "受控平台状态及依据/未知",
-      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果"
+      "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-122",
@@ -30455,7 +31842,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "导入任务ID",
       "response_or_state": "处理/失败/重试依据",
-      "notes": "后台状态真实可读取；版本及引用不覆盖"
+      "notes": "后台状态真实可读取；版本及引用不覆盖",
+      "technicalOwnerTask": "P7-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-123",
@@ -30467,7 +31860,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "索引任务ID",
       "response_or_state": "处理/版本/回执",
-      "notes": "后台状态真实可读取；版本及引用不覆盖"
+      "notes": "后台状态真实可读取；版本及引用不覆盖",
+      "technicalOwnerTask": "P7-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-124",
@@ -30479,7 +31878,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "expectedRevision",
       "response_or_state": "归档内容恢复为新草稿",
-      "notes": "后台状态真实可读取；版本及引用不覆盖"
+      "notes": "后台状态真实可读取；版本及引用不覆盖",
+      "technicalOwnerTask": "P7-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-125",
@@ -30491,7 +31896,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "expectedRevision/受控内容",
       "response_or_state": "新模板版本",
-      "notes": "后台状态真实可读取；版本及引用不覆盖"
+      "notes": "后台状态真实可读取；版本及引用不覆盖",
+      "technicalOwnerTask": "P6-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-126",
@@ -30503,7 +31914,13 @@
       "authorization": "运维+当前对象范围",
       "request_keys": "服务ID",
       "response_or_state": "授权服务与资源归属",
-      "notes": "后台状态真实可读取；版本及引用不覆盖"
+      "notes": "后台状态真实可读取；版本及引用不覆盖",
+      "technicalOwnerTask": "P4-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-127",
@@ -30515,7 +31932,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "logicalName;cursor;limit",
       "response_or_state": "不可变版本/激活/退役",
-      "notes": "保留现有合同签名与任务固定版本"
+      "notes": "保留现有合同签名与任务固定版本",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "getPolicyBundles",
+          "line": 48,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-128",
@@ -30527,7 +31958,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "logicalName;cursor;limit",
       "response_or_state": "不可变版本/激活/退役",
-      "notes": "保留现有合同签名与任务固定版本"
+      "notes": "保留现有合同签名与任务固定版本",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "getRecipes",
+          "line": 52,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-129",
@@ -30539,7 +31984,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "kind;logicalName;content;Idempotency-Key",
       "response_or_state": "不可变版本/激活/退役",
-      "notes": "保留现有合同签名与任务固定版本"
+      "notes": "保留现有合同签名与任务固定版本",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "createDraft",
+          "line": 83,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-130",
@@ -30551,7 +32010,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "expectedRevision;content;Idempotency-Key",
       "response_or_state": "不可变版本/激活/退役",
-      "notes": "保留现有合同签名与任务固定版本"
+      "notes": "保留现有合同签名与任务固定版本",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "updateDraft",
+          "line": 108,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-131",
@@ -30563,7 +32036,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "draftId;Idempotency-Key",
       "response_or_state": "不可变版本/激活/退役",
-      "notes": "保留现有合同签名与任务固定版本"
+      "notes": "保留现有合同签名与任务固定版本",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "publishDraft",
+          "line": 133,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-132",
@@ -30575,7 +32062,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "versionId;Idempotency-Key",
       "response_or_state": "不可变版本/激活/退役",
-      "notes": "保留现有合同签名与任务固定版本"
+      "notes": "保留现有合同签名与任务固定版本",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "activateVersion",
+          "line": 178,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-133",
@@ -30587,7 +32088,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "versionId;Idempotency-Key",
       "response_or_state": "不可变版本/激活/退役",
-      "notes": "保留现有合同签名与任务固定版本"
+      "notes": "保留现有合同签名与任务固定版本",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "retireVersion",
+          "line": 212,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-134",
@@ -30599,7 +32114,21 @@
       "authorization": "管理员全量；operator按当前目标范围；原生会话/授权版本事务内复检",
       "request_keys": "cursor(max128);limit(1..200;default100)",
       "response_or_state": "不可变版本/激活/退役",
-      "notes": "保留现有合同签名与任务固定版本; r10 fixes native list authority; r11 pagination/meta implemented after current authorization filtering; raw catalog still loaded; no runtime acceptance"
+      "notes": "保留现有合同签名与任务固定版本; r10 fixes native list authority; r11 pagination/meta implemented after current authorization filtering; raw catalog still loaded; no runtime acceptance",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-135",
@@ -30611,7 +32140,21 @@
       "authorization": "管理员；写需再次验证",
       "request_keys": "profile{schemaVersion;executionProfileId;version;name;type;allowedTargets;clusterUid;namespace;toolImageDigest;tools;networkPolicyRef;credentialRef;timeoutSeconds;maxOutputBytes;principal;hostOnboardingRef};Idempotency-Key",
       "response_or_state": "不可变版本/激活/退役",
-      "notes": "保留现有合同签名与任务固定版本"
+      "notes": "保留现有合同签名与任务固定版本",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-136",
@@ -30623,7 +32166,21 @@
       "authorization": "依现有能力/审计授权",
       "request_keys": "none",
       "response_or_state": "真实资格/审计及完整性证据",
-      "notes": "公开readyz不是业务资格，审计不可用时不显示已验证"
+      "notes": "公开readyz不是业务资格，审计不可用时不显示已验证",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/investigation_capabilities.go",
+          "symbol": "ServeCapabilities",
+          "line": 51,
+          "sha256": "sha256:6a770737776335702cb4aca27f9e6fecbb45e0c376310fc1e65e70428d5dcb3a",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-137",
@@ -30635,7 +32192,21 @@
       "authorization": "依现有能力/审计授权",
       "request_keys": "subject;operation;incidentId;actionPlanId;resource;from;to;cursor;limit;verifyChain",
       "response_or_state": "真实资格/审计及完整性证据",
-      "notes": "公开readyz不是业务资格，审计不可用时不显示已验证"
+      "notes": "公开readyz不是业务资格，审计不可用时不显示已验证",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/audit_handlers.go",
+          "symbol": "serveAudit",
+          "line": 70,
+          "sha256": "sha256:64853acc34094635202cf3748414b58ae71c94e85e1d3a08675cd60137508c81",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-138",
@@ -30647,7 +32218,21 @@
       "authorization": "依现有能力/审计授权",
       "request_keys": "auditId",
       "response_or_state": "真实资格/审计及完整性证据",
-      "notes": "公开readyz不是业务资格，审计不可用时不显示已验证"
+      "notes": "公开readyz不是业务资格，审计不可用时不显示已验证",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/audit_handlers.go",
+          "symbol": "serveAudit",
+          "line": 70,
+          "sha256": "sha256:64853acc34094635202cf3748414b58ae71c94e85e1d3a08675cd60137508c81",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-139",
@@ -30659,7 +32244,21 @@
       "authorization": "管理员+真实再次验证",
       "request_keys": "executionProfileId;version;Idempotency-Key",
       "response_or_state": "固定执行配置退役",
-      "notes": "P0核实补录；独立于C-133 registry version退役；ActionHandlers.Service.RetireProfile"
+      "notes": "P0核实补录；独立于C-133 registry version退役；ActionHandlers.Service.RetireProfile",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-140",
@@ -30671,7 +32270,21 @@
       "authorization": "owner subject + tenant",
       "request_keys": "conversationId",
       "response_or_state": "conversation with binding and revision",
-      "notes": "detail read used by session open and rebind; owner only"
+      "notes": "detail read used by session open and rebind; owner only",
+      "technicalOwnerTask": "P5-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-141",
@@ -30683,7 +32296,21 @@
       "authorization": "owner subject + tenant",
       "request_keys": "limit;cursor",
       "response_or_state": "message page with nextCursor",
-      "notes": "old messages keep their fixed binding"
+      "notes": "old messages keep their fixed binding",
+      "technicalOwnerTask": "P5-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-142",
@@ -30695,7 +32322,21 @@
       "authorization": "owner subject + tenant",
       "request_keys": "none",
       "response_or_state": "turn state and stored answer",
-      "notes": "used for partial and failure states"
+      "notes": "used for partial and failure states",
+      "technicalOwnerTask": "P5-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-143",
@@ -30707,7 +32348,21 @@
       "authorization": "owner subject + tenant",
       "request_keys": "none",
       "response_or_state": "source step and evidence reference",
-      "notes": "fixed turn and step"
+      "notes": "fixed turn and step",
+      "technicalOwnerTask": "P5-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-144",
@@ -30719,7 +32374,21 @@
       "authorization": "owner subject + tenant",
       "request_keys": "none",
       "response_or_state": "fault chain context",
-      "notes": "read reauthorizes current scope"
+      "notes": "read reauthorizes current scope",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-145",
@@ -30731,7 +32400,21 @@
       "authorization": "owner subject + operator",
       "request_keys": "faultChainRequest;Idempotency-Key",
       "response_or_state": "202 job with fixed request",
-      "notes": "does not create a second agent loop"
+      "notes": "does not create a second agent loop",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 79,
+          "sha256": "sha256:ad9f163f325e0c2f1e99076ca7a8c32048c13ede522887b605c5c13e3da2a45d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-146",
@@ -30743,7 +32426,21 @@
       "authorization": "operator",
       "request_keys": "text;clusterUid",
       "response_or_state": "intent projection",
-      "notes": "no model quality claim"
+      "notes": "no model quality claim",
+      "technicalOwnerTask": "P5-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_intent.go",
+          "symbol": "interpret",
+          "line": 10,
+          "sha256": "sha256:49f466f1cda5ed947874e85cc80e7b6d4a996589d4dfb86ca9a76dc3931b0b1f",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-147",
@@ -30755,7 +32452,21 @@
       "authorization": "operator + resource scope",
       "request_keys": "selector;clusterUid;timeRange",
       "response_or_state": "resolved canonical resource",
-      "notes": "ambiguous or denied returns explicit state"
+      "notes": "ambiguous or denied returns explicit state",
+      "technicalOwnerTask": "P5-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_resolve.go",
+          "symbol": "resolveResource",
+          "line": 12,
+          "sha256": "sha256:b3f3f1f0ac0ffb8ea4e043ed5242dedb9ba4ac9b9cd04fe409a6c2b11a579664",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-148",
@@ -30767,7 +32478,21 @@
       "authorization": "platform_admin",
       "request_keys": "turnId;held;reason",
       "response_or_state": "hold state on turn",
-      "notes": "retention boundary; not a business fact edit"
+      "notes": "retention boundary; not a business fact edit",
+      "technicalOwnerTask": "P5-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/assistant_hold.go",
+          "symbol": "legalHold",
+          "line": 10,
+          "sha256": "sha256:fb7ecb57ab69361bfa43d68ed264da7ab7dbec349b7defc47ba925642386eba9",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-149",
@@ -30779,7 +32504,21 @@
       "authorization": "platform_admin",
       "request_keys": "cursor;limit",
       "response_or_state": "evidence hold list",
-      "notes": "separate from assistant turn holds"
+      "notes": "separate from assistant turn holds",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/legal_hold_pagination.go",
+          "symbol": "listLegalHolds",
+          "line": 15,
+          "sha256": "sha256:fa9e2599d32949928cba38a08de79ba093411fa4ebdf6551a343579d5d33424c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-150",
@@ -30791,7 +32530,21 @@
       "authorization": "platform_admin",
       "request_keys": "evidenceId;hold;Idempotency-Key",
       "response_or_state": "evidence hold state",
-      "notes": "evidence retention only"
+      "notes": "evidence retention only",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/legal_hold_handlers.go",
+          "symbol": "legalHold",
+          "line": 26,
+          "sha256": "sha256:f94b0bcf9dd01bf5b25cc966f36f533aaf060ba6ba4be70fab851fd4ef8d041d",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-151",
@@ -30803,7 +32556,21 @@
       "authorization": "operator",
       "request_keys": "action-plan/v2 body;Idempotency-Key",
       "response_or_state": "persisted suggestion with state suggested",
-      "notes": "grants no execution authority"
+      "notes": "grants no execution authority",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-152",
@@ -30815,7 +32582,21 @@
       "authorization": "operator + target scope",
       "request_keys": "none",
       "response_or_state": "plan content and state",
-      "notes": "revalidates resource scope"
+      "notes": "revalidates resource scope",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-153",
@@ -30827,7 +32608,21 @@
       "authorization": "operator + target scope",
       "request_keys": "empty body;Idempotency-Key",
       "response_or_state": "state accepted",
-      "notes": "does not execute the command"
+      "notes": "does not execute the command",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-154",
@@ -30839,7 +32634,21 @@
       "authorization": "operator + target scope",
       "request_keys": "empty body;Idempotency-Key",
       "response_or_state": "state dismissed",
-      "notes": "does not execute the command"
+      "notes": "does not execute the command",
+      "technicalOwnerTask": "P6-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-155",
@@ -30851,7 +32660,21 @@
       "authorization": "platform_admin",
       "request_keys": "none",
       "response_or_state": "draft content and revision",
-      "notes": "used by policy detail"
+      "notes": "used by policy detail",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "getDraft",
+          "line": 333,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-156",
@@ -30863,7 +32686,21 @@
       "authorization": "platform_admin + step-up",
       "request_keys": "draftId;expectedRevision;Idempotency-Key",
       "response_or_state": "immutable signed version",
-      "notes": "trust store required; no bypass"
+      "notes": "trust store required; no bypass",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "publishPolicyBundle",
+          "line": 153,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-157",
@@ -30875,7 +32712,21 @@
       "authorization": "platform_admin + step-up",
       "request_keys": "expectedRevision;targetRevision;Idempotency-Key",
       "response_or_state": "registration rollback revision",
-      "notes": "does not grant data qualification"
+      "notes": "does not grant data qualification",
+      "technicalOwnerTask": "P7-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/source_handlers.go",
+          "symbol": "rollbackSourceRegistration",
+          "line": 203,
+          "sha256": "sha256:110828c88f4b2a478e548defc0146cf92dbf2069df1b246825e8cd5f02a1950f",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-158",
@@ -30887,7 +32738,21 @@
       "authorization": "operator + incident scope",
       "request_keys": "incidentId",
       "response_or_state": "current RCA view",
-      "notes": "uses fixed revision"
+      "notes": "uses fixed revision",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-159",
@@ -30899,7 +32764,21 @@
       "authorization": "operator + incident scope",
       "request_keys": "incidentId;cursor;limit",
       "response_or_state": "RCA revision page",
-      "notes": "old revisions remain readable under current authorization"
+      "notes": "old revisions remain readable under current authorization",
+      "technicalOwnerTask": "P4-05",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "read",
+          "line": 303,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-160",
@@ -30911,7 +32790,21 @@
       "authorization": "operator + incident scope",
       "request_keys": "expectedRevision;findingIds;reason;Idempotency-Key",
       "response_or_state": "new incident and timeline",
-      "notes": "source findings unchanged"
+      "notes": "source findings unchanged",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-161",
@@ -30923,7 +32816,21 @@
       "authorization": "operator + both incident scopes",
       "request_keys": "sourceIncidentId;targetIncidentId;targetRevision;expectedRevision;reason;Idempotency-Key",
       "response_or_state": "merged incident and timeline",
-      "notes": "no source fact rewrite"
+      "notes": "no source fact rewrite",
+      "technicalOwnerTask": "P4-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-162",
@@ -30935,7 +32842,21 @@
       "authorization": "bound publisher only",
       "request_keys": "finding envelope v1;Idempotency-Key",
       "response_or_state": "409 CAPABILITY_DISABLED",
-      "notes": "historically disabled; v2 required"
+      "notes": "historically disabled; v2 required",
+      "technicalOwnerTask": "P4-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-163",
@@ -30947,7 +32868,21 @@
       "authorization": "explicit ingestion binding",
       "request_keys": "finding-envelope/v2;Idempotency-Key",
       "response_or_state": "accepted or duplicate disposition",
-      "notes": "binding must match tenant and subject"
+      "notes": "binding must match tenant and subject",
+      "technicalOwnerTask": "P4-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/sp05_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 34,
+          "sha256": "sha256:ad0b37c1aab6ab0910d2f30a99ebab629ae3ab5b8e16e986c3bf856ce7eb8978",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-164",
@@ -30959,7 +32894,21 @@
       "authorization": "platform_admin",
       "request_keys": "none",
       "response_or_state": "current tenant only",
-      "notes": "not a tenant list; multi-tenant admin missing"
+      "notes": "not a tenant list; multi-tenant admin missing",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/tenant_handlers.go",
+          "symbol": "getTenants",
+          "line": 86,
+          "sha256": "sha256:38e2074bf14de2fc8d4566adc222b828a71dc3eb22855e5111f8e7675887d7c4",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-165",
@@ -30971,7 +32920,21 @@
       "authorization": "platform_admin + step-up",
       "request_keys": "slug;displayName;Idempotency-Key",
       "response_or_state": "tenant record",
-      "notes": "no client tenant selection at login"
+      "notes": "no client tenant selection at login",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/tenant_handlers.go",
+          "symbol": "createTenant",
+          "line": 120,
+          "sha256": "sha256:38e2074bf14de2fc8d4566adc222b828a71dc3eb22855e5111f8e7675887d7c4",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-166",
@@ -30983,7 +32946,21 @@
       "authorization": "platform_admin",
       "request_keys": "logicalName;cursor;limit",
       "response_or_state": "published tool versions",
-      "notes": "read-only tool catalog"
+      "notes": "read-only tool catalog",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/config_handlers.go",
+          "symbol": "getTools",
+          "line": 56,
+          "sha256": "sha256:7b6568a7ee1102571e2b9cb3d515845871bd4992064481e1012e1d956868728c",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-167",
@@ -30995,7 +32972,21 @@
       "authorization": "platform_admin + step-up",
       "request_keys": "report;Idempotency-Key",
       "response_or_state": "host onboarding receipt",
-      "notes": "does not install third-party components"
+      "notes": "does not install third-party components",
+      "technicalOwnerTask": "P7-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/action_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 83,
+          "sha256": "sha256:3190fa2b4d5448a8d7fc5d188577654e12e481b0a314ee70cdff0c062f6ab269",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-168",
@@ -31007,7 +32998,28 @@
       "authorization": "owner subject + tenant + reauthorization",
       "request_keys": "clusterUid;queryId",
       "response_or_state": "resultView with population; samples; statistics; coverage; truncation",
-      "notes": "ui-v12-observability/v1 resultView; expired result returns result_expired; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; bounded fixed result, no result pagination; r39 authorized expiry returns 410 RESULT_EXPIRED; no result body; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md"
+      "notes": "ui-v12-observability/v1 resultView; expired result returns result_expired; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; bounded fixed result, no result pagination; r39 authorized expiry returns 410 RESULT_EXPIRED; no result body; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md",
+      "technicalOwnerTask": "P3-02",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/observation_handlers.go",
+          "symbol": "serveObservation",
+          "line": 17,
+          "sha256": "sha256:b6d716308df5bdc96d048377945c2c195844a7fbc8b98a00542a6127bd8988b0",
+          "currentSourceMatchesSnapshot": true
+        },
+        {
+          "path": "internal/app/observation_queries.go",
+          "symbol": "serveObservationRequest",
+          "line": 133,
+          "sha256": "sha256:0980678d7375998f4ec45937bd1e74f7cffaa38829931aa61bc1b83ee182e46a",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-169",
@@ -31019,7 +33031,13 @@
       "authorization": "operator capability projection",
       "request_keys": "clusterUid;taskKind",
       "response_or_state": "runOptionView list with admission and worker state",
-      "notes": "ui-v12-model/v1 runOptionView; connection exists does not mean runnable"
+      "notes": "ui-v12-model/v1 runOptionView; connection exists does not mean runnable",
+      "technicalOwnerTask": "P5-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-170",
@@ -31031,7 +33049,21 @@
       "authorization": "platform_admin + step-up",
       "request_keys": "legacySubject;userId;basis=verified_inventory;evidenceDigest;expectedUserRevision",
       "response_or_state": "subjectMappingView",
-      "notes": "ui-v12-identity/v1 subjectMappingRequest; no confirmExplicit/matchBy/loginName fields; r9 source only: reviewed inventory import prerequisite; exact native ID/subject; no role inheritance or history-read authorization; migration56 unexecuted"
+      "notes": "ui-v12-identity/v1 subjectMappingRequest; no confirmExplicit/matchBy/loginName fields; r9 source only: reviewed inventory import prerequisite; exact native ID/subject; no role inheritance or history-read authorization; migration56 unexecuted",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "ServeHTTP",
+          "line": 66,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-171",
@@ -31043,7 +33075,21 @@
       "authorization": "platform_admin",
       "request_keys": "userId;legacySubject;cursor;limit",
       "response_or_state": "subjectMappingView list",
-      "notes": "ui-v12-identity/v1 subjectMappingView; r9 source only: reviewed inventory import prerequisite; exact native ID/subject; no role inheritance or history-read authorization; migration56 unexecuted"
+      "notes": "ui-v12-identity/v1 subjectMappingView; r9 source only: reviewed inventory import prerequisite; exact native ID/subject; no role inheritance or history-read authorization; migration56 unexecuted",
+      "technicalOwnerTask": "P2-04",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_users.go",
+          "symbol": "listMappings",
+          "line": 309,
+          "sha256": "sha256:30db06f97eb4639321f0b2dc6a4eeb12092c8373ea6903fba6528f0b0d69e5f8",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-172",
@@ -31055,7 +33101,21 @@
       "authorization": "authenticated user + credential version",
       "request_keys": "method;expectedCredentialVersion",
       "response_or_state": "mfaEnrollmentCreated with one-time otpauthUri",
-      "notes": "ui-v12-stepup/v1 mfaEnrollmentCreateRequest; provisioning secret returned once"
+      "notes": "ui-v12-stepup/v1 mfaEnrollmentCreateRequest; provisioning secret returned once",
+      "technicalOwnerTask": "P2-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-173",
@@ -31067,7 +33127,21 @@
       "authorization": "authenticated user + enrollment revision",
       "request_keys": "totpCode;expectedEnrollmentRevision;stepUp{challengeId;sessionRef}",
       "response_or_state": "mfaEnrollmentVerifyResult with recoveryCodes",
-      "notes": "ui-v12-stepup/v1 mfaEnrollmentVerifyRequest; stepUp binding is required; cookie+TOTP alone is insufficient"
+      "notes": "ui-v12-stepup/v1 mfaEnrollmentVerifyRequest; stepUp binding is required; cookie+TOTP alone is insufficient",
+      "technicalOwnerTask": "P2-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-174",
@@ -31079,7 +33153,21 @@
       "authorization": "authenticated user",
       "request_keys": "none",
       "response_or_state": "mfaEnrollmentView without provisioning secret",
-      "notes": "ui-v12-stepup/v1 mfaEnrollmentView"
+      "notes": "ui-v12-stepup/v1 mfaEnrollmentView",
+      "technicalOwnerTask": "P2-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-175",
@@ -31091,7 +33179,21 @@
       "authorization": "authenticated user + challenge",
       "request_keys": "challengeId;recoveryCode;expectedChallengeRevision",
       "response_or_state": "recoveryCodeVerifyResult; sessions revoked; mustReenrollMfa",
-      "notes": "ui-v12-stepup/v1 recoveryCodeVerifyRequest; challengeId is required and cannot be inferred from cookie"
+      "notes": "ui-v12-stepup/v1 recoveryCodeVerifyRequest; challengeId is required and cannot be inferred from cookie",
+      "technicalOwnerTask": "P2-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-176",
@@ -31103,7 +33205,21 @@
       "authorization": "platform_admin + high-risk step-up",
       "request_keys": "userId;confirmLoginName;reason;expectedUserRevision;expectedCredentialVersion",
       "response_or_state": "adminMfaResetResult with sessionsRevoked; writeRecheck; auditRecordId",
-      "notes": "ui-v12-stepup/v1; target login name comparison and audit in one transaction"
+      "notes": "ui-v12-stepup/v1; target login name comparison and audit in one transaction",
+      "technicalOwnerTask": "P2-03",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/native_mfa.go",
+          "symbol": "ServeHTTP",
+          "line": 42,
+          "sha256": "sha256:6e635aa0c763c92eafffb92e158dcbca5698c1dc74f45c4f0103cb08e3182f81",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-177",
@@ -31115,7 +33231,13 @@
       "authorization": "platform_admin",
       "request_keys": "draftId;expectedRevision",
       "response_or_state": "compile and signature-check result only; no version created; no activation",
-      "notes": "validation-only; must not publish, sign a version, activate or write registry_versions; policy publish remains C-156"
+      "notes": "validation-only; must not publish, sign a version, activate or write registry_versions; policy publish remains C-156",
+      "technicalOwnerTask": "P7-06",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": false,
+      "implementationReferenceSnapshot": [],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-178",
@@ -31127,7 +33249,21 @@
       "authorization": "NativeSession Operator+当前cluster/namespace/resource范围",
       "request_keys": "clusterUid;canonicalId",
       "response_or_state": "固定Pod指标来源资格/覆盖窗口/水位;当前签名owner复核",
-      "notes": "evidence/gpt-live-metrics-r51/README.md; stateless native query without AI Job/history; partial coverage"
+      "notes": "evidence/gpt-live-metrics-r51/README.md; stateless native query without AI Job/history; partial coverage",
+      "technicalOwnerTask": "P4-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/metrics_handlers.go",
+          "symbol": "serveMetrics",
+          "line": 44,
+          "sha256": "sha256:7e321de1fb16825218c8caac34e9790693fe548c3ebafeff62244387514d12dd",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
       "contract_id": "C-179",
@@ -31139,7 +33275,21 @@
       "authorization": "NativeSession Operator+CSRF+当前范围双检",
       "request_keys": "clusterUid;canonicalId;intent",
       "response_or_state": "CPU/内存/重启/phase固定模板结果和来源证明",
-      "notes": "拒绝原始PromQL/来源覆盖; evidence/gpt-live-metrics-r51/README.md; no durable query/history contract"
+      "notes": "拒绝原始PromQL/来源覆盖; evidence/gpt-live-metrics-r51/README.md; no durable query/history contract",
+      "technicalOwnerTask": "P4-01",
+      "ownerInventorySource": "docs/plans/contract-owners.json",
+      "ownerSnapshotAsOf": "2026-11-30",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/metrics_handlers.go",
+          "symbol": "serveMetrics",
+          "line": 44,
+          "sha256": "sha256:7e321de1fb16825218c8caac34e9790693fe548c3ebafeff62244387514d12dd",
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
+      "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     }
   ],
   "formalImplementationTasks": [
@@ -32698,5 +34848,6 @@
     "acceptanceBasis": "Component-scoped revalidation: only opsctl and its corresponding source changed; earlier installation/restart observations retain their original payload digests and apply through identical images/charts and unchanged installer paths. No new whole-environment reinstall or host reboot was performed for this tool-only fix.",
     "runtimeEvidenceOriginalPayloadDigest": "sha256:f1870c692d8f1af9180face903f16c3012d6fea8770697014b7e5b0d99f0b720",
     "evidenceReuseProof": "d08-release-delta-verification.json"
-  }
+  },
+  "currentDevelopmentDelivery": null
 }

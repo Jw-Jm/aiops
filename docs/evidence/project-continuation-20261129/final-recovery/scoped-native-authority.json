@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "clusterUID": "7d3082a2-6333-46de-916c-2cba2c8c1495",
+  "tenantId": "cb7bedbb-6859-4b92-8f56-5ddade9312fc",
+  "userId": "01a22a2f-1ce1-7ba8-8bbb-b513a32cf8fc",
+  "mfaEnrolled": true,
+  "passwordRotated": true,
+  "observations": [
+    {
+      "case": "active MFA account without operational grant",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "case": "operator resource scope",
+      "status": 200,
+      "rows": 199,
+      "allNamespaces": "ops-system"
+    },
+    {
+      "case": "authorized retained evidence for an actually deleted Pod UID",
+      "status": 200,
+      "evidenceId": "60d06eba-647c-5ff6-b310-d41eb99c1377",
+      "deletedPodUID": "609fb424-c70d-4835-9ae1-da50e8ebc394",
+      "currentPodAbsent": true
+    },
+    {
+      "case": "retained evidence outside namespace grant",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "case": "operator does not gain platform_admin",
+      "path": "/api/v1/admin/users",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "case": "operator does not gain platform_admin",
+      "path": "/api/v1/admin/model-connections",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "case": "spoofed tenant header cannot switch server-bound native tenant",
+      "status": 200,
+      "authenticatedTenantUnchanged": true
+    },
+    {
+      "case": "ungranted cluster scope",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "case": "old cookie after grant withdrawal",
+      "status": 401,
+      "denied": true,
+      "reauthenticated": false
+    },
+    {
+      "case": "old cookie archived evidence after withdrawal",
+      "status": 401,
+      "denied": true,
+      "reauthenticated": false
+    }
+  ],
+  "scope": "real HTTP/account/role, current scope and a retained deleted-Pod UID; not all historical identities, concurrent races or SSE"
+}

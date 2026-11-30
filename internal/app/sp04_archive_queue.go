@@ -12,9 +12,9 @@ import (
 	"time"
 )
 
-// One queue per cluster holds only IDs of durable encrypted intents. Backpressure
-// forces a collector retry and is visible in Graph health; it never drops a
-// short-lived fact while advertising complete collection.
+// One bounded queue per cluster holds durable intent IDs or transient snapshots
+// whose Prepare must be retried. Only a committed intent is acknowledged to the
+// collector; backpressure and failed preparation remain visible in Graph health.
 type projectionArchiveQueue struct {
 	ctx       context.Context
 	cluster   SP04Cluster
@@ -25,14 +25,22 @@ type projectionArchiveQueue struct {
 	pending   map[string]bool
 	failed    map[string]bool
 	conflicts map[string]bool
+	preparing map[string]bool
+	prepare   func(context.Context, unstructured.Unstructured) (uuid.UUID, error)
 }
 type projectionJob struct {
-	key string
-	id  uuid.UUID
+	key    string
+	id     uuid.UUID
+	object *unstructured.Unstructured
 }
 
+var errProjectionArchivePreparing = errors.New("projection archive preparation pending")
+
 func newProjectionArchiveQueue(ctx context.Context, cluster SP04Cluster, g *graph.Graph, archive *evidence.ArchiveService, group *sync.WaitGroup) *projectionArchiveQueue {
-	q := &projectionArchiveQueue{ctx: ctx, cluster: cluster, graph: g, archive: archive, jobs: make(chan projectionJob, 256), pending: map[string]bool{}, failed: map[string]bool{}}
+	q := &projectionArchiveQueue{ctx: ctx, cluster: cluster, graph: g, archive: archive, jobs: make(chan projectionJob, 256), pending: map[string]bool{}, failed: map[string]bool{}, preparing: map[string]bool{}}
+	q.prepare = func(ctx context.Context, object unstructured.Unstructured) (uuid.UUID, error) {
+		return prepareProjection(ctx, cluster, object, archive)
+	}
 	for i := 0; i < 4; i++ {
 		group.Add(1)
 		go func() { defer group.Done(); q.run() }()
@@ -59,8 +67,12 @@ func (q *projectionArchiveQueue) enqueue(o unstructured.Unstructured) error {
 		q.mu.Unlock()
 		return nil
 	}
+	if q.preparing[key] {
+		q.mu.Unlock()
+		return errProjectionArchivePreparing
+	}
 	q.mu.Unlock()
-	id, err := prepareProjection(q.ctx, q.cluster, o, q.archive)
+	id, err := q.prepare(q.ctx, o)
 	if err != nil {
 		q.mu.Lock()
 		if errors.Is(err, errProjectionArchiveConflict) {
@@ -68,8 +80,20 @@ func (q *projectionArchiveQueue) enqueue(o unstructured.Unstructured) error {
 				q.conflicts = map[string]bool{}
 			}
 			q.conflicts[key] = true
+			q.failed[key] = true
+		} else if errors.Is(err, evidence.ErrBudget) {
+			q.failed[key] = true
+		} else if !q.preparing[key] {
+			// Preserve this exact observation when the next watch snapshot has
+			// already advanced its RV. Never acknowledge it before Prepare commits.
+			select {
+			case q.jobs <- projectionJob{key: key, object: o.DeepCopy()}:
+				q.preparing[key] = true
+				q.failed[key] = true
+			default:
+				q.failed["backpressure"] = true
+			}
 		}
-		q.failed[key] = true
 		q.healthLocked()
 		q.mu.Unlock()
 		return err
@@ -86,7 +110,7 @@ func (q *projectionArchiveQueue) enqueue(o unstructured.Unstructured) error {
 		return nil
 	}
 	select {
-	case q.jobs <- projectionJob{key, id}:
+	case q.jobs <- projectionJob{key: key, id: id}:
 		q.pending[key] = true
 		delete(q.failed, "backpressure")
 		q.healthLocked()
@@ -108,7 +132,22 @@ func (q *projectionArchiveQueue) run() {
 		reported := false
 		for q.ctx.Err() == nil {
 			bounded, cancel := context.WithTimeout(q.ctx, projectionArchiveTimeout)
-			err := q.archive.Recover(bounded, uuid.MustParse(q.cluster.Tenant), job.id)
+			var err error
+			if job.object != nil {
+				job.id, err = q.prepare(bounded, *job.object)
+				if err == nil {
+					q.mu.Lock()
+					delete(q.preparing, job.key)
+					if job.id != uuid.Nil {
+						q.pending[job.key] = true
+					}
+					q.mu.Unlock()
+					job.object = nil
+				}
+			}
+			if err == nil && job.id != uuid.Nil {
+				err = q.archive.Recover(bounded, uuid.MustParse(q.cluster.Tenant), job.id)
+			}
 			cancel()
 			q.mu.Lock()
 			if err == nil {
@@ -120,6 +159,13 @@ func (q *projectionArchiveQueue) run() {
 			}
 			if err != nil {
 				q.failed[job.key] = true
+				if errors.Is(err, errProjectionArchiveConflict) {
+					if q.conflicts == nil {
+						q.conflicts = map[string]bool{}
+					}
+					q.conflicts[job.key] = true
+					delete(q.preparing, job.key)
+				}
 				if !reported {
 					slog.Warn("Projection archive recovery unavailable", "evidenceId", job.id, "error", evidence.Redact(err.Error()))
 					reported = true
@@ -127,7 +173,7 @@ func (q *projectionArchiveQueue) run() {
 			}
 			q.healthLocked()
 			q.mu.Unlock()
-			if err == nil {
+			if err == nil || errors.Is(err, errProjectionArchiveConflict) {
 				break
 			}
 			select {

@@ -1,0 +1,73 @@
+{
+  "data": {
+    "tenantId": "cb7bedbb-6859-4b92-8f56-5ddade9312fc",
+    "draftId": "01a22a22-4b76-7e37-bc52-15e9b375c06b",
+    "kind": "recipe",
+    "logicalName": "pod-crashloop-failure",
+    "revision": 1,
+    "content": {
+      "name": "pod-crashloop-failure",
+      "entry": [
+        "Pod",
+        "Event"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "pod-crash-failing",
+        "container-backoff-error",
+        "pod-path"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v1",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "pod_crash_loop",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "pod-crash-failing",
+          "required": true,
+          "predicate": "pod-crash-failing/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "container-backoff-error",
+          "required": true,
+          "predicate": "container-backoff-error/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "pod-path",
+          "required": true,
+          "predicate": "pod-path/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "status": "draft",
+    "updatedBy": "user:01a22a13-9ff9-7e8a-b176-ed065e268e86",
+    "createdAt": "2026-11-30T01:47:00.34298Z",
+    "updatedAt": "2026-11-30T01:47:00.34298Z"
+  },
+  "requestId": "01a22a22-4b72-7b72-83d4-25f92c22d22e"
+}

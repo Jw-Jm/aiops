@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "clusterUID": "71249c9a-e780-42f8-9fac-f925d82bd2ba",
+  "tenantId": "6db599a2-e4b2-4c92-831e-eccaa4862f65",
+  "userId": "01a229fc-4ce6-72d5-81c8-3d5c0b5f2ecc",
+  "mfaEnrolled": true,
+  "passwordRotated": true,
+  "observations": [
+    {
+      "case": "active MFA account without operational grant",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "case": "operator resource scope",
+      "status": 200,
+      "rows": 199,
+      "allNamespaces": "ops-system"
+    },
+    {
+      "case": "operator does not gain platform_admin",
+      "path": "/api/v1/admin/users",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "case": "operator does not gain platform_admin",
+      "path": "/api/v1/admin/model-connections",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "case": "spoofed tenant header cannot switch server-bound native tenant",
+      "status": 200,
+      "authenticatedTenantUnchanged": true
+    },
+    {
+      "case": "ungranted cluster scope",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "case": "old cookie after grant withdrawal",
+      "status": 401,
+      "denied": true,
+      "reauthenticated": false
+    }
+  ],
+  "scope": "real HTTP/account/role and current resource scope; no historical-identity or all-SSE claim"
+}

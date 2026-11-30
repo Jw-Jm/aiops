@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/mssc/Documents/Code/ops/platform/docs/evidence/project-continuation-20261129/verify-scoped-native-authority.py", line 116, in <module>
+    status, _ = operator.call('GET', '/api/v1/resources?clusterUid=' + cluster, expected=(401, 403), tenant_id=str(uuid.uuid4()))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/Documents/Code/ops/platform/docs/evidence/project-continuation-20261129/verify-scoped-native-authority.py", line 56, in call
+    assert status in expected, f'{method} {path}: {status} {data.get("code", "unexpected response")}'
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: GET /api/v1/resources?clusterUid=71249c9a-e780-42f8-9fac-f925d82bd2ba: 200 unexpected response

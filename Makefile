@@ -59,7 +59,7 @@ check-delivery: check-generated check-runtime-source
 	$(GO) test ./test/contract -run '^TestDeliveryPreparation' -count=1
 
 lint:
-	$(GO) vet ./...
+	$(GO) vet $(GO_UNIT_PACKAGES) ./api/... ./bundle/... ./policies/... ./test/... ./scripts/deepflow-dev/...
 
 test-unit:
 	@mkdir -p artifacts/test-reports

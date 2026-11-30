@@ -1,0 +1,79 @@
+{
+  "data": {
+    "referenceCount": 0,
+    "referenceCountScope": "",
+    "signatureVerified": false,
+    "digestVerified": false,
+    "tenantId": "cb7bedbb-6859-4b92-8f56-5ddade9312fc",
+    "versionId": "01a22a24-2046-7ad9-9aa3-ae16044fa098",
+    "draftId": "01a22a23-ab10-79af-af5d-8fbaa666425a",
+    "kind": "recipe",
+    "logicalName": "node-failure",
+    "versionNumber": 1,
+    "content": {
+      "name": "node-failure",
+      "entry": [
+        "Node",
+        "Pod"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "node-not-ready",
+        "node-causal-evidence",
+        "node-path"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v2",
+      "graphPlan": "single-query/v1",
+      "postCheck": "fresh-required-evidence/v1",
+      "graphDepth": 2,
+      "candidateType": "node_runtime_failure",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "node-not-ready",
+          "required": true,
+          "predicate": "node-not-ready/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "node-causal-evidence",
+          "required": true,
+          "predicate": "node-runtime-or-located-fatal-dimm/v2",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "node-path",
+          "required": true,
+          "predicate": "node-path/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "digest": "sha256:8673849b34ea0ca6894666db6cc3eae7cc5c29b742334e87b2216d1c14ab58be",
+    "signature": "ACbnzWEFWP80nkyI7EkiZ2gPoazgfSHCRE9/K4+6AHG0sFiT8hstkoihcEu6yIX8Jr7uiwAAD/Mk6F3v9WQhBg==",
+    "signerKeyId": "owned-acceptance",
+    "publishedBy": "user:01a22a13-9ff9-7e8a-b176-ed065e268e86",
+    "publishedAt": "2026-11-30T01:49:00.358768Z"
+  },
+  "requestId": "01a22a24-203e-7d15-89a0-7299e48bc86c"
+}
