@@ -24,6 +24,12 @@ type clusterCredentialTransport struct {
 	file string
 }
 
+func (t clusterCredentialTransport) CloseIdleConnections() {
+	if closer, ok := t.base.(interface{ CloseIdleConnections() }); ok {
+		closer.CloseIdleConnections()
+	}
+}
+
 func (t clusterCredentialTransport) RoundTrip(request *http.Request) (*http.Response, error) {
 	token, err := readProjectedToken(t.file)
 	if err != nil {

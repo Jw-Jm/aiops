@@ -73,7 +73,10 @@ type SP04Config struct {
 }
 
 func loadSP04() (*SP04Config, error) {
-	path := os.Getenv("SP04_RUNTIME_FILE")
+	return loadSP04File(os.Getenv("SP04_RUNTIME_FILE"), os.Getenv("SP04_OWNER_ENDPOINT"))
+}
+
+func loadSP04File(path, ownerOverride string) (*SP04Config, error) {
 	if path == "" {
 		return nil, nil
 	}
@@ -109,8 +112,8 @@ func loadSP04() (*SP04Config, error) {
 			seen[b.Tenant+"|"+b.Subject] = true
 		}
 	}
-	if override := os.Getenv("SP04_OWNER_ENDPOINT"); override != "" {
-		c.OwnerEndpoint = override
+	if ownerOverride != "" {
+		c.OwnerEndpoint = ownerOverride
 	}
 	return &c, nil
 }
@@ -322,6 +325,14 @@ func validateCollectorScope(cluster SP04Cluster, binding evidence.Binding) error
 	if binding.ScopeMapping.NativeTenant != "" {
 		return errors.New("Kubernetes collection does not support a native tenant data scope")
 	}
+	if len(binding.ScopeMapping.Scopes["cluster"]) != 1 || binding.ScopeMapping.Scopes["cluster"][0] != cluster.ClusterUID {
+		return errors.New("Kubernetes collection cluster scope does not match its identity")
+	}
+	for dimension := range binding.ScopeMapping.Scopes {
+		if dimension != "cluster" && dimension != "namespace" {
+			return errors.New("unsupported Kubernetes collection scope dimension")
+		}
+	}
 	registered := map[string]bool{}
 	for _, namespace := range binding.ScopeMapping.Scopes["namespace"] {
 		if !validNamespaceName(namespace) || registered[namespace] {
@@ -362,22 +373,32 @@ func validateCollectorScope(cluster SP04Cluster, binding evidence.Binding) error
 func validNamespaceName(value string) bool {
 	return value != "" && len(value) <= 63 && len(validation.IsDNS1123Label(value)) == 0
 }
-func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.ArchiveService, runtime *observability.Runtime, auditVerifier ...AuditRangeVerifier) (func(), error) {
-	c, err := loadSP04()
-	if err != nil {
-		return nil, err
-	}
-	if c == nil {
-		return func() {}, nil
-	}
+func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.ArchiveService, runtime *observability.Runtime, c *SP04Config, auditVerifier ...AuditRangeVerifier) (func(), error) {
 	if c.ListenAddress == "" || !c.endpointAllowed(c.OwnerEndpoint) || c.ArchiveBackendLogicalID == "" {
 		return nil, errors.New("SP04 Worker listener/route/archive identity invalid")
 	}
+	runContext, cancel := context.WithCancel(ctx)
+	var group sync.WaitGroup
+	handlers := map[string]graph.InternalHandler{}
+	initialized := false
+	clients := []func(){}
+	closeClients := func() {
+		for _, close := range clients {
+			close()
+		}
+	}
+	defer func() {
+		if !initialized {
+			cancel()
+			group.Wait()
+			closeClients()
+		}
+	}()
 	key, err := os.ReadFile(c.ContextPublicKeyFile)
 	if err != nil || len(key) != ed25519.PublicKeySize {
 		return nil, errors.New("SP04 context verification key invalid")
 	}
-	tlsConfig, trust, err := c.tls(ctx, true)
+	tlsConfig, trust, err := c.tls(runContext, true)
 	if err != nil {
 		return nil, err
 	}
@@ -388,17 +409,15 @@ func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 		}
 		seenSources[source.Binding.SourceID] = true
 	}
-	archive.BackendLogicalID = c.ArchiveBackendLogicalID
-	runContext, cancel := context.WithCancel(ctx)
-	var group sync.WaitGroup
-	handlers := map[string]graph.InternalHandler{}
-	initialized := false
-	defer func() {
-		if !initialized {
-			cancel()
-			group.Wait()
-		}
-	}()
+	if pool == nil || archive == nil || archive.Pool == nil {
+		return nil, errors.New("SP04 database and archive service required")
+	}
+	if archive.BackendLogicalID == "" {
+		archive.BackendLogicalID = c.ArchiveBackendLogicalID
+	}
+	if archive.BackendLogicalID != c.ArchiveBackendLogicalID {
+		return nil, errors.New("SP04 archive backend identity changed")
+	}
 	for _, cluster := range c.Clusters {
 		if _, err := uuid.Parse(cluster.Tenant); err != nil {
 			cancel()
@@ -417,6 +436,7 @@ func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 			return nil, err
 		}
 
+		clients = append(clients, client.CloseIdleConnections)
 		sourceRepo := evidence.Repository{Pool: pool}
 		initialBinding, err := sourceRepo.RegisteredBinding(ctx, evidence.Binding{Tenant: cluster.Tenant, SourceID: cluster.SourceID, Revision: cluster.SourceRevision, SourceType: "kubernetes", BackendLogicalID: cluster.BackendLogicalID})
 		if err != nil {
@@ -533,7 +553,8 @@ func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 			cancel()
 			return nil, errors.New("SP04 source adapter configuration is not qualified")
 		}
-		client := &http.Client{}
+		transport := http.DefaultTransport.(*http.Transport).Clone()
+		client := &http.Client{Transport: transport}
 		if source.CAFile != "" {
 			raw, err := os.ReadFile(source.CAFile)
 			if err != nil {
@@ -545,8 +566,10 @@ func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 				cancel()
 				return nil, errors.New("source CA invalid")
 			}
-			client.Transport = &http.Transport{TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS12, RootCAs: roots}}
+			transport = &http.Transport{TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS12, RootCAs: roots}}
+			client.Transport = transport
 		}
+		clients = append(clients, transport.CloseIdleConnections)
 		if source.CredentialFile != "" {
 			base := client.Transport
 			if base == nil {
@@ -828,8 +851,11 @@ func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 		cancel()
 		shutdown, done := context.WithTimeout(context.Background(), 5*time.Second)
 		defer done()
-		_ = server.Shutdown(shutdown)
+		if err := server.Shutdown(shutdown); err != nil {
+			_ = server.Close()
+		}
 		group.Wait()
+		closeClients()
 	}, nil
 }
 func serveWorkerEvidence(w http.ResponseWriter, r *http.Request, trust auth.WorkloadTrust, key ed25519.PublicKey, pool *pgxpool.Pool, adapters map[string]evidence.Adapter, archive *evidence.ArchiveService, handlers map[string]graph.InternalHandler, metrics *observability.Metrics) {

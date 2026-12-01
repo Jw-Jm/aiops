@@ -138,6 +138,8 @@ func NewRateBudget(qps, burst int) (*RateBudget, error) {
 	budget.gate <- struct{}{}
 	return budget, nil
 }
+func (c *Client) CloseIdleConnections() { c.http.CloseIdleConnections() }
+
 func (c *Client) ShareRateBudget(b *RateBudget) error {
 	if b == nil || b.interval <= 0 || b.gate == nil {
 		return errors.New("invalid Kubernetes rate budget")

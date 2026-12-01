@@ -40,6 +40,8 @@ func TestCollectorScopeMustEqualRegisteredKubernetesScope(t *testing.T) {
 		"lease outside scope": func(c *SP04Cluster, _ *evidence.Binding) {
 			c.LeaseNamespace = "kube-system"
 		},
+		"wrong cluster mapping": func(_ *SP04Cluster, b *evidence.Binding) { b.ScopeMapping.Scopes["cluster"] = []string{"other"} },
+		"unsupported dimension": func(_ *SP04Cluster, b *evidence.Binding) { b.ScopeMapping.Scopes["project"] = []string{"other"} },
 		"registered scope widened": func(_ *SP04Cluster, b *evidence.Binding) {
 			b.ScopeMapping.Scopes["namespace"] = []string{namespace, "other"}
 		},

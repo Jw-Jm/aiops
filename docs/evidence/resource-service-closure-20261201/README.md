@@ -35,3 +35,19 @@
 复用既有覆盖事件、租户 RLS 与运行角色；没有新增表、迁移、服务或依赖。读取按每个来源/所需 GVR 使用主键倒序 LIMIT 1，不扫描保留的历史事件。`source-observation-final-race.log` 覆盖真实 SQL/受限 API 角色读取与 Worker 写证明、17 类通过、断连、修订后不继承、停用，另回归历史迁移和登记审计；`source-kubernetes-scope-final.log` 单独回归 Kubernetes 范围规则。`source-unit-contract.log`、`source-web-checks.log`、`source-web-types.log` 记录合同、前端 14 组及类型检查。
 
 这仍是 L04 的局部检查点：运行器仍固定启动时来源修订；凭据验证、只读权限核验及配置变化后的完整重新接入待完成。采集状态组件并未完成浏览器/像素验收，真实外部来源未验。原始 attempt-01 日志保留；随后改为有界索引读取后重跑 final-race。详见 `source-observation-checkpoint.json`。
+
+
+## 来源运行配置与登记修订衔接
+
+`runtime-rebind-qualified-race.log` 是本次当前源码的主要机制证据。Worker 固定本进程启动时的配置文件路径，每 5 秒核对配置与既有来源登记；只处理部署材料中已有的稳定来源 ID/端点，不发现或接管其他服务。停用来源/集群会移除运行绑定并等待旧 watch 退出；重新启用、范围收窄可在原凭据引用/版本不变且不可变原修订历史可证时采用新修订。范围必须同时落在原历史与部署材料上限内，去掉限制维度或标签、增加 namespace/租户等均不能自动放行。历史缺失、凭据轮换、范围扩展或身份变化保持待配置，不把旧连接复制为新证明。
+
+可信运行材料更新后重新核验绑定并建立新连接，不依赖重新安装平台。服务身份、监听/路由、归档后端及阶段配置保持固定；来源修改不能改变这些服务边界。替换前取消并等待旧采集器退出，关闭其私有 HTTP 连接池；启动失败也清理对应上下文。无效来源配置会禁用来源工作、保持降级，并启用同一进程内不含来源的控制路由，审计/存储证据路径继续保留，不增加服务或 Pod。修复后按固定周期重试。正常停机为可重复调用且有界的关闭过程。
+
+两条真实 Worker 测试通过竞态检查：一个覆盖实际 mTLS 监听/文件更新/边界拒绝/修复及控制路由，审计入口仍拒绝缺少签名的非法请求；另一个覆盖真实租户 SQL、修订与审计写入、17 类采集覆盖记录，以及启停→同凭据恢复→收窄后无 secondary namespace 请求→轮换后停止→显式提供匹配材料后恢复。Kubernetes 的 TLS、Bearer 校验、LIST/WATCH 与 Lease CAS 是明确的协议夹具，空清单不等于有业务数据，不能作为真实集群只读 RBAC 或真实硬件验收。图租约在新采集器重新达到资格前仍可能等待，采集证明不替代图服务可用性验收。
+
+早期记录保留：`runtime-reload-attempt-01.json` 为测试漏配归档数据库池导致 panic，补齐隔离数据库并增加启动输入检查；`runtime-reload-attempt-02.log`、旧 `runtime-reload-final-race.log` 是此前仅文件重载阶段的结果，现由主要证据取代。`registration-rebind-attempt-01/02.log` 超时的根因是夹具 bookmark 缺失类型元数据；曾尝试的空清单类型推测未证明有效，相关产品改动已撤回。`attempt-03` 首次走通，最终主要证据在撤回临时改动后重新通过，不将旧猜测记为产品缺陷。
+
+L04 仍未完成：当前机制不代替凭据验证、声明范围内的只读权限核验、OpenBao 引用与运行材料的实际关联、接入/轮换页面或真实来源验收。未重建包、未部署本批源码、未修改主环境。逐文件源码绑定与后续项见 `runtime-rebind-checkpoint.json`。
+
+
+本次相关五包（app、Kubernetes、graph、HTTP、source）的竞态单元检查见 `runtime-rebind-unit-scoped-race.log`，均通过。套件选择沿用 Makefile `test-unit` 对容量及 native 测试的明确分离。最初直接按包运行误带 20K 容量测量，确认仍在运行后仅取消本次拥有的该测量进程，保留 `runtime-rebind-unit-race.log` 与 `runtime-rebind-unit-selection.json`，不把容量测量记为通过；随后按仓库既定单元选择重跑通过。没有通过环境变量豁免或修改容量门槛。
