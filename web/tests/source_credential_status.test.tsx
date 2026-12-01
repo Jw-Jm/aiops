@@ -88,3 +88,19 @@ describe("source credential observations", () => {
     expect(screen.queryByText(/新凭据尚未生效/)).toBeNull();
   });
 });
+
+it("does not call failed Kubernetes checks an effective credential", () => {
+  render(
+    <CredentialStatus
+      credentialRevision={2}
+      value={{
+        state: "unavailable",
+        reason: "readonly_check_unavailable",
+        sourceRevision: 3,
+        credentialRevision: 0,
+      }}
+    />,
+  );
+  expect(screen.getByText("运行凭据暂无有效核验证明")).toBeTruthy();
+  expect(screen.queryByText("运行凭据与登记引用一致")).toBeNull();
+});

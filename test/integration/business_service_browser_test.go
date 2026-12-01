@@ -12,7 +12,7 @@ import (
 
 // Only metadata catalog responses are fixtures. Ownership, identity, authorization,
 // mutation, idempotency and incident reads use the actual Foundation and test PG.
-func runBusinessServiceBrowser(t *testing.T, foundation http.Handler, session mfaSession, config map[string]any, output string) {
+func runBusinessServiceBrowser(t *testing.T, foundation http.Handler, session mfaSession, config map[string]any, output string, driver ...string) {
 	t.Helper()
 	root, err := filepath.Abs("../..")
 	if err != nil {
@@ -46,7 +46,11 @@ func runBusinessServiceBrowser(t *testing.T, foundation http.Handler, session mf
 	if err = os.WriteFile(path, raw, 0600); err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.Command("node", filepath.Join(root, "web", "tests", "v12", "business-service-browser.mjs"), path)
+	script := "business-service-browser.mjs"
+	if len(driver) > 0 {
+		script = driver[0]
+	}
+	cmd := exec.Command("node", filepath.Join(root, "web", "tests", "v12", script), path)
 	cmd.Dir = root
 	if out, e := cmd.CombinedOutput(); e != nil {
 		t.Fatalf("ownership browser: %v %s", e, out)

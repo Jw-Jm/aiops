@@ -44,6 +44,7 @@ type ClientConfig struct {
 	BundleDirectory string
 	ServiceDomain   string
 	ExpectedVersion string
+	NotificationKey string
 	NativeMFAKey    string
 }
 
@@ -65,6 +66,7 @@ type Client struct {
 	bundleDirectory string
 	serviceDomain   string
 	expectedVersion string
+	notificationKey string
 	nativeMFAKey    string
 	token           string
 	http            *http.Client
@@ -93,6 +95,10 @@ func (e *apiError) Error() string {
 }
 
 func NewClient(config ClientConfig) (*Client, error) {
+	if config.NotificationKey != "" && (!transitNamePattern.MatchString(config.NotificationKey) || config.NotificationKey == config.NativeMFAKey || config.NotificationKey == "evidence-archive" || config.NotificationKey == "audit-signing" || config.NotificationKey == "investigation-signing") {
+		return nil, errors.New("notification endpoints require a distinct Transit key")
+	}
+
 	if config.NativeMFAKey != "" && (!transitNamePattern.MatchString(config.NativeMFAKey) || config.NativeMFAKey == "evidence-archive" || config.NativeMFAKey == "audit-signing" || config.NativeMFAKey == "investigation-signing") {
 		return nil, errors.New("native MFA requires a distinct Transit key name")
 	}
@@ -132,6 +138,7 @@ func NewClient(config ClientConfig) (*Client, error) {
 		serviceDomain:   config.ServiceDomain,
 		expectedVersion: config.ExpectedVersion,
 		nativeMFAKey:    config.NativeMFAKey,
+		notificationKey: config.NotificationKey,
 		token:           config.Token,
 		http: &http.Client{
 			Transport: transport,

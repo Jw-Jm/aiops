@@ -9,6 +9,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
+	platformcrypto "ops-platform/internal/crypto"
+	"ops-platform/internal/integrations/openbao"
+	"ops-platform/internal/modelconnection"
 	"ops-platform/internal/notification"
 	"ops-platform/internal/observability"
 )
@@ -20,13 +23,13 @@ func notificationEndpointPolicy() (func(string) bool, error) {
 }
 
 // NewNotificationService builds the admin-facing service for the API process.
-// The endpoint sealer reuses the model credential Transit configuration.
+// The endpoint sealer uses a dedicated key and the API workload identity.
 func NewNotificationService(pool *pgxpool.Pool) (*notification.Service, error) {
 	allowed, err := notificationEndpointPolicy()
 	if err != nil {
 		return nil, errors.New("notification egress ranges are invalid")
 	}
-	sealer, err := modelCredentialSealerFromEnv()
+	sealer, err := notificationCredentialSealerFromEnv("ops-api")
 	if err != nil {
 		return nil, err
 	}
@@ -41,7 +44,7 @@ func StartNotificationDispatcher(ctx context.Context, pool *pgxpool.Pool, runtim
 	if err != nil {
 		return nil, errors.New("notification egress ranges are invalid")
 	}
-	sealer, err := modelCredentialSealerFromEnv()
+	sealer, err := notificationCredentialSealerFromEnv("ops-worker")
 	if err != nil {
 		return nil, err
 	}
@@ -88,4 +91,28 @@ func StartNotificationDispatcher(ctx context.Context, pool *pgxpool.Pool, runtim
 	}()
 	var once sync.Once
 	return func() { once.Do(cancel); <-done }, nil
+}
+
+func notificationCredentialSealerFromEnv(serviceAccount string) (modelconnection.CredentialSealer, error) {
+	key := os.Getenv("OPENBAO_NOTIFICATION_TRANSIT_KEY")
+	if key == "" {
+		return modelconnection.UnavailableSealer{}, nil
+	}
+	ca, err := os.ReadFile(os.Getenv("OPENBAO_CA_FILE"))
+	if err != nil {
+		return nil, errors.New("notification OpenBao CA unavailable")
+	}
+	client, err := openbao.NewClient(openbao.ClientConfig{Address: os.Getenv("OPENBAO_ADDR"), ServerName: os.Getenv("OPENBAO_SERVER_NAME"), CACertBundle: ca, ServiceDomain: os.Getenv("OPENBAO_SERVICE_DOMAIN")})
+	if err != nil {
+		return nil, err
+	}
+	transit, err := openbao.NewProjectedTransit(client, os.Getenv("OPENBAO_PROJECTED_TOKEN_FILE"), serviceAccount)
+	if err != nil {
+		return nil, err
+	}
+	protector, err := platformcrypto.NewTransitProtector(transit, key)
+	if err != nil {
+		return nil, err
+	}
+	return modelconnection.SealerFromProtector(protector), nil
 }

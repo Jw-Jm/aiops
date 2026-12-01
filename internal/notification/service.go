@@ -93,8 +93,8 @@ func EndpointDigest(endpoint string) string {
 	return "sha256:" + hex.EncodeToString(sum[:])
 }
 
-// AllowedCIDRs keeps delivery egress explicit: the endpoint host must resolve
-// into one of the configured ranges. An empty list denies everything.
+// AllowedCIDRs accepts literal addresses only; the guarded dialer resolves once
+// and connects only to matching addresses. An empty list denies everything.
 func AllowedCIDRs(raw string) (func(string) bool, error) {
 	allow := func(string) bool { return false }
 	if raw == "" {
@@ -112,11 +112,7 @@ func AllowedCIDRs(raw string) (func(string) bool, error) {
 		host = strings.Trim(host, "[]")
 		ip := net.ParseIP(host)
 		if ip == nil {
-			addresses, err := net.LookupIP(host)
-			if err != nil || len(addresses) == 0 {
-				return false
-			}
-			ip = addresses[0]
+			return false
 		}
 		for _, network := range ranges {
 			if network.Contains(ip) {
@@ -142,11 +138,10 @@ func validSeverities(values []string) bool {
 }
 
 type Service struct {
-	pool            persistence.TxBeginner
-	sealer          modelconnection.CredentialSealer
-	endpointAllowed func(string) bool
-	client          *http.Client
-	now             func() time.Time
+	pool   persistence.TxBeginner
+	sealer modelconnection.CredentialSealer
+	client *http.Client
+	now    func() time.Time
 }
 
 // NewService builds the delivery service. The optional client lets tests
@@ -156,7 +151,7 @@ func NewService(pool persistence.TxBeginner, sealer modelconnection.CredentialSe
 	if pool == nil || sealer == nil || endpointAllowed == nil {
 		return nil, errors.New("notification service requires a pool, sealer and endpoint policy")
 	}
-	service := &Service{pool: pool, sealer: sealer, endpointAllowed: endpointAllowed, client: DeliveryClient(), now: time.Now}
+	service := &Service{pool: pool, sealer: sealer, client: DeliveryClient(), now: time.Now}
 	if len(client) > 1 {
 		return nil, errors.New("at most one delivery client is allowed")
 	}
@@ -166,6 +161,11 @@ func NewService(pool persistence.TxBeginner, sealer modelconnection.CredentialSe
 		}
 		service.client = client[0]
 	}
+	guarded, err := restrictDeliveryClient(service.client, endpointAllowed)
+	if err != nil {
+		return nil, err
+	}
+	service.client = guarded
 	return service, nil
 }
 
@@ -174,6 +174,13 @@ func NewService(pool persistence.TxBeginner, sealer modelconnection.CredentialSe
 // reported as a failed delivery instead of reaching another host.
 func DeliveryClient() *http.Client {
 	return &http.Client{Timeout: 8 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+}
+
+// InTransaction joins the HTTP step-up/idempotency transaction through pgx savepoints.
+func (service *Service) InTransaction(tx pgx.Tx) *Service {
+	copy := *service
+	copy.pool = tx
+	return &copy
 }
 
 func isConflict(err error) bool {

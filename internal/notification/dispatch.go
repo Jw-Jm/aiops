@@ -6,15 +6,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
-	"net"
 	"net/http"
 	"strings"
 	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgconn"
 	"ops-platform/internal/audit"
 	"ops-platform/internal/auth"
 	"ops-platform/internal/persistence"
@@ -43,41 +40,23 @@ type dispatchOutcome struct {
 // their secrets never appear in receipts.
 func classify(response *http.Response, err error) dispatchOutcome {
 	if err != nil {
-		if errors.Is(err, context.DeadlineExceeded) || strings.Contains(err.Error(), "Client.Timeout") {
+		if strings.Contains(err.Error(), "egress policy") {
+			return dispatchOutcome{State: "failed", ResponseSummary: "endpoint outside the allowed egress ranges"}
+		}
+		if errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled) || strings.Contains(err.Error(), "Client.Timeout") {
 			return dispatchOutcome{State: "unknown", ResponseSummary: "timeout: outcome not confirmed by receiver"}
 		}
 		return dispatchOutcome{State: "failed", ResponseSummary: "unreachable: " + errClass(err)}
 	}
 	status := response.StatusCode
-	body, _ := io.ReadAll(io.LimitReader(response.Body, 256))
 	response.Body.Close()
-	// Receipt text must stay valid UTF-8 without control bytes: a poisoned
-	// summary would otherwise fail the insert and force a duplicate dispatch.
-	summary := sanitizeReceiptText(string(body))
 	outcome := dispatchOutcome{ResponseStatus: &status, ResponseSummary: fmt.Sprintf("http %d", status)}
-	if summary != "" {
-		outcome.ResponseSummary += " " + summary
-	}
 	if status >= 200 && status < 300 {
 		outcome.State = "delivered"
 	} else {
 		outcome.State = "failed"
 	}
 	return outcome
-}
-
-func sanitizeReceiptText(raw string) string {
-	var clean strings.Builder
-	for _, r := range strings.TrimSpace(raw) {
-		if r < 0x20 || r == 0x7f {
-			r = ' '
-		}
-		clean.WriteRune(r)
-		if clean.Len() >= 128 {
-			break
-		}
-	}
-	return strings.TrimSpace(clean.String())
 }
 
 func errClass(err error) string {
@@ -90,27 +69,9 @@ func errClass(err error) string {
 	return "request error"
 }
 
-func hostOf(raw string) string {
-	start := strings.Index(raw, "://")
-	if start < 0 {
-		return ""
-	}
-	rest := raw[start+3:]
-	if slash := strings.IndexAny(rest, "/"); slash >= 0 {
-		rest = rest[:slash]
-	}
-	if at := strings.LastIndex(rest, "@"); at >= 0 {
-		rest = rest[at+1:]
-	}
-	if host, _, err := net.SplitHostPort(rest); err == nil {
-		return host
-	}
-	return rest
-}
-
 func (service *Service) post(ctx context.Context, endpoint string, payload notificationPayload) dispatchOutcome {
-	if !service.endpointAllowed(hostOf(endpoint)) {
-		return dispatchOutcome{State: "failed", ResponseSummary: "endpoint outside the allowed egress ranges"}
+	if deadline, ok := ctx.Deadline(); ok && time.Until(deadline) < service.client.Timeout+2*time.Second {
+		return dispatchOutcome{State: "failed", ResponseSummary: "request not sent: insufficient completion budget"}
 	}
 	raw, err := json.Marshal(payload)
 	if err != nil {
@@ -125,15 +86,11 @@ func (service *Service) post(ctx context.Context, endpoint string, payload notif
 	return classify(response, err)
 }
 
-// insertReceipt records one attempt. The partial unique index on incident
-// deliveries makes concurrent dispatch a no-op instead of a duplicate.
+// insertReceipt records one claimed attempt; the unique index is a final
+// integrity check, not a substitute for claiming before the network request.
 func insertReceipt(ctx context.Context, tx pgx.Tx, delivery Delivery) error {
 	_, err := tx.Exec(ctx, `INSERT INTO platform.notification_deliveries(tenant_id,delivery_id,channel_id,route_id,service_id,incident_id,kind,state,attempt,response_status,response_summary,dispatched_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
 		delivery.TenantID, delivery.DeliveryID, delivery.ChannelID, delivery.RouteID, delivery.ServiceID, delivery.IncidentID, delivery.Kind, delivery.State, delivery.Attempt, delivery.ResponseStatus, delivery.ResponseSummary, delivery.DispatchedAt)
-	var pgErr *pgconn.PgError
-	if errors.As(err, &pgErr) && pgErr.Code == "23505" {
-		return nil
-	}
 	return err
 }
 
@@ -180,7 +137,7 @@ func (service *Service) ControlledTest(ctx context.Context, actor auth.RequestCo
 	return delivery, nil
 }
 
-const incidentSeverityExpr = `COALESCE((SELECT f.payload->>'severity' FROM incident.finding_links l JOIN finding.records f USING(tenant_id,finding_id) WHERE l.tenant_id=i.tenant_id AND l.incident_id=i.incident_id ORDER BY CASE f.payload->>'severity' WHEN 'critical' THEN 0 WHEN 'warning' THEN 1 WHEN 'info' THEN 2 ELSE 3 END LIMIT 1),'unknown')`
+const incidentSeverityExpr = `COALESCE((SELECT f.payload->>'severity' FROM incident.finding_links l JOIN finding.records f USING(tenant_id,finding_id) WHERE l.tenant_id=i.tenant_id AND l.incident_id=i.incident_id AND f.lifecycle_state='firing' ORDER BY CASE f.payload->>'severity' WHEN 'critical' THEN 0 WHEN 'warning' THEN 1 WHEN 'info' THEN 2 ELSE 3 END LIMIT 1),'unknown')`
 
 // Retry re-dispatches an existing receipt as a new attempt; unknown outcomes
 // stay unknown until an attempt actually confirms them.
@@ -201,13 +158,19 @@ func (service *Service) Retry(ctx context.Context, actor auth.RequestContext, de
 		if err != nil {
 			return err
 		}
-		endpoint, err := service.openEndpointEnvelope(ctx, actor.TenantID, channelID, envelope)
+		endpoint, err := service.activeChannelEndpoint(ctx, tx, actor.TenantID, channelID)
 		if err != nil {
 			return err
 		}
 		severity, canonical := "", ""
 		if incidentID != nil {
-			if err := tx.QueryRow(ctx, `SELECT i.resource_canonical_id,`+incidentSeverityExpr+` FROM incident.records i WHERE i.tenant_id=$1 AND i.incident_id=$2`, actor.TenantID, incidentID).Scan(&canonical, &severity); err != nil && !errors.Is(err, pgx.ErrNoRows) {
+			if routeID == nil || serviceID == nil {
+				return ErrConflict
+			}
+			if err := tx.QueryRow(ctx, `SELECT i.resource_canonical_id,`+incidentSeverityExpr+notificationTargetFrom+` AND i.incident_id=$2 AND r.route_id=$3 AND r.service_id=$4 AND r.channel_id=$5`, actor.TenantID, incidentID, routeID, serviceID, channelID).Scan(&canonical, &severity); err != nil {
+				if errors.Is(err, pgx.ErrNoRows) {
+					return ErrConflict
+				}
 				return err
 			}
 		}
@@ -265,74 +228,91 @@ func (service *Service) RunPass(ctx context.Context, tenants func(context.Contex
 	return last
 }
 
+// Every dispatched pair is rechecked under a transaction-level claim. A crash
+// after POST can still require receiver-side deduplication; normal workers do not race sends.
+const notificationTargetFrom = ` FROM incident.records i
+ JOIN platform.business_service_resources b ON b.tenant_id=i.tenant_id AND b.canonical_id=i.resource_canonical_id
+ JOIN platform.business_services bs ON bs.tenant_id=b.tenant_id AND bs.service_id=b.service_id
+ JOIN platform.notification_routes r ON r.tenant_id=b.tenant_id AND r.service_id=b.service_id
+ JOIN platform.notification_channels c ON c.tenant_id=r.tenant_id AND c.channel_id=r.channel_id
+ JOIN platform.cluster_registrations cr ON cr.tenant_id=bs.tenant_id AND cr.cluster_uid=bs.cluster_uid
+ JOIN platform.tenants t ON t.tenant_id=i.tenant_id
+ WHERE i.tenant_id=$1 AND i.state='open' AND r.status='active' AND c.status='active' AND cr.status='active' AND t.status='active'
+ AND (` + incidentSeverityExpr + `)=ANY(r.severity)
+ AND EXISTS(SELECT 1 FROM incident.finding_links l JOIN finding.records f USING(tenant_id,finding_id) WHERE l.tenant_id=i.tenant_id AND l.incident_id=i.incident_id AND f.lifecycle_state='firing')
+ AND NOT EXISTS(SELECT 1 FROM incident.finding_links l JOIN finding.records f USING(tenant_id,finding_id) LEFT JOIN platform.source_registrations s ON s.tenant_id=f.tenant_id AND s.source_id=f.source_id
+ WHERE l.tenant_id=i.tenant_id AND l.incident_id=i.incident_id AND f.lifecycle_state='firing' AND
+ (s.source_id IS NULL OR s.status<>'active' OR NOT COALESCE(s.data_scope_mapping->'scopes'->'cluster' ? bs.cluster_uid,false)
+ OR (f.namespace<>'' AND NOT COALESCE(s.data_scope_mapping->'scopes'->'namespace' ? f.namespace,false))))`
+
 func (service *Service) dispatchTenant(ctx context.Context, tenant uuid.UUID) error {
-	return persistence.WithTenantTx(ctx, service.pool, tenant, func(tx pgx.Tx) error {
-		incidents, err := tx.Query(ctx, `SELECT i.incident_id,i.resource_canonical_id,`+incidentSeverityExpr+` AS severity FROM incident.records i WHERE i.tenant_id=$1 AND i.state='open' AND COALESCE(i.resource_canonical_id,'')<>'' AND EXISTS(SELECT 1 FROM platform.notification_routes r JOIN platform.business_service_resources b ON b.tenant_id=r.tenant_id AND b.service_id=r.service_id JOIN platform.notification_channels c ON c.tenant_id=r.tenant_id AND c.channel_id=r.channel_id WHERE r.tenant_id=i.tenant_id AND r.status='active' AND c.status='active' AND b.canonical_id=i.resource_canonical_id AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=i.tenant_id AND d.incident_id=i.incident_id AND d.route_id=r.route_id AND d.kind='incident_open')) ORDER BY i.created_at LIMIT 10`, tenant)
+	type pair struct{ incident, route uuid.UUID }
+	var pairs []pair
+	err := persistence.WithTenantTx(ctx, service.pool, tenant, func(tx pgx.Tx) error {
+		rows, err := tx.Query(ctx, `SELECT i.incident_id,r.route_id`+notificationTargetFrom+` AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=i.tenant_id AND d.incident_id=i.incident_id AND d.route_id=r.route_id AND d.kind='incident_open') ORDER BY i.created_at,i.incident_id,r.route_id LIMIT 10`, tenant)
 		if err != nil {
 			return err
 		}
-		type pending struct {
-			id        uuid.UUID
-			canonical string
-			severity  string
-		}
-		var queue []pending
-		for incidents.Next() {
-			var item pending
-			if err := incidents.Scan(&item.id, &item.canonical, &item.severity); err != nil {
-				incidents.Close()
+		defer rows.Close()
+		for rows.Next() {
+			var p pair
+			if err := rows.Scan(&p.incident, &p.route); err != nil {
 				return err
 			}
-			queue = append(queue, item)
+			pairs = append(pairs, p)
 		}
-		if err := incidents.Err(); err != nil {
-			incidents.Close()
-			return err
+		return rows.Err()
+	})
+	if err != nil {
+		return err
+	}
+	for _, p := range pairs {
+		if ctx.Err() != nil {
+			return ctx.Err()
 		}
-		incidents.Close()
-		for _, item := range queue {
-			// Per-route backlog: an incident delivered on one route is still
-			// delivered on a route enabled later; the partial unique index
-			// keeps concurrent passes single-delivery per (incident, route).
-			routes, err := tx.Query(ctx, `SELECT r.route_id,r.channel_id,r.service_id,c.endpoint_envelope FROM platform.notification_routes r JOIN platform.business_service_resources b ON b.tenant_id=r.tenant_id AND b.service_id=r.service_id JOIN platform.notification_channels c ON c.tenant_id=r.tenant_id AND c.channel_id=r.channel_id WHERE r.tenant_id=$1 AND r.status='active' AND c.status='active' AND b.canonical_id=$2 AND $3=ANY(r.severity) AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=r.tenant_id AND d.incident_id=$4 AND d.route_id=r.route_id AND d.kind='incident_open')`, tenant, item.canonical, item.severity, item.id)
+		if deadline, ok := ctx.Deadline(); ok && time.Until(deadline) < service.client.Timeout+2*time.Second {
+			return nil
+		}
+		// Once a request starts, cancellation must not discard its unknown receipt.
+		receiptContext, cancel := context.WithTimeout(context.WithoutCancel(ctx), service.client.Timeout+12*time.Second)
+		err := persistence.WithTenantTx(receiptContext, service.pool, tenant, func(tx pgx.Tx) error {
+			var claimed bool
+			if err := tx.QueryRow(receiptContext, `SELECT pg_try_advisory_xact_lock(hashtextextended($1,0))`, "notification/"+tenant.String()+"/"+p.incident.String()+"/"+p.route.String()).Scan(&claimed); err != nil {
+				return err
+			}
+			if !claimed {
+				return nil
+			}
+			var channelID, serviceID uuid.UUID
+			var canonical, severity string
+			var envelope []byte
+			err := tx.QueryRow(receiptContext, `SELECT c.channel_id,r.service_id,i.resource_canonical_id,`+incidentSeverityExpr+`,c.endpoint_envelope`+notificationTargetFrom+` AND i.incident_id=$2 AND r.route_id=$3 AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=i.tenant_id AND d.incident_id=i.incident_id AND d.route_id=r.route_id AND d.kind='incident_open')`, tenant, p.incident, p.route).Scan(&channelID, &serviceID, &canonical, &severity, &envelope)
+			if errors.Is(err, pgx.ErrNoRows) {
+				return nil
+			}
 			if err != nil {
 				return err
 			}
-			type target struct {
-				routeID   uuid.UUID
-				channelID uuid.UUID
-				serviceID uuid.UUID
-				envelope  []byte
-			}
-			var targets []target
-			for routes.Next() {
-				var item target
-				if err := routes.Scan(&item.routeID, &item.channelID, &item.serviceID, &item.envelope); err != nil {
-					routes.Close()
-					return err
+			endpoint, err := service.openEndpointEnvelope(receiptContext, tenant, channelID, envelope)
+			outcome := dispatchOutcome{State: "failed", ResponseSummary: "endpoint unavailable"}
+			if err == nil {
+				if ctx.Err() != nil {
+					return ctx.Err()
 				}
-				targets = append(targets, item)
-			}
-			if err := routes.Err(); err != nil {
-				routes.Close()
-				return err
-			}
-			routes.Close()
-			for _, item2 := range targets {
-				endpoint, err := service.openEndpointEnvelope(ctx, tenant, item2.channelID, item2.envelope)
-				if err != nil {
-					routeID, serviceID := item2.routeID, item2.serviceID
-					_ = insertReceipt(ctx, tx, Delivery{TenantID: tenant, DeliveryID: uuid.Must(uuid.NewV7()), ChannelID: item2.channelID, RouteID: &routeID, ServiceID: &serviceID, IncidentID: &item.id, Kind: "incident_open", State: "failed", Attempt: 1, ResponseSummary: "endpoint unavailable: " + errClass(err), DispatchedAt: service.now().UTC()})
-					continue
+				if deadline, _ := receiptContext.Deadline(); time.Until(deadline) < service.client.Timeout+2*time.Second {
+					return nil
 				}
-				outcome := service.post(ctx, endpoint, notificationPayload{SchemaVersion: "ops-notification/v1", Kind: "incident_open", ServiceID: item2.serviceID.String(), IncidentID: item.id.String(), Severity: item.severity, ResourceCanonicalID: item.canonical, Attempt: 1, OccurredAt: service.now().UTC().Format(time.RFC3339Nano)})
-				routeID, serviceID, incidentID := item2.routeID, item2.serviceID, item.id
-				delivery := Delivery{TenantID: tenant, DeliveryID: uuid.Must(uuid.NewV7()), ChannelID: item2.channelID, RouteID: &routeID, ServiceID: &serviceID, IncidentID: &incidentID, Kind: "incident_open", State: outcome.State, Attempt: 1, ResponseStatus: outcome.ResponseStatus, ResponseSummary: outcome.ResponseSummary, DispatchedAt: service.now().UTC()}
-				if err := insertReceipt(ctx, tx, delivery); err != nil {
-					return err
+				if deadline, ok := ctx.Deadline(); ok && time.Until(deadline) < service.client.Timeout+2*time.Second {
+					return nil
 				}
+				outcome = service.post(ctx, endpoint, notificationPayload{SchemaVersion: "ops-notification/v1", Kind: "incident_open", ServiceID: serviceID.String(), IncidentID: p.incident.String(), Severity: severity, ResourceCanonicalID: canonical, Attempt: 1, OccurredAt: service.now().UTC().Format(time.RFC3339Nano)})
 			}
+			return insertReceipt(receiptContext, tx, Delivery{TenantID: tenant, DeliveryID: uuid.Must(uuid.NewV7()), ChannelID: channelID, RouteID: &p.route, ServiceID: &serviceID, IncidentID: &p.incident, Kind: "incident_open", State: outcome.State, Attempt: 1, ResponseStatus: outcome.ResponseStatus, ResponseSummary: outcome.ResponseSummary, DispatchedAt: service.now().UTC()})
+		})
+		cancel()
+		if err != nil {
+			return err
 		}
-		return nil
-	})
+	}
+	return nil
 }

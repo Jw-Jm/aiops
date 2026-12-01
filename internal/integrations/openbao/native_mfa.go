@@ -11,6 +11,9 @@ func (c *Client) workloadPolicies(role string) []any {
 	if role == "ops-api-workload" && c.nativeMFAKey != "" {
 		policies = append(policies, "ops-native-mfa-"+c.nativeMFAKey)
 	}
+	if c.notificationKey != "" && (role == "ops-api-workload" || role == "ops-worker-workload") {
+		policies = append(policies, "ops-notifications-"+c.notificationKey+"-"+role)
+	}
 	return policies
 }
 

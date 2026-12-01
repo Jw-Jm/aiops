@@ -353,3 +353,14 @@ func TestPendingModelDoesNotImportInvestigator(t *testing.T) {
 		t.Fatal("configured or historical image selection changed")
 	}
 }
+
+func TestNotificationBusinessValuesDedicatedKey(t *testing.T) {
+	d := validBusinessDocument()
+	d["notifications"] = map[string]any{"allowedCIDRs": []string{"192.0.2.0/24"}, "transitKey": "notification-endpoints"}
+	readBusinessTest(t, d)
+	d["notifications"].(map[string]any)["transitKey"] = "../mfa"
+	raw, _ := json.Marshal(d)
+	if _, err := ReadBusinessValues(strings.NewReader(string(raw))); err == nil {
+		t.Fatal("invalid notification key accepted")
+	}
+}

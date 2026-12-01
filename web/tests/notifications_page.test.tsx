@@ -1,6 +1,12 @@
 // UI mechanism fixture; no database, browser visual or live authorization claim.
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import {
+  render,
+  screen,
+  within,
+  waitFor,
+  fireEvent,
+} from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NotificationsPage } from "../src/pages/admin/NotificationsPage";
 import {
@@ -8,8 +14,16 @@ import {
   getNotificationRoutes,
   getNotificationDeliveries,
   getBusinessServices,
+  createNotificationChannel,
+  createNotificationRoute,
+  testNotificationChannel,
+  retryNotificationDelivery,
 } from "../src/api/generated/platform";
 import { setNativeCredentials } from "../src/api/client";
+
+vi.mock("../src/app/ClusterContext", () => ({
+  useOperationalCluster: () => ({ clusterUid: "cluster-a" }),
+}));
 
 vi.mock("../src/auth/AuthProvider", () => ({
   useAuth: () => ({
@@ -38,6 +52,10 @@ vi.mock("../src/api/generated/platform", async (original) => ({
   getNotificationRoutes: vi.fn(),
   getNotificationDeliveries: vi.fn(),
   getBusinessServices: vi.fn(),
+  createNotificationChannel: vi.fn(),
+  createNotificationRoute: vi.fn(),
+  testNotificationChannel: vi.fn(),
+  retryNotificationDelivery: vi.fn(),
 }));
 
 const envelope = (data: unknown[]) => ({
@@ -48,6 +66,13 @@ const envelope = (data: unknown[]) => ({
 
 beforeEach(() => {
   vi.clearAllMocks();
+  for (const method of [
+    createNotificationChannel,
+    createNotificationRoute,
+    testNotificationChannel,
+    retryNotificationDelivery,
+  ])
+    vi.mocked(method).mockResolvedValue(envelope([]) as never);
   setNativeCredentials("fixture-tenant", "fixture-csrf-key-0001");
   vi.mocked(getNotificationChannels).mockResolvedValue(
     envelope([
@@ -129,3 +154,31 @@ describe("notifications admin page", () => {
     expect(screen.getByText("故障开启")).toBeTruthy();
   });
 });
+
+it.each([
+  ["登记通道", createNotificationChannel, 1],
+  ["登记路由", createNotificationRoute, 1],
+  ["发送受控测试", testNotificationChannel, 1],
+  ["重试投递", retryNotificationDelivery, 1],
+] as const)(
+  "%s forwards the verified request headers",
+  async (label, method, optionsIndex) => {
+    renderPage();
+    await screen.findByText("隔离接收端");
+    const button = screen.getAllByRole("button", { name: label })[0];
+    const group = button.closest(".ant-space")!;
+    fireEvent.click(
+      within(group as HTMLElement).getByText("fixture verification"),
+    );
+    await waitFor(() => expect(button).not.toBeDisabled());
+    fireEvent.click(button);
+    await waitFor(() => expect(method).toHaveBeenCalledOnce());
+    const options = vi.mocked(method).mock.calls[0][
+      optionsIndex
+    ] as RequestInit;
+    const headers = options.headers as Record<string, string>;
+    expect(headers["X-Ops-Step-Up-Challenge"]).toBe("fixture-proof");
+    expect(headers["X-CSRF-Token"]).toBe("fixture-csrf-key-0001");
+    expect(headers["Idempotency-Key"]).toBeTruthy();
+  },
+);

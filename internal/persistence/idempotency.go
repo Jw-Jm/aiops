@@ -223,12 +223,20 @@ func Fail(ctx context.Context, tx pgx.Tx, lease Lease, retryable bool) error {
 // DispatchExecutionOnce commits its claim before invoking an external dispatcher. An uncertain
 // dispatcher result is terminal for this key; recovery reports execution_unknown and never calls
 // the dispatcher again.
-func DispatchExecutionOnce(ctx context.Context, pool TxBeginner, scope Scope, key string, requestDigest Digest, dispatch func(context.Context) (StoredResponse, error)) (Decision, error) {
+func DispatchExecutionOnce(ctx context.Context, pool TxBeginner, scope Scope, key string, requestDigest Digest, dispatch func(context.Context) (StoredResponse, error), authorize ...func(context.Context, pgx.Tx) error) (Decision, error) {
 	if !scope.NoRedispatch || dispatch == nil {
 		return Decision{}, ErrInvalidIdempotencyRequest
 	}
 	var admission Decision
 	if err := WithTenantTx(ctx, pool, scope.TenantID, func(tx pgx.Tx) error {
+		for _, check := range authorize {
+			if check == nil {
+				return ErrInvalidIdempotencyRequest
+			}
+			if err := check(ctx, tx); err != nil {
+				return err
+			}
+		}
 		var err error
 		admission, err = Begin(ctx, tx, scope, key, requestDigest)
 		return err
@@ -239,6 +247,9 @@ func DispatchExecutionOnce(ctx context.Context, pool TxBeginner, scope Scope, ke
 		return admission, nil
 	}
 
+	completion, cancel := context.WithTimeout(context.WithoutCancel(ctx), 20*time.Second)
+	defer cancel()
+	ctx = completion
 	response, dispatchErr := dispatch(ctx)
 	if dispatchErr != nil {
 		unknown := Decision{Kind: DecisionInProgress, ExecutionUnknown: true, Terminal: true}

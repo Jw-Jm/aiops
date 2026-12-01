@@ -218,9 +218,15 @@ func TestNotificationRoutingControlledTestAndReceipts(t *testing.T) {
 	}
 	// Controlled test against the isolated receiver records its own receipt.
 	writeProof(http.MethodPost, "/api/v1/admin/notification-channels/"+channelOK+":test", nil)
-	status, reply, message = client.do(t, http.MethodPost, "/api/v1/admin/notification-channels/"+channelOK+":test", nil, admin, uuid.NewString())
+	controlledKey := uuid.NewString()
+	status, reply, message = client.do(t, http.MethodPost, "/api/v1/admin/notification-channels/"+channelOK+":test", nil, admin, controlledKey)
 	if status != 200 || mfaData(t, reply)["kind"] != "controlled_test" || mfaData(t, reply)["state"] != "delivered" {
 		t.Fatalf("controlled test=%d %s", status, message)
+	}
+	firstReceipt := mfaData(t, reply)["deliveryId"]
+	status, reply, message = client.do(t, http.MethodPost, "/api/v1/admin/notification-channels/"+channelOK+":test", nil, admin, controlledKey)
+	if status != 200 || mfaData(t, reply)["deliveryId"] != firstReceipt {
+		t.Fatalf("controlled test key replay=%d %s", status, message)
 	}
 	// Egress outside the allow list fails closed without any network call.
 	writeProof(http.MethodPost, "/api/v1/admin/notification-channels/"+channelOutside+":test", nil)

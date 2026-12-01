@@ -41,9 +41,9 @@ func NewNotificationAdminRouter(service *notification.Service, pool persistence.
 	role := auth.RequireRole(auth.PlatformAdmin)
 	h.createChannelH = role(newTenantAdminStepUpIdempotency(pool, "create-notification-channel")(http.HandlerFunc(h.createChannel)))
 	h.updateChannelH = role(newTenantAdminStepUpIdempotency(pool, "update-notification-channel")(http.HandlerFunc(h.updateChannel)))
-	h.testChannelH = role(newTenantAdminStepUpIdempotency(pool, "test-notification-channel")(http.HandlerFunc(h.testChannel)))
+	h.testChannelH = role(notificationExecutionBoundary(pool, "test-notification-channel")(http.HandlerFunc(h.testChannel)))
 	h.createRouteH = role(newTenantAdminStepUpIdempotency(pool, "create-notification-route")(http.HandlerFunc(h.createRoute)))
-	h.retryDeliveryH = role(newTenantAdminStepUpIdempotency(pool, "retry-notification-delivery")(http.HandlerFunc(h.retryDelivery)))
+	h.retryDeliveryH = role(notificationExecutionBoundary(pool, "retry-notification-delivery")(http.HandlerFunc(h.retryDelivery)))
 	return h, nil
 }
 
@@ -162,7 +162,11 @@ func (h *NotificationAdminHandlers) createChannel(w http.ResponseWriter, r *http
 	if !decodeNotificationBody(w, r, &body, request) {
 		return
 	}
-	channel, err := h.service.CreateChannel(r.Context(), request, body.Name, body.Endpoint)
+	service, ok := h.writeService(w, r, request.RequestID)
+	if !ok {
+		return
+	}
+	channel, err := service.CreateChannel(r.Context(), request, body.Name, body.Endpoint)
 	if err != nil {
 		writeNotificationServiceError(w, err, request.RequestID)
 		return
@@ -181,14 +185,18 @@ func (h *NotificationAdminHandlers) updateChannel(w http.ResponseWriter, r *http
 		return
 	}
 	var body struct {
-		ExpectedRevision int64    `json:"expectedRevision"`
-		Status           *string  `json:"status"`
-		Endpoint         *string  `json:"endpoint"`
+		ExpectedRevision int64   `json:"expectedRevision"`
+		Status           *string `json:"status"`
+		Endpoint         *string `json:"endpoint"`
 	}
 	if !decodeNotificationBody(w, r, &body, request) {
 		return
 	}
-	channel, err := h.service.UpdateChannel(r.Context(), request, channelID, body.ExpectedRevision, body.Status, body.Endpoint)
+	service, ok := h.writeService(w, r, request.RequestID)
+	if !ok {
+		return
+	}
+	channel, err := service.UpdateChannel(r.Context(), request, channelID, body.ExpectedRevision, body.Status, body.Endpoint)
 	if err != nil {
 		writeNotificationServiceError(w, err, request.RequestID)
 		return
@@ -251,7 +259,11 @@ func (h *NotificationAdminHandlers) createRoute(w http.ResponseWriter, r *http.R
 		writeNotificationError(w, http.StatusBadRequest, "INVALID_ARGUMENT", "notification route is invalid", request.RequestID)
 		return
 	}
-	route, err := h.service.CreateRoute(r.Context(), request, serviceID, channelID, body.Severity)
+	service, ok := h.writeService(w, r, request.RequestID)
+	if !ok {
+		return
+	}
+	route, err := service.CreateRoute(r.Context(), request, serviceID, channelID, body.Severity)
 	if err != nil {
 		writeNotificationServiceError(w, err, request.RequestID)
 		return
@@ -322,4 +334,13 @@ func writeNotificationError(w http.ResponseWriter, status int, code, message, re
 		requestID = uuid.Must(uuid.NewV7()).String()
 	}
 	writeJSON(w, status, api.ErrorEnvelope{Code: api.ErrorEnvelopeCode(code), Message: message, RequestId: requestID})
+}
+
+func (h *NotificationAdminHandlers) writeService(w http.ResponseWriter, r *http.Request, requestID string) (*notification.Service, bool) {
+	tx, ok := TransactionFromContext(r.Context())
+	if !ok {
+		writeNotificationError(w, 500, "INTERNAL", "notification write transaction unavailable", requestID)
+		return nil, false
+	}
+	return h.service.InTransaction(tx), true
 }

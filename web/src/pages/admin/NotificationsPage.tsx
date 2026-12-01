@@ -12,7 +12,10 @@ import {
   retryNotificationDelivery,
 } from "../../api/generated/platform";
 import { type NativeWriteIntent } from "../../auth/NativeStepUpControl";
-import { administrativeWrite, useNativeWriteProof } from "../../auth/useNativeWriteProof";
+import {
+  administrativeWrite,
+  useNativeWriteProof,
+} from "../../auth/useNativeWriteProof";
 import { useAuth } from "../../auth/AuthProvider";
 import { StepUpControl } from "../../auth/StepUpControl";
 import { checked, requestOptions } from "../../api/client";
@@ -44,7 +47,7 @@ function StepUpAction({
   oidcReady: boolean;
   label: string;
   loading: boolean;
-  onReady: () => void;
+  onReady: (options: RequestInit) => void;
 }) {
   const proof = useNativeWriteProof(intent, oidcReady);
   return (
@@ -53,7 +56,7 @@ function StepUpAction({
       <Button
         disabled={!proof.ready}
         loading={loading}
-        onClick={() => void onReady()}
+        onClick={() => void onReady(proof.options())}
       >
         {label}
       </Button>
@@ -210,7 +213,7 @@ export function NotificationsPage() {
                 title: "受控测试",
                 render: (_, row) => {
                   const channel = row;
-                  const body = {};
+                  const body = undefined;
                   return (
                     <StepUpAction
                       intent={administrativeWrite(
@@ -222,8 +225,11 @@ export function NotificationsPage() {
                       oidcReady={oidcReady}
                       label="发送受控测试"
                       loading={testChannel.isPending}
-                      onReady={() =>
-                        testChannel.mutate({ channelId: text(channel.channelId) })
+                      onReady={(options) =>
+                        testChannel.mutate({
+                          channelId: text(channel.channelId),
+                          options,
+                        })
                       }
                     />
                   );
@@ -256,7 +262,7 @@ export function NotificationsPage() {
           oidcReady={oidcReady}
           label="登记通道"
           loading={createChannel.isPending}
-          onReady={() => void createChannel.mutate(undefined)}
+          onReady={(options) => void createChannel.mutate(options)}
         />
       </section>
       <section className="section">
@@ -341,7 +347,7 @@ export function NotificationsPage() {
           oidcReady={oidcReady}
           label="登记路由"
           loading={createRoute.isPending}
-          onReady={() => void createRoute.mutate(undefined)}
+          onReady={(options) => void createRoute.mutate(options)}
         />
       </section>
       <section className="section">
@@ -409,13 +415,16 @@ export function NotificationsPage() {
                         "notification_administration",
                         "POST",
                         `/api/v1/admin/notification-deliveries/${text(delivery.deliveryId)}:retry`,
-                        {},
+                        undefined,
                       )}
                       oidcReady={oidcReady}
                       label="重试投递"
                       loading={retry.isPending}
-                      onReady={() =>
-                        retry.mutate({ deliveryId: text(delivery.deliveryId) })
+                      onReady={(options) =>
+                        retry.mutate({
+                          deliveryId: text(delivery.deliveryId),
+                          options,
+                        })
                       }
                     />
                   );
@@ -430,7 +439,10 @@ export function NotificationsPage() {
           <StepUpControl onReady={setStepExpires} />
         </section>
       )}
-      {(createChannel.error ?? createRoute.error ?? testChannel.error ?? retry.error) && (
+      {(createChannel.error ??
+        createRoute.error ??
+        testChannel.error ??
+        retry.error) && (
         <section className="section">
           <Alert
             type="error"

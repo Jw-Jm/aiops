@@ -104,3 +104,27 @@ it("binds the exact request and retains the verified password when retrying TOTP
   });
   await new Promise((resolve) => setTimeout(resolve, 500));
 });
+
+it("keeps simultaneous verification forms independently labelled", () => {
+  const intent = {
+    operation: "source_administration" as const,
+    target: { kind: "administrative_write" as const },
+    write: {
+      method: "POST",
+      path: "/api/v1/admin/source-registrations",
+      body: {},
+    },
+  };
+  render(
+    <>
+      <NativeStepUpControl intent={intent} onReady={vi.fn()} />
+      <NativeStepUpControl intent={intent} onReady={vi.fn()} />
+    </>,
+  );
+  const inputs = screen.getAllByLabelText("验证密码") as HTMLInputElement[];
+  expect(inputs).toHaveLength(2);
+  expect(inputs[0].id).not.toBe(inputs[1].id);
+  fireEvent.change(inputs[1], { target: { value: "second-only" } });
+  expect(inputs[0].value).toBe("");
+  expect(inputs[1].value).toBe("second-only");
+});

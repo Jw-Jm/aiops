@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useId } from "react";
 import { Alert, Button, Form, Input, Space } from "antd";
 import {
   createNativeStepUpChallenge,
@@ -27,6 +27,7 @@ export function NativeStepUpControl({
   onReady: (expiresAt: string, challengeId: string) => void;
 }) {
   const auth = useAuth();
+  const formName = "native-step-up-" + useId().replace(/:/g, "");
   const [challenge, setChallenge] = useState<{
     id: string;
     revision: number;
@@ -147,6 +148,7 @@ export function NativeStepUpControl({
         description="验证与当前目标、修订号和提交内容绑定。修改内容后须重新验证。"
       />
       <Form
+        name={formName}
         layout="inline"
         onFinish={(v) => verify(String(v.password ?? ""), String(v.totp ?? ""))}
       >

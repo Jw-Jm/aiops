@@ -48,6 +48,11 @@ func TestSourcePermissionReceiptsAreRevisionBoundImmutableAndTenantScoped(t *tes
 		if rows[0].Permission == nil || rows[0].Permission.State != want {
 			t.Fatalf("want %s got %+v", want, rows[0].Permission)
 		}
+		credentialState := map[string]string{"pending": "pending", "passed": "effective", "expired": "stale", "unknown": "unavailable", "failed": "unavailable", "disabled": "disabled"}[want]
+		if rows[0].Credential == nil || rows[0].Credential.State != credentialState {
+			t.Fatalf("permission %s credential %+v", want, rows[0].Credential)
+		}
+
 	}
 	binding, err := (evidence.Repository{Pool: worker}).RegisteredBinding(ctx, evidence.Binding{Tenant: b.TenantID.String(), SourceID: b.SourceID.String(), Revision: 1, SourceType: "kubernetes", BackendLogicalID: "sp05-native"})
 	if err != nil {

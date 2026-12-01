@@ -2575,6 +2575,7 @@ const (
 	SourceCredentialObservationV1ReasonCredentialFileUnreadable       SourceCredentialObservationV1Reason = "credential_file_unreadable"
 	SourceCredentialObservationV1ReasonCredentialObservationStale     SourceCredentialObservationV1Reason = "credential_observation_stale"
 	SourceCredentialObservationV1ReasonReadonlyCheckMaterialBound     SourceCredentialObservationV1Reason = "readonly_check_material_bound"
+	SourceCredentialObservationV1ReasonReadonlyCheckUnavailable       SourceCredentialObservationV1Reason = "readonly_check_unavailable"
 	SourceCredentialObservationV1ReasonRegistrationDisabled           SourceCredentialObservationV1Reason = "registration_disabled"
 	SourceCredentialObservationV1ReasonRotationRecordedRuntimePending SourceCredentialObservationV1Reason = "rotation_recorded_runtime_pending"
 	SourceCredentialObservationV1ReasonRuntimeMaterialUnobserved      SourceCredentialObservationV1Reason = "runtime_material_unobserved"
@@ -2592,6 +2593,8 @@ func (e SourceCredentialObservationV1Reason) Valid() bool {
 	case SourceCredentialObservationV1ReasonCredentialObservationStale:
 		return true
 	case SourceCredentialObservationV1ReasonReadonlyCheckMaterialBound:
+		return true
+	case SourceCredentialObservationV1ReasonReadonlyCheckUnavailable:
 		return true
 	case SourceCredentialObservationV1ReasonRegistrationDisabled:
 		return true

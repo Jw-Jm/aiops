@@ -17,4 +17,5 @@ export const SourceCredentialObservationV1Reason = {
   credential_file_unreadable: 'credential_file_unreadable',
   credential_observation_stale: 'credential_observation_stale',
   readonly_check_material_bound: 'readonly_check_material_bound',
+  readonly_check_unavailable: 'readonly_check_unavailable',
 } as const;

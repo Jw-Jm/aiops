@@ -40,7 +40,11 @@ func NewTenantAdminRouter(service *tenant.Service, pool persistence.TxBeginner) 
 }
 
 func newTenantAdminStepUpIdempotency(pool persistence.TxBeginner, operation string) func(http.Handler) http.Handler {
-	return tenantIdempotency(pool, operation, func(r *http.Request, tx pgx.Tx, _ persistence.Scope) error {
+	return tenantIdempotency(pool, operation, tenantAdminStepUpAuthorization(operation))
+}
+
+func tenantAdminStepUpAuthorization(operation string) func(*http.Request, pgx.Tx, persistence.Scope) error {
+	return func(r *http.Request, tx pgx.Tx, _ persistence.Scope) error {
 		request, ok := auth.RequestContextFromContext(r.Context())
 		if !ok {
 			return auth.ErrUnauthenticated
@@ -56,7 +60,7 @@ func newTenantAdminStepUpIdempotency(pool persistence.TxBeginner, operation stri
 		// idempotency ledger, including successful-response replay.
 		_, err := auth.TouchCurrentStepUpSession(r.Context(), tx, request, []string{auth.StepUpACRLevel2})
 		return err
-	})
+	}
 }
 
 func tenantIdempotency(pool persistence.TxBeginner, operation string, authorizeTx func(*http.Request, pgx.Tx, persistence.Scope) error) func(http.Handler) http.Handler {

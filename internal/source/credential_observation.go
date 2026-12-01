@@ -50,40 +50,25 @@ func attachCredentialObservations(ctx context.Context, tx pgx.Tx, tenant string,
 		return err
 	}
 	rows.Close()
-	permissionMaterial := map[string]credentialMaterial{}
-	rows, err = tx.Query(ctx, `SELECT s.source_id,p.credential_revision,p.checked_at FROM platform.source_registrations s JOIN LATERAL(SELECT c.* FROM platform.source_permission_checks c WHERE c.tenant_id=s.tenant_id AND c.source_id=s.source_id ORDER BY c.recorded_at DESC,c.check_id DESC LIMIT 1)p ON true WHERE s.tenant_id=$1 AND s.source_type='kubernetes'`, tenant)
-	if err != nil {
-		return err
-	}
-	for rows.Next() {
-		var id string
-		var material credentialMaterial
-		if err := rows.Scan(&id, &material.revision, &material.at); err != nil {
-			rows.Close()
-			return err
-		}
-		material.state = "verified"
-		permissionMaterial[id] = material
-	}
-	if err := rows.Err(); err != nil {
-		rows.Close()
-		return err
-	}
-	rows.Close()
 	for i := range sources {
 		s := &sources[i]
 		out := &CredentialObservation{State: "pending", Reason: "runtime_material_unobserved", SourceRevision: s.Revision}
 		switch {
-		case s.Status != "active":
+		case s.Status != "active" || (s.Collection != nil && s.Collection.State == "disabled"):
 			out.State, out.Reason = "disabled", "registration_disabled"
 		case s.SourceType == "kubernetes":
-			if material, ok := permissionMaterial[s.SourceID.String()]; ok {
-				out.ObservedAt = &material.at
-				out.CredentialRevision = material.revision
-				if material.revision == s.CredentialRevision {
+			if proof := s.Permission; proof != nil {
+				out.ObservedAt = proof.CheckedAt
+				switch proof.State {
+				case "passed":
+					out.CredentialRevision = s.CredentialRevision
 					out.State, out.Reason = "effective", "readonly_check_material_bound"
-				} else {
-					out.Reason = "rotation_recorded_runtime_pending"
+				case "expired":
+					out.State, out.Reason = "stale", "credential_observation_stale"
+				case "failed", "unknown":
+					out.State, out.Reason = "unavailable", "readonly_check_unavailable"
+				case "disabled":
+					out.State, out.Reason = "disabled", "registration_disabled"
 				}
 			}
 		default:

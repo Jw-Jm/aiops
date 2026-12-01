@@ -303,6 +303,9 @@ func (c *Client) Configure(ctx context.Context) error {
 	if err := c.ensureSSHRole(ctx); err != nil {
 		return err
 	}
+	if err := c.configureNotifications(ctx); err != nil {
+		return err
+	}
 	if err := c.configureNativeMFA(ctx); err != nil {
 		return err
 	}
@@ -387,6 +390,9 @@ func (c *Client) ConfigureWorkloadAuthentication(ctx context.Context) error {
 		return ErrSealed
 	}
 	if err := c.ensureAuthMethod(ctx); err != nil {
+		return err
+	}
+	if err := c.configureNotifications(ctx); err != nil {
 		return err
 	}
 	if err := c.configureNativeMFA(ctx); err != nil {
@@ -693,19 +699,19 @@ func (c *Client) ensureKubernetesWorkloadRole(ctx context.Context, name, service
 		"token_ttl":                        "15m",
 		"token_max_ttl":                    "1h",
 	}
-	if name == "ops-api-workload" && c.nativeMFAKey != "" {
+	if (name == "ops-api-workload" && c.nativeMFAKey != "") || (c.notificationKey != "" && (name == "ops-api-workload" || name == "ops-worker-workload")) {
 		var existing dataResponse
 		path := "/v1/auth/kubernetes/role/" + name
 		if err := c.request(ctx, http.MethodGet, path, nil, &existing); err == nil && !containsExpected(existing.Data, expected) {
-			// The explicit native switch may extend only the exact previous API
-			// role. Never overwrite foreign namespaces, audiences or extra policies.
+			// Explicit grants may extend only the exact existing workload role.
+			// Never overwrite foreign namespaces, audiences or extra policies.
 			base := make(map[string]any, len(expected))
 			for key, value := range expected {
 				base[key] = value
 			}
-			base["policies"], base["token_policies"] = []any{name}, []any{name}
-			if !containsExpected(existing.Data, base) {
-				return fmt.Errorf("%w: native MFA cannot replace a foreign API workload role", ErrConfigurationDrift)
+			base["policies"], base["token_policies"] = existing.Data["policies"], existing.Data["token_policies"]
+			if !priorWorkloadPolicies(existing.Data["policies"], name, c.workloadPolicies(name)) || !priorWorkloadPolicies(existing.Data["token_policies"], name, c.workloadPolicies(name)) || !containsExpected(existing.Data, base) {
+				return fmt.Errorf("%w: workload grants cannot replace a foreign identity or policy", ErrConfigurationDrift)
 			}
 			if err := c.request(ctx, http.MethodPost, path, expected, nil); err != nil {
 				return err
@@ -732,6 +738,9 @@ func (c *Client) ensureObject(ctx context.Context, path string, expected map[str
 }
 
 func (c *Client) verifyConfiguration(ctx context.Context) error {
+	if err := c.verifyNotifications(ctx); err != nil {
+		return err
+	}
 	if err := c.verifyNativeMFA(ctx); err != nil {
 		return err
 	}

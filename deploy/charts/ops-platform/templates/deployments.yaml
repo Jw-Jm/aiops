@@ -1,3 +1,4 @@
+{{- if and .Values.notifications.transitKey (or (eq .Values.notifications.transitKey .Values.runtime.nativeAuth.mfaTransitKey) (eq .Values.notifications.transitKey .Values.runtime.nativeAuth.modelTransitKey) (has .Values.notifications.transitKey (list "evidence-archive" "audit-signing" "investigation-signing"))) }}{{ fail "notifications.transitKey must be dedicated to notification endpoints" }}{{- end }}
 {{- if and .Values.sp05.enabled (not .Values.sp04.enabled) }}{{ fail "SP05 requires the existing SP04 Graph/Evidence runtime" }}{{- end }}
 {{- if and .Values.workloadsEnabled (not .Values.networkPolicyOnly) }}
 {{- if eq .Values.workloadIdentity.mode "openbao-kubernetes" }}
@@ -141,6 +142,10 @@ spec:
             - name: OIDC_ISSUER_URL
               value: {{ required "runtime.oidcIssuerURL is required" $.Values.runtime.oidcIssuerURL | quote }}
             {{ end }}
+            {{ end }}
+            {{ if and (has $name (list "api" "worker")) $.Values.notifications.transitKey }}
+            - name: OPENBAO_NOTIFICATION_TRANSIT_KEY
+              value: {{ $.Values.notifications.transitKey | quote }}
             {{ end }}
             {{ if $.Values.notifications.allowedCIDRs }}
             - name: NOTIFICATION_ALLOWED_CIDRS
