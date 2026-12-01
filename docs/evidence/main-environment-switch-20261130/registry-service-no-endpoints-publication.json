@@ -1,0 +1,79 @@
+{
+  "data": {
+    "referenceCount": 0,
+    "referenceCountScope": "",
+    "signatureVerified": false,
+    "digestVerified": false,
+    "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+    "versionId": "01a22ce8-be8f-79d0-b522-9ab57d2b41ec",
+    "draftId": "01a22ce8-495d-7e1c-908f-f0e253cd7372",
+    "kind": "recipe",
+    "logicalName": "service-no-endpoints",
+    "versionNumber": 1,
+    "content": {
+      "name": "service-no-endpoints",
+      "entry": [
+        "Service",
+        "EndpointSlice"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "service-no-ready-endpoints",
+        "backend-unready",
+        "service-selection"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v1",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "service_no_ready_endpoints",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "service-no-ready-endpoints",
+          "required": true,
+          "predicate": "service-no-ready-endpoints/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "backend-unready",
+          "required": true,
+          "predicate": "backend-unready/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "service-selection",
+          "required": true,
+          "predicate": "service-selection/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "digest": "sha256:34ceced75c65d5eec7f4645c238b4d3aa2e2fd74b94eacc65ecfd4a7cec675bf",
+    "signature": "aWmLswD1bBNDO7v+AFDfTsPGL41pulRmyfj2ikO6H5kjkIOkRGw4mQvOm3qumKQmD+vucdACBUbfXP1VdpMJAg==",
+    "signerKeyId": "main-release",
+    "publishedBy": "user:01a22cd7-e83a-734b-874a-5465c3162d21",
+    "publishedAt": "2026-11-30T14:43:00.367683Z"
+  },
+  "requestId": "01a22ce8-be89-7a95-ab84-a7e098c12dff"
+}

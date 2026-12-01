@@ -1,0 +1,143 @@
+{
+  "status": "passed",
+  "payloadDigest": "sha256:3c5fab4e54d3312378aa8140a2a7c26d0e40ce8ececbaa936139bb6c75867599",
+  "clusterUID": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+  "scope": "main orbstack namespace; Bao replacement and business rollout; no host/engine restart or production HA",
+  "cases": [
+    {
+      "case": "OpenBao Pod replacement",
+      "startedAt": "2026-12-01T00:21:07.050319+00:00",
+      "status": "passed",
+      "otherPodUIDsAndRestartCountsUnchanged": true,
+      "podsReadyObservedWithinSeconds": 16.615,
+      "businessReadyObservedWithinSeconds": 20.181,
+      "initialized": true,
+      "sealed": false,
+      "manualUnsealCalls": 0,
+      "sameLicenseKeyStorageAndNamespaceIdentities": true,
+      "priorNativeSessionStillValid": true,
+      "apiAndGraphReady": true,
+      "sourceDegraded": false,
+      "observedStableSeconds": 302.409,
+      "restartCounts": {
+        "38c1127c-e052-4597-8911-274c6b82b6b8": {
+          "api": 1
+        },
+        "e9569792-490b-4831-92ce-31f360e75c6f": {
+          "collector": 0,
+          "native-stats": 0
+        },
+        "d3d24160-0d30-4d14-b8e6-38461f6c7291": {
+          "collector": 0
+        },
+        "18ef8e58-bc74-410c-945d-c8557c316cf4": {
+          "openbao": 0
+        },
+        "944bd3fe-1e2e-48d2-b038-39cb0b1d5772": {
+          "postgresql": 0
+        },
+        "b2ebaf8a-d9a5-40ee-86fc-fc0fec3f8576": {
+          "seaweedfs": 0
+        },
+        "d9a6ded1-18d5-4487-bfdb-b75d83910420": {
+          "vlogs": 0
+        },
+        "28f59e65-efa1-4e00-ade3-ef1340a449a9": {
+          "vmsingle": 0
+        },
+        "c82579e7-c9ea-4818-acf4-d05bf64bb36e": {
+          "vmalert": 0
+        },
+        "33cedde9-bab3-48b8-bc3c-63af63c537b0": {
+          "web": 0
+        },
+        "ba041fd4-7714-47ac-9dee-3feddb52c12f": {
+          "worker": 1
+        },
+        "3509a862-2664-443c-a60d-e48683532a7e": {
+          "worker": 1
+        }
+      }
+    },
+    {
+      "case": "API Worker Web rollout",
+      "startedAt": "2026-12-01T00:26:29.736798+00:00",
+      "status": "passed",
+      "podsReadyObservedWithinSeconds": 12.647,
+      "businessReadyObservedWithinSeconds": 29.931,
+      "initialized": true,
+      "sealed": false,
+      "manualUnsealCalls": 0,
+      "sameLicenseKeyStorageAndNamespaceIdentities": true,
+      "priorNativeSessionStillValid": true,
+      "apiAndGraphReady": true,
+      "sourceDegraded": false,
+      "observedStableSeconds": 302.417,
+      "restartCounts": {
+        "c129842e-bc74-4cfa-bec0-a031bd9117ef": {
+          "api": 1
+        },
+        "e9569792-490b-4831-92ce-31f360e75c6f": {
+          "collector": 0,
+          "native-stats": 0
+        },
+        "d3d24160-0d30-4d14-b8e6-38461f6c7291": {
+          "collector": 0
+        },
+        "18ef8e58-bc74-410c-945d-c8557c316cf4": {
+          "openbao": 0
+        },
+        "944bd3fe-1e2e-48d2-b038-39cb0b1d5772": {
+          "postgresql": 0
+        },
+        "b2ebaf8a-d9a5-40ee-86fc-fc0fec3f8576": {
+          "seaweedfs": 0
+        },
+        "d9a6ded1-18d5-4487-bfdb-b75d83910420": {
+          "vlogs": 0
+        },
+        "28f59e65-efa1-4e00-ade3-ef1340a449a9": {
+          "vmsingle": 0
+        },
+        "c82579e7-c9ea-4818-acf4-d05bf64bb36e": {
+          "vmalert": 0
+        },
+        "90b42e2b-d71c-4b62-a5e9-4cf1f1209083": {
+          "web": 0
+        },
+        "242beae2-16cd-4df7-9928-8c278cc16b75": {
+          "worker": 1
+        },
+        "9c24baf6-b2c4-4226-9f88-5738a1f709ff": {
+          "worker": 1
+        }
+      }
+    }
+  ],
+  "finalIdentity": {
+    "nodeUID": "eb8ec5c4-1a38-4694-ad66-67031b3b2f40",
+    "nodeSystemUUID": "82ddc538b9e95ae7c1d309201ccb5f9d",
+    "namespaceUID": "9b9ff789-9889-40df-ad6b-db36b2879db3",
+    "installationID": "db5f69f6-73a1-40ec-b370-c0317de04405",
+    "keySecretUID": "6a6a3086-f529-43b6-93e1-49bdfbbc04d4",
+    "keyID": "st-96d6e3aa6087a1f1",
+    "licenseUID": "ad443bc8-d7c7-410a-8df7-9218f69ac723",
+    "licenseSHA256": "6c9e025c53845bd77de8246d869845463f69093062bdc02aae1324756ea4f8da",
+    "claimUIDs": [
+      "12faf756-027b-4094-ac36-227f9c970cc3",
+      "223001b8-7b29-4e17-9d6b-aa39161bf469",
+      "328ad600-7ff6-400d-a4bc-f2ee58cf5460",
+      "3d1ee9d7-a5a5-4b71-bf1d-378f5a445344",
+      "d7f88a80-b61d-415c-99ea-2c59e0ef2ae2",
+      "fd00d2f4-16ca-4b10-9827-dc956112748d"
+    ],
+    "volumes": [
+      "pvc-12faf756-027b-4094-ac36-227f9c970cc3",
+      "pvc-223001b8-7b29-4e17-9d6b-aa39161bf469",
+      "pvc-328ad600-7ff6-400d-a4bc-f2ee58cf5460",
+      "pvc-3d1ee9d7-a5a5-4b71-bf1d-378f5a445344",
+      "pvc-d7f88a80-b61d-415c-99ea-2c59e0ef2ae2",
+      "pvc-fd00d2f4-16ca-4b10-9827-dc956112748d"
+    ]
+  }
+}

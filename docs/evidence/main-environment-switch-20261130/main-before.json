@@ -1,0 +1,278 @@
+{
+  "clusterUID": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+  "namespaceUID": "5564c329-919d-463f-9c2e-ce34356dc5e0",
+  "installationID": "59e247b8-7cd5-4752-b76f-294b9da815d3",
+  "targetPayload": "sha256:3c5fab4e54d3312378aa8140a2a7c26d0e40ce8ececbaa936139bb6c75867599",
+  "volumes": [
+    {
+      "claim": "data-ops-openbao-0",
+      "claimUID": "7b5899ad-9d76-4083-87ce-8f266048c733",
+      "volume": "pvc-7b5899ad-9d76-4083-87ce-8f266048c733",
+      "volumeUID": "1077162a-2596-4743-b8c0-43309439806f",
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "capacity": {
+          "storage": "2Gi"
+        },
+        "claimRef": {
+          "apiVersion": "v1",
+          "kind": "PersistentVolumeClaim",
+          "name": "data-ops-openbao-0",
+          "namespace": "ops-system",
+          "resourceVersion": "362042",
+          "uid": "7b5899ad-9d76-4083-87ce-8f266048c733"
+        },
+        "local": {
+          "path": "/var/lib/rancher/k3s/storage/pvc-7b5899ad-9d76-4083-87ce-8f266048c733_ops-system_data-ops-openbao-0"
+        },
+        "nodeAffinity": {
+          "required": {
+            "nodeSelectorTerms": [
+              {
+                "matchExpressions": [
+                  {
+                    "key": "kubernetes.io/hostname",
+                    "operator": "In",
+                    "values": [
+                      "orbstack"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "persistentVolumeReclaimPolicy": "Delete",
+        "storageClassName": "local-path",
+        "volumeMode": "Filesystem"
+      }
+    },
+    {
+      "claim": "data-ops-postgresql-0",
+      "claimUID": "1d22cbc7-be9e-4ae2-b73c-0b0576a3c253",
+      "volume": "pvc-1d22cbc7-be9e-4ae2-b73c-0b0576a3c253",
+      "volumeUID": "c37f2dd3-e638-4111-85a5-9ead3be9a8d2",
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "capacity": {
+          "storage": "2Gi"
+        },
+        "claimRef": {
+          "apiVersion": "v1",
+          "kind": "PersistentVolumeClaim",
+          "name": "data-ops-postgresql-0",
+          "namespace": "ops-system",
+          "resourceVersion": "362019",
+          "uid": "1d22cbc7-be9e-4ae2-b73c-0b0576a3c253"
+        },
+        "local": {
+          "path": "/var/lib/rancher/k3s/storage/pvc-1d22cbc7-be9e-4ae2-b73c-0b0576a3c253_ops-system_data-ops-postgresql-0"
+        },
+        "nodeAffinity": {
+          "required": {
+            "nodeSelectorTerms": [
+              {
+                "matchExpressions": [
+                  {
+                    "key": "kubernetes.io/hostname",
+                    "operator": "In",
+                    "values": [
+                      "orbstack"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "persistentVolumeReclaimPolicy": "Delete",
+        "storageClassName": "local-path",
+        "volumeMode": "Filesystem"
+      }
+    },
+    {
+      "claim": "data-ops-seaweedfs-0",
+      "claimUID": "f6274989-8ead-43b8-955d-08197052d9a9",
+      "volume": "pvc-f6274989-8ead-43b8-955d-08197052d9a9",
+      "volumeUID": "13572f80-424c-47a8-bee0-fc8e3d705142",
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "capacity": {
+          "storage": "2Gi"
+        },
+        "claimRef": {
+          "apiVersion": "v1",
+          "kind": "PersistentVolumeClaim",
+          "name": "data-ops-seaweedfs-0",
+          "namespace": "ops-system",
+          "resourceVersion": "362031",
+          "uid": "f6274989-8ead-43b8-955d-08197052d9a9"
+        },
+        "local": {
+          "path": "/var/lib/rancher/k3s/storage/pvc-f6274989-8ead-43b8-955d-08197052d9a9_ops-system_data-ops-seaweedfs-0"
+        },
+        "nodeAffinity": {
+          "required": {
+            "nodeSelectorTerms": [
+              {
+                "matchExpressions": [
+                  {
+                    "key": "kubernetes.io/hostname",
+                    "operator": "In",
+                    "values": [
+                      "orbstack"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "persistentVolumeReclaimPolicy": "Delete",
+        "storageClassName": "local-path",
+        "volumeMode": "Filesystem"
+      }
+    },
+    {
+      "claim": "queue-ops-log-collector-0",
+      "claimUID": "52457330-b30b-4610-b9ea-f78621b03572",
+      "volume": "pvc-52457330-b30b-4610-b9ea-f78621b03572",
+      "volumeUID": "94e5316b-e0c0-4b55-970c-eea4125fdd27",
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "capacity": {
+          "storage": "2Gi"
+        },
+        "claimRef": {
+          "apiVersion": "v1",
+          "kind": "PersistentVolumeClaim",
+          "name": "queue-ops-log-collector-0",
+          "namespace": "ops-system",
+          "resourceVersion": "362191",
+          "uid": "52457330-b30b-4610-b9ea-f78621b03572"
+        },
+        "local": {
+          "path": "/var/lib/rancher/k3s/storage/pvc-52457330-b30b-4610-b9ea-f78621b03572_ops-system_queue-ops-log-collector-0"
+        },
+        "nodeAffinity": {
+          "required": {
+            "nodeSelectorTerms": [
+              {
+                "matchExpressions": [
+                  {
+                    "key": "kubernetes.io/hostname",
+                    "operator": "In",
+                    "values": [
+                      "orbstack"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "persistentVolumeReclaimPolicy": "Delete",
+        "storageClassName": "local-path",
+        "volumeMode": "Filesystem"
+      }
+    },
+    {
+      "claim": "server-volume-ops-victoria-logs-0",
+      "claimUID": "1e7b543c-cb81-4633-b75b-7d786d0bfcb3",
+      "volume": "pvc-1e7b543c-cb81-4633-b75b-7d786d0bfcb3",
+      "volumeUID": "6f17aede-9c48-4b2b-a686-6816843e3576",
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "capacity": {
+          "storage": "2Gi"
+        },
+        "claimRef": {
+          "apiVersion": "v1",
+          "kind": "PersistentVolumeClaim",
+          "name": "server-volume-ops-victoria-logs-0",
+          "namespace": "ops-system",
+          "resourceVersion": "362324",
+          "uid": "1e7b543c-cb81-4633-b75b-7d786d0bfcb3"
+        },
+        "local": {
+          "path": "/var/lib/rancher/k3s/storage/pvc-1e7b543c-cb81-4633-b75b-7d786d0bfcb3_ops-system_server-volume-ops-victoria-logs-0"
+        },
+        "nodeAffinity": {
+          "required": {
+            "nodeSelectorTerms": [
+              {
+                "matchExpressions": [
+                  {
+                    "key": "kubernetes.io/hostname",
+                    "operator": "In",
+                    "values": [
+                      "orbstack"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "persistentVolumeReclaimPolicy": "Delete",
+        "storageClassName": "local-path",
+        "volumeMode": "Filesystem"
+      }
+    },
+    {
+      "claim": "server-volume-ops-victoria-metrics-0",
+      "claimUID": "7a803bc5-6edf-4110-b94f-c0942c6dcfde",
+      "volume": "pvc-7a803bc5-6edf-4110-b94f-c0942c6dcfde",
+      "volumeUID": "e530374f-144f-4967-bbf2-aba86e07de7a",
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "capacity": {
+          "storage": "2Gi"
+        },
+        "claimRef": {
+          "apiVersion": "v1",
+          "kind": "PersistentVolumeClaim",
+          "name": "server-volume-ops-victoria-metrics-0",
+          "namespace": "ops-system",
+          "resourceVersion": "362266",
+          "uid": "7a803bc5-6edf-4110-b94f-c0942c6dcfde"
+        },
+        "local": {
+          "path": "/var/lib/rancher/k3s/storage/pvc-7a803bc5-6edf-4110-b94f-c0942c6dcfde_ops-system_server-volume-ops-victoria-metrics-0"
+        },
+        "nodeAffinity": {
+          "required": {
+            "nodeSelectorTerms": [
+              {
+                "matchExpressions": [
+                  {
+                    "key": "kubernetes.io/hostname",
+                    "operator": "In",
+                    "values": [
+                      "orbstack"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "persistentVolumeReclaimPolicy": "Delete",
+        "storageClassName": "local-path",
+        "volumeMode": "Filesystem"
+      }
+    }
+  ]
+}

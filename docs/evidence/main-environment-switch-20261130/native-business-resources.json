@@ -1,0 +1,944 @@
+{
+  "data": [
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/Deployment/00cf7955-ac54-41cd-b628-f097de1dcde9",
+      "kind": "Deployment",
+      "name": "ops-vmalert",
+      "updatedAt": "2026-12-01T00:20:19.613064493Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "00cf7955-ac54-41cd-b628-f097de1dcde9",
+      "namespace": "ops-system",
+      "labels": {
+        "app": "server",
+        "app.kubernetes.io/instance": "vmalert",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-metrics-alert",
+        "app.kubernetes.io/version": "v1.116.0",
+        "helm.sh/chart": "victoria-metrics-alert-0.18.0",
+        "ops.platform.io/component": "vmalert",
+        "ops.platform.io/release": "vmalert"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-30T14:24:07Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            },
+            {
+              "lastTransitionTime": "2026-12-01T00:15:54Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:19.613064493Z",
+      "lastObservedAt": "2026-12-01T00:20:19.613064493Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/Deployment/0b04981e-5c01-4b95-8e82-018e9fd63e8b",
+      "kind": "Deployment",
+      "name": "ops-web",
+      "updatedAt": "2026-12-01T00:20:24.611918331Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "0b04981e-5c01-4b95-8e82-018e9fd63e8b",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/component": "web",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-01T00:20:24Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-12-01T00:20:18Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:19.613150579Z",
+      "lastObservedAt": "2026-12-01T00:20:24.611918331Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/Deployment/382da90c-8c51-4b43-9269-c06556de10d2",
+      "kind": "Deployment",
+      "name": "coredns",
+      "updatedAt": "2026-12-01T00:20:19.714236897Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "382da90c-8c51-4b43-9269-c06556de10d2",
+      "namespace": "kube-system",
+      "labels": {
+        "k8s-app": "kube-dns",
+        "kubernetes.io/name": "CoreDNS",
+        "objectset.rio.cattle.io/hash": "90462e4597bdcacaa7038840f786450ac707bfa2"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-10-16T07:46:20Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-10-16T07:46:20Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:19.714236897Z",
+      "lastObservedAt": "2026-12-01T00:20:19.714236897Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/Deployment/613ed7c3-c921-40ac-ab7f-f25104880abc",
+      "kind": "Deployment",
+      "name": "ops-kube-state-metrics",
+      "updatedAt": "2026-12-01T00:20:19.612967658Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "613ed7c3-c921-40ac-ab7f-f25104880abc",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-collection"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-30T14:23:22Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            },
+            {
+              "lastTransitionTime": "2026-12-01T00:15:54Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:19.612967658Z",
+      "lastObservedAt": "2026-12-01T00:20:19.612967658Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/Deployment/88600d2d-25f5-452b-9a58-ea30102189e1",
+      "kind": "Deployment",
+      "name": "local-path-provisioner",
+      "updatedAt": "2026-12-01T00:20:19.714313524Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "88600d2d-25f5-452b-9a58-ea30102189e1",
+      "namespace": "kube-system",
+      "labels": {
+        "objectset.rio.cattle.io/hash": "183f35c65ffbc3064603f43f1580d8c68a2dabd4"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-10-16T07:46:20Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-10-16T07:46:20Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:19.714313524Z",
+      "lastObservedAt": "2026-12-01T00:20:19.714313524Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/Deployment/d4507998-f875-44b4-895c-20b81d9fd285",
+      "kind": "Deployment",
+      "name": "ops-api",
+      "updatedAt": "2026-12-01T00:20:22.840290672Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "d4507998-f875-44b4-895c-20b81d9fd285",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/component": "api",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-01T00:15:54Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-11-30T14:28:28Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:22.840290672Z",
+      "lastObservedAt": "2026-12-01T00:20:22.840290672Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/Deployment/f5104772-bdb3-4369-99cc-41a889177bfb",
+      "kind": "Deployment",
+      "name": "ops-worker",
+      "updatedAt": "2026-12-01T00:20:22.841609246Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "f5104772-bdb3-4369-99cc-41a889177bfb",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/component": "worker",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes",
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-01T00:20:21Z",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            },
+            {
+              "lastTransitionTime": "2026-12-01T00:20:18Z",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            }
+          ]
+        }
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:22.841609246Z",
+      "lastObservedAt": "2026-12-01T00:20:22.841609246Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/ReplicaSet/08dd829c-3646-4db6-bb15-210dae141749",
+      "kind": "ReplicaSet",
+      "name": "ops-vmalert-7d659c997c",
+      "updatedAt": "2026-12-01T00:20:20.32554155Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "08dd829c-3646-4db6-bb15-210dae141749",
+      "namespace": "ops-system",
+      "labels": {
+        "app": "server",
+        "app.kubernetes.io/instance": "vmalert",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-metrics-alert",
+        "ops.platform.io/component": "vmalert",
+        "ops.platform.io/release": "vmalert",
+        "pod-template-hash": "7d659c997c"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.32554155Z",
+      "lastObservedAt": "2026-12-01T00:20:20.32554155Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/ReplicaSet/1823dc8d-cdea-4799-8ac2-34491af30ef8",
+      "kind": "ReplicaSet",
+      "name": "ops-web-859d4f9497",
+      "updatedAt": "2026-12-01T00:20:24.605521926Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "1823dc8d-cdea-4799-8ac2-34491af30ef8",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/component": "web",
+        "ops.platform.io/release": "ops-platform",
+        "pod-template-hash": "859d4f9497"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.325769097Z",
+      "lastObservedAt": "2026-12-01T00:20:24.605521926Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/ReplicaSet/669728e7-a6eb-4d36-9bfd-0768fa55cc25",
+      "kind": "ReplicaSet",
+      "name": "coredns-74668dc745",
+      "updatedAt": "2026-12-01T00:20:20.429011426Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "669728e7-a6eb-4d36-9bfd-0768fa55cc25",
+      "namespace": "kube-system",
+      "labels": {
+        "k8s-app": "kube-dns",
+        "pod-template-hash": "74668dc745"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.429011426Z",
+      "lastObservedAt": "2026-12-01T00:20:20.429011426Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/ReplicaSet/85b2e1ed-51cf-45f0-a147-42f8f43e7d17",
+      "kind": "ReplicaSet",
+      "name": "ops-worker-868d55556c",
+      "updatedAt": "2026-12-01T00:20:23.544843078Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "85b2e1ed-51cf-45f0-a147-42f8f43e7d17",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/component": "worker",
+        "ops.platform.io/release": "ops-platform",
+        "pod-template-hash": "868d55556c"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:23.544843078Z",
+      "lastObservedAt": "2026-12-01T00:20:23.544843078Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/ReplicaSet/d03ec617-8ef5-4299-abec-46b65107dcfc",
+      "kind": "ReplicaSet",
+      "name": "local-path-provisioner-77b9867795",
+      "updatedAt": "2026-12-01T00:20:20.429202264Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "d03ec617-8ef5-4299-abec-46b65107dcfc",
+      "namespace": "kube-system",
+      "labels": {
+        "app": "local-path-provisioner",
+        "pod-template-hash": "77b9867795"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.429202264Z",
+      "lastObservedAt": "2026-12-01T00:20:20.429202264Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/ReplicaSet/d176dddb-5439-431b-b369-b85fbe0a5ab9",
+      "kind": "ReplicaSet",
+      "name": "ops-kube-state-metrics-9648d7894",
+      "updatedAt": "2026-12-01T00:20:20.325361045Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "d176dddb-5439-431b-b369-b85fbe0a5ab9",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/name": "ops-kube-state-metrics",
+        "ops.platform.io/release": "ops-collection",
+        "pod-template-hash": "9648d7894"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.325361045Z",
+      "lastObservedAt": "2026-12-01T00:20:20.325361045Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/ReplicaSet/f5576e23-c40b-4e33-99b2-d57c2e64cfd0",
+      "kind": "ReplicaSet",
+      "name": "ops-api-847f6c9c97",
+      "updatedAt": "2026-12-01T00:20:23.543904222Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "f5576e23-c40b-4e33-99b2-d57c2e64cfd0",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/component": "api",
+        "ops.platform.io/release": "ops-platform",
+        "pod-template-hash": "847f6c9c97"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:23.543904222Z",
+      "lastObservedAt": "2026-12-01T00:20:23.543904222Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/ReplicaSet/fad1509e-06ff-4071-8832-ffc8f0c03f3b",
+      "kind": "ReplicaSet",
+      "name": "ops-api-5454bdb7f5",
+      "updatedAt": "2026-12-01T00:20:23.543837512Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "fad1509e-06ff-4071-8832-ffc8f0c03f3b",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/component": "api",
+        "ops.platform.io/release": "ops-platform",
+        "pod-template-hash": "5454bdb7f5"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:23.543837512Z",
+      "lastObservedAt": "2026-12-01T00:20:23.543837512Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/StatefulSet/01b9c325-61c8-4ce9-a4f0-a088ae68a7ca",
+      "kind": "StatefulSet",
+      "name": "ops-victoria-metrics",
+      "updatedAt": "2026-12-01T00:20:21.310120308Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "01b9c325-61c8-4ce9-a4f0-a088ae68a7ca",
+      "namespace": "ops-system",
+      "labels": {
+        "app": "server",
+        "app.kubernetes.io/instance": "victoria-metrics",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-metrics-single",
+        "app.kubernetes.io/version": "v1.116.0",
+        "helm.sh/chart": "victoria-metrics-single-0.18.0",
+        "ops.platform.io/component": "victoria-metrics",
+        "ops.platform.io/release": "victoria-metrics"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:21.310120308Z",
+      "lastObservedAt": "2026-12-01T00:20:21.310120308Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/StatefulSet/06e22540-eca6-4d16-9877-dbdadbe23f95",
+      "kind": "StatefulSet",
+      "name": "ops-openbao",
+      "updatedAt": "2026-12-01T00:20:21.309359206Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "06e22540-eca6-4d16-9877-dbdadbe23f95",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "ops-openbao",
+        "ops.platform.io/component": "openbao",
+        "ops.platform.io/mode": "bundled",
+        "ops.platform.io/release": "ops-dependencies"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:21.309359206Z",
+      "lastObservedAt": "2026-12-01T00:20:21.309359206Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/StatefulSet/2f61a0c0-bfb6-4709-acd0-21e58c3a97fe",
+      "kind": "StatefulSet",
+      "name": "ops-postgresql",
+      "updatedAt": "2026-12-01T00:20:21.309546128Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "2f61a0c0-bfb6-4709-acd0-21e58c3a97fe",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "ops-postgresql",
+        "ops.platform.io/component": "postgresql",
+        "ops.platform.io/mode": "bundled",
+        "ops.platform.io/release": "ops-dependencies"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:21.309546128Z",
+      "lastObservedAt": "2026-12-01T00:20:21.309546128Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/StatefulSet/30c8831f-9dd5-46a3-9b7e-6db10085f95b",
+      "kind": "StatefulSet",
+      "name": "ops-seaweedfs",
+      "updatedAt": "2026-12-01T00:20:21.309746091Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "30c8831f-9dd5-46a3-9b7e-6db10085f95b",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "ops-seaweedfs",
+        "ops.platform.io/component": "seaweedfs",
+        "ops.platform.io/mode": "bundled",
+        "ops.platform.io/release": "ops-dependencies"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:21.309746091Z",
+      "lastObservedAt": "2026-12-01T00:20:21.309746091Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/StatefulSet/726f672f-7a22-44f7-89b2-c63b7985a947",
+      "kind": "StatefulSet",
+      "name": "ops-log-collector",
+      "updatedAt": "2026-12-01T00:20:21.309131326Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "726f672f-7a22-44f7-89b2-c63b7985a947",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-collection"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:21.309131326Z",
+      "lastObservedAt": "2026-12-01T00:20:21.309131326Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/apps/StatefulSet/c0920557-cac6-4d26-956f-c8ad164cd44e",
+      "kind": "StatefulSet",
+      "name": "ops-victoria-logs",
+      "updatedAt": "2026-12-01T00:20:21.309906345Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "apps",
+      "stableId": "c0920557-cac6-4d26-956f-c8ad164cd44e",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/component": "server",
+        "app.kubernetes.io/instance": "victoria-logs",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-logs-single",
+        "app.kubernetes.io/version": "v1.52.0",
+        "helm.sh/chart": "victoria-logs-single-0.13.9",
+        "ops.platform.io/component": "victoria-logs",
+        "ops.platform.io/release": "victoria-logs"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:21.309906345Z",
+      "lastObservedAt": "2026-12-01T00:20:21.309906345Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/ConfigMap/059478ff-27fd-481d-8e54-862755a74260",
+      "kind": "ConfigMap",
+      "name": "local-path-config",
+      "updatedAt": "2026-12-01T00:20:21.204643717Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "core",
+      "stableId": "059478ff-27fd-481d-8e54-862755a74260",
+      "namespace": "kube-system",
+      "labels": {
+        "objectset.rio.cattle.io/hash": "183f35c65ffbc3064603f43f1580d8c68a2dabd4"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:21.204643717Z",
+      "lastObservedAt": "2026-12-01T00:20:21.204643717Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/ConfigMap/2a6fac0e-7023-4bd7-a9a1-fea9d4116e1b",
+      "kind": "ConfigMap",
+      "name": "ops-seaweedfs-master-config",
+      "updatedAt": "2026-12-01T00:20:20.731942832Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "core",
+      "stableId": "2a6fac0e-7023-4bd7-a9a1-fea9d4116e1b",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/component": "seaweedfs",
+        "ops.platform.io/mode": "bundled",
+        "ops.platform.io/release": "ops-dependencies"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.731942832Z",
+      "lastObservedAt": "2026-12-01T00:20:20.731942832Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/ConfigMap/2c5dd0d3-6f0c-4135-ad6f-9b14669ed7c2",
+      "kind": "ConfigMap",
+      "name": "ops-victoria-metrics-scrapeconfig",
+      "updatedAt": "2026-12-01T00:20:20.732125795Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "core",
+      "stableId": "2c5dd0d3-6f0c-4135-ad6f-9b14669ed7c2",
+      "namespace": "ops-system",
+      "labels": {
+        "app": "server",
+        "app.kubernetes.io/instance": "victoria-metrics",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "victoria-metrics-single",
+        "app.kubernetes.io/version": "v1.116.0",
+        "helm.sh/chart": "victoria-metrics-single-0.18.0",
+        "ops.platform.io/component": "victoria-metrics",
+        "ops.platform.io/release": "victoria-metrics"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.732125795Z",
+      "lastObservedAt": "2026-12-01T00:20:20.732125795Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/ConfigMap/3b723c50-2a27-4342-9b56-423d47704d12",
+      "kind": "ConfigMap",
+      "name": "ops-sp06-runtime",
+      "updatedAt": "2026-12-01T00:20:20.732075085Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "core",
+      "stableId": "3b723c50-2a27-4342-9b56-423d47704d12",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.732075085Z",
+      "lastObservedAt": "2026-12-01T00:20:20.732075085Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/ConfigMap/48302419-b9e8-42ae-a95d-d61e831bd597",
+      "kind": "ConfigMap",
+      "name": "ops-core-profile",
+      "updatedAt": "2026-12-01T00:20:20.73158249Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "core",
+      "stableId": "48302419-b9e8-42ae-a95d-d61e831bd597",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-platform"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.73158249Z",
+      "lastObservedAt": "2026-12-01T00:20:20.73158249Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/ConfigMap/4f735580-9883-499f-86d9-0a9a332c6c9d",
+      "kind": "ConfigMap",
+      "name": "kube-root-ca.crt",
+      "updatedAt": "2026-12-01T00:20:21.204623675Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "core",
+      "stableId": "4f735580-9883-499f-86d9-0a9a332c6c9d",
+      "namespace": "kube-system",
+      "labels": {},
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:21.204623675Z",
+      "lastObservedAt": "2026-12-01T00:20:21.204623675Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/ConfigMap/783109e1-45f4-44c1-a1c0-11d16d056bae",
+      "kind": "ConfigMap",
+      "name": "ops-platform-bootstrap",
+      "updatedAt": "2026-12-01T00:20:20.731883955Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "core",
+      "stableId": "783109e1-45f4-44c1-a1c0-11d16d056bae",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/installation-id": "db5f69f6-73a1-40ec-b370-c0317de04405",
+        "ops.platform.io/managed-by": "opsctl-bootstrap"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.731883955Z",
+      "lastObservedAt": "2026-12-01T00:20:20.731883955Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/ConfigMap/790aad64-f1ff-4e9c-882a-631e6ab2b20e",
+      "kind": "ConfigMap",
+      "name": "ops-collection-trust",
+      "updatedAt": "2026-12-01T00:20:20.731463362Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "core",
+      "stableId": "790aad64-f1ff-4e9c-882a-631e6ab2b20e",
+      "namespace": "ops-system",
+      "labels": {
+        "app.kubernetes.io/managed-by": "Helm",
+        "ops.platform.io/release": "ops-collection"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.731463362Z",
+      "lastObservedAt": "2026-12-01T00:20:20.731463362Z"
+    },
+    {
+      "canonicalId": "k8s+v1://1a2a2b84-1e70-4267-961c-d808fc7e9372/b6fb49c6-61eb-450f-a1c4-a794958b5c62/core/ConfigMap/7affcb0d-3d73-4094-947d-5627e3385564",
+      "kind": "ConfigMap",
+      "name": "ops-api-bootstrap-checkpoint",
+      "updatedAt": "2026-12-01T00:20:20.731421528Z",
+      "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+      "domain": "k8s",
+      "scope": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+      "apiGroup": "core",
+      "stableId": "7affcb0d-3d73-4094-947d-5627e3385564",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/installation-id": "db5f69f6-73a1-40ec-b370-c0317de04405"
+      },
+      "attributes": {
+        "health": "unknown",
+        "resourceDomain": "kubernetes"
+      },
+      "sourceRefs": [
+        "01a22cdc-d7d8-7b2f-9fda-83cc337aec98"
+      ],
+      "firstObservedAt": "2026-12-01T00:20:20.731421528Z",
+      "lastObservedAt": "2026-12-01T00:20:20.731421528Z"
+    }
+  ],
+  "meta": {
+    "collectedAt": "2026-12-01T00:20:30.730468819Z",
+    "degradedSources": [],
+    "freshness": "fresh",
+    "graphRevision": {
+      "ownerEpoch": 1,
+      "graphGeneration": 3
+    },
+    "nextCursor": "eyJzb3VyY2UiOiJsZWdhY3kiLCJhdWRpZW5jZSI6InBsYXRmb3JtLWdyYXBoLWN1cnNvciIsInN1YmplY3QiOiJjdXJzb3IiLCJzY29wZSI6eyJ0ZW5hbnRJZCI6IiIsImNsdXN0ZXJVaWQiOiIiLCJuYW1lc3BhY2VzIjpbXSwicmVzb3VyY2VzIjpbImV5SnpZMjl3WlVScFoyVnpkQ0k2SW5Ob1lUSTFOam8yTTJSbE9XVXdNak15TXpFeFlUbGhPR1psTkRNeE56VmlZbVJpTnpNM05ETTBZMkV3WkRZMU1tVTFOV00wTW1Vd1pXWTVaR1ZqWVRGaE1EazVNMkV5SWl3aWNYVmxjbmxFYVdkbGMzUWlPaUp6YUdFeU5UWTZaRFZsTjJRMk1UZzJaamt5T0dRNE1tWTRaV016T0RNeFpUYzJPR0ZqWkRjd016Rm1OV0ZoTVdWbU16a3pNRGt3TW1ZNVkyTTRPV1l6TW1WaE9EazFOeUlzSW5KbGRtbHphVzl1SWpwN0ltOTNibVZ5UlhCdlkyZ2lPakVzSW1keVlYQm9SMlZ1WlhKaGRHbHZiaUk2TTMwc0ltRm1kR1Z5SWpvaWF6aHpLM1l4T2k4dk1XRXlZVEppT0RRdE1XVTNNQzAwTWpZM0xUazJNV010WkRnd09HWmpOMlU1TXpjeUwySTJabUkwT1dNMkxUWXhaV0l0TkRVd1ppMWhNV00wTFdFM09UUTVOVGhpTldNMk1pOWpiM0psTDBOdmJtWnBaMDFoY0M4M1lXWm1ZMkl3WkMwelpEY3pMVFF3T1RRdE9UUTNaQzAxTmpJM1pUTXpPRFUxTmpRaWZRIl0sImNsdXN0ZXJTY29wZWQiOmZhbHNlLCJhdXRob3JpemF0aW9uUmV2aXNpb24iOiIifSwiZGVhZGxpbmUiOiIyMDI2LTEyLTAxVDAwOjIwOjU1Ljc0MzI4NzMzN1oiLCJxdWVyeURpZ2VzdCI6InNoYTI1Njo3OTBkMWYwNWNiNDIyZWQ0NTU1ODE5MmUzYzg4ZTRkMzVhZjVkY2QyN2MzNDcxZDc2YzIxYjJkNDJmY2YwYmZjIn0.UfTMmXmmAQe4M4KRNxBEFI5GET6oLDsBOZJ2bofbmd6fGE5OKIJBbzXEZUiRIqK4KHOhpgF2a3wXDH9TktoCCg",
+    "partial": true,
+    "schemaVersion": "resource-graph/v2",
+    "summary": {
+      "total": 131,
+      "byKind": {
+        "ConfigMap": 21,
+        "Deployment": 7,
+        "EndpointSlice": 12,
+        "Event": 44,
+        "PersistentVolumeClaim": 6,
+        "Pod": 15,
+        "ReplicaSet": 8,
+        "Service": 12,
+        "StatefulSet": 6
+      },
+      "byHealth": {
+        "abnormal": 1,
+        "normal": 20,
+        "unknown": 110
+      }
+    },
+    "warnings": [
+      "scope_limited"
+    ]
+  },
+  "requestId": "01a22ef9-76de-778f-8263-60d8054799a6"
+}

@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "observation": "new post-install read-only recheck; not a reconstruction of the earlier helper execution",
+  "capturedAt": "2026-12-01T00:32:32.678857+00:00",
+  "clusterUID": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+  "podUID": "99b8fdd0-e158-4521-8075-3ba0c2cd6684",
+  "manifest": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "name": "ops-oldpaths-readonly-verification",
+      "namespace": "ops-system",
+      "labels": {
+        "ops.platform.io/installation-id": "db5f69f6-73a1-40ec-b370-c0317de04405",
+        "ops.platform.io/test-owner": "main-environment-switch-20261130"
+      }
+    },
+    "spec": {
+      "nodeName": "orbstack",
+      "restartPolicy": "Never",
+      "activeDeadlineSeconds": 60,
+      "automountServiceAccountToken": false,
+      "securityContext": {
+        "runAsUser": 0,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "volumes": [
+        {
+          "name": "old-root",
+          "hostPath": {
+            "path": "/var/lib/rancher/k3s/storage",
+            "type": "Directory"
+          }
+        }
+      ],
+      "containers": [
+        {
+          "name": "verify",
+          "image": "docker.io/library/postgres@sha256:75731e2765e7d0c8bb7dea960ef3bdcde68d16314991ab2057a2a74ea0fff257",
+          "imagePullPolicy": "Never",
+          "command": [
+            "/bin/sh",
+            "-ec",
+            "test -d /storage; test -r /storage; test -x /storage; ls -A /storage >/dev/null; for name in \"$@\"; do test ! -e \"/storage/$name\" && test ! -L \"/storage/$name\" || exit 1; done; echo ALL_SIX_OLD_DIRECTORIES_ABSENT",
+            "verify",
+            "pvc-7b5899ad-9d76-4083-87ce-8f266048c733_ops-system_data-ops-openbao-0",
+            "pvc-1d22cbc7-be9e-4ae2-b73c-0b0576a3c253_ops-system_data-ops-postgresql-0",
+            "pvc-f6274989-8ead-43b8-955d-08197052d9a9_ops-system_data-ops-seaweedfs-0",
+            "pvc-52457330-b30b-4610-b9ea-f78621b03572_ops-system_queue-ops-log-collector-0",
+            "pvc-1e7b543c-cb81-4633-b75b-7d786d0bfcb3_ops-system_server-volume-ops-victoria-logs-0",
+            "pvc-7a803bc5-6edf-4110-b94f-c0942c6dcfde_ops-system_server-volume-ops-victoria-metrics-0"
+          ],
+          "volumeMounts": [
+            {
+              "name": "old-root",
+              "mountPath": "/storage",
+              "readOnly": true
+            }
+          ],
+          "securityContext": {
+            "allowPrivilegeEscalation": false,
+            "readOnlyRootFilesystem": true,
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "expectedHostPaths": [
+    "/var/lib/rancher/k3s/storage/pvc-7b5899ad-9d76-4083-87ce-8f266048c733_ops-system_data-ops-openbao-0",
+    "/var/lib/rancher/k3s/storage/pvc-1d22cbc7-be9e-4ae2-b73c-0b0576a3c253_ops-system_data-ops-postgresql-0",
+    "/var/lib/rancher/k3s/storage/pvc-f6274989-8ead-43b8-955d-08197052d9a9_ops-system_data-ops-seaweedfs-0",
+    "/var/lib/rancher/k3s/storage/pvc-52457330-b30b-4610-b9ea-f78621b03572_ops-system_queue-ops-log-collector-0",
+    "/var/lib/rancher/k3s/storage/pvc-1e7b543c-cb81-4633-b75b-7d786d0bfcb3_ops-system_server-volume-ops-victoria-logs-0",
+    "/var/lib/rancher/k3s/storage/pvc-7a803bc5-6edf-4110-b94f-c0942c6dcfde_ops-system_server-volume-ops-victoria-metrics-0"
+  ],
+  "phase": "Succeeded",
+  "exitCode": 0,
+  "output": "ALL_SIX_OLD_DIRECTORIES_ABSENT",
+  "observedVolumes": [
+    {
+      "hostPath": {
+        "path": "/var/lib/rancher/k3s/storage",
+        "type": "Directory"
+      },
+      "name": "old-root"
+    }
+  ],
+  "observedMounts": [
+    {
+      "mountPath": "/storage",
+      "name": "old-root",
+      "readOnly": true
+    }
+  ],
+  "allSixPreviousBackingPathsAbsent": true,
+  "helperDeletedWithUIDPrecondition": true
+}

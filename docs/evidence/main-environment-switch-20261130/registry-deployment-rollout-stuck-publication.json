@@ -1,0 +1,79 @@
+{
+  "data": {
+    "referenceCount": 0,
+    "referenceCountScope": "",
+    "signatureVerified": false,
+    "digestVerified": false,
+    "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+    "versionId": "01a22cea-1e28-7bc2-9c65-0e5de2caac39",
+    "draftId": "01a22ce9-a903-74a2-a9dd-de2140826a46",
+    "kind": "recipe",
+    "logicalName": "deployment-rollout-stuck",
+    "versionNumber": 1,
+    "content": {
+      "name": "deployment-rollout-stuck",
+      "entry": [
+        "Deployment",
+        "Pod"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "rollout-stuck",
+        "blocking-pod",
+        "rollout-path"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v1",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "deployment_rollout_stuck",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "rollout-stuck",
+          "required": true,
+          "predicate": "rollout-stuck/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "blocking-pod",
+          "required": true,
+          "predicate": "blocking-pod/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "rollout-path",
+          "required": true,
+          "predicate": "rollout-path/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "digest": "sha256:4f12ea2e6ee47a380f4021763b026e0f6b4b37734c21279d338e399653d24822",
+    "signature": "AqSLoaN6DAvmtv3RZHlkfgD8b7zzcSJ2dExRvldVrJPx5Nygwcfld20aNanAvH4A9ZPQX7UJTfq8PLXHgA4BDg==",
+    "signerKeyId": "main-release",
+    "publishedBy": "user:01a22cd7-e83a-734b-874a-5465c3162d21",
+    "publishedAt": "2026-11-30T14:44:30.376806Z"
+  },
+  "requestId": "01a22cea-1e25-7a7d-8235-04961988abf0"
+}

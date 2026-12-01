@@ -1,0 +1,73 @@
+{
+  "data": {
+    "tenantId": "1a2a2b84-1e70-4267-961c-d808fc7e9372",
+    "draftId": "01a22ce4-2ac3-7089-97cd-7c1038ef5dbc",
+    "kind": "recipe",
+    "logicalName": "pvc-csi-failure",
+    "revision": 1,
+    "content": {
+      "name": "pvc-csi-failure",
+      "entry": [
+        "PersistentVolumeClaim",
+        "Pod"
+      ],
+      "budget": {
+        "maxEdges": 400,
+        "maxNodes": 200,
+        "timeoutMs": 3000,
+        "maxEvidence": 64
+      },
+      "confirm": [
+        "pvc-pending",
+        "csi-error",
+        "storage-path"
+      ],
+      "exclude": [
+        "healthy-primary",
+        "conflicting-required-facts",
+        "invalid-path",
+        "unreliable-clock"
+      ],
+      "version": "v2",
+      "graphPlan": "single-query/v1",
+      "postCheck": "native-related-health/v1",
+      "graphDepth": 2,
+      "candidateType": "csi_provisioner_failure",
+      "schemaVersion": "recipe-registry/v2",
+      "toolAllowlist": [
+        "read_evidence",
+        "diagnostic_graph",
+        "impact_scope"
+      ],
+      "optionalEvidence": [
+        "metric-context",
+        "recent-change"
+      ],
+      "requiredEvidence": [
+        {
+          "key": "pvc-pending",
+          "required": true,
+          "predicate": "pvc-pending/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "csi-error",
+          "required": true,
+          "predicate": "csi-error/v1",
+          "maxAgeSeconds": 300
+        },
+        {
+          "key": "storage-path",
+          "required": true,
+          "predicate": "storage-path/v1",
+          "maxAgeSeconds": 300
+        }
+      ]
+    },
+    "status": "draft",
+    "updatedBy": "user:01a22cd7-e83a-734b-874a-5465c3162d21",
+    "createdAt": "2026-11-30T14:38:00.387073Z",
+    "updatedAt": "2026-11-30T14:38:00.387073Z"
+  },
+  "requestId": "01a22ce4-2abf-7467-827c-2d52f7de2e44"
+}
