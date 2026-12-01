@@ -68,11 +68,16 @@ func TestVictoriaTrustRejectsTargetAndCredentialSubstitution(t *testing.T) {
 		t.Fatal("foreign namespace SAN accepted")
 	}
 	for _, s := range input.Sources {
-		var client map[string]string
-		if json.Unmarshal([]byte(s.ClientCredential()), &client) != nil || client["mode"] != "basic" || client["password"] != s.Password {
+		legacy := s.ClientCredential("", 0)
+		bound := s.ClientCredential("openbao://kv/platform/sources/victoriametrics", 1)
+		var client map[string]any
+		if json.Unmarshal([]byte(legacy), &client) != nil || client["mode"] != "basic" || client["password"] != s.Password || client["schemaVersion"] != "ops-source-http-credentials/v1" {
 			t.Fatal("explicit client credential differs")
 		}
-		if strings.Contains(s.ClientCredential(), "PRIVATE KEY") {
+		if json.Unmarshal([]byte(bound), &client) != nil || client["authRef"] != "openbao://kv/platform/sources/victoriametrics" || client["credentialRevision"] != float64(1) || client["schemaVersion"] != "ops-source-http-credentials/v2" {
+			t.Fatal("bound client credential lost its declared reference")
+		}
+		if strings.Contains(legacy, "PRIVATE KEY") || strings.Contains(bound, "PRIVATE KEY") {
 			t.Fatal("server key disclosed to source client")
 		}
 	}

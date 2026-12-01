@@ -17,7 +17,7 @@ func registeredBusinessTest(t *testing.T) (BusinessValues, []RegisteredSource) {
 		c := item.(map[string]any)
 		id := uuid.Must(uuid.NewV7())
 		c["SourceID"] = id.String()
-		registrations = append(registrations, RegisteredSource{SourceID: id, TenantID: uuid.MustParse(textValue(c, "Tenant")), SourceType: "kubernetes", ClusterUID: textValue(c, "ClusterUID"), BackendLogicalID: textValue(c, "BackendLogicalID"), Revision: 1, CredentialRevision: 1, Status: "active", DataScopeMapping: datascope.Mapping{Scopes: map[string][]string{"cluster": {textValue(c, "ClusterUID")}, "namespace": {"apps"}}}})
+		registrations = append(registrations, RegisteredSource{SourceID: id, TenantID: uuid.MustParse(textValue(c, "Tenant")), SourceType: "kubernetes", ClusterUID: textValue(c, "ClusterUID"), BackendLogicalID: textValue(c, "BackendLogicalID"), Revision: 1, CredentialRevision: 1, AuthRef: textValue(c, "AuthRef"), Status: "active", DataScopeMapping: datascope.Mapping{Scopes: map[string][]string{"cluster": {textValue(c, "ClusterUID")}, "namespace": {"apps"}}}})
 	}
 	for _, item := range sp04["sources"].([]any) {
 		b := object(item.(map[string]any), "Binding")
@@ -26,7 +26,7 @@ func registeredBusinessTest(t *testing.T) (BusinessValues, []RegisteredSource) {
 		raw, _ := json.Marshal(b["ScopeMapping"])
 		var scope datascope.Mapping
 		json.Unmarshal(raw, &scope)
-		registrations = append(registrations, RegisteredSource{SourceID: id, TenantID: uuid.MustParse(textValue(b, "Tenant")), SourceType: textValue(b, "SourceType"), ClusterUID: scope.Scopes["cluster"][0], BackendLogicalID: textValue(b, "BackendLogicalID"), Revision: 1, CredentialRevision: 1, Status: "active", DataScopeMapping: scope})
+		registrations = append(registrations, RegisteredSource{SourceID: id, TenantID: uuid.MustParse(textValue(b, "Tenant")), SourceType: textValue(b, "SourceType"), ClusterUID: scope.Scopes["cluster"][0], BackendLogicalID: textValue(b, "BackendLogicalID"), Revision: 1, CredentialRevision: 1, AuthRef: textValue(item.(map[string]any), "AuthRef"), Status: "active", DataScopeMapping: scope})
 	}
 	return readBusinessTest(t, d), registrations
 }
@@ -42,15 +42,17 @@ func TestAPIRegisteredSourceIDsPreserveInstallationScopeAndRejectUnverifiedBindi
 		t.Fatalf("actual registered bindings rejected: %v", err)
 	}
 	for name, mutate := range map[string]func([]RegisteredSource){
-		"tenant":                   func(s []RegisteredSource) { s[0].TenantID = uuid.New() },
-		"cluster":                  func(s []RegisteredSource) { s[0].ClusterUID = "replacement-cluster" },
-		"backend":                  func(s []RegisteredSource) { s[0].BackendLogicalID = "foreign" },
-		"revision":                 func(s []RegisteredSource) { s[0].Revision++ },
-		"revoked":                  func(s []RegisteredSource) { s[0].Status = "disabled" },
-		"credential":               func(s []RegisteredSource) { s[0].CredentialRevision = 0 },
-		"wrong id":                 func(s []RegisteredSource) { s[0].SourceID = uuid.New() },
-		"type":                     func(s []RegisteredSource) { s[0].SourceType = "deepflow" },
-		"missing Kubernetes scope": func(s []RegisteredSource) { s[0].DataScopeMapping = datascope.Mapping{} },
+		"tenant":                             func(s []RegisteredSource) { s[0].TenantID = uuid.New() },
+		"cluster":                            func(s []RegisteredSource) { s[0].ClusterUID = "replacement-cluster" },
+		"backend":                            func(s []RegisteredSource) { s[0].BackendLogicalID = "foreign" },
+		"revision":                           func(s []RegisteredSource) { s[0].Revision++ },
+		"revoked":                            func(s []RegisteredSource) { s[0].Status = "disabled" },
+		"credential":                         func(s []RegisteredSource) { s[0].CredentialRevision = 0 },
+		"wrong positive credential revision": func(s []RegisteredSource) { s[0].CredentialRevision++ },
+		"wrong credential reference":         func(s []RegisteredSource) { s[0].AuthRef = "openbao://foreign/material" },
+		"wrong id":                           func(s []RegisteredSource) { s[0].SourceID = uuid.New() },
+		"type":                               func(s []RegisteredSource) { s[0].SourceType = "deepflow" },
+		"missing Kubernetes scope":           func(s []RegisteredSource) { s[0].DataScopeMapping = datascope.Mapping{} },
 		"expanded Kubernetes cluster": func(s []RegisteredSource) {
 			s[0].DataScopeMapping.Scopes = map[string][]string{"cluster": {s[0].ClusterUID, "foreign"}, "namespace": {"apps"}}
 		},

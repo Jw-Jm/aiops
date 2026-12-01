@@ -28,7 +28,7 @@ func reconcileSP04Registrations(ctx context.Context, pool persistence.TxBeginner
 	clusters := []SP04Cluster{}
 	for _, cluster := range c.Clusters {
 		expected := evidence.Binding{Tenant: cluster.Tenant, SourceID: cluster.SourceID, Revision: cluster.SourceRevision, SourceType: "kubernetes", BackendLogicalID: cluster.BackendLogicalID, ScopeMapping: datascope.Mapping{Scopes: map[string][]string{"cluster": {cluster.ClusterUID}, "namespace": cluster.Namespaces}}}
-		current, enabled, err := currentSP04Binding(bounded, pool, expected, cluster.ClusterUID)
+		current, enabled, err := currentSP04Binding(bounded, pool, expected, cluster.ClusterUID, cluster.AuthRef, cluster.CredentialRevision)
 		if err != nil {
 			return err
 		}
@@ -54,12 +54,17 @@ func reconcileSP04Registrations(ctx context.Context, pool persistence.TxBeginner
 		}
 		expected := source.Binding
 		expected.SourceType = source.Name
-		current, enabled, err := currentSP04Binding(bounded, pool, expected, "")
+		current, enabled, err := currentSP04Binding(bounded, pool, expected, "", source.AuthRef, source.CredentialRevision)
 		if err != nil {
 			return err
 		}
 		if !enabled {
 			continue
+		}
+		if source.AuthRef != "" && source.CredentialFile != "" {
+			if err := verifySourceCredentialMaterial(bounded, pool, expected.Tenant, expected.SourceID, source.CredentialFile, source.AuthRef, source.CredentialRevision, current.Revision); err != nil {
+				return err
+			}
 		}
 		source.Binding = current
 		sources = append(sources, source)
@@ -68,7 +73,7 @@ func reconcileSP04Registrations(ctx context.Context, pool persistence.TxBeginner
 	return nil
 }
 
-func currentSP04Binding(ctx context.Context, pool persistence.TxBeginner, expected evidence.Binding, cluster string) (current evidence.Binding, enabled bool, err error) {
+func currentSP04Binding(ctx context.Context, pool persistence.TxBeginner, expected evidence.Binding, cluster, materialAuthRef string, materialRevision int64) (current evidence.Binding, enabled bool, err error) {
 	tenant, err := uuid.Parse(expected.Tenant)
 	if err != nil {
 		return current, false, errSP04RegistrationPending
@@ -89,6 +94,10 @@ func currentSP04Binding(ctx context.Context, pool persistence.TxBeginner, expect
 		if status != "active" || !active {
 			return nil
 		}
+		explicitMaterial := materialAuthRef != "" || materialRevision != 0
+		if explicitMaterial && (materialAuthRef != authRef || materialRevision < 1 || materialRevision != credential) {
+			return errSP04RegistrationPending
+		}
 		if typ != expected.SourceType || backend != expected.BackendLogicalID || (cluster != "" && clusterUID != cluster) || current.Revision < expected.Revision {
 			return errSP04RegistrationPending
 		}
@@ -108,7 +117,7 @@ func currentSP04Binding(ctx context.Context, pool persistence.TxBeginner, expect
 				Cluster string            `json:"cluster_uid"`
 				Mapping datascope.Mapping `json:"data_scope_mapping"`
 			}
-			if json.Unmarshal(raw, &old) != nil || oldAuth != authRef || oldCredential != credential || old.Type != typ || old.Backend != backend || (cluster != "" && old.Cluster != cluster) || !withinRuntimeScope(old.Mapping, current.ScopeMapping) || !withinRuntimeScope(expected.ScopeMapping, current.ScopeMapping) {
+			if json.Unmarshal(raw, &old) != nil || (!explicitMaterial && (oldAuth != authRef || oldCredential != credential)) || old.Type != typ || old.Backend != backend || (cluster != "" && old.Cluster != cluster) || !withinRuntimeScope(old.Mapping, current.ScopeMapping) || !withinRuntimeScope(expected.ScopeMapping, current.ScopeMapping) {
 				return errSP04RegistrationPending
 			}
 		} else if expected.SourceType != "kubernetes" {
@@ -122,6 +131,56 @@ func currentSP04Binding(ctx context.Context, pool persistence.TxBeginner, expect
 		return nil
 	})
 	return current, enabled, err
+}
+
+// verifySourceCredentialMaterial binds the registration's credential
+// reference to the material the collector actually reads. A /v2 envelope that
+// disagrees with the declared reference proves wrong material and stops the
+// source; undeclared or unreadable files stay unverifiable and are reported
+// as observations instead of trusted.
+func verifySourceCredentialMaterial(ctx context.Context, pool persistence.TxBeginner, tenant, sourceID, file, authRef string, credentialRevision, sourceRevision int64) error {
+	parsedTenant, err := uuid.Parse(tenant)
+	if err != nil {
+		return errSP04RegistrationPending
+	}
+	parsedSource, err := uuid.Parse(sourceID)
+	if err != nil {
+		return errSP04RegistrationPending
+	}
+	binding, readErr := readCredentialBinding(file)
+	if readErr == nil && binding.SchemaVersion == "ops-source-http-credentials/v2" && (binding.AuthRef != authRef || binding.Revision != credentialRevision) {
+		return errSP04RegistrationPending
+	}
+	state, reason := "verified", "credential_binding_matched"
+	switch {
+	case readErr != nil:
+		state, reason = "unavailable", "credential_file_unreadable"
+	case binding.SchemaVersion != "ops-source-http-credentials/v2":
+		state, reason = "undeclared", "credential_binding_undeclared"
+	}
+	return recordSourceCredentialObservation(ctx, pool, parsedTenant, parsedSource, sourceRevision, credentialRevision, authRef, binding.Digest, state, reason)
+}
+
+// recordSourceCredentialObservation appends a runtime proof of which material
+// revision the worker is on. Rows are written on change or as a 30-second
+// heartbeat so the list API can distinguish a recorded rotation from an
+// effective one without granting any query admission.
+func recordSourceCredentialObservation(ctx context.Context, pool persistence.TxBeginner, tenant, sourceID uuid.UUID, sourceRevision, credentialRevision int64, authRef, digest, state, reason string) error {
+	return persistence.WithTenantTx(ctx, pool, tenant, func(tx pgx.Tx) error {
+		var priorRevision int64
+		var priorState, priorDigest string
+		var fresh bool
+		err := tx.QueryRow(ctx, `SELECT credential_revision,state,material_digest,observed_at>now()-interval '30 seconds' FROM platform.source_credential_observations WHERE tenant_id=$1 AND source_id=$2 ORDER BY observed_at DESC LIMIT 1`, tenant, sourceID).Scan(&priorRevision, &priorState, &priorDigest, &fresh)
+		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+			return err
+		}
+		if err == nil && priorRevision == credentialRevision && priorState == state && priorDigest == digest && fresh {
+			return nil
+		}
+		_, err = tx.Exec(ctx, `INSERT INTO platform.source_credential_observations(tenant_id,observation_id,source_id,source_revision,credential_revision,auth_ref,material_digest,state,reason,observed_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+			tenant, uuid.Must(uuid.NewV7()), sourceID, sourceRevision, credentialRevision, authRef, digest, state, reason, time.Now().UTC())
+		return err
+	})
 }
 
 func withinRuntimeScope(ceiling, current datascope.Mapping) bool {

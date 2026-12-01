@@ -71,7 +71,11 @@ func (c VictoriaTrust) ServerData() map[string]string {
 	return map[string]string{"ca.pem": c.CA, "tls.crt": c.Certificate, "tls.key": c.PrivateKey, "username": c.Username, "password": c.Password}
 }
 
-func (c VictoriaTrust) ClientCredential() string {
-	raw, _ := json.Marshal(map[string]string{"schemaVersion": "ops-source-http-credentials/v1", "mode": "basic", "username": c.Username, "password": c.Password})
+func (c VictoriaTrust) ClientCredential(authRef string, credentialRevision int64) string {
+	if authRef == "" || credentialRevision < 1 {
+		raw, _ := json.Marshal(map[string]string{"schemaVersion": "ops-source-http-credentials/v1", "mode": "basic", "username": c.Username, "password": c.Password})
+		return string(raw)
+	}
+	raw, _ := json.Marshal(map[string]any{"schemaVersion": "ops-source-http-credentials/v2", "mode": "basic", "username": c.Username, "password": c.Password, "authRef": authRef, "credentialRevision": credentialRevision})
 	return string(raw)
 }

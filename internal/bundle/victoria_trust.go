@@ -12,6 +12,8 @@ import (
 
 type VictoriaTrustTarget struct {
 	Name, ServerSecret, CAKey, CredentialKey string
+	AuthRef                                  string
+	CredentialRevision                       int64
 }
 
 func (b BusinessValues) VictoriaTrustTargets(p profile.ResolvedProfile) ([]VictoriaTrustTarget, error) {
@@ -33,7 +35,7 @@ func (b BusinessValues) VictoriaTrustTargets(p profile.ResolvedProfile) ([]Victo
 		if err != nil || component.Namespace != b.Namespace() || u.Scheme != "https" || u.Hostname() != service+"."+b.Namespace()+".svc.cluster.local" || u.Port() != port || u.Path != "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || textValue(object(source, "Binding"), "Endpoint") != component.Endpoint {
 			return nil, errors.New("current bundled Victoria requires exact namespace HTTPS/authenticated source endpoint")
 		}
-		target := VictoriaTrustTarget{name, service + "-security", path.Base(textValue(source, "CAFile")), path.Base(textValue(source, "CredentialFile"))}
+		target := VictoriaTrustTarget{name, service + "-security", path.Base(textValue(source, "CAFile")), path.Base(textValue(source, "CredentialFile")), textValue(source, "AuthRef"), intValue(source, "CredentialRevision")}
 		if prior, ok := targets[name]; ok && prior != target {
 			return nil, errors.New("native Victoria backend has conflicting credential projections")
 		}

@@ -19,6 +19,7 @@ type RegisteredSource struct {
 	BackendLogicalID   string            `json:"backendLogicalId"`
 	Revision           int64             `json:"revision"`
 	CredentialRevision int64             `json:"credentialRevision"`
+	AuthRef            string            `json:"authRef"`
 	Status             string            `json:"status"`
 	DataScopeMapping   datascope.Mapping `json:"dataScopeMapping"`
 }
@@ -37,9 +38,9 @@ func VerifyRegisteredBusinessSources(b BusinessValues, registrations []Registere
 		}
 		byID[id] = s
 	}
-	check := func(id, tenant, kind, cluster, backend string, revision any) (RegisteredSource, error) {
+	check := func(id, tenant, kind, cluster, backend, authRef string, revision, credentialRevision any) (RegisteredSource, error) {
 		s, ok := byID[id]
-		if !ok || s.SourceID == uuid.Nil || s.SourceID.Version() != 7 || s.TenantID.String() != tenant || s.SourceType != kind || s.ClusterUID != cluster || s.BackendLogicalID != backend || s.Status != "active" || s.CredentialRevision < 1 || fmt.Sprint(s.Revision) != fmt.Sprint(revision) {
+		if !ok || s.SourceID == uuid.Nil || s.SourceID.Version() != 7 || s.TenantID.String() != tenant || s.SourceType != kind || s.ClusterUID != cluster || s.BackendLogicalID != backend || s.Status != "active" || s.CredentialRevision < 1 || s.AuthRef == "" || s.AuthRef != authRef || fmt.Sprint(s.CredentialRevision) != fmt.Sprint(credentialRevision) || fmt.Sprint(s.Revision) != fmt.Sprint(revision) {
 			return s, errors.New("registered source identity, tenant, type, cluster, backend, status or revision differs")
 		}
 		return s, nil
@@ -47,7 +48,7 @@ func VerifyRegisteredBusinessSources(b BusinessValues, registrations []Registere
 	sp04 := object(b.values, "sp04")
 	for _, item := range sp04["clusters"].([]any) {
 		c := item.(map[string]any)
-		s, err := check(textValue(c, "SourceID"), textValue(c, "Tenant"), "kubernetes", textValue(c, "ClusterUID"), textValue(c, "BackendLogicalID"), c["SourceRevision"])
+		s, err := check(textValue(c, "SourceID"), textValue(c, "Tenant"), "kubernetes", textValue(c, "ClusterUID"), textValue(c, "BackendLogicalID"), textValue(c, "AuthRef"), c["SourceRevision"], c["CredentialRevision"])
 		if err != nil {
 			return BusinessValues{}, err
 		}
@@ -70,13 +71,14 @@ func VerifyRegisteredBusinessSources(b BusinessValues, registrations []Registere
 		}
 	}
 	for _, item := range sp04["sources"].([]any) {
-		binding := object(item.(map[string]any), "Binding")
+		source := item.(map[string]any)
+		binding := object(source, "Binding")
 		mapping := object(binding, "ScopeMapping")
 		clusters := object(mapping, "scopes")["cluster"].([]any)
 		if len(clusters) != 1 {
 			return BusinessValues{}, errors.New("current source registration requires one explicit cluster")
 		}
-		s, err := check(textValue(binding, "SourceID"), textValue(binding, "Tenant"), textValue(binding, "SourceType"), clusters[0].(string), textValue(binding, "BackendLogicalID"), binding["Revision"])
+		s, err := check(textValue(binding, "SourceID"), textValue(binding, "Tenant"), textValue(binding, "SourceType"), clusters[0].(string), textValue(binding, "BackendLogicalID"), textValue(source, "AuthRef"), binding["Revision"], source["CredentialRevision"])
 		if err != nil {
 			return BusinessValues{}, err
 		}

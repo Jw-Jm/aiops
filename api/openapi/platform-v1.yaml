@@ -1594,6 +1594,34 @@ components:
           - type: string
             format: date-time
           - type: 'null'
+    SourceCredentialObservationV1:
+      type: object
+      additionalProperties: false
+      description: Which credential revision the runtime has proven it is running with. A recorded rotation stays pending until matching material is observed; this never grants query admission. Null on mutation receipts; refresh the list for current proof.
+      required: [state, reason, sourceRevision, credentialRevision, observedAt]
+      properties:
+        state:
+          type: string
+          enum: [effective, pending, undeclared, unavailable, stale, disabled]
+        reason:
+          type: string
+          enum: [runtime_material_unobserved, registration_disabled, rotation_recorded_runtime_pending, credential_binding_matched, credential_binding_undeclared, credential_file_unreadable, credential_observation_stale, readonly_check_material_bound]
+        sourceRevision:
+          type: integer
+          format: int64
+          minimum: 1
+        credentialRevision:
+          type: integer
+          format: int64
+          minimum: 0
+        materialDigest:
+          type: string
+          description: Digest prefix identifying the observed material without exposing it.
+        observedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
     SourcePermissionObservationV1:
       type: object
       additionalProperties: false
@@ -1687,6 +1715,10 @@ components:
         collection:
           anyOf:
           - $ref: '#/components/schemas/SourceCollectionObservationV1'
+          - type: 'null'
+        credential:
+          anyOf:
+          - $ref: '#/components/schemas/SourceCredentialObservationV1'
           - type: 'null'
         queryCapability:
           description: A declaration cannot enable queries. Adapter admission requires a separately versioned verification

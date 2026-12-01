@@ -2562,6 +2562,72 @@ func (e SourceCollectionObservationV1State) Valid() bool {
 	}
 }
 
+// Defines values for SourceCredentialObservationV1Reason.
+const (
+	SourceCredentialObservationV1ReasonCredentialBindingMatched       SourceCredentialObservationV1Reason = "credential_binding_matched"
+	SourceCredentialObservationV1ReasonCredentialBindingUndeclared    SourceCredentialObservationV1Reason = "credential_binding_undeclared"
+	SourceCredentialObservationV1ReasonCredentialFileUnreadable       SourceCredentialObservationV1Reason = "credential_file_unreadable"
+	SourceCredentialObservationV1ReasonCredentialObservationStale     SourceCredentialObservationV1Reason = "credential_observation_stale"
+	SourceCredentialObservationV1ReasonReadonlyCheckMaterialBound     SourceCredentialObservationV1Reason = "readonly_check_material_bound"
+	SourceCredentialObservationV1ReasonRegistrationDisabled           SourceCredentialObservationV1Reason = "registration_disabled"
+	SourceCredentialObservationV1ReasonRotationRecordedRuntimePending SourceCredentialObservationV1Reason = "rotation_recorded_runtime_pending"
+	SourceCredentialObservationV1ReasonRuntimeMaterialUnobserved      SourceCredentialObservationV1Reason = "runtime_material_unobserved"
+)
+
+// Valid indicates whether the value is a known member of the SourceCredentialObservationV1Reason enum.
+func (e SourceCredentialObservationV1Reason) Valid() bool {
+	switch e {
+	case SourceCredentialObservationV1ReasonCredentialBindingMatched:
+		return true
+	case SourceCredentialObservationV1ReasonCredentialBindingUndeclared:
+		return true
+	case SourceCredentialObservationV1ReasonCredentialFileUnreadable:
+		return true
+	case SourceCredentialObservationV1ReasonCredentialObservationStale:
+		return true
+	case SourceCredentialObservationV1ReasonReadonlyCheckMaterialBound:
+		return true
+	case SourceCredentialObservationV1ReasonRegistrationDisabled:
+		return true
+	case SourceCredentialObservationV1ReasonRotationRecordedRuntimePending:
+		return true
+	case SourceCredentialObservationV1ReasonRuntimeMaterialUnobserved:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SourceCredentialObservationV1State.
+const (
+	SourceCredentialObservationV1StateDisabled    SourceCredentialObservationV1State = "disabled"
+	SourceCredentialObservationV1StateEffective   SourceCredentialObservationV1State = "effective"
+	SourceCredentialObservationV1StatePending     SourceCredentialObservationV1State = "pending"
+	SourceCredentialObservationV1StateStale       SourceCredentialObservationV1State = "stale"
+	SourceCredentialObservationV1StateUnavailable SourceCredentialObservationV1State = "unavailable"
+	SourceCredentialObservationV1StateUndeclared  SourceCredentialObservationV1State = "undeclared"
+)
+
+// Valid indicates whether the value is a known member of the SourceCredentialObservationV1State enum.
+func (e SourceCredentialObservationV1State) Valid() bool {
+	switch e {
+	case SourceCredentialObservationV1StateDisabled:
+		return true
+	case SourceCredentialObservationV1StateEffective:
+		return true
+	case SourceCredentialObservationV1StatePending:
+		return true
+	case SourceCredentialObservationV1StateStale:
+		return true
+	case SourceCredentialObservationV1StateUnavailable:
+		return true
+	case SourceCredentialObservationV1StateUndeclared:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SourcePermissionObservationV1Reason.
 const (
 	SourcePermissionObservationV1ReasonAuthenticationFailed  SourcePermissionObservationV1Reason = "authentication_failed"
@@ -6418,6 +6484,24 @@ type SourceCollectionObservationV1Reason string
 // SourceCollectionObservationV1State defines model for SourceCollectionObservationV1.State.
 type SourceCollectionObservationV1State string
 
+// SourceCredentialObservationV1 Which credential revision the runtime has proven it is running with. A recorded rotation stays pending until matching material is observed; this never grants query admission. Null on mutation receipts; refresh the list for current proof.
+type SourceCredentialObservationV1 struct {
+	CredentialRevision int64 `json:"credentialRevision"`
+
+	// MaterialDigest Digest prefix identifying the observed material without exposing it.
+	MaterialDigest *string                             `json:"materialDigest,omitempty"`
+	ObservedAt     *time.Time                          `json:"observedAt"`
+	Reason         SourceCredentialObservationV1Reason `json:"reason"`
+	SourceRevision int64                               `json:"sourceRevision"`
+	State          SourceCredentialObservationV1State  `json:"state"`
+}
+
+// SourceCredentialObservationV1Reason defines model for SourceCredentialObservationV1.Reason.
+type SourceCredentialObservationV1Reason string
+
+// SourceCredentialObservationV1State defines model for SourceCredentialObservationV1.State.
+type SourceCredentialObservationV1State string
+
 // SourceCredentialRotationRequest defines model for SourceCredentialRotationRequest.
 type SourceCredentialRotationRequest struct {
 	AuthRef          string `json:"authRef"`
@@ -6465,6 +6549,7 @@ type SourceRegistration struct {
 	ClusterUid         string                         `json:"clusterUid"`
 	Collection         *SourceCollectionObservationV1 `json:"collection,omitempty"`
 	CreatedAt          time.Time                      `json:"createdAt"`
+	Credential         *SourceCredentialObservationV1 `json:"credential,omitempty"`
 	CredentialRevision int64                          `json:"credentialRevision"`
 
 	// DataScopeMapping Declared exact scopes; empty scopes grant no permission. Backend verification is read-only and unavailable until adapter admission.

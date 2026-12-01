@@ -270,6 +270,14 @@
               "DedicatedCollector": {
                 "type": "boolean",
                 "description": "Use the release-owned ops-collector identity via bounded TokenRequest; localCollector forces this on."
+              },
+              "AuthRef": {
+                "type": "string",
+                "pattern": "^openbao://[A-Za-z0-9_./-]+$"
+              },
+              "CredentialRevision": {
+                "type": "integer",
+                "minimum": 1
               }
             },
             "additionalProperties": false
@@ -501,6 +509,14 @@
                     }
                   }
                 }
+              },
+              "AuthRef": {
+                "type": "string",
+                "pattern": "^openbao://[A-Za-z0-9_./-]+$"
+              },
+              "CredentialRevision": {
+                "type": "integer",
+                "minimum": 1
               }
             },
             "additionalProperties": false

@@ -126,5 +126,8 @@ func attachCollectionObservations(ctx context.Context, tx pgx.Tx, tenant uuid.UU
 	for i := range sources {
 		sources[i].Collection = collectionObservation(sources[i], active[sources[i].ClusterID], now, samples[sources[i].SourceID])
 	}
-	return attachPermissionObservations(ctx, tx, tenant, sources, now)
+	if err := attachPermissionObservations(ctx, tx, tenant, sources, now); err != nil {
+		return err
+	}
+	return attachCredentialObservations(ctx, tx, tenant.String(), sources, now)
 }

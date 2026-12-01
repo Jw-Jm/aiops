@@ -1222,6 +1222,20 @@ type PlatformRoleBinding struct {
 	UpdatedAt       pgtype.Timestamptz `json:"updated_at"`
 }
 
+type PlatformSourceCredentialObservation struct {
+	TenantID           pgtype.UUID        `json:"tenant_id"`
+	ObservationID      pgtype.UUID        `json:"observation_id"`
+	SourceID           pgtype.UUID        `json:"source_id"`
+	SourceRevision     int64              `json:"source_revision"`
+	CredentialRevision int64              `json:"credential_revision"`
+	AuthRef            string             `json:"auth_ref"`
+	MaterialDigest     string             `json:"material_digest"`
+	State              string             `json:"state"`
+	Reason             string             `json:"reason"`
+	ObservedAt         pgtype.Timestamptz `json:"observed_at"`
+	RecordedAt         pgtype.Timestamptz `json:"recorded_at"`
+}
+
 type PlatformSourcePermissionCheck struct {
 	TenantID           pgtype.UUID        `json:"tenant_id"`
 	CheckID            pgtype.UUID        `json:"check_id"`

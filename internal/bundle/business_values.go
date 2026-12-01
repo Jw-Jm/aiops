@@ -124,6 +124,8 @@ func ReadBusinessValues(r io.Reader) (BusinessValues, error) {
 }
 func object(m map[string]any, k string) map[string]any { v, _ := m[k].(map[string]any); return v }
 func textValue(m map[string]any, k string) string      { v, _ := m[k].(string); return v }
+
+func intValue(m map[string]any, k string) int64 { v, _ := m[k].(float64); return int64(v) }
 func stringSet(v any) map[string]bool {
 	out := map[string]bool{}
 	for _, x := range v.([]any) {

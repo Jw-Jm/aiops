@@ -291,7 +291,7 @@ func sourceRegistrationJSON(value source.SourceRegistration) map[string]any {
 		"backendLogicalId": value.BackendLogicalID, "dataScopeMapping": value.DataScopeMapping,
 		"queryCapability": map[string]string{"state": "disabled", "verification": "unverified", "reason": reason},
 		"status":          value.Status, "revision": value.Revision, "createdAt": value.CreatedAt, "updatedAt": value.UpdatedAt,
-		"collection": value.Collection, "permission": value.Permission,
+		"collection": value.Collection, "permission": value.Permission, "credential": value.Credential,
 	}
 }
 

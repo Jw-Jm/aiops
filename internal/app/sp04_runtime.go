@@ -38,6 +38,8 @@ import (
 )
 
 type SP04Cluster struct {
+	AuthRef                                                                                                string `json:",omitempty"`
+	CredentialRevision                                                                                     int64  `json:",omitempty"`
 	DedicatedCollector                                                                                     bool   `json:",omitempty"`
 	SourceScopeDigest                                                                                      string `json:"-"`
 	Tenant, ClusterUID, SourceID, BackendLogicalID, Endpoint, CAFile, TokenFile, LeaseNamespace, LeaseName string
@@ -53,6 +55,8 @@ type SP04Cluster struct {
 	Burst          int
 }
 type SP04Source struct {
+	AuthRef                string `json:",omitempty"`
+	CredentialRevision     int64  `json:",omitempty"`
 	AnalysisQualifications []analytics.Qualification
 	Name                   string
 	Binding                evidence.Binding

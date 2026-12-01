@@ -84,7 +84,7 @@ func runBootstrapVictoria(ctx context.Context, args []string, stdout, stderr io.
 			}
 		}
 		secrets = append(secrets, bootstrap.EnvironmentSecret{Name: target.ServerSecret, Data: source.ServerData()})
-		clientData[target.CAKey], clientData[target.CredentialKey] = source.CA, source.ClientCredential()
+		clientData[target.CAKey], clientData[target.CredentialKey] = source.CA, source.ClientCredential(target.AuthRef, target.CredentialRevision)
 	}
 	secrets = append(secrets, bootstrap.EnvironmentSecret{Name: business.SourceCredentialsSecret(), Data: clientData})
 	// Check every destination before any mutation; never overwrite another

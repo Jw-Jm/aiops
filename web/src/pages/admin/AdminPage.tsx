@@ -1,5 +1,6 @@
 import { PermissionStatus } from "../../features/sources/PermissionStatus";
 import { CollectionStatus } from "../../features/sources/CollectionStatus";
+import { CredentialStatus } from "../../features/sources/CredentialStatus";
 import {
   ExecutionProfilePreview,
   parseSignedProfile,
@@ -34,6 +35,7 @@ import {
   getClusters,
   updateSourceRegistration,
   rollbackSourceRegistration,
+  rotateSourceCredential,
   publishPolicyBundle,
   createExecutionProfile,
   retireExecutionProfile,
@@ -59,9 +61,11 @@ export function AdminPage({
   );
   const clusterScoped = section === "sources";
   const auth = useAuth();
-  const [sourceAction, setSourceAction] = useState<"update" | "rollback">(
-    "update",
-  );
+  const [sourceAction, setSourceAction] = useState<
+    "update" | "rollback" | "rotate"
+  >("update");
+  const [rotateAuthRef, setRotateAuthRef] = useState("");
+  const [rotateRecorded, setRotateRecorded] = useState<number>();
   const [stepExpires, setStepExpires] = useState("");
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -90,14 +94,20 @@ export function AdminPage({
             path: `/api/v1/admin/source-registrations/${sourceId}`,
             body: { expectedRevision: revision, status },
           }
-        : {
-            method: "POST",
-            path: `/api/v1/admin/source-registrations/${sourceId}/rollback`,
-            body: {
-              expectedRevision: revision,
-              targetRevision: rollbackRevision,
+        : sourceAction === "rollback"
+          ? {
+              method: "POST",
+              path: `/api/v1/admin/source-registrations/${sourceId}/rollback`,
+              body: {
+                expectedRevision: revision,
+                targetRevision: rollbackRevision,
+              },
+            }
+          : {
+              method: "POST",
+              path: `/api/v1/admin/source-registrations/${sourceId}/rotate-credential`,
+              body: { expectedRevision: revision, authRef: rotateAuthRef },
             },
-          },
   };
   const sourceProof = useNativeWriteProof(
     selected && section === "sources" ? sourceIntent : undefined,
@@ -171,6 +181,8 @@ export function AdminPage({
     setContent("");
     setProfileReviewed(undefined);
     setStepExpires("");
+    setRotateAuthRef("");
+    setRotateRecorded(undefined);
   }, [configClusterUid, configGeneration]);
   const cursor = url.get("cursor") || undefined;
   const query = useQuery({
@@ -265,6 +277,24 @@ export function AdminPage({
         ),
       ),
     onSuccess: () => void query.refetch(),
+  });
+  const rotate = useMutation({
+    mutationFn: () =>
+      checked(
+        rotateSourceCredential(
+          text(selected?.sourceRegistrationId ?? selected?.sourceId),
+          { expectedRevision: revision, authRef: rotateAuthRef },
+          sourceOptions(),
+        ),
+      ),
+    onSuccess: (response) => {
+      setRotateRecorded(
+        Number(text(record(record(response).data).credentialRevision)) ||
+          undefined,
+      );
+      setRotateAuthRef("");
+      void query.refetch();
+    },
   });
   const publish = useMutation({
     mutationFn: () => {
@@ -414,6 +444,15 @@ export function AdminPage({
                       ),
                     },
                     {
+                      title: "凭据生效",
+                      render: (_: unknown, row: Record<string, unknown>) => (
+                        <CredentialStatus
+                          value={row.credential}
+                          credentialRevision={row.credentialRevision}
+                        />
+                      ),
+                    },
+                    {
                       title: "采集观测",
                       render: (_: unknown, row: Record<string, unknown>) => (
                         <CollectionStatus value={row.collection} />
@@ -474,6 +513,14 @@ export function AdminPage({
                 启停或回滚影响此来源后续采集与上述授权范围；既有 Evidence
                 与审计记录保留。
               </p>
+              {rotateRecorded !== undefined && (
+                <Alert
+                  showIcon
+                  type="warning"
+                  title={`凭据轮换已登记（凭据修订 ${rotateRecorded}），尚未生效`}
+                  description="登记只更新引用与修订；运行配置与凭据材料更新并被采集器核对前，该来源采集保持停止。请以“凭据生效”列显示的运行生效修订为准，保存成功不代表新凭据已生效。"
+                />
+              )}
             </>
           )}
           {section === "execution-profiles" && (
@@ -519,6 +566,7 @@ export function AdminPage({
                     options={[
                       { value: "update", label: "修改来源状态" },
                       { value: "rollback", label: "按修订号回滚" },
+                      { value: "rotate", label: "轮换凭据引用" },
                     ]}
                   />
                 ) : null}
@@ -550,6 +598,28 @@ export function AdminPage({
                   onClick={() => rollback.mutate()}
                 >
                   按修订号回滚来源
+                </Button>
+                <label>
+                  新凭据引用{" "}
+                  <Input
+                    aria-label="新凭据引用 openbao://"
+                    placeholder="openbao://kv/platform/sources/…"
+                    value={rotateAuthRef}
+                    onChange={(e) => setRotateAuthRef(e.target.value)}
+                    style={{ width: 260 }}
+                  />
+                </label>
+                <Button
+                  disabled={
+                    !ready ||
+                    !rotateAuthRef.startsWith("openbao://") ||
+                    rotateAuthRef === text(selected?.authRef) ||
+                    (auth.authMode === "native" && sourceAction !== "rotate")
+                  }
+                  loading={rotate.isPending}
+                  onClick={() => rotate.mutate()}
+                >
+                  登记凭据轮换
                 </Button>
               </Space>
               {sourceProof.verification}
@@ -678,6 +748,7 @@ export function AdminPage({
       {[
         update.error,
         rollback.error,
+        rotate.error,
         publish.error,
         publishProfile.error,
         retire.error,
