@@ -96,3 +96,11 @@ Worker 同时拥有受控执行权限，不能将其身份整体声称为只读�
 真实轮换演练用本机 Victoria 单节点镜像（TLS + 原生 Basic）：bootstrap 生成的 /v2 信封材料对真实后端认证 200、陈旧材料被真实服务 401 拒绝；服务端密码轮换（容器重建）后新信封 200、旧信封 401，两腿均过（`credential-victoria-drill-password1/2.log`）。演练容器与本地 TLS 材料已清除。未演练真实 OpenBao 路径同步；redfish/deepflow/victoria-logs 材料对真实后端的认证未验证。两次容器启动失败（flag 拼写 `-httpAuth.userName`、缺 `-tls=true`）发生在任何断言前，已修正并如实记录。
 
 完整源码绑定与边界见 `credential-acceptance-checkpoint.json`。整批仍未完成：统一回归、独立复审、唯一候选包、ARM64 安装/自动解封/重启验收与主环境切换；AMD64、KubeVirt/CDI、Trace、PyRCA、生产 HA/灾备保持延期。
+
+## 资源详情与工作台贯通核对（L06）
+
+结构核对结论：详情页归属摘要与归属抽屉共用同一 `useServices(canonicalId)` 查询与后端投影，一致性由构造保证并在运行时复证；详情页关联告警/故障按 `resource_canonical_id` 过滤，与业务服务归属过滤匹配同一规范身份，资源视角与归属视角对同一条记录不可能分叉；工作台入口经 `href()` 统一携带 clusterUid 与 canonicalId，Pod 门槛仅作用于日志/指标，网络观测工作台在本构建已开放。
+
+`resource-detail-browser-attempt-04/` 为真实 Chrome + 原生会话 + 实际 Foundation + 隔离 PostgreSQL 的通过记录（资源元数据信封为声明的夹具，归属/告警/故障读取全部真实）：详情摘要显示该规范身份的真实业务归属；从详情打开的抽屉与摘要一致（服务/环境、团队/负责人）；关联告警现象与故障 ID 来自真实按身份过滤的读取且故障 ID 可点击；三个工作台入口均携带身份并正确落入 /observe/logs；无归属、无事件的资源保留真实空态。SQL 复核轮后服务 revision=1、不可变历史=1、告警/故障行未变——本轮只读。失败记录保留：attempt-01/02 为脚本抽屉容器选择器漏掉 antd 头部（失败截图证明抽屉本身渲染正确）；attempt-03 误按过时假设断言网络工作台关闭，本构建已开放 /observe/network，改为要求全部工作台入口携带身份，产品无需改动。
+
+边界如实：逐切片像素比较仍 not_verified；日志工作台本轮仅验证身份交接，其内部流程由既有组件测试覆盖；关系与影响、图浏览两个标签及非 Pod 资源详情未在本轮演练。完整源码绑定与边界见 `resource-detail-checkpoint.json`。整批剩余：适用通知闭环（L14）、统一回归、独立复审、唯一候选包、ARM64 安装/自动解封/重启验收与主环境切换。

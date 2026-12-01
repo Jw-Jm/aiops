@@ -1,0 +1,40 @@
+{
+ "status": "l06_detail_workbench_throughcheck_passed_visual_partial",
+ "sourceSHA256": {
+  "test/integration/resource_detail_browser_test.go": "75b620d69eb81d67f55c0a958e6be65c66fcff3eb1425a06ae0917a16edd5576",
+  "web/tests/v12/resource-detail-browser.mjs": "8ed221cf63b52bae080fa8ac46405a14ccc012744657f163df09a175c6bd6b50",
+  "internal/httpapi/sp05_list.go": "1e2a2a4bf44067aad6a8a5baa145952e52afb16bbf93941544af22e5d6b6d8e0",
+  "web/src/pages/ResourceDetailPage.tsx": "c6cb66d68e721cf7ad1446c63a7440ed3692ad53249c4ff372934c4208345057",
+  "web/src/features/business-services/Ownership.tsx": "b28d5a1dead25c16301d0bf587cd4fcb517a26b55bf3b2daa95124b0acd07c04"
+ },
+ "evidence": {
+  "browserAttempts": "resource-detail-browser-attempt-01..04/",
+  "browserFinal": "resource-detail-browser-attempt-04/"
+ },
+ "structuralFindings": [
+  "detail ownership summary and the ownership drawer use the same useServices(canonicalId) query and the same backend projection, so agreement is by construction and was also observed at runtime",
+  "resource-detail findings/incidents filter on resource_canonical_id, the same identity the businessServiceId ownership filter matches against, so resource-scoped and service-scoped views cannot diverge for the same record",
+  "workbench entries link through href() which appends clusterUid and canonicalId; the Pod gate applies to logs/metrics only and the network workbench is available in this build"
+ ],
+ "verified": [
+  "real Chrome + native session + real Foundation + isolated PG on the resource detail page: summary shows the real service ownership for the canonical id",
+  "drawer opened from detail agrees with the summary (service/environment, team/owner) through the same backend read",
+  "related finding symptom and incident id render from real canonical-scoped reads and the incident id is a link",
+  "all workbench entries (logs/metrics/network) carry clusterUid and canonical identity; logs entry lands on /observe/logs with the identity preselected",
+  "a resource without ownership/events keeps honest empty states (当前资源未关联业务服务, 当前筛选范围没有正式数据)",
+  "SQL after the round: service revision=1, immutable history=1, finding/incident rows unchanged - the detail round is read-only"
+ ],
+ "failedAttempts": {
+  "resource-detail-browser-attempt-01/02": "First run died in the node driver (drawer container selector .ant-drawer-content misses the antd header, which sits outside it); the failure screenshot proves the drawer itself rendered correctly with the expected title and rows.",
+  "resource-detail-browser-attempt-03": "Asserted the network workbench was disabled from an outdated assumption; this build exposes /observe/network, so the assertion was corrected to require every workbench entry to carry the identity. No product change was needed."
+ },
+ "limits": [
+  "Resource metadata envelopes (resolution list and by-canonical-id graph) are declared fixtures intercepted in the browser; ownership, finding and incident reads are real.",
+  "Screenshots are runtime evidence; per-slice pixel comparison stays not_verified per the batch boundary.",
+  "The logs workbench itself was not driven in this round (its own component tests cover it); only identity handoff was asserted.",
+  "Relation/impact and graph explorer tabs, and resource detail for non-Pod kinds, were not exercised in this round."
+ ],
+ "batchComplete": false,
+ "candidateBuilt": false,
+ "mainPackageChanged": false
+}
