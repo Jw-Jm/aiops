@@ -7023,6 +7023,12 @@ paths:
     get:
       operationId: getFindings
       parameters:
+      - in: query
+        name: businessServiceId
+        description: Current fully authorized business ownership; a changed service revision invalidates pagination. Does not rewrite alert or incident facts.
+        schema:
+          type: string
+          format: uuid
       - name: assistantQueryResultId
         in: query
         description: Reauthorize a committed assistant result and constrain this live list to its original scope and filters.
@@ -7216,6 +7222,12 @@ paths:
     get:
       operationId: getIncidents
       parameters:
+      - in: query
+        name: businessServiceId
+        description: Current fully authorized business ownership; a changed service revision invalidates pagination. Does not rewrite alert or incident facts.
+        schema:
+          type: string
+          format: uuid
       - name: assistantQueryResultId
         in: query
         description: Reauthorize a committed assistant result and constrain this live list to its original scope and filters.

@@ -340,6 +340,7 @@ func (h *SP05Handlers) read(ctx context.Context, actor auth.RequestContext, r *h
 		return nil, "", graph.ErrScope
 	}
 	grantScope := scope
+	var service *businessServiceFilter
 	if len(path) == 1 {
 		dataset := "findings.occurrences"
 		if path[0] == "incidents" {
@@ -349,6 +350,13 @@ func (h *SP05Handlers) read(ctx context.Context, actor auth.RequestContext, r *h
 		if err != nil {
 			return nil, "", graph.ErrScope
 		}
+		service, err = h.serviceFilter(ctx, actor, r, cluster)
+		if err != nil {
+			return nil, "", err
+		}
+		if service != nil {
+			r = r.WithContext(context.WithValue(r.Context(), businessServiceFilterKey{}, service))
+		}
 	}
 	defer func() {
 		if readErr == nil {
@@ -357,6 +365,18 @@ func (h *SP05Handlers) read(ctx context.Context, actor auth.RequestContext, r *h
 				data = nil
 				next = ""
 				readErr = graph.ErrScope
+			}
+			if readErr == nil && service != nil {
+				latest, err := h.serviceFilter(ctx, actor, r, cluster)
+				if err != nil {
+					data = nil
+					next = ""
+					readErr = err
+				} else if latest.Revision != service.Revision {
+					data = nil
+					next = ""
+					readErr = rca.ErrStale
+				}
 			}
 		}
 	}()
@@ -420,6 +440,9 @@ func (h *SP05Handlers) read(ctx context.Context, actor auth.RequestContext, r *h
 	digest := graph.ScopeDigest(grantScope)
 	queryHash := finding.Hash([]string{path[0], query.Encode()})
 	cursorScope := graph.ScopeDigest([]any{actor.TenantID.String(), actor.Subject, scope})
+	if service != nil {
+		cursorScope = graph.ScopeDigest([]any{actor.TenantID.String(), actor.Subject, scope, service})
+	}
 	after := ""
 	if token := r.URL.Query().Get("cursor"); token != "" {
 		var cursor graphCursor

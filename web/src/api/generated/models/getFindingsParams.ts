@@ -8,6 +8,10 @@ import type { CanonicalID } from './canonicalID.ts';
 
 export type GetFindingsParams = {
 /**
+ * Current fully authorized business ownership; a changed service revision invalidates pagination. Does not rewrite alert or incident facts.
+ */
+businessServiceId?: string;
+/**
  * Reauthorize a committed assistant result and constrain this live list to its original scope and filters.
  */
 assistantQueryResultId?: string;

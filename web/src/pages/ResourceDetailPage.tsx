@@ -16,6 +16,7 @@ import type {
 } from "../api/generated/models";
 import { checked, requestOptions } from "../api/client";
 import { useOperationalCluster } from "../app/ClusterContext";
+import { ResourceServiceSummary } from "../features/business-services/Ownership";
 import { navItem } from "../app/navigation";
 import { PageHeading } from "../components/PageHeading";
 import { Details, FullText } from "../components/Details";
@@ -203,6 +204,10 @@ function ResourceDetail({ cluster, id }: { cluster: string; id: string }) {
                           </dd>
                           <dt>最近观测</dt>
                           <dd>{displayTime(current.lastObservedAt)}</dd>
+                          <dt>业务服务与负责人</dt>
+                          <dd>
+                            <ResourceServiceSummary resource={current} />
+                          </dd>
                         </dl>
                       </div>
                     </Surface>

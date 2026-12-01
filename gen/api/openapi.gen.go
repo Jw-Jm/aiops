@@ -6959,6 +6959,9 @@ type QueryEvidencedefaultJSONResponseBody struct {
 
 // GetFindingsParams defines parameters for GetFindings.
 type GetFindingsParams struct {
+	// BusinessServiceId Current fully authorized business ownership; a changed service revision invalidates pagination. Does not rewrite alert or incident facts.
+	BusinessServiceId *openapi_types.UUID `form:"businessServiceId,omitempty" json:"businessServiceId,omitempty"`
+
 	// AssistantQueryResultId Reauthorize a committed assistant result and constrain this live list to its original scope and filters.
 	AssistantQueryResultId *openapi_types.UUID `form:"assistantQueryResultId,omitempty" json:"assistantQueryResultId,omitempty"`
 
@@ -7003,6 +7006,9 @@ type IngestFindingdefaultJSONResponseBody struct {
 
 // GetIncidentsParams defines parameters for GetIncidents.
 type GetIncidentsParams struct {
+	// BusinessServiceId Current fully authorized business ownership; a changed service revision invalidates pagination. Does not rewrite alert or incident facts.
+	BusinessServiceId *openapi_types.UUID `form:"businessServiceId,omitempty" json:"businessServiceId,omitempty"`
+
 	// AssistantQueryResultId Reauthorize a committed assistant result and constrain this live list to its original scope and filters.
 	AssistantQueryResultId *openapi_types.UUID `form:"assistantQueryResultId,omitempty" json:"assistantQueryResultId,omitempty"`
 
@@ -17159,6 +17165,19 @@ func (siw *ServerInterfaceWrapper) GetFindings(w http.ResponseWriter, r *http.Re
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetFindingsParams
 
+	// ------------- Optional query parameter "businessServiceId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "businessServiceId", r.URL.Query(), &params.BusinessServiceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "businessServiceId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "businessServiceId", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "assistantQueryResultId" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "assistantQueryResultId", r.URL.Query(), &params.AssistantQueryResultId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
@@ -17405,6 +17424,19 @@ func (siw *ServerInterfaceWrapper) GetIncidents(w http.ResponseWriter, r *http.R
 
 	// Parameter object where we will unmarshal all parameters from the context
 	var params GetIncidentsParams
+
+	// ------------- Optional query parameter "businessServiceId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "businessServiceId", r.URL.Query(), &params.BusinessServiceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "businessServiceId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "businessServiceId", Err: err})
+		}
+		return
+	}
 
 	// ------------- Optional query parameter "assistantQueryResultId" -------------
 

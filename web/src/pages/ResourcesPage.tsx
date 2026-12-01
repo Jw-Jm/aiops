@@ -24,6 +24,7 @@ import { V12Drawer, V12Modal } from "../components/v12/Layer";
 import { record, text, displayTime } from "../components/data";
 import { AskAssistantEntry } from "../features/assistant/AskAssistantEntry";
 import { AssistantDrillNotice } from "../features/assistant/drill";
+import { BusinessServicesEntry } from "../features/business-services/Ownership";
 export function ResourcesPage() {
   const { scopeKey } = useOperationalCluster();
   const [url] = useSearchParams();
@@ -213,6 +214,7 @@ function ResourceCatalog() {
         description="以资源身份为中心查看状态、关系、告警与观测。"
         extra={
           <Space>
+            <BusinessServicesEntry />
             <Button
               loading={exporting}
               disabled={!page?.data.length || query.isError || invalid}

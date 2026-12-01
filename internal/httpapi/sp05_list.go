@@ -57,6 +57,15 @@ func sp05ListSQL(kind string, tenant uuid.UUID, cluster, after string, scope gra
 		args = append(args, q.Get("incidentId"), q.Get("sourceSystem"))
 	}
 	resourcesIndex := len(args) + 1
+	if q.Has("businessServiceId") {
+		service, ok := r.Context().Value(businessServiceFilterKey{}).(*businessServiceFilter)
+		if !ok || service == nil {
+			return "", nil, finding.ErrInvalid
+		}
+		args = append(args, service.CanonicalIDs)
+		extra += fmt.Sprintf(" AND t.resource_canonical_id=ANY($%d::text[])", len(args))
+		resourcesIndex = len(args) + 1
+	}
 	args = append(args, scope.Resources)
 	extra += fmt.Sprintf(" AND (COALESCE(cardinality($%d::text[]),0)=0 OR t.resource_canonical_id=ANY($%d::text[]))", resourcesIndex, resourcesIndex)
 	if kind == "incidents" {

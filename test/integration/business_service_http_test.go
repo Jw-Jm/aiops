@@ -2,6 +2,8 @@ package integration
 
 import (
 	"context"
+	"crypto/ed25519"
+	"crypto/rand"
 	"encoding/json"
 	"net/url"
 	"os"
@@ -73,7 +75,11 @@ func TestBusinessServiceNativeLifecycle(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = runtime.Close(ctx) })
-	handler, err := httpapi.NewFoundationHandlerWithNativeAuth(guard, authenticator, configregistry.Ed25519TrustStore{}, runtime, &httpapi.SP04Handlers{Pool: guard}, native)
+	_, signingKey, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler, err := httpapi.NewFoundationHandlerWithNativeAuth(guard, authenticator, configregistry.Ed25519TrustStore{}, runtime, &httpapi.SP04Handlers{Pool: guard, SigningKey: signingKey, SP05: &httpapi.SP05Handlers{Pool: guard, Enabled: true}}, native)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -185,6 +191,24 @@ func TestBusinessServiceNativeLifecycle(t *testing.T) {
 	if serviceID == "" {
 		t.Fatal("create did not complete")
 	}
+	if output := os.Getenv("OPS_BUSINESS_BROWSER_OUTPUT"); output != "" {
+		incidentIDs := []string{}
+		for range 2 {
+			id := uuid.NewString()
+			incidentIDs = append(incidentIDs, id)
+			if _, err := db.ExecContext(ctx, `INSERT INTO incident.records(tenant_id,incident_id,state,resource_canonical_id,namespace,cluster_uid,fingerprint,policy_version) VALUES($1,$2,'open',$3,'apps',$4,$5,'fixture/v1')`, bound.TenantID, id, original, bound.ClusterUID, "sha256:"+strings.Repeat("a", 64)); err != nil {
+				t.Fatal(err)
+			}
+		}
+		runBusinessServiceBrowser(t, handler, operator, map[string]any{"clusterUid": bound.ClusterUID, "tenantId": bound.TenantID.String(), "canonicalId": original, "ownerId": ownerID.String(), "incidentIds": incidentIDs}, output)
+		var storedRevision, history, created, updated int
+		err := db.QueryRowContext(ctx, `SELECT revision,(SELECT count(*) FROM platform.business_service_revisions h WHERE h.tenant_id=s.tenant_id AND h.service_id=s.service_id),(SELECT count(*) FROM audit.records a WHERE a.tenant_id=s.tenant_id AND a.entity_id=s.service_id AND a.event_type='business_service.created'),(SELECT count(*) FROM audit.records a WHERE a.tenant_id=s.tenant_id AND a.entity_id=s.service_id AND a.event_type='business_service.updated') FROM platform.business_services s WHERE tenant_id=$1 AND name='浏览器验收服务'`, bound.TenantID).Scan(&storedRevision, &history, &created, &updated)
+		if err != nil || storedRevision != 2 || history != 2 || created != 1 || updated != 1 {
+			t.Fatalf("browser persistence revision=%d history=%d audit=%d/%d: %v", storedRevision, history, created, updated, err)
+		}
+		t.Log("browser persistence: revision=2 immutable_history=2 created_audit=1 updated_audit=1")
+		return // Browser mode is separate from the thirteen-group backend regression.
+	}
 	t.Run("scope and validation cannot persist unauthorized references", func(t *testing.T) {
 		body := input("outside")
 		body["resourceCanonicalIds"] = []string{privateResource}
@@ -289,6 +313,10 @@ func TestBusinessServiceNativeLifecycle(t *testing.T) {
 		if status != 404 {
 			t.Fatalf("partial service detail=%d %s", status, msg)
 		}
+		status, _, msg = client.do(t, "GET", "/api/v1/incidents?clusterUid="+bound.ClusterUID+"&businessServiceId="+hidden.String(), nil, &operator)
+		if status != 404 {
+			t.Fatalf("partial service incident filter=%d %s", status, msg)
+		}
 		status, _, _ = client.do(t, "GET", "/api/v1/business-services/"+uuid.NewString(), nil, &operator)
 		if status != 404 {
 			t.Fatalf("missing detail distinguishable=%d", status)
@@ -319,6 +347,55 @@ func TestBusinessServiceNativeLifecycle(t *testing.T) {
 			return nil
 		}); err != nil {
 			t.Fatal(err)
+		}
+	})
+	t.Run("related incidents use exact service resources and revision-bound cursors", func(t *testing.T) {
+		wanted := map[string]bool{}
+		for range 2 {
+			id := uuid.NewString()
+			wanted[id] = true
+			if _, err := db.ExecContext(ctx, `INSERT INTO incident.records(tenant_id,incident_id,state,resource_canonical_id,namespace,cluster_uid,fingerprint,policy_version) VALUES($1,$2,'open',$3,'apps',$4,$5,'fixture/v1')`, bound.TenantID, id, original, bound.ClusterUID, "sha256:"+strings.Repeat("a", 64)); err != nil {
+				t.Fatal(err)
+			}
+		}
+		unrelated := seedResource("uid-unrelated", "apps")
+		if _, err := db.ExecContext(ctx, `INSERT INTO incident.records(tenant_id,incident_id,state,resource_canonical_id,namespace,cluster_uid,fingerprint,policy_version) VALUES($1,$2,'open',$3,'apps',$4,$5,'fixture/v1')`, bound.TenantID, uuid.New(), unrelated, bound.ClusterUID, "sha256:"+strings.Repeat("b", 64)); err != nil {
+			t.Fatal(err)
+		}
+		path := "/api/v1/incidents?clusterUid=" + bound.ClusterUID + "&businessServiceId=" + serviceID + "&limit=1"
+		status, reply, msg := client.do(t, "GET", path, nil, &operator)
+		if status != 200 {
+			t.Fatalf("related page=%d %s", status, msg)
+		}
+		items := reply["data"].([]any)
+		if len(items) != 1 || !wanted[items[0].(map[string]any)["incidentId"].(string)] {
+			t.Fatalf("wrong related root=%s", msg)
+		}
+		cursor := reply["meta"].(map[string]any)["nextCursor"].(string)
+		next := path + "&cursor=" + url.QueryEscape(cursor)
+		status, reply, msg = client.do(t, "GET", next, nil, &operator)
+		if status != 200 || len(reply["data"].([]any)) != 1 {
+			t.Fatalf("second related page=%d %s", status, msg)
+		}
+		status, _, msg = client.do(t, "GET", next, nil, &owner)
+		if status != 409 {
+			t.Fatalf("cross-user cursor=%d %s", status, msg)
+		}
+		body := input("payments")
+		body["expectedRevision"] = revision
+		body["team"] = "new responsibility"
+		status, reply, msg = client.do(t, "PATCH", "/api/v1/business-services/"+serviceID, body, &operator)
+		if status != 200 {
+			t.Fatalf("revision update=%d %s", status, msg)
+		}
+		revision = mfaData(t, reply)["revision"].(float64)
+		status, _, msg = client.do(t, "GET", next, nil, &operator)
+		if status != 409 {
+			t.Fatalf("stale ownership cursor=%d %s", status, msg)
+		}
+		status, _, msg = client.do(t, "GET", path+"&businessServiceId="+uuid.NewString(), nil, &operator)
+		if status != 400 {
+			t.Fatalf("duplicate service selector=%d %s", status, msg)
 		}
 	})
 	t.Run("same-name replacement never inherits ownership", func(t *testing.T) {
@@ -418,6 +495,10 @@ func TestBusinessServiceNativeLifecycle(t *testing.T) {
 		encoded, _ := json.Marshal(reply)
 		if strings.Contains(string(encoded), outsideID.String()) {
 			t.Fatal("empty service member list widened to private namespace")
+		}
+		status, reply, msg = client.do(t, "GET", "/api/v1/incidents?clusterUid="+bound.ClusterUID+"&businessServiceId="+serviceID, nil, &operator)
+		if status != 200 || len(reply["data"].([]any)) != 0 {
+			t.Fatalf("empty service must not expose all incidents=%d %s", status, msg)
 		}
 	})
 	t.Run("revocation between authentication and write transaction prevents commit", func(t *testing.T) {
