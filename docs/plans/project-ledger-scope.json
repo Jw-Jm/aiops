@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-01",
   "baselineCommit": "744faf6c4a7c5aa28fc5337c13447e5c6652d95d",
   "internalContractExtensions": [
     {
@@ -30,7 +30,7 @@
     "KubeVirt/CDI、网络Trace补全、PyRCA运行启用和生产HA/灾备沿用原延期或禁用裁决，不自动恢复。",
     "当前依赖OrbStack Kubernetes；无Kubernetes部署没有验收，也不是现有交付承诺。",
     "责任项指技术模块，不虚构人员、截止时间、质量分数或整体完成百分比。",
-    "179项页面合同的技术责任任务与当前源码入口见docs/plans/contract-owners.json；128项精确公共操作声明、51项缺失。入口存在不代表行为、发布或产品验收通过。"
+    "179项页面合同的技术责任任务与当前源码入口见docs/plans/contract-owners.json；132项精确公共操作声明、47项缺失。入口存在不代表行为、发布或产品验收通过。"
   ],
   "workstreams": [
     {
@@ -46,7 +46,7 @@
         "P0-04",
         "P8-04"
       ],
-      "remaining": "179项合同已绑定23个既有技术责任任务，当前128项精确公共声明及源码符号、51项缺失已逐项登记（docs/plans/contract-owners.json）；仍需补齐缺失合同、正式需求逐任务等价映射、开源复用逐项物料映射及发布兼容门禁。材料文件映射不能代替需求验收。",
+      "remaining": "179项合同已绑定23个既有技术责任任务，当前132项精确公共声明及源码符号、47项缺失已逐项登记（docs/plans/contract-owners.json）；仍需补齐缺失合同、正式需求逐任务等价映射、开源复用逐项物料映射及发布兼容门禁。材料文件映射不能代替需求验收。",
       "acceptance": "所有来源有入口、所有记录有稳定编号；零孤立引用；完成结论绑定实际范围和制品。"
     },
     {
@@ -161,12 +161,12 @@
       "id": "L08",
       "title": "业务服务与责任归属",
       "order": 4,
-      "state": "not_started_in_task_ledger",
+      "state": "in_progress",
       "modules": [],
       "tasks": [
         "P4-02"
       ],
-      "remaining": "业务服务、稳定资源关联、责任成员与查看编辑。",
+      "remaining": "业务服务四公共操作及受限成员选择器、稳定UID引用、负责人权限、不可变修订、幂等/并发/撤权/空服务范围，12组隔离原生HTTP回归通过；页面交互与五态视觉、资源详情/故障贯通、统一制包与ARM64验收待完成。源码含迁移81，当前主环境仍为已验收3c5包/迁移80。证据：docs/evidence/resource-service-closure-20261201/README.md。",
       "acceptance": "与K8s Service区别；同名重建不误绑；成员选择受权限约束。"
     },
     {

@@ -878,6 +878,46 @@ type PlatformAdapterScopeVerification struct {
 	ReportDigest   string             `json:"report_digest"`
 }
 
+type PlatformBusinessService struct {
+	TenantID       pgtype.UUID        `json:"tenant_id"`
+	ServiceID      pgtype.UUID        `json:"service_id"`
+	ClusterUid     string             `json:"cluster_uid"`
+	NamespaceScope []string           `json:"namespace_scope"`
+	Name           string             `json:"name"`
+	Environment    string             `json:"environment"`
+	Team           string             `json:"team"`
+	Revision       int64              `json:"revision"`
+	CreatedBy      string             `json:"created_by"`
+	UpdatedBy      string             `json:"updated_by"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt      pgtype.Timestamptz `json:"updated_at"`
+}
+
+type PlatformBusinessServiceMember struct {
+	TenantID    pgtype.UUID `json:"tenant_id"`
+	ServiceID   pgtype.UUID `json:"service_id"`
+	UserID      pgtype.UUID `json:"user_id"`
+	DisplayName string      `json:"display_name"`
+}
+
+type PlatformBusinessServiceResource struct {
+	TenantID    pgtype.UUID `json:"tenant_id"`
+	ServiceID   pgtype.UUID `json:"service_id"`
+	CanonicalID string      `json:"canonical_id"`
+	Namespace   string      `json:"namespace"`
+	Name        string      `json:"name"`
+	Kind        string      `json:"kind"`
+}
+
+type PlatformBusinessServiceRevision struct {
+	TenantID   pgtype.UUID        `json:"tenant_id"`
+	ServiceID  pgtype.UUID        `json:"service_id"`
+	Revision   int64              `json:"revision"`
+	Snapshot   []byte             `json:"snapshot"`
+	RecordedBy string             `json:"recorded_by"`
+	RecordedAt pgtype.Timestamptz `json:"recorded_at"`
+}
+
 type PlatformClusterRegistration struct {
 	TenantID       pgtype.UUID        `json:"tenant_id"`
 	ClusterID      pgtype.UUID        `json:"cluster_id"`

@@ -1,0 +1,50 @@
+{
+  "status": "backend_checkpoint_passed_not_batch_complete",
+  "checks": {
+    "businessServiceNativeHTTPAndRace": {
+      "status": "passed",
+      "cases": 12,
+      "evidence": "business-service-final-race.log"
+    },
+    "goUnitAndContract": {
+      "status": "passed",
+      "packages": [
+        "internal/businessservice",
+        "internal/httpapi",
+        "test/contract"
+      ],
+      "evidence": "go-unit-contract-final.log"
+    },
+    "migrationRolesAndVersionOneUpgrade": {
+      "status": "passed",
+      "latestMigration": 81,
+      "evidence": "migration-roles.log"
+    },
+    "generatedReproducibility": {
+      "status": "passed",
+      "evidence": "check-generated-final.log"
+    },
+    "typescript": {
+      "status": "passed",
+      "evidence": "web-tsc-final.log"
+    },
+    "projectLedger": {
+      "status": "passed",
+      "evidence": "ledger-check-final.log"
+    },
+    "prototypeProgressLedger": {
+      "status": "passed",
+      "evidence": "progress-validation-final.log"
+    },
+    "privateTestCredentialBoundary": {
+      "status": "passed",
+      "evidence": "private-boundary.json"
+    }
+  },
+  "mainEnvironmentChanged": false,
+  "candidateBuilt": false,
+  "uiInteraction": "not_verified",
+  "visual": "not_verified",
+  "finalIndependentReview": "pending_full_batch",
+  "next": "Resource ownership drawer, create/edit validation, related incident reads and resource-detail entry; then source lifecycle closure and unified release"
+}

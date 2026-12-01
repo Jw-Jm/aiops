@@ -27,6 +27,11 @@ import type {
   AssistantSubmitMessageV1,
   AssistantTurnEnvelopeV1,
   AuthSessionSuccessV1,
+  BusinessServiceCreateV1,
+  BusinessServiceMembersPageV1,
+  BusinessServiceSuccessV1,
+  BusinessServiceUpdateV1,
+  BusinessServicesPageV1,
   CancelInvestigationBody,
   CancelObservationQueryParams,
   CapabilitiesSuccessV1,
@@ -51,6 +56,8 @@ import type {
   GetAssistantCapabilitiesParams,
   GetAssistantFormalReferenceParams,
   GetAuditRecordsParams,
+  GetBusinessServiceMemberCandidatesParams,
+  GetBusinessServicesParams,
   GetCapabilitiesParams,
   GetClustersParams,
   GetExecutionProfilesParams,
@@ -1729,6 +1736,307 @@ export const getAssistantConversationEvents = async (conversationId: string, opt
 
   const data: getAssistantConversationEventsResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
   return { data, status: res.status, headers: res.headers } as getAssistantConversationEventsResponse
+}
+
+
+
+export type getBusinessServicesResponse200 = {
+  data: BusinessServicesPageV1
+  status: 200
+}
+
+export type getBusinessServicesResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getBusinessServicesResponseSuccess = (getBusinessServicesResponse200) & {
+  headers: Headers;
+};
+export type getBusinessServicesResponseError = (getBusinessServicesResponseDefault) & {
+  headers: Headers;
+};
+
+export type getBusinessServicesResponse = (getBusinessServicesResponseSuccess | getBusinessServicesResponseError)
+
+export const getGetBusinessServicesUrl = (params: GetBusinessServicesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/business-services?${stringifiedParams}` : `/api/v1/business-services`
+}
+
+/**
+ * Operator and complete current object scope required. Platform administrator alone has no business authority.
+ */
+export const getBusinessServices = async (params: GetBusinessServicesParams, options?: RequestInit): Promise<getBusinessServicesResponse> => {
+
+  const res = await fetch(getGetBusinessServicesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getBusinessServicesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getBusinessServicesResponse
+}
+
+
+
+export type createBusinessServiceResponse201 = {
+  data: BusinessServiceSuccessV1
+  status: 201
+}
+
+export type createBusinessServiceResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type createBusinessServiceResponseSuccess = (createBusinessServiceResponse201) & {
+  headers: Headers;
+};
+export type createBusinessServiceResponseError = (createBusinessServiceResponseDefault) & {
+  headers: Headers;
+};
+
+export type createBusinessServiceResponse = (createBusinessServiceResponseSuccess | createBusinessServiceResponseError)
+
+export const getCreateBusinessServiceUrl = () => {
+
+
+
+
+  return `/api/v1/business-services`
+}
+
+/**
+ * Operator and complete current object scope required. Platform administrator alone has no business authority.
+ */
+export const createBusinessService = async (businessServiceCreateV1: BusinessServiceCreateV1, options?: RequestInit): Promise<createBusinessServiceResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getCreateBusinessServiceUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(businessServiceCreateV1)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createBusinessServiceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createBusinessServiceResponse
+}
+
+
+
+export type getBusinessServiceResponse200 = {
+  data: BusinessServiceSuccessV1
+  status: 200
+}
+
+export type getBusinessServiceResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getBusinessServiceResponseSuccess = (getBusinessServiceResponse200) & {
+  headers: Headers;
+};
+export type getBusinessServiceResponseError = (getBusinessServiceResponseDefault) & {
+  headers: Headers;
+};
+
+export type getBusinessServiceResponse = (getBusinessServiceResponseSuccess | getBusinessServiceResponseError)
+
+export const getGetBusinessServiceUrl = (serviceId: string,) => {
+
+
+
+
+  return `/api/v1/business-services/${serviceId}`
+}
+
+/**
+ * Operator and complete current object scope required. Platform administrator alone has no business authority.
+ */
+export const getBusinessService = async (serviceId: string, options?: RequestInit): Promise<getBusinessServiceResponse> => {
+
+  const res = await fetch(getGetBusinessServiceUrl(serviceId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getBusinessServiceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getBusinessServiceResponse
+}
+
+
+
+export type updateBusinessServiceResponse200 = {
+  data: BusinessServiceSuccessV1
+  status: 200
+}
+
+export type updateBusinessServiceResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type updateBusinessServiceResponseSuccess = (updateBusinessServiceResponse200) & {
+  headers: Headers;
+};
+export type updateBusinessServiceResponseError = (updateBusinessServiceResponseDefault) & {
+  headers: Headers;
+};
+
+export type updateBusinessServiceResponse = (updateBusinessServiceResponseSuccess | updateBusinessServiceResponseError)
+
+export const getUpdateBusinessServiceUrl = (serviceId: string,) => {
+
+
+
+
+  return `/api/v1/business-services/${serviceId}`
+}
+
+/**
+ * Operator and complete current object scope required. Platform administrator alone has no business authority.
+ */
+export const updateBusinessService = async (serviceId: string,
+    businessServiceUpdateV1: BusinessServiceUpdateV1, options?: RequestInit): Promise<updateBusinessServiceResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getUpdateBusinessServiceUrl(serviceId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(businessServiceUpdateV1)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateBusinessServiceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateBusinessServiceResponse
+}
+
+
+
+export type getBusinessServiceMemberCandidatesResponse200 = {
+  data: BusinessServiceMembersPageV1
+  status: 200
+}
+
+export type getBusinessServiceMemberCandidatesResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getBusinessServiceMemberCandidatesResponseSuccess = (getBusinessServiceMemberCandidatesResponse200) & {
+  headers: Headers;
+};
+export type getBusinessServiceMemberCandidatesResponseError = (getBusinessServiceMemberCandidatesResponseDefault) & {
+  headers: Headers;
+};
+
+export type getBusinessServiceMemberCandidatesResponse = (getBusinessServiceMemberCandidatesResponseSuccess | getBusinessServiceMemberCandidatesResponseError)
+
+export const getGetBusinessServiceMemberCandidatesUrl = (params: GetBusinessServiceMemberCandidatesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    const explodeParameters = ["canonicalIds"];
+
+    if (Array.isArray(value) && explodeParameters.includes(key)) {
+      value.forEach((v) => {
+        normalizedParams.append(key, v === null ? 'null' : String(v));
+      });
+      return;
+    }
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/business-services/member-candidates?${stringifiedParams}` : `/api/v1/business-services/member-candidates`
+}
+
+/**
+ * Operator and complete current object scope required. Platform administrator alone has no business authority.
+ */
+export const getBusinessServiceMemberCandidates = async (params: GetBusinessServiceMemberCandidatesParams, options?: RequestInit): Promise<getBusinessServiceMemberCandidatesResponse> => {
+
+  const res = await fetch(getGetBusinessServiceMemberCandidatesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getBusinessServiceMemberCandidatesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getBusinessServiceMemberCandidatesResponse
 }
 
 

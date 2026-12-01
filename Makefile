@@ -43,7 +43,7 @@ check-toolchain:
 
 generate:
 	python3 scripts/generate-assistant-openapi.py
-	$(GO) generate ./...
+	$(GO) generate ./api ./internal/persistence
 
 check-generated:
 	python3 scripts/check-generated.py "$(GO)" gen web/src/api/generated internal/persistence/dbgen services/investigator/src/investigator/output.schema.json services/investigator/src/investigator/assistant-output.schema.json

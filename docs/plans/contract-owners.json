@@ -1,18 +1,19 @@
 {
   "schemaVersion": "contract-owner-inventory/v1",
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-01",
   "scope": "exact 179-operation UI contract inventory; public-contract declaration and validated source symbols; no behavioral or product acceptance promotion",
   "counts": {
     "operations": 179,
     "ownedTechnicalTasks": 23,
-    "exactPublicDeclarations": 128,
-    "missingExactPublicOperations": 51
+    "exactPublicDeclarations": 132,
+    "missingExactPublicOperations": 47
   },
   "caveats": [
     "Legacy step-up and ingestion endpoints can have explicit runtime restrictions despite source references.",
     "Case-draft knowledge APIs do not establish the full knowledge import/publish/index/search product.",
     "Alternative claim/follow-ups paths do not satisfy missing assignments/follow-up-tasks contracts.",
-    "Technical ownership records an existing task, not a new staff assignment."
+    "Technical ownership records an existing task, not a new staff assignment.",
+    "Business-service declarations updated 2026-12-01; other source hashes retain their recorded snapshots and currentSourceMatchesSnapshot exposes drift. The member-selector extension is separate from the original 179 operations."
   ],
   "operations": [
     {
@@ -1892,12 +1893,20 @@
       "workstreamIds": [
         "L08"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "getBusinessServices",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/business_service_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 39,
+          "sha256": "sha256:379484759babe5cfa68504bec8b7bb7925734fa458cef85588ecc99501557b8b"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-083",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-01"
     },
     {
       "contractId": "C-084",
@@ -1908,12 +1917,20 @@
       "workstreamIds": [
         "L08"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "createBusinessService",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/business_service_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 39,
+          "sha256": "sha256:379484759babe5cfa68504bec8b7bb7925734fa458cef85588ecc99501557b8b"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-084",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-01"
     },
     {
       "contractId": "C-085",
@@ -2194,12 +2211,20 @@
       "workstreamIds": [
         "L08"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "updateBusinessService",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/business_service_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 39,
+          "sha256": "sha256:379484759babe5cfa68504bec8b7bb7925734fa458cef85588ecc99501557b8b"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-101",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-01"
     },
     {
       "contractId": "C-102",
@@ -2602,12 +2627,20 @@
       "workstreamIds": [
         "L08"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "getBusinessService",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/business_service_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 39,
+          "sha256": "sha256:379484759babe5cfa68504bec8b7bb7925734fa458cef85588ecc99501557b8b"
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-126",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-01"
     },
     {
       "contractId": "C-127",
@@ -3844,6 +3877,30 @@
       "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-179",
       "productAcceptance": "not_established_by_this_inventory"
+    }
+  ],
+  "additionalPublicOperations": [
+    {
+      "id": "EXT-BUSINESS-MEMBERS-001",
+      "method": "GET",
+      "path": "/api/v1/business-services/member-candidates",
+      "operationId": "getBusinessServiceMemberCandidates",
+      "technicalOwnerTask": "P4-02",
+      "workstreamIds": [
+        "L08",
+        "L03"
+      ],
+      "publicOperationDeclared": true,
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/business_service_handlers.go",
+          "symbol": "ServeHTTP",
+          "line": 39,
+          "sha256": "sha256:379484759babe5cfa68504bec8b7bb7925734fa458cef85588ecc99501557b8b"
+        }
+      ],
+      "scope": "permission-filtered active responsible users for selected stable resources; not a general account inventory",
+      "productAcceptance": "backend_isolated_http_verified_not_ui_or_release_accepted"
     }
   ]
 }

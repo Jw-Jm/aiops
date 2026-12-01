@@ -165,6 +165,45 @@ func (e AuthSessionV1Roles) Valid() bool {
 	}
 }
 
+// Defines values for BusinessServiceMemberV1State.
+const (
+	BusinessServiceMemberV1StateEligible    BusinessServiceMemberV1State = "eligible"
+	BusinessServiceMemberV1StateUnavailable BusinessServiceMemberV1State = "unavailable"
+)
+
+// Valid indicates whether the value is a known member of the BusinessServiceMemberV1State enum.
+func (e BusinessServiceMemberV1State) Valid() bool {
+	switch e {
+	case BusinessServiceMemberV1StateEligible:
+		return true
+	case BusinessServiceMemberV1StateUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BusinessServiceResourceV1State.
+const (
+	BusinessServiceResourceV1StateObserved    BusinessServiceResourceV1State = "observed"
+	BusinessServiceResourceV1StateRetired     BusinessServiceResourceV1State = "retired"
+	BusinessServiceResourceV1StateUnavailable BusinessServiceResourceV1State = "unavailable"
+)
+
+// Valid indicates whether the value is a known member of the BusinessServiceResourceV1State enum.
+func (e BusinessServiceResourceV1State) Valid() bool {
+	switch e {
+	case BusinessServiceResourceV1StateObserved:
+		return true
+	case BusinessServiceResourceV1StateRetired:
+		return true
+	case BusinessServiceResourceV1StateUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CommandExecutionRequestExecutionRelation.
 const (
 	CommandExecutionRequestExecutionRelationFollowUp CommandExecutionRequestExecutionRelation = "follow_up"
@@ -3505,6 +3544,92 @@ type AuthorizedClusterV1 struct {
 	DisplayName string             `json:"displayName"`
 }
 
+// BusinessServiceCreateV1 defines model for BusinessServiceCreateV1.
+type BusinessServiceCreateV1 struct {
+	ClusterUid           string               `json:"clusterUid"`
+	Environment          string               `json:"environment"`
+	Name                 string               `json:"name"`
+	ResourceCanonicalIds []string             `json:"resourceCanonicalIds"`
+	ResponsibleUserIds   []openapi_types.UUID `json:"responsibleUserIds"`
+	Team                 string               `json:"team"`
+}
+
+// BusinessServiceMemberV1 defines model for BusinessServiceMemberV1.
+type BusinessServiceMemberV1 struct {
+	DisplayName string                       `json:"displayName"`
+	State       BusinessServiceMemberV1State `json:"state"`
+	UserId      openapi_types.UUID           `json:"userId"`
+}
+
+// BusinessServiceMemberV1State defines model for BusinessServiceMemberV1.State.
+type BusinessServiceMemberV1State string
+
+// BusinessServiceMembersPageV1 defines model for BusinessServiceMembersPageV1.
+type BusinessServiceMembersPageV1 struct {
+	Data []BusinessServiceMemberV1 `json:"data"`
+	Meta struct {
+		NextCursor *openapi_types.UUID `json:"nextCursor"`
+	} `json:"meta"`
+	RequestId string `json:"requestId"`
+}
+
+// BusinessServiceResourceV1 defines model for BusinessServiceResourceV1.
+type BusinessServiceResourceV1 struct {
+	CanonicalId    string                         `json:"canonicalId"`
+	Kind           string                         `json:"kind"`
+	LastObservedAt *time.Time                     `json:"lastObservedAt"`
+	Name           string                         `json:"name"`
+	Namespace      string                         `json:"namespace"`
+	State          BusinessServiceResourceV1State `json:"state"`
+}
+
+// BusinessServiceResourceV1State defines model for BusinessServiceResourceV1.State.
+type BusinessServiceResourceV1State string
+
+// BusinessServiceSuccessV1 defines model for BusinessServiceSuccessV1.
+type BusinessServiceSuccessV1 struct {
+	Data      BusinessServiceViewV1 `json:"data"`
+	RequestId string                `json:"requestId"`
+}
+
+// BusinessServiceUpdateV1 defines model for BusinessServiceUpdateV1.
+type BusinessServiceUpdateV1 struct {
+	ClusterUid           string               `json:"clusterUid"`
+	Environment          string               `json:"environment"`
+	ExpectedRevision     int                  `json:"expectedRevision"`
+	Name                 string               `json:"name"`
+	ResourceCanonicalIds []string             `json:"resourceCanonicalIds"`
+	ResponsibleUserIds   []openapi_types.UUID `json:"responsibleUserIds"`
+	Team                 string               `json:"team"`
+}
+
+// BusinessServiceViewV1 defines model for BusinessServiceViewV1.
+type BusinessServiceViewV1 struct {
+	ClusterUid  string    `json:"clusterUid"`
+	CreatedAt   time.Time `json:"createdAt"`
+	Environment string    `json:"environment"`
+	Name        string    `json:"name"`
+
+	// NamespaceScope Explicit authorization boundary; retained when the last resource association is removed.
+	NamespaceScope     []string                    `json:"namespaceScope"`
+	Resources          []BusinessServiceResourceV1 `json:"resources"`
+	ResponsibleMembers []BusinessServiceMemberV1   `json:"responsibleMembers"`
+	Revision           int                         `json:"revision"`
+	ServiceId          openapi_types.UUID          `json:"serviceId"`
+	Team               string                      `json:"team"`
+	TenantId           openapi_types.UUID          `json:"tenantId"`
+	UpdatedAt          time.Time                   `json:"updatedAt"`
+}
+
+// BusinessServicesPageV1 defines model for BusinessServicesPageV1.
+type BusinessServicesPageV1 struct {
+	Data []BusinessServiceViewV1 `json:"data"`
+	Meta struct {
+		NextCursor *openapi_types.UUID `json:"nextCursor"`
+	} `json:"meta"`
+	RequestId string `json:"requestId"`
+}
+
 // CanonicalID RFC 3986 percent-encoded in query parameters; JSON body values carry the decoded canonical identifier.
 type CanonicalID = string
 
@@ -6711,6 +6836,37 @@ type CreateStepUpSessionParams struct {
 	IdempotencyKey string `json:"Idempotency-Key"`
 }
 
+// GetBusinessServicesParams defines parameters for GetBusinessServices.
+type GetBusinessServicesParams struct {
+	ClusterUid  string              `form:"clusterUid" json:"clusterUid"`
+	CanonicalId *string             `form:"canonicalId,omitempty" json:"canonicalId,omitempty"`
+	Cursor      *openapi_types.UUID `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit       *int                `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// CreateBusinessServiceParams defines parameters for CreateBusinessService.
+type CreateBusinessServiceParams struct {
+	IdempotencyKey string  `json:"Idempotency-Key"`
+	XCSRFToken     *string `json:"X-CSRF-Token,omitempty"`
+}
+
+// GetBusinessServiceMemberCandidatesParams defines parameters for GetBusinessServiceMemberCandidates.
+type GetBusinessServiceMemberCandidatesParams struct {
+	ClusterUid string `form:"clusterUid" json:"clusterUid"`
+
+	// CanonicalIds Select nonempty resources for creation; an existing serviceId permits an empty selection while preserving its namespace boundary.
+	CanonicalIds *[]string           `form:"canonicalIds,omitempty" json:"canonicalIds,omitempty"`
+	ServiceId    *openapi_types.UUID `form:"serviceId,omitempty" json:"serviceId,omitempty"`
+	Cursor       *openapi_types.UUID `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit        *int                `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// UpdateBusinessServiceParams defines parameters for UpdateBusinessService.
+type UpdateBusinessServiceParams struct {
+	IdempotencyKey string  `json:"Idempotency-Key"`
+	XCSRFToken     *string `json:"X-CSRF-Token,omitempty"`
+}
+
 // GetCapabilitiesParams defines parameters for GetCapabilities.
 type GetCapabilitiesParams struct {
 	// ClusterUid Observe this currently authorized cluster through the bounded resource API. Omission reports null for unobserved Graph/source readiness.
@@ -7456,6 +7612,12 @@ type VerifyNativeStepUpChallengeJSONRequestBody = NativeStepUpVerifyRequestV1
 
 // CreateStepUpSessionJSONRequestBody defines body for CreateStepUpSession for application/json ContentType.
 type CreateStepUpSessionJSONRequestBody = CreateStepUpSessionJSONBody
+
+// CreateBusinessServiceJSONRequestBody defines body for CreateBusinessService for application/json ContentType.
+type CreateBusinessServiceJSONRequestBody = BusinessServiceCreateV1
+
+// UpdateBusinessServiceJSONRequestBody defines body for UpdateBusinessService for application/json ContentType.
+type UpdateBusinessServiceJSONRequestBody = BusinessServiceUpdateV1
 
 // CreateCommandExecutionJSONRequestBody defines body for CreateCommandExecution for application/json ContentType.
 type CreateCommandExecutionJSONRequestBody = CommandExecutionRequest
@@ -11551,6 +11713,21 @@ type ServerInterface interface {
 	// CreateStepUpSession Persist a fresh verified Keycloak step-up identity.
 	// (POST /api/v1/auth/step-up-sessions)
 	CreateStepUpSession(w http.ResponseWriter, r *http.Request, params CreateStepUpSessionParams)
+
+	// (GET /api/v1/business-services)
+	GetBusinessServices(w http.ResponseWriter, r *http.Request, params GetBusinessServicesParams)
+
+	// (POST /api/v1/business-services)
+	CreateBusinessService(w http.ResponseWriter, r *http.Request, params CreateBusinessServiceParams)
+
+	// (GET /api/v1/business-services/member-candidates)
+	GetBusinessServiceMemberCandidates(w http.ResponseWriter, r *http.Request, params GetBusinessServiceMemberCandidatesParams)
+
+	// (GET /api/v1/business-services/{serviceId})
+	GetBusinessService(w http.ResponseWriter, r *http.Request, serviceId openapi_types.UUID)
+
+	// (PATCH /api/v1/business-services/{serviceId})
+	UpdateBusinessService(w http.ResponseWriter, r *http.Request, serviceId openapi_types.UUID, params UpdateBusinessServiceParams)
 	// GetCapabilities getCapabilities
 	// (GET /api/v1/capabilities)
 	GetCapabilities(w http.ResponseWriter, r *http.Request, params GetCapabilitiesParams)
@@ -12189,6 +12366,31 @@ func (_ Unimplemented) VerifyNativeStepUpChallenge(w http.ResponseWriter, r *htt
 // CreateStepUpSession Persist a fresh verified Keycloak step-up identity.
 // (POST /api/v1/auth/step-up-sessions)
 func (_ Unimplemented) CreateStepUpSession(w http.ResponseWriter, r *http.Request, params CreateStepUpSessionParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (GET /api/v1/business-services)
+func (_ Unimplemented) GetBusinessServices(w http.ResponseWriter, r *http.Request, params GetBusinessServicesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/business-services)
+func (_ Unimplemented) CreateBusinessService(w http.ResponseWriter, r *http.Request, params CreateBusinessServiceParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (GET /api/v1/business-services/member-candidates)
+func (_ Unimplemented) GetBusinessServiceMemberCandidates(w http.ResponseWriter, r *http.Request, params GetBusinessServiceMemberCandidatesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (GET /api/v1/business-services/{serviceId})
+func (_ Unimplemented) GetBusinessService(w http.ResponseWriter, r *http.Request, serviceId openapi_types.UUID) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (PATCH /api/v1/business-services/{serviceId})
+func (_ Unimplemented) UpdateBusinessService(w http.ResponseWriter, r *http.Request, serviceId openapi_types.UUID, params UpdateBusinessServiceParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -16078,6 +16280,326 @@ func (siw *ServerInterfaceWrapper) CreateStepUpSession(w http.ResponseWriter, r 
 	handler.ServeHTTP(w, r)
 }
 
+// GetBusinessServices operation middleware
+func (siw *ServerInterfaceWrapper) GetBusinessServices(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetBusinessServicesParams
+
+	// ------------- Required query parameter "clusterUid" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "clusterUid", r.URL.Query(), &params.ClusterUid, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "clusterUid"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "clusterUid", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "canonicalId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "canonicalId", r.URL.Query(), &params.CanonicalId, runtime.BindQueryParameterOptions{Type: "string", Format: "canonical-id"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "canonicalId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "canonicalId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetBusinessServices(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateBusinessService operation middleware
+func (siw *ServerInterfaceWrapper) CreateBusinessService(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateBusinessServiceParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-CSRF-Token" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-CSRF-Token")]; found {
+		var XCSRFToken string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-CSRF-Token", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-CSRF-Token", valueList[0], &XCSRFToken, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-CSRF-Token", Err: err})
+			return
+		}
+
+		params.XCSRFToken = &XCSRFToken
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateBusinessService(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetBusinessServiceMemberCandidates operation middleware
+func (siw *ServerInterfaceWrapper) GetBusinessServiceMemberCandidates(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetBusinessServiceMemberCandidatesParams
+
+	// ------------- Required query parameter "clusterUid" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "clusterUid", r.URL.Query(), &params.ClusterUid, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "clusterUid"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "clusterUid", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "canonicalIds" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "canonicalIds", r.URL.Query(), &params.CanonicalIds, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "canonicalIds"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "canonicalIds", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "serviceId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "serviceId", r.URL.Query(), &params.ServiceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "serviceId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "serviceId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetBusinessServiceMemberCandidates(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetBusinessService operation middleware
+func (siw *ServerInterfaceWrapper) GetBusinessService(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "serviceId" -------------
+	var serviceId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "serviceId", chi.URLParam(r, "serviceId"), &serviceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "serviceId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetBusinessService(w, r, serviceId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateBusinessService operation middleware
+func (siw *ServerInterfaceWrapper) UpdateBusinessService(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "serviceId" -------------
+	var serviceId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "serviceId", chi.URLParam(r, "serviceId"), &serviceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "serviceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateBusinessServiceParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-CSRF-Token" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-CSRF-Token")]; found {
+		var XCSRFToken string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-CSRF-Token", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-CSRF-Token", valueList[0], &XCSRFToken, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-CSRF-Token", Err: err})
+			return
+		}
+
+		params.XCSRFToken = &XCSRFToken
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateBusinessService(w, r, serviceId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetCapabilities operation middleware
 func (siw *ServerInterfaceWrapper) GetCapabilities(w http.ResponseWriter, r *http.Request) {
 
@@ -19392,6 +19914,21 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v1/assistant/conversations/{conversationId}/events", wrapper.GetAssistantConversationEvents)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/business-services", wrapper.GetBusinessServices)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/business-services", wrapper.CreateBusinessService)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/business-services/{serviceId}", wrapper.GetBusinessService)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v1/business-services/{serviceId}", wrapper.UpdateBusinessService)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/business-services/member-candidates", wrapper.GetBusinessServiceMemberCandidates)
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v1/license/status", wrapper.GetProductLicenseStatus)
@@ -23038,6 +23575,204 @@ func (response CreateStepUpSessiondefaultJSONResponse) VisitCreateStepUpSessionR
 	return err
 }
 
+type GetBusinessServicesRequestObject struct {
+	Params GetBusinessServicesParams
+}
+
+type GetBusinessServicesResponseObject interface {
+	VisitGetBusinessServicesResponse(w http.ResponseWriter) error
+}
+
+type GetBusinessServices200JSONResponse BusinessServicesPageV1
+
+func (response GetBusinessServices200JSONResponse) VisitGetBusinessServicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBusinessServicesdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetBusinessServicesdefaultJSONResponse) VisitGetBusinessServicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBusinessServiceRequestObject struct {
+	Params CreateBusinessServiceParams
+	Body   *CreateBusinessServiceJSONRequestBody
+}
+
+type CreateBusinessServiceResponseObject interface {
+	VisitCreateBusinessServiceResponse(w http.ResponseWriter) error
+}
+
+type CreateBusinessService201JSONResponse BusinessServiceSuccessV1
+
+func (response CreateBusinessService201JSONResponse) VisitCreateBusinessServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBusinessServicedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response CreateBusinessServicedefaultJSONResponse) VisitCreateBusinessServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBusinessServiceMemberCandidatesRequestObject struct {
+	Params GetBusinessServiceMemberCandidatesParams
+}
+
+type GetBusinessServiceMemberCandidatesResponseObject interface {
+	VisitGetBusinessServiceMemberCandidatesResponse(w http.ResponseWriter) error
+}
+
+type GetBusinessServiceMemberCandidates200JSONResponse BusinessServiceMembersPageV1
+
+func (response GetBusinessServiceMemberCandidates200JSONResponse) VisitGetBusinessServiceMemberCandidatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBusinessServiceMemberCandidatesdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetBusinessServiceMemberCandidatesdefaultJSONResponse) VisitGetBusinessServiceMemberCandidatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBusinessServiceRequestObject struct {
+	ServiceId openapi_types.UUID `json:"serviceId"`
+}
+
+type GetBusinessServiceResponseObject interface {
+	VisitGetBusinessServiceResponse(w http.ResponseWriter) error
+}
+
+type GetBusinessService200JSONResponse BusinessServiceSuccessV1
+
+func (response GetBusinessService200JSONResponse) VisitGetBusinessServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBusinessServicedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetBusinessServicedefaultJSONResponse) VisitGetBusinessServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateBusinessServiceRequestObject struct {
+	ServiceId openapi_types.UUID `json:"serviceId"`
+	Params    UpdateBusinessServiceParams
+	Body      *UpdateBusinessServiceJSONRequestBody
+}
+
+type UpdateBusinessServiceResponseObject interface {
+	VisitUpdateBusinessServiceResponse(w http.ResponseWriter) error
+}
+
+type UpdateBusinessService200JSONResponse BusinessServiceSuccessV1
+
+func (response UpdateBusinessService200JSONResponse) VisitUpdateBusinessServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateBusinessServicedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response UpdateBusinessServicedefaultJSONResponse) VisitUpdateBusinessServiceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetCapabilitiesRequestObject struct {
 	Params GetCapabilitiesParams
 }
@@ -25685,6 +26420,21 @@ type StrictServerInterface interface {
 	// CreateStepUpSession Persist a fresh verified Keycloak step-up identity.
 	// (POST /api/v1/auth/step-up-sessions)
 	CreateStepUpSession(ctx context.Context, request CreateStepUpSessionRequestObject) (CreateStepUpSessionResponseObject, error)
+
+	// (GET /api/v1/business-services)
+	GetBusinessServices(ctx context.Context, request GetBusinessServicesRequestObject) (GetBusinessServicesResponseObject, error)
+
+	// (POST /api/v1/business-services)
+	CreateBusinessService(ctx context.Context, request CreateBusinessServiceRequestObject) (CreateBusinessServiceResponseObject, error)
+
+	// (GET /api/v1/business-services/member-candidates)
+	GetBusinessServiceMemberCandidates(ctx context.Context, request GetBusinessServiceMemberCandidatesRequestObject) (GetBusinessServiceMemberCandidatesResponseObject, error)
+
+	// (GET /api/v1/business-services/{serviceId})
+	GetBusinessService(ctx context.Context, request GetBusinessServiceRequestObject) (GetBusinessServiceResponseObject, error)
+
+	// (PATCH /api/v1/business-services/{serviceId})
+	UpdateBusinessService(ctx context.Context, request UpdateBusinessServiceRequestObject) (UpdateBusinessServiceResponseObject, error)
 	// GetCapabilities getCapabilities
 	// (GET /api/v1/capabilities)
 	GetCapabilities(ctx context.Context, request GetCapabilitiesRequestObject) (GetCapabilitiesResponseObject, error)
@@ -28286,6 +29036,151 @@ func (sh *strictHandler) CreateStepUpSession(w http.ResponseWriter, r *http.Requ
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CreateStepUpSessionResponseObject); ok {
 		if err := validResponse.VisitCreateStepUpSessionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetBusinessServices operation middleware
+func (sh *strictHandler) GetBusinessServices(w http.ResponseWriter, r *http.Request, params GetBusinessServicesParams) {
+	var request GetBusinessServicesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetBusinessServices(ctx, request.(GetBusinessServicesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetBusinessServices")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetBusinessServicesResponseObject); ok {
+		if err := validResponse.VisitGetBusinessServicesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateBusinessService operation middleware
+func (sh *strictHandler) CreateBusinessService(w http.ResponseWriter, r *http.Request, params CreateBusinessServiceParams) {
+	var request CreateBusinessServiceRequestObject
+
+	request.Params = params
+
+	var body CreateBusinessServiceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateBusinessService(ctx, request.(CreateBusinessServiceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateBusinessService")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateBusinessServiceResponseObject); ok {
+		if err := validResponse.VisitCreateBusinessServiceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetBusinessServiceMemberCandidates operation middleware
+func (sh *strictHandler) GetBusinessServiceMemberCandidates(w http.ResponseWriter, r *http.Request, params GetBusinessServiceMemberCandidatesParams) {
+	var request GetBusinessServiceMemberCandidatesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetBusinessServiceMemberCandidates(ctx, request.(GetBusinessServiceMemberCandidatesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetBusinessServiceMemberCandidates")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetBusinessServiceMemberCandidatesResponseObject); ok {
+		if err := validResponse.VisitGetBusinessServiceMemberCandidatesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetBusinessService operation middleware
+func (sh *strictHandler) GetBusinessService(w http.ResponseWriter, r *http.Request, serviceId openapi_types.UUID) {
+	var request GetBusinessServiceRequestObject
+
+	request.ServiceId = serviceId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetBusinessService(ctx, request.(GetBusinessServiceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetBusinessService")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetBusinessServiceResponseObject); ok {
+		if err := validResponse.VisitGetBusinessServiceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateBusinessService operation middleware
+func (sh *strictHandler) UpdateBusinessService(w http.ResponseWriter, r *http.Request, serviceId openapi_types.UUID, params UpdateBusinessServiceParams) {
+	var request UpdateBusinessServiceRequestObject
+
+	request.ServiceId = serviceId
+	request.Params = params
+
+	var body UpdateBusinessServiceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateBusinessService(ctx, request.(UpdateBusinessServiceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateBusinessService")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateBusinessServiceResponseObject); ok {
+		if err := validResponse.VisitUpdateBusinessServiceResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

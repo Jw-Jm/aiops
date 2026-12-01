@@ -143,6 +143,8 @@ func NewFoundationHandlerWithNativeMFA(pool persistence.TxBeginner, authenticato
 			sourceRouter.ServeHTTP(w, r)
 		case strings.HasPrefix(r.URL.Path, adminModelConnectionsPath), strings.HasPrefix(r.URL.Path, adminModelConnectionTestsPath):
 			modelConnections.ServeHTTP(w, r)
+		case r.URL.Path == businessServicesPath || strings.HasPrefix(r.URL.Path, businessServicesPath+"/"):
+			BusinessServiceHandlers{Pool: pool}.ServeHTTP(w, r)
 		case strings.HasPrefix(r.URL.Path, "/api/v1/admin/"):
 			registryRouter.ServeHTTP(w, r)
 		default:

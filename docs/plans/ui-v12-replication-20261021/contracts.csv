@@ -81,8 +81,8 @@ C-079,AI,POST,/api/v1/assistant/conversations/{conversationId}:archive,已有-�
 C-080,AI,POST,/api/v1/assistant/turns/{turnId}:cancel,已有-适配,P5-01,运维+个人所有者+当前数据范围,turnId;Idempotency-Key,会话/轮次/事实/查询/引用/事件,具体方法和参数已在OpenAPI核对；删除沿用归档和保留
 C-081,AI,GET,/api/v1/assistant/query-results/{queryResultId},已有-适配,P5-01,运维+个人所有者+当前数据范围,queryResultId,会话/轮次/事实/查询/引用/事件,具体方法和参数已在OpenAPI核对；删除沿用归档和保留
 C-082,AI,GET,/api/v1/assistant/turns/{turnId}/formal-references,已有-适配,P5-01,运维+个人所有者+当前数据范围,turnId;index,会话/轮次/事实/查询/引用/事件,具体方法和参数已在OpenAPI核对；删除沿用归档和保留
-C-083,SERVICE,GET,/api/v1/business-services,拟新增,P4-02,运维+当前对象范围,规范资源引用/责任成员/版本,业务服务及资源集合,列表/创建代表接口族；其余操作在专用行明确，P0校准复用
-C-084,SERVICE,POST,/api/v1/business-services,拟新增,P4-02,运维+当前对象范围,规范资源引用/责任成员/版本,业务服务及资源集合,列表/创建代表接口族；其余操作在专用行明确，P0校准复用
+C-083,SERVICE,GET,/api/v1/business-services,已有-新增,P4-02,运维+当前对象范围,规范资源引用/责任成员/版本,业务服务及资源集合,列表/创建代表接口族；其余操作在专用行明确，P0校准复用；2026-12-01 四操作后端与12组隔离原生HTTP机制检查已实现，页面及发行未验收，见../../evidence/resource-service-closure-20261201/README.md
+C-084,SERVICE,POST,/api/v1/business-services,已有-新增,P4-02,运维+当前对象范围,规范资源引用/责任成员/版本,业务服务及资源集合,列表/创建代表接口族；其余操作在专用行明确，P0校准复用；2026-12-01 四操作后端与12组隔离原生HTTP机制检查已实现，页面及发行未验收，见../../evidence/resource-service-closure-20261201/README.md
 C-085,INSPECT,GET,/api/v1/inspections,拟新增,P6-03,运维+当前对象范围,范围/检查项/版本/幂等,只读任务/固定报告,列表/创建代表接口族；其余操作在专用行明确，P0校准复用
 C-086,INSPECT,POST,/api/v1/inspections,拟新增,P6-03,运维+当前对象范围,范围/检查项/版本/幂等,只读任务/固定报告,列表/创建代表接口族；其余操作在专用行明确，P0校准复用
 C-087,PLAN,GET,/api/v1/inspection-plans,拟新增,P6-04,运维+当前对象范围,周期/时区/范围/版本,计划/状态/调度历史,列表/创建代表接口族；其余操作在专用行明确，P0校准复用
@@ -99,7 +99,7 @@ C-097,PLAN,PATCH,/api/v1/inspection-plans/{planId},拟新增,P6-04,运维+当前
 C-098,PLAN,POST,/api/v1/inspection-plans/{planId}/runs,拟新增,P6-04,运维+当前对象范围,显式手动触发/版本,独立派发实例,拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果
 C-099,PLAN,GET,/api/v1/inspection-plans/{planId}/runs,拟新增,P6-04,运维+当前对象范围,计划ID/游标,固定历史,拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果
 C-100,TEMPLATE,POST,/api/v1/job-templates/{templateId}/previews,拟新增,P6-02,运维+当前对象范围,目标/固定模板/字面参数,安全命令预览,拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果
-C-101,SERVICE,PATCH,/api/v1/business-services/{serviceId},拟新增,P4-02,运维+当前对象范围,expectedRevision/责任及资源集合,更新的业务归属,拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果
+C-101,SERVICE,PATCH,/api/v1/business-services/{serviceId},已有-新增,P4-02,运维+当前对象范围,expectedRevision/责任及资源集合,更新的业务归属,拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果；2026-12-01 四操作后端与12组隔离原生HTTP机制检查已实现，页面及发行未验收，见../../evidence/resource-service-closure-20261201/README.md
 C-102,KNOWLEDGE,PATCH,/api/v1/knowledge/documents/{documentId},拟新增,P7-04,运维+当前对象范围,expectedRevision/草稿,新草稿版本,拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果
 C-103,KNOWLEDGE,POST,/api/v1/knowledge/imports,拟新增,P7-04,运维+当前对象范围,受限文档/类型/范围,导入任务,拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果
 C-104,KNOWLEDGE,POST,/api/v1/knowledge/documents/{documentId}/versions/{version}:publish,拟新增,P7-04,运维+当前对象范围,固定版本/确认,不可变发布版本,拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果
@@ -124,7 +124,7 @@ C-122,KNOWLEDGE,GET,/api/v1/knowledge/imports/{importId},拟新增,P7-04,运维+
 C-123,KNOWLEDGE,GET,/api/v1/knowledge/index-jobs/{jobId},拟新增,P7-04,运维+当前对象范围,索引任务ID,处理/版本/回执,后台状态真实可读取；版本及引用不覆盖
 C-124,KNOWLEDGE,POST,/api/v1/knowledge/documents/{documentId}:restore,拟新增,P7-04,运维+当前对象范围,expectedRevision,归档内容恢复为新草稿,后台状态真实可读取；版本及引用不覆盖
 C-125,TEMPLATE,PATCH,/api/v1/job-templates/{templateId},拟新增,P6-02,运维+当前对象范围,expectedRevision/受控内容,新模板版本,后台状态真实可读取；版本及引用不覆盖
-C-126,SERVICE,GET,/api/v1/business-services/{serviceId},拟新增,P4-02,运维+当前对象范围,服务ID,授权服务与资源归属,后台状态真实可读取；版本及引用不覆盖
+C-126,SERVICE,GET,/api/v1/business-services/{serviceId},已有-新增,P4-02,运维+当前对象范围,服务ID,授权服务与资源归属,后台状态真实可读取；版本及引用不覆盖；2026-12-01 四操作后端与12组隔离原生HTTP机制检查已实现，页面及发行未验收，见../../evidence/resource-service-closure-20261201/README.md
 C-127,CONFIG,GET,/api/v1/admin/policy-bundles,已有-复用,P7-06,管理员；写需再次验证,logicalName;cursor;limit,不可变版本/激活/退役,保留现有合同签名与任务固定版本
 C-128,CONFIG,GET,/api/v1/admin/recipes,已有-复用,P7-06,管理员；写需再次验证,logicalName;cursor;limit,不可变版本/激活/退役,保留现有合同签名与任务固定版本
 C-129,CONFIG,POST,/api/v1/admin/registry-drafts,已有-复用,P7-06,管理员；写需再次验证,kind;logicalName;content;Idempotency-Key,不可变版本/激活/退役,保留现有合同签名与任务固定版本

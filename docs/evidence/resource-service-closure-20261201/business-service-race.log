@@ -1,0 +1,144 @@
+=== RUN   TestBusinessServiceNativeLifecycle
+2026/12/01 09:19:07 OK   00001_roles_and_schemas.sql (11.74ms)
+2026/12/01 09:19:07 goose: successfully migrated database to version: 1
+2026/12/01 09:19:07 OK   00002_platform_meta.sql (19.45ms)
+2026/12/01 09:19:07 OK   00003_finding.sql (8.67ms)
+2026/12/01 09:19:07 OK   00004_incident.sql (6.12ms)
+2026/12/01 09:19:07 OK   00005_investigation.sql (6.53ms)
+2026/12/01 09:19:07 OK   00006_action_command.sql (9.56ms)
+2026/12/01 09:19:07 OK   00007_audit.sql (10.77ms)
+2026/12/01 09:19:07 OK   00008_rls.sql (10.71ms)
+2026/12/01 09:19:07 OK   00009_idempotency_ledger.sql (7.75ms)
+2026/12/01 09:19:07 OK   00010_tenant_provisioning.sql (5.31ms)
+2026/12/01 09:19:07 OK   00011_source_registration_history.sql (6.1ms)
+2026/12/01 09:19:07 OK   00012_config_registry_lifecycle.sql (9.67ms)
+2026/12/01 09:19:07 OK   00013_audit_signed_segments.sql (14.12ms)
+2026/12/01 09:19:07 OK   00014_audit_segment_predecessors.sql (7.04ms)
+2026/12/01 09:19:07 OK   00015_source_schema_scope.sql (3ms)
+2026/12/01 09:19:07 OK   00016_cluster_registration_metadata.sql (3.77ms)
+2026/12/01 09:19:07 OK   00017_source_data_scope.sql (4.58ms)
+2026/12/01 09:19:07 OK   00018_sp04_resources_evidence.sql (14.39ms)
+2026/12/01 09:19:07 OK   00019_sp04_archive_ciphertext_bytes.sql (3.32ms)
+2026/12/01 09:19:07 OK   00020_sp04_request_ledger.sql (4.52ms)
+2026/12/01 09:19:07 OK   00021_sp04_archive_protection.sql (2.82ms)
+2026/12/01 09:19:07 OK   00022_sp04_legal_hold_dependencies.sql (2.96ms)
+2026/12/01 09:19:07 OK   00023_sp04_archive_query_intent.sql (2.89ms)
+2026/12/01 09:19:07 OK   00024_sp05_finding_incident.sql (15.31ms)
+2026/12/01 09:19:07 OK   00025_sp05_incident_event_time.sql (3.83ms)
+2026/12/01 09:19:07 OK   00026_sp05_source_binding_lock.sql (3.34ms)
+2026/12/01 09:19:07 OK   00027_sp05_rca_and_poll.sql (6.97ms)
+2026/12/01 09:19:07 OK   00028_sp05_operator_lock.sql (3.97ms)
+2026/12/01 09:19:07 OK   00029_sp05_evidence_links.sql (5.16ms)
+2026/12/01 09:19:07 OK   00030_sp05_recipe_fence.sql (3.05ms)
+2026/12/01 09:19:07 OK   00031_sp05_rca_postcheck.sql (3.04ms)
+2026/12/01 09:19:07 OK   00032_sp05_transport_audit.sql (2.74ms)
+2026/12/01 09:19:07 OK   00033_sp05_poll_resolution_clock.sql (2.85ms)
+2026/12/01 09:19:07 OK   00034_sp06_investigation_ledger.sql (20.62ms)
+2026/12/01 09:19:07 OK   00035_sp06_admission_data_classes.sql (3.09ms)
+2026/12/01 09:19:07 OK   00036_sp07_command_binding.sql (20.53ms)
+2026/12/01 09:19:07 OK   00037_sp07_worker_authority.sql (3.41ms)
+2026/12/01 09:19:07 OK   00038_sp08_safe_step_input_summary.sql (2.8ms)
+2026/12/01 09:19:07 OK   00039_assistant_conversations.sql (17.39ms)
+2026/12/01 09:19:07 OK   00040_assistant_job_v3.sql (10.29ms)
+2026/12/01 09:19:07 OK   00041_assistant_binding.sql (5.6ms)
+2026/12/01 09:19:07 OK   00042_assistant_retention.sql (11.2ms)
+2026/12/01 09:19:07 OK   00043_resource_observations.sql (11.84ms)
+2026/12/01 09:19:07 OK   00044_native_identity.sql (24.81ms)
+2026/12/01 09:19:07 OK   00045_native_http_sessions.sql (26.86ms)
+2026/12/01 09:19:07 OK   00046_native_login_window_reset.sql (6.51ms)
+2026/12/01 09:19:07 OK   00047_native_authorization.sql (5.15ms)
+2026/12/01 09:19:07 OK   00048_native_authorization_found_fix.sql (4.01ms)
+2026/12/01 09:19:07 OK   00049_native_authorization_policy_restore.sql (3.35ms)
+2026/12/01 09:19:07 OK   00050_native_authorization_session_binding.sql (6.42ms)
+2026/12/01 09:19:07 OK   00051_native_mfa_stepup.sql (43.01ms)
+2026/12/01 09:19:07 OK   00052_native_mfa_lifecycle.sql (21.03ms)
+2026/12/01 09:19:07 OK   00053_native_stepup_resolution.sql (4.77ms)
+2026/12/01 09:19:07 OK   00054_resource_projection_revision.sql (3.38ms)
+2026/12/01 09:19:07 OK   00055_native_user_administration.sql (10.95ms)
+2026/12/01 09:19:07 OK   00056_native_subject_inventory.sql (10.37ms)
+2026/12/01 09:19:07 OK   00057_native_grant_scope_limits.sql (8.73ms)
+2026/12/01 09:19:07 OK   00058_native_historical_read.sql (3.05ms)
+2026/12/01 09:19:07 OK   00059_native_operator_job_authority.sql (5.57ms)
+2026/12/01 09:19:07 OK   00060_native_first_tenant.sql (2.55ms)
+2026/12/01 09:19:07 OK   00061_native_job_authority_locks.sql (5.36ms)
+2026/12/01 09:19:07 OK   00062_action_native_authority.sql (3.08ms)
+2026/12/01 09:19:07 OK   00063_native_authority_share_locks.sql (5.08ms)
+2026/12/01 09:19:07 OK   00064_native_mfa_reset_credential.sql (7.36ms)
+2026/12/01 09:19:07 OK   00065_native_stepup_budget.sql (22.12ms)
+2026/12/01 09:19:07 OK   00066_native_internal_session_scope.sql (4.28ms)
+2026/12/01 09:19:07 OK   00067_native_internal_task_authority.sql (5.51ms)
+2026/12/01 09:19:07 OK   00068_native_incident_job_authority.sql (7.77ms)
+2026/12/01 09:19:08 OK   00069_action_command_step_up_proof.sql (7.68ms)
+2026/12/01 09:19:08 OK   00070_native_stepup_budget_window.sql (3.59ms)
+2026/12/01 09:19:08 OK   00071_observation_queries.sql (7.84ms)
+2026/12/01 09:19:08 OK   00072_observation_native_pod_logs.sql (2.68ms)
+2026/12/01 09:19:08 OK   00073_incident_collaboration.sql (6.93ms)
+2026/12/01 09:19:08 OK   00074_investigation_admission.sql (4.09ms)
+2026/12/01 09:19:08 OK   00075_native_assistant_legal_hold.sql (4.08ms)
+2026/12/01 09:19:08 OK   00076_incident_case_drafts.sql (5.32ms)
+2026/12/01 09:19:08 OK   00077_model_connections.sql (10.7ms)
+2026/12/01 09:19:08 OK   00078_model_job_credentials.sql (4.66ms)
+2026/12/01 09:19:08 OK   00079_model_job_context_limit.sql (2.88ms)
+2026/12/01 09:19:08 OK   00080_resource_history_coverage.sql (5.78ms)
+2026/12/01 09:19:08 OK   00081_business_services.sql (12.38ms)
+2026/12/01 09:19:08 goose: successfully migrated database to version: 81
+{"time":"2026-12-01T09:19:09.873623+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-272b-7772-954a-d9b1bdaaff08","method":"POST","status_code":201,"duration_ms":773}
+{"time":"2026-12-01T09:19:11.530176+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-2d84-7be6-b71d-78cfa663d8c7","method":"POST","status_code":201,"duration_ms":805}
+{"time":"2026-12-01T09:19:13.310554+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3490-7df6-8212-02d4fc9ad064","method":"POST","status_code":201,"duration_ms":781}
+{"time":"2026-12-01T09:19:14.842288+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3a9b-7480-b584-b5483db2c9c1","method":"POST","status_code":201,"duration_ms":766}
+=== RUN   TestBusinessServiceNativeLifecycle/member_candidates_and_administrator_separation
+{"time":"2026-12-01T09:19:14.86314+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3da5-7cd9-9103-b1688a72c100","method":"GET","status_code":200,"duration_ms":9}
+{"time":"2026-12-01T09:19:14.939434+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3df7-7a19-affa-d9551c2a91e3","method":"GET","status_code":403,"duration_ms":3}
+{"time":"2026-12-01T09:19:14.942586+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3dfb-79c0-a46d-6752fbdc69d1","method":"POST","status_code":403,"duration_ms":2}
+=== RUN   TestBusinessServiceNativeLifecycle/create_persists_real_ownership_and_replay_is_atomic
+{"time":"2026-12-01T09:19:14.962779+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3dfe-7dac-89fe-75dda20e8ee9","method":"POST","status_code":201,"duration_ms":19}
+{"time":"2026-12-01T09:19:14.974822+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e16-7b0c-88d8-a0a1954b2782","method":"POST","status_code":201,"duration_ms":7}
+{"time":"2026-12-01T09:19:14.983471+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e20-72fd-8e5a-93c070cbdfd2","method":"POST","status_code":409,"duration_ms":7}
+=== RUN   TestBusinessServiceNativeLifecycle/scope_and_validation_cannot_persist_unauthorized_references
+{"time":"2026-12-01T09:19:14.992044+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e27-7b89-93c7-1e40b7d45a28","method":"POST","status_code":403,"duration_ms":8}
+{"time":"2026-12-01T09:19:15.002199+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e30-7704-8f13-bfe2c992771d","method":"POST","status_code":400,"duration_ms":9}
+{"time":"2026-12-01T09:19:15.005803+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e3a-7693-848f-94626846aeb6","method":"POST","status_code":400,"duration_ms":3}
+{"time":"2026-12-01T09:19:15.006944+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e3d-7f3a-9061-cc8fe0a91603","method":"POST","status_code":403,"duration_ms":0}
+=== RUN   TestBusinessServiceNativeLifecycle/edit,_optimistic_revision_and_append-only_history
+{"time":"2026-12-01T09:19:15.026755+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e3f-7b17-8f8e-af6cf2f6c7b8","method":"PATCH","status_code":200,"duration_ms":18}
+{"time":"2026-12-01T09:19:15.038193+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e53-7b71-ba88-c7aa5c6b01a8","method":"PATCH","status_code":409,"duration_ms":10}
+=== RUN   TestBusinessServiceNativeLifecycle/concurrent_edits_serialize_to_one_revision_conflict
+{"time":"2026-12-01T09:19:15.063163+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e5f-7825-90dd-605aff88d39b","method":"PATCH","status_code":200,"duration_ms":23}
+{"time":"2026-12-01T09:19:15.08049+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e5f-7829-989b-462f9a0d957f","method":"PATCH","status_code":409,"duration_ms":40}
+=== RUN   TestBusinessServiceNativeLifecycle/partially_visible_services_are_hidden_as_a_whole
+{"time":"2026-12-01T09:19:15.095703+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e8e-79fe-8c5a-99526ae5a4fa","method":"GET","status_code":200,"duration_ms":8}
+{"time":"2026-12-01T09:19:15.100858+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e97-7edc-8ee2-e5cc2b774dbf","method":"GET","status_code":404,"duration_ms":4}
+{"time":"2026-12-01T09:19:15.10536+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3e9d-7055-bc19-790a80045cd2","method":"GET","status_code":404,"duration_ms":4}
+=== RUN   TestBusinessServiceNativeLifecycle/tenant_RLS_and_empty_member_selectors_fail_closed
+=== RUN   TestBusinessServiceNativeLifecycle/same-name_replacement_never_inherits_ownership
+{"time":"2026-12-01T09:19:15.120164+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3ea8-7858-9042-c061912b0936","method":"GET","status_code":200,"duration_ms":7}
+{"time":"2026-12-01T09:19:15.127398+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3eb0-7bf6-b8a7-bd8c98b7ebeb","method":"GET","status_code":200,"duration_ms":6}
+{"time":"2026-12-01T09:19:15.14396+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3eb7-7910-b6bd-cb8dc502949a","method":"PATCH","status_code":200,"duration_ms":16}
+=== RUN   TestBusinessServiceNativeLifecycle/withdrawn_responsible_member_remains_unavailable_without_identity_substitution
+{"time":"2026-12-01T09:19:15.152769+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3eca-761e-9dd4-860aecfccf61","method":"GET","status_code":200,"duration_ms":6}
+{"time":"2026-12-01T09:19:15.15375+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3ed1-7582-bd7e-3e7ed39bfd22","method":"GET","status_code":401,"duration_ms":0}
+=== RUN   TestBusinessServiceNativeLifecycle/disabled_collection_source_is_unavailable_without_losing_stable_ownership
+{"time":"2026-12-01T09:19:15.16184+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3ed3-7c67-b7e4-730c52caa257","method":"GET","status_code":200,"duration_ms":5}
+=== RUN   TestBusinessServiceNativeLifecycle/unlink_last_resource_retains_the_original_service_permission_boundary
+{"time":"2026-12-01T09:19:15.175001+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3eda-7315-a67f-30fc92f2adee","method":"PATCH","status_code":200,"duration_ms":12}
+{"time":"2026-12-01T09:19:15.182683+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3ee7-77f7-9cde-adf2de7e3403","method":"GET","status_code":200,"duration_ms":6}
+{"time":"2026-12-01T09:19:15.189985+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3eee-7e34-b9ed-cabd25368ffd","method":"GET","status_code":200,"duration_ms":6}
+=== RUN   TestBusinessServiceNativeLifecycle/revocation_between_authentication_and_write_transaction_prevents_commit
+{"time":"2026-12-01T09:19:15.196504+08:00","level":"INFO","msg":"http request complete","request_id":"01a22f2f-3ef6-74b7-9626-b8028484b6d1","method":"POST","status_code":403,"duration_ms":6}
+=== NAME  TestBusinessServiceNativeLifecycle
+    migrations_test.go:530: retained owned integration database=sp03_mig_e52fda1b8831486aa76360182f4b9199 test=TestBusinessServiceNativeLifecycle reason=audit.records; no automatic protected cleanup
+--- PASS: TestBusinessServiceNativeLifecycle (8.07s)
+    --- PASS: TestBusinessServiceNativeLifecycle/member_candidates_and_administrator_separation (0.09s)
+    --- PASS: TestBusinessServiceNativeLifecycle/create_persists_real_ownership_and_replay_is_atomic (0.04s)
+    --- PASS: TestBusinessServiceNativeLifecycle/scope_and_validation_cannot_persist_unauthorized_references (0.02s)
+    --- PASS: TestBusinessServiceNativeLifecycle/edit,_optimistic_revision_and_append-only_history (0.03s)
+    --- PASS: TestBusinessServiceNativeLifecycle/concurrent_edits_serialize_to_one_revision_conflict (0.04s)
+    --- PASS: TestBusinessServiceNativeLifecycle/partially_visible_services_are_hidden_as_a_whole (0.02s)
+    --- PASS: TestBusinessServiceNativeLifecycle/tenant_RLS_and_empty_member_selectors_fail_closed (0.00s)
+    --- PASS: TestBusinessServiceNativeLifecycle/same-name_replacement_never_inherits_ownership (0.04s)
+    --- PASS: TestBusinessServiceNativeLifecycle/withdrawn_responsible_member_remains_unavailable_without_identity_substitution (0.01s)
+    --- PASS: TestBusinessServiceNativeLifecycle/disabled_collection_source_is_unavailable_without_losing_stable_ownership (0.01s)
+    --- PASS: TestBusinessServiceNativeLifecycle/unlink_last_resource_retains_the_original_service_permission_boundary (0.03s)
+    --- PASS: TestBusinessServiceNativeLifecycle/revocation_between_authentication_and_write_transaction_prevents_commit (0.01s)
+PASS
+ok  	ops-platform/test/integration	10.965s

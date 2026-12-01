@@ -1,0 +1,164 @@
+{
+  "id": "resource-service-closure-20261201",
+  "status": "business_service_backend_verified_other_batch_work_pending",
+  "baselineCommit": "c5c588c8dd3028598729d0fb882c14f0f369a909",
+  "requirementsLedger": "docs/plans/project-ledger-scope.json",
+  "requiredWorkstreams": [
+    "L04",
+    "L08",
+    "L06",
+    "L03",
+    "L02"
+  ],
+  "conditionalSameReleaseWorkstreams": [
+    "L09",
+    "L14"
+  ],
+  "developmentOrder": [
+    "business-service identity, persistence, scope and API contracts",
+    "source lifecycle and cluster editing gaps using existing registration mechanisms",
+    "resource ownership drawer, editor, member selection and detail integration",
+    "resource-to-finding/incident ownership links and applicable notification routing",
+    "related page states, integration, migration and independent review",
+    "sole candidate package and ARM64 qualification",
+    "one main-environment cutover after qualification"
+  ],
+  "baselineFindings": [
+    {
+      "area": "L04",
+      "state": "existing_mechanisms_to_reuse",
+      "sources": [
+        "internal/source/service.go",
+        "internal/httpapi/source_handlers.go",
+        "internal/httpapi/cluster_handlers.go",
+        "web/src/pages/admin/AdminPage.tsx",
+        "web/src/pages/admin/ClustersPage.tsx"
+      ],
+      "observed": "source registration/update/rotation/rollback and cluster registration exist; UI and complete end-to-end behavior still need verification"
+    },
+    {
+      "area": "L08",
+      "state": "four_public_operations_missing",
+      "contracts": [
+        {
+          "contractId": "C-083",
+          "method": "GET",
+          "path": "/api/v1/business-services",
+          "publicOperationDeclared": false
+        },
+        {
+          "contractId": "C-084",
+          "method": "POST",
+          "path": "/api/v1/business-services",
+          "publicOperationDeclared": false
+        },
+        {
+          "contractId": "C-101",
+          "method": "PATCH",
+          "path": "/api/v1/business-services/{serviceId}",
+          "publicOperationDeclared": false
+        },
+        {
+          "contractId": "C-126",
+          "method": "GET",
+          "path": "/api/v1/business-services/{serviceId}",
+          "publicOperationDeclared": false
+        }
+      ],
+      "applicablePrototypeSlices": [
+        "SL-124",
+        "SL-341",
+        "SL-342",
+        "SL-343",
+        "SL-434"
+      ],
+      "observed": "ownership prototypes are a /resources drawer/dialog family; no requirement to invent a separate navigation page"
+    },
+    {
+      "area": "L06",
+      "state": "reuse_existing_resource_identity",
+      "sources": [
+        "internal/resource/canonical_id.go",
+        "internal/resourcestore/repository.go",
+        "internal/httpapi/resource_handlers.go",
+        "web/src/pages/ResourceDetailPage.tsx"
+      ],
+      "observed": "canonical resource identity and source-aware reads exist; business ownership still requires implementation and acceptance"
+    }
+  ],
+  "acceptance": {
+    "sourceLifecycle": [
+      "credential verification and read-only scope before usable state",
+      "registration, transport connection, qualification and successful sampling shown independently",
+      "edit/rotate/disable/reconnect preserve revision and historical meaning",
+      "unknown/missing/denied/incompatible states remain distinct; no takeover of third-party services"
+    ],
+    "businessOwnership": [
+      "business service distinct from Kubernetes Service",
+      "persist service, stable canonical resource references and permitted responsible members",
+      "create/list/detail/edit use tenant and current object scope",
+      "same resource name with a new UID does not inherit old ownership",
+      "removed/unobservable resource and removed/revoked member remain honestly represented",
+      "optimistic revision conflict, replay-safe writes and audit without credential disclosure"
+    ],
+    "integratedReads": [
+      "resource detail and ownership drawer agree",
+      "resource, service and applicable finding/incident views use consistent scope and responsibility",
+      "no disclosure through partially visible service members or resource counts"
+    ],
+    "pages": [
+      "bind each applicable original prototype slice to actual runtime state",
+      "separate visual, interaction, API, persistence, authorization and live evidence",
+      "cover empty, error, validation, stale-revision and revoked-permission states",
+      "do not overwrite original golden references to make new code pass"
+    ],
+    "conditionalNotifications": [
+      "route against current service responsibility and permissions",
+      "controlled test uses an isolated receiver; no unsolicited messages to people",
+      "persist delivery receipt, retry and unknown outcome without inventing success"
+    ],
+    "release": [
+      "migration and regression checks pass",
+      "independent review and applicable visual acceptance pass",
+      "maintain one release flow and one current candidate payload; no separate development installer",
+      "qualify ARM64 clean and authorized residual cleanup installation, automatic unseal and restart",
+      "update project ledger from actual evidence, then cut over main once; failed candidate must be fixed and requalified"
+    ]
+  },
+  "operatingBoundaries": {
+    "mainEnvironment": "keep current qualified main package running during development; no per-feature deployment",
+    "testEnvironment": "source runtime and isolated disposable test infrastructure; ownership checks before destructive actions",
+    "credentials": "outside repository; keys never returned through API or logs",
+    "formalDocuments": "root 00–10 unchanged",
+    "deferred": [
+      "AMD64 native acceptance and complete current materials",
+      "KubeVirt/CDI",
+      "Trace",
+      "PyRCA",
+      "production HA/DR"
+    ],
+    "externalEvidence": "real hardware and external source gaps remain not_verified until actual authorized evidence exists"
+  },
+  "completionClaims": {
+    "runtimeImplementationComplete": false,
+    "visualAcceptanceComplete": false,
+    "candidateBuilt": false,
+    "mainCutoverComplete": false
+  },
+  "currentProgress": {
+    "businessServiceBackend": "implemented_not_deployed",
+    "schemaHead": 81,
+    "publicOperations": [
+      "C-083",
+      "C-084",
+      "C-101",
+      "C-126",
+      "EXT-BUSINESS-MEMBERS-001"
+    ],
+    "nativeHTTPIntegrationCasesPassed": 12,
+    "integrationEvidence": "docs/evidence/resource-service-closure-20261201/business-service-final-race.log",
+    "originalFiveOwnershipVisualStates": "not_verified",
+    "mainEnvironmentModified": false,
+    "next": "ownership resource-page drawer/editor and incident/detail read integration, then source lifecycle gaps"
+  }
+}
