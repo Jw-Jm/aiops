@@ -9,17 +9,20 @@ import (
 	"ops-platform/internal/finding"
 	"ops-platform/internal/httpapi"
 	"ops-platform/internal/incident"
+	"ops-platform/internal/resource"
 	"strings"
 	"testing"
 )
 
 func TestSP05APIListFiltersAndAllLinkedNamespaceAuthorization(t *testing.T) {
 	ctx, db, pool, b := sp05Database(t)
-	if _, err := db.ExecContext(ctx, `INSERT INTO platform.role_bindings(tenant_id,binding_id,subject,role_name,cluster_scopes,namespace_scopes) VALUES($1,$2,'read-operator','operator',jsonb_build_array($3::text),'[]')`, b.TenantID, uuid.New(), b.ClusterID); err != nil {
+	if _, err := db.ExecContext(ctx, `INSERT INTO platform.role_bindings(tenant_id,binding_id,subject,role_name,cluster_scopes,namespace_scopes) VALUES($1,$2,'read-operator','operator','[]',jsonb_build_array(jsonb_build_object('clusterId',$3::text,'namespace','apps')))`, b.TenantID, uuid.New(), b.ClusterID); err != nil {
 		t.Fatal(err)
 	}
 	fs := finding.Service{Pool: pool}
 	e := sp05Envelope(b, "warning", "o1")
+	e.Namespace = "apps"
+	e.ResourceCanonicalID = (resource.CanonicalID{Domain: "k8s", Tenant: b.TenantID.String(), Scope: b.ClusterUID, APIGroup: "core", Kind: "Pod", StableID: "pod-a"}).String()
 	f, _, err := fs.Ingest(ctx, b, e)
 	if err != nil {
 		t.Fatal(err)
@@ -32,12 +35,16 @@ func TestSP05APIListFiltersAndAllLinkedNamespaceAuthorization(t *testing.T) {
 		t.Fatal(err)
 	}
 	h := httpapi.SP05Handlers{Pool: pool, Enabled: true}
+	subject := "read-operator"
 	request := func(path string) ([]json.RawMessage, int) {
-		r := httptest.NewRequest("GET", path, nil).WithContext(auth.WithRequestContext(ctx, auth.RequestContext{TenantID: b.TenantID, Subject: "read-operator", RequestID: uuid.NewString(), Roles: []auth.Role{auth.Operator}}))
+		r := httptest.NewRequest("GET", path, nil).WithContext(auth.WithRequestContext(ctx, auth.RequestContext{TenantID: b.TenantID, Subject: subject, RequestID: uuid.NewString(), Roles: []auth.Role{auth.Operator}}))
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, r)
-		var out struct{ Data []json.RawMessage }
-		_ = json.Unmarshal(w.Body.Bytes(), &out)
+		var out struct{ Data json.RawMessage }
+		if err := json.Unmarshal(w.Body.Bytes(), &out); err != nil {
+			t.Fatal(err)
+		}
+		var items []json.RawMessage
 		if w.Code >= 400 {
 			if err := contract.Validate("https://ops.local/schemas/error-envelope/v2", w.Body.Bytes()); err != nil {
 				t.Errorf("SP05 error Contract: %v", err)
@@ -47,6 +54,12 @@ func TestSP05APIListFiltersAndAllLinkedNamespaceAuthorization(t *testing.T) {
 			schema := "https://ops.local/schemas/finding-page/v2"
 			if strings.HasPrefix(path, "/api/v1/incidents") {
 				schema = "https://ops.local/schemas/incident-page/v2"
+			}
+			isDetail := strings.Contains(strings.Split(path, "?")[0][len("/api/v1/"):], "/")
+			if isDetail {
+				schema = strings.Replace(schema, "-page/", "-success/", 1)
+			} else if err := json.Unmarshal(out.Data, &items); err != nil {
+				t.Fatal(err)
 			}
 			if err := contract.Validate(schema, w.Body.Bytes()); err != nil {
 				t.Errorf("SP05 actual page Contract: %v", err)
@@ -60,7 +73,7 @@ func TestSP05APIListFiltersAndAllLinkedNamespaceAuthorization(t *testing.T) {
 				t.Error("last/empty page violates string-only cursor Contract")
 			}
 		}
-		return out.Data, w.Code
+		return items, w.Code
 	}
 	items, status := request("/api/v1/findings?clusterUid=" + b.ClusterUID + "&severity=critical")
 	if status != 200 || len(items) != 1 {
@@ -86,17 +99,53 @@ func TestSP05APIListFiltersAndAllLinkedNamespaceAuthorization(t *testing.T) {
 	if err = db.QueryRowContext(ctx, `SELECT incident_id FROM incident.finding_links WHERE finding_id=$1`, f.FindingID).Scan(&incidentID); err != nil {
 		t.Fatal(err)
 	}
-	// Simulate an existing deliberate merge spanning another namespace. A primary
-	// cluster-scoped resource must not grant visibility to every linked Finding.
-	if _, err = db.ExecContext(ctx, `UPDATE finding.records SET namespace='restricted' WHERE finding_id=$1`, f.FindingID); err != nil {
+	// Validate the successful detail as an object before exercising denial.
+	if _, status = request("/api/v1/findings/" + f.FindingID); status != 200 {
+		t.Fatalf("finding detail status %d", status)
+	}
+	if _, status = request("/api/v1/incidents/" + incidentID); status != 200 {
+		t.Fatalf("incident detail status %d", status)
+	}
+	// Model a merged incident whose primary remains in apps, but a linked
+	// Finding belongs to a namespace outside this operator's grant.
+	if _, err = db.ExecContext(ctx, `UPDATE finding.records SET namespace='restricted',payload=jsonb_set(payload,'{namespace}','"restricted"') WHERE finding_id=$1`, f.FindingID); err != nil {
 		t.Fatal(err)
 	}
 	items, status = request("/api/v1/incidents?clusterUid=" + b.ClusterUID)
 	if status != 200 || len(items) != 0 {
 		t.Fatalf("linked namespace leaked list %d status %d", len(items), status)
 	}
-	_, status = request("/api/v1/incidents/" + incidentID)
-	if status != 403 {
-		t.Fatal("linked namespace leaked detail")
+	for _, suffix := range []string{"", "/timeline", "/evidence", "/follow-ups", "/rca", "/rca/revisions"} {
+		_, status = request("/api/v1/incidents/" + incidentID + suffix)
+		if status != 403 {
+			t.Fatalf("linked namespace leaked %s: status %d", suffix, status)
+		}
+	}
+	if _, status = request("/api/v1/findings/" + f.FindingID); status != 403 {
+		t.Fatalf("restricted finding detail status %d", status)
+	}
+	// Whole-cluster grants deliberately include namespaced resources. List and
+	// detail must agree, including when linked Findings span namespaces.
+	if _, err = db.ExecContext(ctx, `INSERT INTO platform.role_bindings(tenant_id,binding_id,subject,role_name,cluster_scopes,namespace_scopes) VALUES($1,$2,'cluster-reader','operator',jsonb_build_array($3::text),'[]')`, b.TenantID, uuid.New(), b.ClusterID); err != nil {
+		t.Fatal(err)
+	}
+	subject = "cluster-reader"
+	for _, kind := range []string{"findings", "incidents"} {
+		items, status = request("/api/v1/" + kind + "?clusterUid=" + b.ClusterUID)
+		if status != 200 || len(items) == 0 {
+			t.Fatalf("cluster grant %s list: count %d status %d", kind, len(items), status)
+		}
+	}
+	if _, status = request("/api/v1/incidents/" + incidentID); status != 200 {
+		t.Fatalf("cluster grant detail status %d", status)
+	}
+	// Removing the grant must deny both list and detail on the next request.
+	if _, err = db.ExecContext(ctx, `DELETE FROM platform.role_bindings WHERE tenant_id=$1 AND subject=$2`, b.TenantID, subject); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{"/api/v1/incidents?clusterUid=" + b.ClusterUID, "/api/v1/incidents/" + incidentID} {
+		if _, status = request(path); status != 403 {
+			t.Fatalf("revoked grant status %d", status)
+		}
 	}
 }

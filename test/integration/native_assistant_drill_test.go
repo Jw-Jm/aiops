@@ -22,11 +22,35 @@ import (
 // The tool executes real PostgreSQL analytics, settles its real output under a
 // native Worker lease, then the API runtime role drills that saved result.
 func TestNativeAssistantDrillPreservesCommittedScope(t *testing.T) {
+	t.Run("namespace_and_resource", func(t *testing.T) { testNativeAssistantDrillScope(t, false) })
+	t.Run("selected_namespaces_and_cluster_objects", func(t *testing.T) { testNativeAssistantDrillScope(t, true) })
+}
+
+func testNativeAssistantDrillScope(t *testing.T, clusterSelection bool) {
 	f := newNativeJobFixture(t)
-	account := f.newAccount(t, `"apps","other"`)
+	var account nativeJobAccount
+	selection := analytics.Selection{Namespaces: []string{"apps"}, CanonicalIDs: []string{}}
+	if clusterSelection {
+		account = f.newAccountWithRole(t, "operator", `{"clusterUids":["`+f.clusterUID+`"],"namespaces":[]}`)
+		selection = analytics.Selection{IncludeClusterScoped: true}
+	} else {
+		account = f.newAccount(t, `"apps","other"`)
+	}
 	seed := f.newIncident(t)
-	f.newIncidentFamily(t, "node", "NotReady", "different-target")
-	conv, err := f.repo.Create(account.ctx, assistant.Conversation{TenantID: f.tenantID, OwnerSubject: account.subject, Title: "Scoped drill", Mode: "data_query", AuthorizationDomain: "operational", ClusterUID: f.clusterUID, Binding: assistant.ConversationBinding{Timezone: "UTC", Selection: analytics.Selection{Namespaces: []string{"apps"}, CanonicalIDs: []string{seed.Canonical}}}})
+	outside := f.newIncidentFamily(t, "node", "NotReady", "different-target")
+	if clusterSelection {
+		// The saved query covers apps plus cluster objects, not every namespace.
+		if _, err := f.db.ExecContext(f.ctx, `UPDATE finding.records SET namespace='other',payload=jsonb_set(payload,'{namespace}','"other"') WHERE tenant_id=$1 AND resource_canonical_id=$2`, f.tenantID, outside.Canonical); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := f.db.ExecContext(f.ctx, `UPDATE incident.records SET namespace='other' WHERE tenant_id=$1 AND incident_id=$2`, f.tenantID, outside.IncidentID); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if !clusterSelection {
+		selection.CanonicalIDs = []string{seed.Canonical}
+	}
+	conv, err := f.repo.Create(account.ctx, assistant.Conversation{TenantID: f.tenantID, OwnerSubject: account.subject, Title: "Scoped drill", Mode: "data_query", AuthorizationDomain: "operational", ClusterUID: f.clusterUID, Binding: assistant.ConversationBinding{Timezone: "UTC", Selection: selection}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -73,6 +97,9 @@ func TestNativeAssistantDrillPreservesCommittedScope(t *testing.T) {
 		}
 		now := time.Now().UTC()
 		intent := analytics.QueryIntent{SchemaVersion: "query-intent/v1", DatasetID: dataset, Operation: "aggregate", Metrics: []string{metric}, Dimensions: []string{"namespace"}, Filters: []analytics.Filter{{Field: "namespace", Operator: "eq", Value: "apps"}}, Sort: []analytics.Sort{}, Limit: 50, TimeRange: &analytics.QueryTimeRange{From: now.Add(-time.Hour), To: now, Timezone: "UTC"}}
+		if clusterSelection {
+			intent.Filters = []analytics.Filter{}
+		}
 		if label == "legacy" {
 			intent.Dimensions = []string{"state"}
 		}
@@ -107,7 +134,15 @@ func TestNativeAssistantDrillPreservesCommittedScope(t *testing.T) {
 		}
 		ids[label] = data.Stored.QueryResultID
 		_, scope, e := f.repo.QueryResultWithScope(account.ctx, f.tenantID, data.Stored.QueryResultID, account.subject)
-		if e != nil || scope.FiltersKnown != (label != "legacy") || (label != "legacy" && len(scope.Filters) != 1) || len(scope.CanonicalIDs) != 1 || scope.CanonicalIDs[0] != seed.Canonical {
+		expectedFilters := 1
+		if clusterSelection {
+			expectedFilters = 0
+		}
+		validSelection := len(scope.CanonicalIDs) == 1 && scope.CanonicalIDs[0] == seed.Canonical
+		if clusterSelection {
+			validSelection = scope.ClusterScoped && len(scope.CanonicalIDs) == 0 && len(scope.Namespaces) == 1 && scope.Namespaces[0] == "apps"
+		}
+		if e != nil || scope.FiltersKnown != (label != "legacy") || (label != "legacy" && len(scope.Filters) != expectedFilters) || !validSelection {
 			t.Fatalf("scope=%+v err=%v", scope, e)
 		}
 	}
@@ -137,7 +172,11 @@ func TestNativeAssistantDrillPreservesCommittedScope(t *testing.T) {
 			path = "/api/v1/incidents"
 			want = 1
 		}
-		address := path + "?clusterUid=" + f.clusterUID + "&assistantQueryResultId=" + id.String() + "&assistantGroup=apps&limit=1"
+		group := "&assistantGroup=apps"
+		if clusterSelection {
+			group = ""
+		}
+		address := path + "?clusterUid=" + f.clusterUID + "&assistantQueryResultId=" + id.String() + group + "&limit=1"
 		count := 0
 		for page := 0; page < 4; page++ {
 			status, body := read(actor(account), address)
@@ -161,7 +200,7 @@ func TestNativeAssistantDrillPreservesCommittedScope(t *testing.T) {
 			if meta.Next == "" {
 				break
 			}
-			address = path + "?clusterUid=" + f.clusterUID + "&assistantQueryResultId=" + id.String() + "&assistantGroup=apps&limit=1&cursor=" + meta.Next
+			address = path + "?clusterUid=" + f.clusterUID + "&assistantQueryResultId=" + id.String() + group + "&limit=1&cursor=" + meta.Next
 		}
 		if count != want {
 			t.Fatalf("%s rows=%d want%d", dataset, count, want)

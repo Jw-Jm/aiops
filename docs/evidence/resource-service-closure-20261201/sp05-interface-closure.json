@@ -1,0 +1,122 @@
+{
+  "id": "sp05-interface-permission-closure-20261201",
+  "status": "passed_not_deployed",
+  "baselineCommit": "b0cd2da586c3e8b7ee2c00163b786758b1aad3ad",
+  "sourceSHA256": {
+    "internal/httpapi/sp05_list.go": "b0ac42107160dc7ddd868ed6b7aa53ea483d682cf7365e396bd71a6b97ea2d09",
+    "test/integration/sp05_api_read_test.go": "b62dadbde82c61e7a267ddbd1a12174947ee7db335b872f099d3281b171f9252",
+    "test/integration/native_sp05_read_test.go": "fe0be9a93a8bd10cb8c16080d21bb73ffae8d843e03954078e63d43f52ba0fe1",
+    "test/integration/native_assistant_drill_test.go": "79c0ba512f2a1beaedac1437132c092ad860af311f8f68c2f0e80a15dd1ec6df"
+  },
+  "schemaHead": 85,
+  "migrationAdded": false,
+  "diagnosis": [
+    "The old test validates incident detail objects using incident-page/v2, which requires an array. List/detail response contracts are distinct; public schemas need no change.",
+    "The old test grants whole-cluster permission yet expects a linked namespace to be denied. Restricted namespace grants now exercise that denial, including all incident child reads.",
+    "Actual list SQL only included namespace-empty objects for whole-cluster grants, inconsistent with Scope.Allows and detail semantics. Lists now cover the whole authorized cluster, while saved analytics drills retain explicit selection boundaries."
+  ],
+  "verified": [
+    "finding and incident list/detail success contracts; error contracts; empty list and optional string cursor",
+    "severity, source system, observation-time and invalid-time filters",
+    "all linked finding namespaces; incident detail/timeline/evidence/follow-ups/current RCA/RCA history denied outside grant",
+    "whole-cluster grant lists namespaced findings/incidents consistently with detail",
+    "native accounts and live sessions, restricted API SQL role, no legacy grant mirror",
+    "cross-account cursor, changed-filter cursor, foreign cluster and foreign tenant rejection",
+    "grant revocation rejects next read and existing cursor",
+    "committed analytics drill preserves namespace/resource selection and selected namespaces plus cluster objects",
+    "existing mutation/replay/worker takeover/midflight revocation/merge/split/claim/lease recovery checks"
+  ],
+  "regression": {
+    "topLevelPassed": 38,
+    "terminalRecords": {
+      "pass": 64
+    },
+    "failures": [],
+    "runtimeSkips": [],
+    "command": "sp05-interface-regression-final-command.json",
+    "raw": "sp05-interface-regression-final.jsonl",
+    "result": "sp05-interface-regression-result.json",
+    "finalNativeFixtureRecheck": "sp05-native-read-final.jsonl",
+    "unitContractPackagesPassed": 7,
+    "unitContractLog": "sp05-unit-contract.log",
+    "staticCheck": "go vet ./internal/httpapi ./internal/graph ./test/integration; exit 0"
+  },
+  "excludedFromSelection": [
+    {
+      "test": "TestSP05ActualContainerProbeRolloutAndSchedulingDiagnosis",
+      "file": "test/integration/sp05_container_probe_rollout_test.go",
+      "reason": "real source/analyzer/Kubernetes/archive acceptance requires separate configured live dependencies; not passed by this run"
+    },
+    {
+      "test": "TestSP05ActualLinuxWorkerAuthorizedAnalyzerDurableChain",
+      "file": "test/integration/sp05_native_worker_test.go",
+      "reason": "real source/analyzer/Kubernetes/archive acceptance requires separate configured live dependencies; not passed by this run"
+    },
+    {
+      "test": "TestSP05ActualOrbStackInspectionAPIWorkerArchiveAndRestart",
+      "file": "test/integration/sp05_live_test.go",
+      "reason": "real source/analyzer/Kubernetes/archive acceptance requires separate configured live dependencies; not passed by this run"
+    },
+    {
+      "test": "TestSP05ActualPodImagePullAndServiceNoEndpointsDiagnosis",
+      "file": "test/integration/sp05_pod_pull_service_endpoints_test.go",
+      "reason": "real source/analyzer/Kubernetes/archive acceptance requires separate configured live dependencies; not passed by this run"
+    },
+    {
+      "test": "TestSP05DeletionSettlesFindings",
+      "file": "test/integration/sp05_deletion_settle_test.go",
+      "reason": "real source/analyzer/Kubernetes/archive acceptance requires separate configured live dependencies; not passed by this run"
+    },
+    {
+      "test": "TestSP05FrozenNodeHardwareUpstreamVerticalAndReplay",
+      "file": "test/integration/sp05_golden_vertical_test.go",
+      "reason": "real source/analyzer/Kubernetes/archive acceptance requires separate configured live dependencies; not passed by this run"
+    },
+    {
+      "test": "TestSP05FrozenNonvirtualGoldenVerticalAndReplay",
+      "file": "test/integration/sp05_golden_vertical_test.go",
+      "reason": "real source/analyzer/Kubernetes/archive acceptance requires separate configured live dependencies; not passed by this run"
+    },
+    {
+      "test": "TestSP05GoldenGraphOnlySourceWithdrawAndFindingRevisionFence",
+      "file": "test/integration/sp05_review_rca_test.go",
+      "reason": "real source/analyzer/Kubernetes/archive acceptance requires separate configured live dependencies; not passed by this run"
+    },
+    {
+      "test": "TestSP05LockedAnalyzerRealOrbStackSandboxAndNativeFaults",
+      "file": "test/integration/sp05_analyzer_live_test.go",
+      "reason": "real source/analyzer/Kubernetes/archive acceptance requires separate configured live dependencies; not passed by this run"
+    },
+    {
+      "test": "TestSP05OfficialObservationsActualOrbStackAndControlledProbeFailure",
+      "file": "test/integration/sp05_official_observations_test.go",
+      "reason": "real source/analyzer/Kubernetes/archive acceptance requires separate configured live dependencies; not passed by this run"
+    },
+    {
+      "test": "TestSP05OutboxChildProcessClaim",
+      "file": "test/integration/sp05_process_crash_test.go",
+      "reason": "child-process helper, invoked by its parent SIGKILL test"
+    }
+  ],
+  "attemptHistory": [
+    "sp05-interface-attempt-01.log: fixture moved SQL namespace but not JSON payload; corrected both before final denial checks.",
+    "sp05-drill-boundary.jsonl: hand-seeded cluster grant omitted required namespaces field; corrected fixture to canonical namespaces:[] without changing authorization.",
+    "sp05-drill-cluster-attempt-02.jsonl: empty namespace selection inherits current authorized source namespaces; test expectation corrected to selected namespaces plus cluster objects, with an outside namespace counterexample.",
+    "sp05-interface-regression.jsonl: 62 terminal pass records, one missing real archive dependency; explicit final selection records this live prerequisite separately."
+  ],
+  "boundaries": {
+    "mainEnvironmentModified": false,
+    "candidateBuilt": false,
+    "fullProjectRegressionPassed": false,
+    "realSourceLiveAcceptancePassed": false,
+    "protectedTestDatabases": "retained by existing audit protection; no destructive cleanup",
+    "webAndVisual": "unchanged; not rerun for this SQL/read-test change",
+    "deferred": [
+      "AMD64 native qualification",
+      "KubeVirt/CDI",
+      "Trace",
+      "PyRCA",
+      "production HA/DR"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-race",
+    "./test/integration",
+    "-run",
+    "^(TestSP05|TestNativeIncident|TestNativeMappedIncidentHistoryHTTP|TestNativeSP05|TestNativeAssistantDrill|TestBusinessService)",
+    "-skip",
+    "^(TestSP05Actual.*|TestSP05LockedAnalyzerRealOrbStackSandboxAndNativeFaults|TestSP05Frozen.*|TestSP05OfficialObservationsActualOrbStackAndControlledProbeFailure|TestSP05DeletionSettlesFindings|TestSP05GoldenGraphOnlySourceWithdrawAndFindingRevisionFence|TestSP05OutboxChildProcessClaim)$",
+    "-count=1",
+    "-timeout=10m",
+    "-json"
+  ],
+  "database": "owned isolated PostgreSQL, schema 85; private DSN outside repository",
+  "excludedLiveTests": "actual analyzer/Kubernetes/archive/live-source acceptance and child-only helper; not declared passed"
+}
