@@ -364,3 +364,25 @@ func TestNotificationBusinessValuesDedicatedKey(t *testing.T) {
 		t.Fatal("invalid notification key accepted")
 	}
 }
+
+func TestManagedSourceBusinessBoundary(t *testing.T) {
+	for _, cidr := range []string{"not-a-cidr", "0.0.0.0/0", "192.168.1.3/24"} {
+		d := validBusinessDocument()
+		d["managedSources"] = map[string]any{"transitKey": "sources", "allowedCIDRs": []string{cidr}, "allowedPorts": []int{443}}
+		raw, _ := json.Marshal(d)
+		if _, err := ReadBusinessValues(strings.NewReader(string(raw))); err == nil {
+			t.Fatal("unsafe managed egress admitted", cidr)
+		}
+	}
+	for _, key := range []string{"evidence-archive", "audit-signing", "investigation-signing"} {
+		d := validBusinessDocument()
+		d["managedSources"] = map[string]any{"transitKey": key, "allowedCIDRs": []string{"192.168.1.0/24"}, "allowedPorts": []int{443}}
+		raw, _ := json.Marshal(d)
+		if _, err := ReadBusinessValues(strings.NewReader(string(raw))); err == nil {
+			t.Fatal("shared Transit key admitted", key)
+		}
+	}
+	d := validBusinessDocument()
+	d["managedSources"] = map[string]any{"transitKey": "sources", "allowedCIDRs": []string{"192.168.1.0/24"}, "allowedPorts": []int{443, 6443}}
+	readBusinessTest(t, d)
+}

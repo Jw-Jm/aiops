@@ -1,8 +1,11 @@
 package app
 
 import (
+	"crypto/rand"
+	"encoding/base64"
 	"net/http"
 	"net/http/httptest"
+	"ops-platform/internal/source"
 	"os"
 	"path/filepath"
 	"strings"
@@ -92,5 +95,36 @@ func TestHTTPSourceTransportAuthenticatesBothEnvelopeVersions(t *testing.T) {
 		if !strings.HasPrefix(authorized, "Basic ") {
 			t.Fatalf("%s envelope did not authenticate: %q", version, authorized)
 		}
+	}
+}
+
+func TestManagedCredentialDigestContainsPrivateRandomBinding(t *testing.T) {
+	first := ""
+	for i := 0; i < 2; i++ {
+		nonce := make([]byte, 32)
+		if _, err := rand.Read(nonce); err != nil {
+			t.Fatal(err)
+		}
+		value := source.ConnectionMaterial{BindingNonce: base64.RawStdEncoding.EncodeToString(nonce), Input: source.ConnectionInput{Mode: "basic", Username: "reader", Password: "x"}}
+		raw, err := managedHTTPMaterial(source.SourceRegistration{AuthRef: "openbao://source/weak-external", CredentialRevision: 2}, value)
+		if err != nil {
+			t.Fatal(err)
+		}
+		decoded, err := decodeSourceCredential(raw)
+		if err != nil || decoded.BindingNonce != value.BindingNonce {
+			t.Fatal("managed serializer omitted private nonce", err)
+		}
+		binding, err := readCredentialBinding(writeCredential(t, string(raw)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if i == 0 {
+			first = binding.Digest
+		} else if binding.Digest == first || binding.Digest[:15] == first[:15] {
+			t.Fatal("identical weak credentials exposed predictable public fingerprint")
+		}
+	}
+	if _, err := decodeSourceCredential([]byte(`{"schemaVersion":"ops-source-http-credentials/v2","authRef":"openbao://x","credentialRevision":1,"bindingNonce":"invalid"}`)); err == nil {
+		t.Fatal("invalid private nonce accepted")
 	}
 }

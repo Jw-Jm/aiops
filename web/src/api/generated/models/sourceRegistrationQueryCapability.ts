@@ -9,7 +9,7 @@ import type { SourceRegistrationQueryCapabilityState } from './sourceRegistratio
 import type { SourceRegistrationQueryCapabilityVerification } from './sourceRegistrationQueryCapabilityVerification.ts';
 
 /**
- * A declaration cannot enable queries. Adapter admission requires a separately versioned verification contract.
+ * A declaration cannot enable queries. Enabled means the current managed binding has an unexpired adapter isolation proof; caller authorization is still required.
  */
 export type SourceRegistrationQueryCapability = {
   readonly state: SourceRegistrationQueryCapabilityState;

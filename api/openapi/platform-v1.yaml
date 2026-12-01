@@ -29,6 +29,7 @@ components:
     ObservationCapabilitiesV1: {"type": "object", "required": ["schemaVersion", "resources", "sources", "templates", "budget"], "properties": {"schemaVersion": {"type": "string", "enum": ["ui-v12-observability-capabilities/v1"]}, "resources": {"type": "array", "items": {"type": "object", "additionalProperties": false, "description": "Canonical ID, stable UID and cluster UID are always required; the namespace scope is discriminated so a cluster-scoped object is not forced to fabricate a namespace UID.", "properties": {"canonicalId": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^[a-z][a-z0-9.-]{0,62}\\+v1://[A-Za-z0-9][A-Za-z0-9._~-]{0,127}/([A-Za-z0-9._~!$&'()*+,;=:@-]|%[0-9A-Fa-f]{2})+/([A-Za-z0-9._~!$&'()*+,;=:@-]|%[0-9A-Fa-f]{2})*/([A-Za-z0-9._~!$&'()*+,;=:@-]|%[0-9A-Fa-f]{2})+/([A-Za-z0-9._~!$&'()*+,;=:@-]|%[0-9A-Fa-f]{2})+$"}, "uid": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"}, "clusterUid": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"}, "namespaceScope": {"$ref": "#/components/schemas/ObservationNamespaceScopeV1"}, "displayName": {"type": "string"}}, "required": ["canonicalId", "uid", "clusterUid", "namespaceScope"]}}, "sources": {"type": "array", "items": {"type": "object", "required": ["name", "source", "coverageFrom", "coverageTo", "verifiedUntil", "maxWindowSeconds"], "properties": {"name": {"type": "string"}, "source": {"$ref": "#/components/schemas/ObservationSourceBindingV1"}, "coverageFrom": {"type": "string", "format": "date-time"}, "coverageTo": {"type": "string", "format": "date-time"}, "verifiedUntil": {"type": "string", "format": "date-time"}, "maxWindowSeconds": {"type": "integer"}}}}, "templates": {"type": "array", "items": {"type": "string"}}, "budget": {"$ref": "#/components/schemas/ObservationBudgetV1"}}}
     ObservationCapabilitiesEnvelopeV1: {"type": "object", "required": ["data", "requestId"], "properties": {"data": {"$ref": "#/components/schemas/ObservationCapabilitiesV1"}, "requestId": {"type": "string"}}}
     ObservationHistoryEnvelopeV1: {"type": "object", "required": ["data", "requestId", "nextCursor"], "properties": {"nextCursor": {"type": "string", "format": "uuid", "nullable": true}, "data": {"type": "array", "items": {"$ref": "#/components/schemas/ObservationQueryViewV1"}}, "requestId": {"type": "string"}}}
+    SourceConnectionRequest: {"type": "object", "additionalProperties": false, "required": ["expectedRevision", "endpoint", "caPem", "mode", "username", "password", "token", "leaseNamespace", "leaseName", "controllerEndpoint", "domainId"], "properties": {"expectedRevision": {"type": "integer", "minimum": 1}, "endpoint": {"type": "string", "format": "uri", "pattern": "^https://", "maxLength": 2048}, "caPem": {"type": "string", "maxLength": 65536}, "mode": {"type": "string", "enum": ["basic", "bearer"]}, "username": {"type": "string", "maxLength": 128}, "password": {"type": "string", "maxLength": 1024, "writeOnly": true}, "token": {"type": "string", "maxLength": 32768, "writeOnly": true}, "leaseNamespace": {"type": "string", "maxLength": 63}, "leaseName": {"type": "string", "maxLength": 63}, "controllerEndpoint": {"type": "string", "maxLength": 2048}, "domainId": {"type": "string", "maxLength": 36}}, "x-validation-schema": "https://ops.local/schemas/source-connection/v1#/$defs/input"}
 # observation-generated-components-end
 # assistant-generated-components-start
     AssistantAnswerV1: {"type": "object", "additionalProperties": false, "properties": {"schemaVersion": {"const": "assistant-answer/v1"}, "answerKind": {"enum": ["data", "diagnosis", "clarification", "unsupported"]}, "summary": {"type": "string", "minLength": 1, "maxLength": 8192}, "factRefs": {"type": "array", "maxItems": 100, "items": {"type": "object", "additionalProperties": false, "properties": {"queryResultId": {"type": "string", "format": "uuid"}, "factId": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}}, "required": ["queryResultId", "factId"]}}, "queryResultRefs": {"type": "array", "maxItems": 100, "uniqueItems": true, "items": {"type": "string", "format": "uuid"}}, "evidenceRefs": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "entityRefs": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "missingEvidence": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "degradedSources": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "warnings": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "nextChecks": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "scopeSummary": {"type": "string", "minLength": 1, "maxLength": 8192}, "asOf": {"type": "string", "format": "date-time"}, "partial": {"type": "boolean"}, "hypotheses": {"type": "array", "maxItems": 20, "items": {"type": "object", "additionalProperties": false, "properties": {"key": {"type": "string", "minLength": 1, "maxLength": 8192}, "summary": {"type": "string", "minLength": 1, "maxLength": 8192}, "supports": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "conflicts": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "missingEvidence": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "nextChecks": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}}, "required": ["key", "summary", "supports", "conflicts", "missingEvidence", "nextChecks"]}}, "clarification": {"anyOf": [{"type": "object", "additionalProperties": false, "properties": {"clarificationId": {"type": "string", "format": "uuid"}, "question": {"type": "string", "minLength": 1, "maxLength": 8192}, "missingFields": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "candidates": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}}, "required": ["clarificationId", "question", "missingFields", "candidates"]}, {"type": "null"}]}, "formalRefs": {"type": "array", "maxItems": 11, "items": {"type": "object", "additionalProperties": false, "properties": {"kind": {"enum": ["rca", "action_plan"]}, "incidentId": {"type": "string", "format": "uuid"}, "revision": {"type": "integer", "minimum": 1, "maximum": 2147483647}, "actionPlanId": {"anyOf": [{"type": "string", "format": "uuid"}, {"type": "null"}]}, "contentDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}}, "required": ["kind", "incidentId", "revision", "contentDigest"]}, "uniqueItems": true}, "faultChain": {"type": "array", "maxItems": 8, "items": {"type": "object", "additionalProperties": false, "properties": {"from": {"type": "string", "maxLength": 2048}, "to": {"type": "string", "maxLength": 2048}, "kind": {"type": "string", "maxLength": 128}, "relationDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}, "assessment": {"const": "hypothesis"}, "supports": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "format": "uuid"}}, "conflicts": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "format": "uuid"}}, "missingEvidence": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}, "nextChecks": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 2048}}}, "required": ["from", "to", "kind", "relationDigest", "assessment", "supports", "conflicts", "missingEvidence", "nextChecks"]}}, "faultChainContextRef": {"anyOf": [{"type": "object", "additionalProperties": false, "properties": {"stepId": {"type": "string", "format": "uuid"}, "contentDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}}, "required": ["stepId", "contentDigest"]}, {"type": "null"}]}, "resourceSourceSteps": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {"stepId": {"type": "string", "format": "uuid"}, "tool": {"enum": ["resource_history", "resource_changes", "resource_findings", "execute_analysis_query", "query_deepflow", "get_dependencies", "get_impact_scope", "get_resource_context"]}, "canonicalId": {"type": "string"}, "contentDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}}, "required": ["stepId", "tool", "canonicalId", "contentDigest"]}, "maxItems": 40}}, "required": ["schemaVersion", "answerKind", "summary", "factRefs", "queryResultRefs", "evidenceRefs", "entityRefs", "missingEvidence", "degradedSources", "warnings", "nextChecks", "scopeSummary", "asOf", "partial", "hypotheses"]}
@@ -1674,6 +1675,16 @@ components:
       - createdAt
       - updatedAt
       properties:
+        connection:
+          type: object
+          nullable: true
+          additionalProperties: false
+          properties:
+            endpoint: {type: string}
+            mode: {type: string, enum: [basic, bearer]}
+            credentialRevision: {type: integer, minimum: 1}
+            configured: {type: boolean}
+          required: [endpoint, mode, credentialRevision, configured]
         tenantId:
           $ref: '#/components/schemas/Identifier'
         sourceId:
@@ -1721,8 +1732,7 @@ components:
           - $ref: '#/components/schemas/SourceCredentialObservationV1'
           - type: 'null'
         queryCapability:
-          description: A declaration cannot enable queries. Adapter admission requires a separately versioned verification
-            contract.
+          description: A declaration cannot enable queries. Enabled means the current managed binding has an unexpired adapter isolation proof; caller authorization is still required.
           type: object
           readOnly: true
           additionalProperties: false
@@ -1735,10 +1745,12 @@ components:
               type: string
               enum:
               - disabled
+              - enabled
             verification:
               type: string
               enum:
               - unverified
+              - verified
             reason:
               type: string
               enum:
@@ -6379,6 +6391,47 @@ paths:
       security:
       - BearerAuth: []
       summary: updateSourceRegistration
+      tags:
+      - Admin
+      x-idempotency: required
+  /api/v1/admin/source-registrations/{sourceId}/connection:
+    post:
+      operationId: saveSourceConnection
+      parameters:
+      - in: path
+        name: sourceId
+        required: true
+        schema:
+          $ref: '#/components/schemas/Identifier'
+      - description: Stable key for replay-safe write handling.
+        in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          minLength: 1
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceConnectionRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceRegistrationEnvelope'
+          description: Successful response.
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+          description: Unified API error.
+      security:
+      - BearerAuth: []
+      summary: saveSourceConnection
       tags:
       - Admin
       x-idempotency: required

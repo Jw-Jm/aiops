@@ -66,6 +66,11 @@ sp04:
 
 # Notification delivery egress: webhook channel hosts must resolve into these
 # ranges or delivery fails closed. Empty denies every endpoint.
+managedSources:
+  transitKey: ""
+  allowedCIDRs: []
+  allowedPorts: [443, 6443, 8428, 9428]
+
 notifications:
   transitKey: ""
   allowedCIDRs: []

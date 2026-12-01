@@ -1,0 +1,115 @@
+2026-12-01T14:00:42.053Z [WARN]  unknown or unsupported field disable_mlock found in configuration at /harness/bao.hcl:1:1
+2026-12-01T14:00:42.053Z [INFO]  proxy environment: http_proxy="" https_proxy="" no_proxy=""
+2026-12-01T14:00:42.063Z [INFO]  core: Initializing version history cache for core
+
+==> OpenBao server configuration:
+
+             Api Address: https://127.0.0.1:8200
+                     Cgo: disabled
+         Cluster Address: https://127.0.0.1:8201
+   Environment Variables: HOME, HOSTNAME, PATH, PWD, SHLVL
+              Go Version: go1.27.1
+              Listener 1: tcp (addr: "0.0.0.0:8200", cluster address: "0.0.0.0:8201", max_request_duration: "1m30s", max_request_json_memory: "34078720", max_request_json_strings: "1000", max_request_size: "33554432", tls: "enabled")
+               Log Level: 
+           Recovery Mode: false
+                 Storage: raft (HA available)
+                 Version: OpenBao v2.7.0, committed 2026-09-23T19:00:07Z
+             Version Sha: ca305a02daa68b203325daa1b25c18d7a252d4b3
+
+==> OpenBao server started!
+2026-12-01T14:00:42.229Z [INFO]  core: security barrier not initialized
+2026-12-01T14:00:42.229Z [INFO]  core: seal configuration missing, not initialized
+2026-12-01T14:00:42.232Z [INFO]  core: security barrier not initialized
+2026-12-01T14:00:42.236Z [INFO]  storage.raft: creating Raft: config="&raft.Config{ProtocolVersion:3, HeartbeatTimeout:5000000000, ElectionTimeout:5000000000, CommitTimeout:50000000, MaxAppendEntries:64, BatchApplyCh:true, ShutdownOnRemove:true, TrailingLogs:0xffffffffffffffff, SnapshotInterval:4611686018427387903, SnapshotThreshold:0xffffffffffffffff, LeaderLeaseTimeout:2500000000, LocalID:\"source-review\", NotifyCh:(chan<- bool)(0x3145f6e6cf00), LogOutput:io.Writer(nil), LogLevel:\"DEBUG\", Logger:(*hclog.interceptLogger)(0x3145f6c63950), NoSnapshotRestoreOnStart:true, PreVoteDisabled:false, NoLegacyTelemetry:false, skipStartup:false}"
+2026-12-01T14:00:42.237Z [INFO]  storage.raft: initial configuration: index=1 servers="[{Suffrage:Voter ID:source-review Address:127.0.0.1:8201}]"
+2026-12-01T14:00:42.237Z [INFO]  storage.raft: entering follower state: follower="Node at source-review [Follower]" leader-address= leader-id=
+2026-12-01T14:00:48.441Z [WARN]  storage.raft: heartbeat timeout reached, starting election: last-leader-addr= last-leader-id=
+2026-12-01T14:00:48.441Z [INFO]  storage.raft: entering candidate state: node="Node at source-review [Candidate]" term=2
+2026-12-01T14:00:48.445Z [INFO]  storage.raft: pre-vote successful, starting election: term=2 tally=1 refused=0 votesNeeded=1
+2026-12-01T14:00:48.451Z [INFO]  storage.raft: election won: term=2 tally=1
+2026-12-01T14:00:48.451Z [INFO]  storage.raft: entering leader state: leader="Node at source-review [Leader]"
+2026-12-01T14:00:48.470Z [INFO]  core: security barrier not initialized
+2026-12-01T14:00:48.470Z [INFO]  core: acquired HA initialization lock
+2026-12-01T14:00:48.494Z [INFO]  core: security barrier initialized: shares=1 threshold=1
+2026-12-01T14:00:48.522Z [INFO]  core: post-unseal setup starting
+2026-12-01T14:00:48.540Z [INFO]  core: loaded wrapping token key
+2026-12-01T14:00:48.540Z [INFO]  core: successfully setup plugin catalog: plugin-directory=""
+2026-12-01T14:00:48.540Z [INFO]  core: reading transactional mount table
+2026-12-01T14:00:48.540Z [INFO]  core: no mounts in transactional mount table; adding default mount table
+2026-12-01T14:00:48.545Z [INFO]  core: successfully mounted: type=cubbyhole version="v2.7.0+builtin.bao" path=cubbyhole/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.545Z [INFO]  core: successfully mounted: type=system version="v2.7.0+builtin.bao" path=sys/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.550Z [INFO]  core: successfully mounted: type=identity version="v2.7.0+builtin.bao" path=identity/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.559Z [INFO]  core: reading transactional auth mount table
+2026-12-01T14:00:48.559Z [INFO]  core: no auth mounts in transactional auth mount table; adding default auth mount table
+2026-12-01T14:00:48.562Z [INFO]  core: successfully mounted: type=token version="v2.7.0+builtin.bao" path=token/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.565Z [INFO]  rollback: Starting the rollback manager with 256 workers
+2026-12-01T14:00:48.566Z [INFO]  core: restoring leases
+2026-12-01T14:00:48.566Z [INFO]  rollback: starting rollback manager
+2026-12-01T14:00:48.566Z [INFO]  expiration: lease restore complete
+2026-12-01T14:00:48.572Z [INFO]  core: entities restored
+2026-12-01T14:00:48.572Z [INFO]  core: groups restored
+2026-12-01T14:00:48.575Z [INFO]  core: Recorded vault version: vault version=2.7.0 upgrade time="2026-12-01 14:00:48.572695932 +0000 UTC" commit date=2026-09-23T19:00:07Z
+2026-12-01T14:00:48.576Z [INFO]  core: usage gauge collection is disabled
+2026-12-01T14:00:48.584Z [INFO]  core: post-unseal setup complete
+2026-12-01T14:00:48.592Z [INFO]  core: root token generated
+2026-12-01T14:00:48.597Z [INFO]  core: pre-seal teardown starting
+2026-12-01T14:00:48.597Z [INFO]  core: stopping raft active node
+2026-12-01T14:00:48.597Z [INFO]  rollback: stopping rollback manager
+2026-12-01T14:00:48.597Z [INFO]  core: pre-seal teardown complete
+2026-12-01T14:00:48.597Z [ERROR] core: failed to unlock initialization lock: error="cannot find peer"
+2026-12-01T14:00:48.603Z [INFO]  core.cluster-listener.tcp: starting listener: listener_address=0.0.0.0:8201
+2026-12-01T14:00:48.603Z [INFO]  core.cluster-listener: serving cluster requests: cluster_listen_address=[::]:8201
+2026-12-01T14:00:48.603Z [INFO]  storage.raft: creating Raft: config="&raft.Config{ProtocolVersion:3, HeartbeatTimeout:15000000000, ElectionTimeout:15000000000, CommitTimeout:50000000, MaxAppendEntries:64, BatchApplyCh:true, ShutdownOnRemove:true, TrailingLogs:0xffffffffffffffff, SnapshotInterval:4611686018427387903, SnapshotThreshold:0xffffffffffffffff, LeaderLeaseTimeout:2500000000, LocalID:\"source-review\", NotifyCh:(chan<- bool)(0x3145f69a5500), LogOutput:io.Writer(nil), LogLevel:\"DEBUG\", Logger:(*hclog.interceptLogger)(0x3145f6c63950), NoSnapshotRestoreOnStart:true, PreVoteDisabled:false, NoLegacyTelemetry:false, skipStartup:false}"
+2026-12-01T14:00:48.604Z [INFO]  storage.raft: initial configuration: index=1 servers="[{Suffrage:Voter ID:source-review Address:127.0.0.1:8201}]"
+2026-12-01T14:00:48.605Z [INFO]  core: vault is unsealed
+2026-12-01T14:00:48.605Z [INFO]  storage.raft: entering follower state: follower="Node at 127.0.0.1:8201 [Follower]" leader-address= leader-id=
+2026-12-01T14:00:48.605Z [WARN]  storage.raft: heartbeat timeout reached, starting election: last-leader-addr= last-leader-id=
+2026-12-01T14:00:48.605Z [INFO]  storage.raft: entering candidate state: node="Node at 127.0.0.1:8201 [Candidate]" term=3
+2026-12-01T14:00:48.605Z [INFO]  storage.raft: pre-vote successful, starting election: term=3 tally=1 refused=0 votesNeeded=1
+2026-12-01T14:00:48.605Z [INFO]  core: attempting leadership lock acquisition
+2026-12-01T14:00:48.605Z [INFO]  core: pre-seal teardown starting
+2026-12-01T14:00:48.605Z [INFO]  core: stopping raft active node
+2026-12-01T14:00:48.605Z [INFO]  core: pre-seal teardown complete
+2026-12-01T14:00:48.605Z [INFO]  core: entering read-enabled standby mode
+2026-12-01T14:00:48.605Z [INFO]  core: post-unseal setup starting
+2026-12-01T14:00:48.605Z [INFO]  core: successfully setup plugin catalog: plugin-directory=""
+2026-12-01T14:00:48.605Z [INFO]  core: reading transactional mount table
+2026-12-01T14:00:48.606Z [INFO]  core: successfully mounted: type=system version="v2.7.0+builtin.bao" path=sys/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.606Z [INFO]  core: successfully mounted: type=identity version="v2.7.0+builtin.bao" path=identity/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.606Z [INFO]  core: successfully mounted: type=cubbyhole version="v2.7.0+builtin.bao" path=cubbyhole/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.606Z [INFO]  core: reading transactional auth mount table
+2026-12-01T14:00:48.606Z [INFO]  core: successfully mounted: type=token version="v2.7.0+builtin.bao" path=token/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.606Z [INFO]  rollback: Starting the rollback manager with 256 workers
+2026-12-01T14:00:48.606Z [INFO]  core: skipping lease restoration - standby
+2026-12-01T14:00:48.607Z [INFO]  rollback: starting rollback manager
+2026-12-01T14:00:48.607Z [INFO]  core: entities restored
+2026-12-01T14:00:48.607Z [INFO]  core: groups restored
+2026-12-01T14:00:48.607Z [INFO]  core: post-unseal setup complete
+2026-12-01T14:00:48.608Z [INFO]  storage.raft: election won: term=3 tally=1
+2026-12-01T14:00:48.608Z [INFO]  storage.raft: entering leader state: leader="Node at 127.0.0.1:8201 [Leader]"
+2026-12-01T14:00:48.611Z [INFO]  core: acquired lock, enabling active operation
+2026-12-01T14:00:48.616Z [INFO]  core: pre-seal teardown starting
+2026-12-01T14:00:48.616Z [INFO]  core: stopping raft active node
+2026-12-01T14:00:48.616Z [INFO]  rollback: stopping rollback manager
+2026-12-01T14:00:48.616Z [INFO]  core: pre-seal teardown complete
+2026-12-01T14:00:48.616Z [INFO]  core: post-unseal setup starting
+2026-12-01T14:00:48.616Z [INFO]  core: loaded wrapping token key
+2026-12-01T14:00:48.616Z [INFO]  core: successfully setup plugin catalog: plugin-directory=""
+2026-12-01T14:00:48.616Z [INFO]  core: reading transactional mount table
+2026-12-01T14:00:48.616Z [INFO]  core: successfully mounted: type=system version="v2.7.0+builtin.bao" path=sys/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.617Z [INFO]  core: successfully mounted: type=identity version="v2.7.0+builtin.bao" path=identity/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.617Z [INFO]  core: successfully mounted: type=cubbyhole version="v2.7.0+builtin.bao" path=cubbyhole/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.617Z [INFO]  core: reading transactional auth mount table
+2026-12-01T14:00:48.617Z [INFO]  core: successfully mounted: type=token version="v2.7.0+builtin.bao" path=token/ namespace="ID: root. Path: "
+2026-12-01T14:00:48.617Z [INFO]  rollback: Starting the rollback manager with 256 workers
+2026-12-01T14:00:48.617Z [INFO]  core: restoring leases
+2026-12-01T14:00:48.617Z [INFO]  rollback: starting rollback manager
+2026-12-01T14:00:48.617Z [INFO]  expiration: lease restore complete
+2026-12-01T14:00:48.617Z [INFO]  core: entities restored
+2026-12-01T14:00:48.617Z [INFO]  core: groups restored
+2026-12-01T14:00:48.617Z [INFO]  core: starting raft active node
+2026-12-01T14:00:48.617Z [INFO]  storage.raft: starting autopilot: config="&{false 0 10s 24h0m0s 1000 0 10s}" reconcile_interval=0s
+2026-12-01T14:00:48.618Z [INFO]  core: post-unseal setup complete
+2026-12-01T14:00:48.618Z [INFO]  core: usage gauge collection is disabled
+2026-12-01T14:00:48.852Z [INFO]  core: successful mount: namespace="" path=transit/ type=transit version=""
+2026-12-01T14:00:48.889Z [INFO]  core: enabled credential backend: namespace="" path=kubernetes/ type=kubernetes version=""

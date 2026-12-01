@@ -2568,6 +2568,24 @@ func (e SourceCollectionObservationV1State) Valid() bool {
 	}
 }
 
+// Defines values for SourceConnectionRequestMode.
+const (
+	SourceConnectionRequestModeBasic  SourceConnectionRequestMode = "basic"
+	SourceConnectionRequestModeBearer SourceConnectionRequestMode = "bearer"
+)
+
+// Valid indicates whether the value is a known member of the SourceConnectionRequestMode enum.
+func (e SourceConnectionRequestMode) Valid() bool {
+	switch e {
+	case SourceConnectionRequestModeBasic:
+		return true
+	case SourceConnectionRequestModeBearer:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SourceCredentialObservationV1Reason.
 const (
 	SourceCredentialObservationV1ReasonCredentialBindingMatched       SourceCredentialObservationV1Reason = "credential_binding_matched"
@@ -2739,6 +2757,24 @@ func (e SourceRegistrationAllowedSchemas) Valid() bool {
 	}
 }
 
+// Defines values for SourceRegistrationConnectionMode.
+const (
+	SourceRegistrationConnectionModeBasic  SourceRegistrationConnectionMode = "basic"
+	SourceRegistrationConnectionModeBearer SourceRegistrationConnectionMode = "bearer"
+)
+
+// Valid indicates whether the value is a known member of the SourceRegistrationConnectionMode enum.
+func (e SourceRegistrationConnectionMode) Valid() bool {
+	switch e {
+	case SourceRegistrationConnectionModeBasic:
+		return true
+	case SourceRegistrationConnectionModeBearer:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SourceRegistrationQueryCapabilityReason.
 const (
 	SourceRegistrationQueryCapabilityReasonAdapterScopeVerificationPending SourceRegistrationQueryCapabilityReason = "adapter_scope_verification_pending"
@@ -2760,12 +2796,15 @@ func (e SourceRegistrationQueryCapabilityReason) Valid() bool {
 // Defines values for SourceRegistrationQueryCapabilityState.
 const (
 	SourceRegistrationQueryCapabilityStateDisabled SourceRegistrationQueryCapabilityState = "disabled"
+	SourceRegistrationQueryCapabilityStateEnabled  SourceRegistrationQueryCapabilityState = "enabled"
 )
 
 // Valid indicates whether the value is a known member of the SourceRegistrationQueryCapabilityState enum.
 func (e SourceRegistrationQueryCapabilityState) Valid() bool {
 	switch e {
 	case SourceRegistrationQueryCapabilityStateDisabled:
+		return true
+	case SourceRegistrationQueryCapabilityStateEnabled:
 		return true
 	default:
 		return false
@@ -2775,12 +2814,15 @@ func (e SourceRegistrationQueryCapabilityState) Valid() bool {
 // Defines values for SourceRegistrationQueryCapabilityVerification.
 const (
 	SourceRegistrationQueryCapabilityVerificationUnverified SourceRegistrationQueryCapabilityVerification = "unverified"
+	SourceRegistrationQueryCapabilityVerificationVerified   SourceRegistrationQueryCapabilityVerification = "verified"
 )
 
 // Valid indicates whether the value is a known member of the SourceRegistrationQueryCapabilityVerification enum.
 func (e SourceRegistrationQueryCapabilityVerification) Valid() bool {
 	switch e {
 	case SourceRegistrationQueryCapabilityVerificationUnverified:
+		return true
+	case SourceRegistrationQueryCapabilityVerificationVerified:
 		return true
 	default:
 		return false
@@ -6532,6 +6574,24 @@ type SourceCollectionObservationV1Reason string
 // SourceCollectionObservationV1State defines model for SourceCollectionObservationV1.State.
 type SourceCollectionObservationV1State string
 
+// SourceConnectionRequest defines model for SourceConnectionRequest.
+type SourceConnectionRequest struct {
+	CaPem              string                      `json:"caPem"`
+	ControllerEndpoint string                      `json:"controllerEndpoint"`
+	DomainId           string                      `json:"domainId"`
+	Endpoint           string                      `json:"endpoint"`
+	ExpectedRevision   int                         `json:"expectedRevision"`
+	LeaseName          string                      `json:"leaseName"`
+	LeaseNamespace     string                      `json:"leaseNamespace"`
+	Mode               SourceConnectionRequestMode `json:"mode"`
+	Password           *string                     `json:"password,omitempty"`
+	Token              *string                     `json:"token,omitempty"`
+	Username           string                      `json:"username"`
+}
+
+// SourceConnectionRequestMode defines model for SourceConnectionRequest.Mode.
+type SourceConnectionRequestMode string
+
 // SourceCredentialObservationV1 Which credential revision the runtime has proven it is running with. A recorded rotation stays pending until matching material is observed; this never grants query admission. Null on mutation receipts; refresh the list for current proof.
 type SourceCredentialObservationV1 struct {
 	CredentialRevision int64 `json:"credentialRevision"`
@@ -6592,10 +6652,16 @@ type SourceRegistration struct {
 	AuthRef        string                             `json:"authRef"`
 
 	// BackendLogicalId Stable backend identity; an empty legacy value grants no query capability.
-	BackendLogicalId   string                         `json:"backendLogicalId"`
-	ClusterId          *Identifier                    `json:"clusterId"`
-	ClusterUid         string                         `json:"clusterUid"`
-	Collection         *SourceCollectionObservationV1 `json:"collection,omitempty"`
+	BackendLogicalId string                         `json:"backendLogicalId"`
+	ClusterId        *Identifier                    `json:"clusterId"`
+	ClusterUid       string                         `json:"clusterUid"`
+	Collection       *SourceCollectionObservationV1 `json:"collection,omitempty"`
+	Connection       *struct {
+		Configured         bool                             `json:"configured"`
+		CredentialRevision int                              `json:"credentialRevision"`
+		Endpoint           string                           `json:"endpoint"`
+		Mode               SourceRegistrationConnectionMode `json:"mode"`
+	} `json:"connection,omitempty"`
 	CreatedAt          time.Time                      `json:"createdAt"`
 	Credential         *SourceCredentialObservationV1 `json:"credential,omitempty"`
 	CredentialRevision int64                          `json:"credentialRevision"`
@@ -6605,7 +6671,7 @@ type SourceRegistration struct {
 	InstanceKey      string                         `json:"instanceKey"`
 	Permission       *SourcePermissionObservationV1 `json:"permission,omitempty"`
 
-	// QueryCapability A declaration cannot enable queries. Adapter admission requires a separately versioned verification contract.
+	// QueryCapability A declaration cannot enable queries. Enabled means the current managed binding has an unexpired adapter isolation proof; caller authorization is still required.
 	QueryCapability *struct {
 		Reason       SourceRegistrationQueryCapabilityReason       `json:"reason"`
 		State        SourceRegistrationQueryCapabilityState        `json:"state"`
@@ -6621,6 +6687,9 @@ type SourceRegistration struct {
 
 // SourceRegistrationAllowedSchemas defines model for SourceRegistration.AllowedSchemas.
 type SourceRegistrationAllowedSchemas string
+
+// SourceRegistrationConnectionMode defines model for SourceRegistration.Connection.Mode.
+type SourceRegistrationConnectionMode string
 
 // SourceRegistrationQueryCapabilityReason defines model for SourceRegistration.QueryCapability.Reason.
 type SourceRegistrationQueryCapabilityReason string
@@ -7037,6 +7106,12 @@ type CreateSourceRegistrationParams struct {
 
 // UpdateSourceRegistrationParams defines parameters for UpdateSourceRegistration.
 type UpdateSourceRegistrationParams struct {
+	// IdempotencyKey Stable key for replay-safe write handling.
+	IdempotencyKey string `json:"Idempotency-Key"`
+}
+
+// SaveSourceConnectionParams defines parameters for SaveSourceConnection.
+type SaveSourceConnectionParams struct {
 	// IdempotencyKey Stable key for replay-safe write handling.
 	IdempotencyKey string `json:"Idempotency-Key"`
 }
@@ -7916,6 +7991,9 @@ type CreateSourceRegistrationJSONRequestBody = SourceRegistrationRequest
 
 // UpdateSourceRegistrationJSONRequestBody defines body for UpdateSourceRegistration for application/json ContentType.
 type UpdateSourceRegistrationJSONRequestBody = SourceRegistrationUpdateRequest
+
+// SaveSourceConnectionJSONRequestBody defines body for SaveSourceConnection for application/json ContentType.
+type SaveSourceConnectionJSONRequestBody = SourceConnectionRequest
 
 // RollbackSourceRegistrationJSONRequestBody defines body for RollbackSourceRegistration for application/json ContentType.
 type RollbackSourceRegistrationJSONRequestBody = SourceRegistrationRollbackRequest
@@ -11984,6 +12062,9 @@ type ServerInterface interface {
 	// UpdateSourceRegistration updateSourceRegistration
 	// (PATCH /api/v1/admin/source-registrations/{sourceId})
 	UpdateSourceRegistration(w http.ResponseWriter, r *http.Request, sourceId Identifier, params UpdateSourceRegistrationParams)
+	// SaveSourceConnection saveSourceConnection
+	// (POST /api/v1/admin/source-registrations/{sourceId}/connection)
+	SaveSourceConnection(w http.ResponseWriter, r *http.Request, sourceId Identifier, params SaveSourceConnectionParams)
 	// RollbackSourceRegistration rollbackSourceRegistration
 	// (POST /api/v1/admin/source-registrations/{sourceId}/rollback)
 	RollbackSourceRegistration(w http.ResponseWriter, r *http.Request, sourceId Identifier, params RollbackSourceRegistrationParams)
@@ -12543,6 +12624,12 @@ func (_ Unimplemented) CreateSourceRegistration(w http.ResponseWriter, r *http.R
 // UpdateSourceRegistration updateSourceRegistration
 // (PATCH /api/v1/admin/source-registrations/{sourceId})
 func (_ Unimplemented) UpdateSourceRegistration(w http.ResponseWriter, r *http.Request, sourceId Identifier, params UpdateSourceRegistrationParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// SaveSourceConnection saveSourceConnection
+// (POST /api/v1/admin/source-registrations/{sourceId}/connection)
+func (_ Unimplemented) SaveSourceConnection(w http.ResponseWriter, r *http.Request, sourceId Identifier, params SaveSourceConnectionParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -15182,6 +15269,60 @@ func (siw *ServerInterfaceWrapper) UpdateSourceRegistration(w http.ResponseWrite
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateSourceRegistration(w, r, sourceId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SaveSourceConnection operation middleware
+func (siw *ServerInterfaceWrapper) SaveSourceConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "sourceId" -------------
+	var sourceId Identifier
+
+	err = runtime.BindStyledParameterWithOptions("simple", "sourceId", chi.URLParam(r, "sourceId"), &sourceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "identifier", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "sourceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SaveSourceConnectionParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SaveSourceConnection(w, r, sourceId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -21026,6 +21167,9 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		r.Patch(options.BaseURL+"/api/v1/admin/source-registrations/{sourceId}", wrapper.UpdateSourceRegistration)
 	})
 	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/admin/source-registrations/{sourceId}/connection", wrapper.SaveSourceConnection)
+	})
+	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/api/v1/admin/source-registrations/{sourceId}/rollback", wrapper.RollbackSourceRegistration)
 	})
 	r.Group(func(r chi.Router) {
@@ -22820,6 +22964,47 @@ type UpdateSourceRegistrationdefaultJSONResponse struct {
 }
 
 func (response UpdateSourceRegistrationdefaultJSONResponse) VisitUpdateSourceRegistrationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SaveSourceConnectionRequestObject struct {
+	SourceId Identifier `json:"sourceId"`
+	Params   SaveSourceConnectionParams
+	Body     *SaveSourceConnectionJSONRequestBody
+}
+
+type SaveSourceConnectionResponseObject interface {
+	VisitSaveSourceConnectionResponse(w http.ResponseWriter) error
+}
+
+type SaveSourceConnection200JSONResponse SourceRegistrationEnvelope
+
+func (response SaveSourceConnection200JSONResponse) VisitSaveSourceConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SaveSourceConnectiondefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response SaveSourceConnectiondefaultJSONResponse) VisitSaveSourceConnectionResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
@@ -27563,6 +27748,9 @@ type StrictServerInterface interface {
 	// UpdateSourceRegistration updateSourceRegistration
 	// (PATCH /api/v1/admin/source-registrations/{sourceId})
 	UpdateSourceRegistration(ctx context.Context, request UpdateSourceRegistrationRequestObject) (UpdateSourceRegistrationResponseObject, error)
+	// SaveSourceConnection saveSourceConnection
+	// (POST /api/v1/admin/source-registrations/{sourceId}/connection)
+	SaveSourceConnection(ctx context.Context, request SaveSourceConnectionRequestObject) (SaveSourceConnectionResponseObject, error)
 	// RollbackSourceRegistration rollbackSourceRegistration
 	// (POST /api/v1/admin/source-registrations/{sourceId}/rollback)
 	RollbackSourceRegistration(ctx context.Context, request RollbackSourceRegistrationRequestObject) (RollbackSourceRegistrationResponseObject, error)
@@ -29137,6 +29325,40 @@ func (sh *strictHandler) UpdateSourceRegistration(w http.ResponseWriter, r *http
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateSourceRegistrationResponseObject); ok {
 		if err := validResponse.VisitUpdateSourceRegistrationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SaveSourceConnection operation middleware
+func (sh *strictHandler) SaveSourceConnection(w http.ResponseWriter, r *http.Request, sourceId Identifier, params SaveSourceConnectionParams) {
+	var request SaveSourceConnectionRequestObject
+
+	request.SourceId = sourceId
+	request.Params = params
+
+	var body SaveSourceConnectionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SaveSourceConnection(ctx, request.(SaveSourceConnectionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SaveSourceConnection")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SaveSourceConnectionResponseObject); ok {
+		if err := validResponse.VisitSaveSourceConnectionResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

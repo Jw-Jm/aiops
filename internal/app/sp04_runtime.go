@@ -21,6 +21,7 @@ import (
 	"ops-platform/internal/analytics"
 	"ops-platform/internal/auth"
 	"ops-platform/internal/contract"
+	"ops-platform/internal/egress"
 	"ops-platform/internal/evidence"
 	"ops-platform/internal/graph"
 	"ops-platform/internal/httpapi"
@@ -38,6 +39,7 @@ import (
 )
 
 type SP04Cluster struct {
+	Managed                                                                                                bool   `json:",omitempty"`
 	AuthRef                                                                                                string `json:",omitempty"`
 	CredentialRevision                                                                                     int64  `json:",omitempty"`
 	DedicatedCollector                                                                                     bool   `json:",omitempty"`
@@ -55,6 +57,7 @@ type SP04Cluster struct {
 	Burst          int
 }
 type SP04Source struct {
+	Managed                bool   `json:",omitempty"`
 	AuthRef                string `json:",omitempty"`
 	CredentialRevision     int64  `json:",omitempty"`
 	AnalysisQualifications []analytics.Qualification
@@ -314,6 +317,21 @@ func clusterClient(c SP04Cluster) (*kubernetes.Client, error) {
 	shared, _ := nativeClusterRateBudgets.LoadOrStore(c.ClusterUID, budget)
 	pacing := shared.(*kubernetes.RateBudget)
 	var dataTransport http.RoundTripper = transport
+	if c.Managed {
+		allowed, err := egress.AllowedCIDRs(os.Getenv("SOURCE_ALLOWED_CIDRS"))
+		if err != nil {
+			return nil, err
+		}
+		ports, err := egress.AllowedPorts(os.Getenv("SOURCE_ALLOWED_PORTS"))
+		if err != nil {
+			return nil, err
+		}
+		guarded, err := egress.GuardClient(&http.Client{Transport: transport}, allowed, ports)
+		if err != nil {
+			return nil, err
+		}
+		dataTransport = guarded.Transport
+	}
 	credential := func(context.Context) (string, error) { return readProjectedToken(c.TokenFile) }
 	if c.DedicatedCollector {
 		if !validNamespaceName(c.LeaseNamespace) {
@@ -478,7 +496,15 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 			cancel()
 			return nil, err
 		}
-		if err := qualifyClusterClient(runContext, pool, client, cluster, initialBinding, c.LeaseNames); err != nil {
+		leaseNames := c.LeaseNames
+		if cluster.Managed {
+			leaseNames = []string{cluster.LeaseName}
+		}
+		if err := qualifyClusterClient(runContext, pool, client, cluster, initialBinding, leaseNames); err != nil {
+			if cluster.Managed {
+				client.CloseIdleConnections()
+				continue
+			}
 			return nil, err
 		}
 		qualifiedClients[cluster.Tenant+"|"+cluster.ClusterUID] = client
@@ -592,6 +618,7 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 	adapters := map[string]evidence.Adapter{}
 	analysisAdapters := map[string]*analytics.Victoria{}
 	networkAdapters := map[string]*analytics.Network{}
+sourceLoop:
 	for _, source := range c.Sources {
 		if source.Name != "victoriametrics" && source.Name != "victorialogs" && source.Name != "redfish" && source.Name != "deepflow" {
 			cancel()
@@ -614,7 +641,26 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 			client.Transport = transport
 		}
 		clients = append(clients, transport.CloseIdleConnections)
-		if source.CredentialFile != "" {
+		if source.Managed {
+			allowed, err := egress.AllowedCIDRs(os.Getenv("SOURCE_ALLOWED_CIDRS"))
+			if err != nil {
+				cancel()
+				return nil, err
+			}
+			ports, err := egress.AllowedPorts(os.Getenv("SOURCE_ALLOWED_PORTS"))
+			if err != nil {
+				cancel()
+				return nil, err
+			}
+			guarded, err := egress.GuardClient(client, allowed, ports)
+			if err != nil {
+				cancel()
+				return nil, err
+			}
+			clients = append(clients, guarded.CloseIdleConnections)
+			client.Transport = managedCredentialTransport{base: guarded.Transport, file: source.CredentialFile}
+			client.CheckRedirect = guarded.CheckRedirect
+		} else if source.CredentialFile != "" {
 			base := client.Transport
 			if base == nil {
 				base = http.DefaultTransport
@@ -659,6 +705,9 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 						}
 					}
 					if native == nil {
+						if source.Managed {
+							continue sourceLoop
+						}
 						cancel()
 						return nil, errors.New("live DeepFlow has no matching native Kubernetes source")
 					}
@@ -695,6 +744,32 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 				config.Diagnostics = c.SP05 != nil && c.SP05.Enabled
 				adapter = &redfish.Adapter{Binding: source.Binding, Config: config, Authorize: repo.Authorize, Mode: source.Mode}
 				candidate = &redfish.Adapter{Binding: source.Binding, Config: config, Authorize: repo.CheckBinding, Mode: source.Mode}
+			}
+			if source.Managed && source.Name == "redfish" && source.ScopeProbe == nil {
+				renewSourceProof(runContext, &group, source.Binding.SourceID, func(proofContext context.Context) error {
+					inventory, err := candidate.(*redfish.Adapter).Collect(proofContext)
+					if err != nil || inventory.Partial {
+						return evidence.ErrScopeUnverified
+					}
+					for _, entity := range inventory.Entities {
+						if entity.Kind != "PhysicalServer" {
+							continue
+						}
+						now := time.Now().UTC()
+						probe := evidence.Query{ResourceCanonicalID: entity.CanonicalID, Template: "hardware-inventory/v1", From: now.Add(-time.Minute), To: now, Limit: 1, Scope: graph.Scope{Tenant: source.Binding.Tenant, Cluster: source.Binding.ScopeMapping.Scopes["cluster"][0], ClusterScoped: true, Resources: []string{entity.CanonicalID}, AuthorizationRevision: "source-isolation-probe"}}
+						return repo.VerifyAdapter(proofContext, source.Binding, candidate, probe)
+					}
+					return evidence.ErrScopeUnverified
+				}, handlers, source.Binding, runtime)
+			}
+			if source.Managed && source.Name == "deepflow" && source.ScopeProbe == nil {
+				renewSourceProof(runContext, &group, source.Binding.SourceID, func(proofContext context.Context) error {
+					probe, err := managedSourceProbe(proofContext, pool, source.Binding)
+					if err != nil {
+						return err
+					}
+					return repo.VerifyAdapter(proofContext, source.Binding, candidate, probe)
+				}, handlers, source.Binding, runtime)
 			}
 			if source.ScopeProbe != nil && len(source.Binding.ScopeMapping.Scopes["cluster"]) > 0 {
 				probe := *source.ScopeProbe
@@ -774,6 +849,15 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 					}
 				}()
 			}
+		}
+		if source.Managed && source.ScopeProbe == nil {
+			renewSourceProof(runContext, &group, source.Binding.SourceID, func(proofContext context.Context) error {
+				probe, err := managedSourceProbe(proofContext, pool, source.Binding)
+				if err != nil {
+					return err
+				}
+				return repo.VerifyVictoria(proofContext, adapter, probe)
+			}, handlers, source.Binding, runtime)
 		}
 		if source.ScopeProbe != nil && len(source.Binding.ScopeMapping.Scopes["cluster"]) > 0 {
 			probe := *source.ScopeProbe

@@ -303,6 +303,9 @@ func (c *Client) Configure(ctx context.Context) error {
 	if err := c.ensureSSHRole(ctx); err != nil {
 		return err
 	}
+	if err := c.configureSources(ctx); err != nil {
+		return err
+	}
 	if err := c.configureNotifications(ctx); err != nil {
 		return err
 	}
@@ -390,6 +393,9 @@ func (c *Client) ConfigureWorkloadAuthentication(ctx context.Context) error {
 		return ErrSealed
 	}
 	if err := c.ensureAuthMethod(ctx); err != nil {
+		return err
+	}
+	if err := c.configureSources(ctx); err != nil {
 		return err
 	}
 	if err := c.configureNotifications(ctx); err != nil {
@@ -699,7 +705,7 @@ func (c *Client) ensureKubernetesWorkloadRole(ctx context.Context, name, service
 		"token_ttl":                        "15m",
 		"token_max_ttl":                    "1h",
 	}
-	if (name == "ops-api-workload" && c.nativeMFAKey != "") || (c.notificationKey != "" && (name == "ops-api-workload" || name == "ops-worker-workload")) {
+	if (c.sourceKey != "" && (name == "ops-api-workload" || name == "ops-worker-workload")) || (name == "ops-api-workload" && c.nativeMFAKey != "") || (c.notificationKey != "" && (name == "ops-api-workload" || name == "ops-worker-workload")) {
 		var existing dataResponse
 		path := "/v1/auth/kubernetes/role/" + name
 		if err := c.request(ctx, http.MethodGet, path, nil, &existing); err == nil && !containsExpected(existing.Data, expected) {
@@ -738,6 +744,9 @@ func (c *Client) ensureObject(ctx context.Context, path string, expected map[str
 }
 
 func (c *Client) verifyConfiguration(ctx context.Context) error {
+	if err := c.verifySources(ctx); err != nil {
+		return err
+	}
 	if err := c.verifyNotifications(ctx); err != nil {
 		return err
 	}

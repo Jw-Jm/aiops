@@ -62,6 +62,9 @@ components["ObservationCapabilitiesV1"] = {"type":"object","required":["schemaVe
  "templates":{"type":"array","items":{"type":"string"}},"budget":{"$ref":"#/components/schemas/ObservationBudgetV1"}}}
 components["ObservationCapabilitiesEnvelopeV1"] = {"type":"object","required":["data","requestId"],"properties":{"data":{"$ref":"#/components/schemas/ObservationCapabilitiesV1"},"requestId":{"type":"string"}}}
 components["ObservationHistoryEnvelopeV1"] = {"type":"object","required":["data","requestId","nextCursor"],"properties":{"nextCursor":{"type":"string","format":"uuid","nullable":True},"data":{"type":"array","items":{"$ref":"#/components/schemas/ObservationQueryViewV1"}},"requestId":{"type":"string"}}}
+connection_source = json.loads((root / "api/schemas/source-connection-v1.schema.json").read_text())
+components["SourceConnectionRequest"] = connection_source["$defs"]["input"]
+components["SourceConnectionRequest"]["x-validation-schema"] = connection_source["$id"] + "#/$defs/input"
 blob = start + "".join("    " + key + ": " + json.dumps(value, ensure_ascii=False) + "\n" for key, value in components.items()) + end
 text = text.replace("  schemas:\n", "  schemas:\n" + blob, 1)
 paths = {}

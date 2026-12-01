@@ -125,13 +125,10 @@ func (service *Service) updateClusterMetadata(ctx context.Context, tx pgx.Tx, ac
 	if previous.Revision != command.ExpectedRevision {
 		return ClusterRegistration{}, ErrRevisionConflict
 	}
-	if previous.DisplayName != command.DisplayName {
-		return ClusterRegistration{}, ErrIdentityConflict
-	}
 	if sameClusterIdentity(previous, command) {
 		return previous, nil
 	}
-	if _, err := tx.Exec(ctx, `UPDATE platform.cluster_registrations SET api_endpoint_ref=$1, distribution=$2, actual_versions=$3, capabilities=$4, revision=revision+1, updated_at=clock_timestamp() WHERE tenant_id=$5 AND cluster_id=$6`, command.APIEndpointRef, command.Distribution, command.ActualVersions, command.Capabilities, actor.TenantID, id); err != nil {
+	if _, err := tx.Exec(ctx, `UPDATE platform.cluster_registrations SET api_endpoint_ref=$1, distribution=$2, actual_versions=$3, capabilities=$4, display_name=$7, revision=revision+1, updated_at=clock_timestamp() WHERE tenant_id=$5 AND cluster_id=$6`, command.APIEndpointRef, command.Distribution, command.ActualVersions, command.Capabilities, actor.TenantID, id, command.DisplayName); err != nil {
 		return ClusterRegistration{}, err
 	}
 	updated, err := loadCluster(ctx, tx, actor.TenantID, id, false)
@@ -141,7 +138,7 @@ func (service *Service) updateClusterMetadata(ctx context.Context, tx pgx.Tx, ac
 	if err := appendClusterRevision(ctx, tx, updated, actor.Subject); err != nil {
 		return ClusterRegistration{}, err
 	}
-	if _, err := audit.Append(ctx, tx, audit.Entry{TenantID: actor.TenantID, RecordID: uuid.Must(uuid.NewV7()), EventType: "cluster_registration.metadata_updated", EntityKind: "cluster_registration", EntityID: id, Subject: actor.Subject, Payload: map[string]any{"previous_revision": previous.Revision, "revision": updated.Revision, "api_endpoint_ref": updated.APIEndpointRef, "distribution": updated.Distribution, "actual_versions": updated.ActualVersions, "capabilities": updated.Capabilities}}); err != nil {
+	if _, err := audit.Append(ctx, tx, audit.Entry{TenantID: actor.TenantID, RecordID: uuid.Must(uuid.NewV7()), EventType: "cluster_registration.metadata_updated", EntityKind: "cluster_registration", EntityID: id, Subject: actor.Subject, Payload: map[string]any{"previous_revision": previous.Revision, "revision": updated.Revision, "display_name": updated.DisplayName, "api_endpoint_ref": updated.APIEndpointRef, "distribution": updated.Distribution, "actual_versions": updated.ActualVersions, "capabilities": updated.Capabilities}}); err != nil {
 		return ClusterRegistration{}, err
 	}
 	return updated, nil

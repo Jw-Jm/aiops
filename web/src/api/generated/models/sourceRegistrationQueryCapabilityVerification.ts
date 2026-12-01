@@ -10,4 +10,5 @@ export type SourceRegistrationQueryCapabilityVerification = typeof SourceRegistr
 
 export const SourceRegistrationQueryCapabilityVerification = {
   unverified: 'unverified',
+  verified: 'verified',
 } as const;

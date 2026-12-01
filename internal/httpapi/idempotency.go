@@ -208,6 +208,16 @@ func canonicalRequestDigest(scope persistence.Scope, r *http.Request, body []byt
 		}
 		contentType = mediaType
 	}
+	if nativeSourceConnectionWrite(r.Method, r.URL.Path) {
+		native, ok := auth.NativeSessionFromContext(r.Context())
+		if !ok {
+			return "", auth.ErrUnauthenticated
+		}
+		body, err = nativeBoundWriteBody(native.CSRFToken, r.Method, r.URL.Path, body)
+		if err != nil {
+			return "", err
+		}
+	}
 	bodyHash := sha256.Sum256(body)
 	canonical := strings.Join([]string{
 		strings.ToUpper(r.Method), scope.Operation, r.URL.EscapedPath(), canonicalQuery,

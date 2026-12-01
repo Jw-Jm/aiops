@@ -187,6 +187,7 @@ import type {
   ResourceGraphSuccessV2,
   ResourcePageV2,
   SP04ErrorEnvelopeV2,
+  SourceConnectionRequest,
   SourceCredentialRotationRequest,
   SourceRegistrationEnvelope,
   SourceRegistrationPageEnvelope,
@@ -5833,6 +5834,71 @@ const res = await fetch(getUpdateSourceRegistrationUrl(sourceId),
 
   const data: updateSourceRegistrationResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as updateSourceRegistrationResponse
+}
+
+
+
+export type saveSourceConnectionResponse200 = {
+  data: SourceRegistrationEnvelope
+  status: 200
+}
+
+export type saveSourceConnectionResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type saveSourceConnectionResponseSuccess = (saveSourceConnectionResponse200) & {
+  headers: Headers;
+};
+export type saveSourceConnectionResponseError = (saveSourceConnectionResponseDefault) & {
+  headers: Headers;
+};
+
+export type saveSourceConnectionResponse = (saveSourceConnectionResponseSuccess | saveSourceConnectionResponseError)
+
+export const getSaveSourceConnectionUrl = (sourceId: Identifier,) => {
+
+
+
+
+  return `/api/v1/admin/source-registrations/${sourceId}/connection`
+}
+
+/**
+ * @summary saveSourceConnection
+ */
+export const saveSourceConnection = async (sourceId: Identifier,
+    sourceConnectionRequest: SourceConnectionRequest, options?: RequestInit): Promise<saveSourceConnectionResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getSaveSourceConnectionUrl(sourceId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(sourceConnectionRequest)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: saveSourceConnectionResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as saveSourceConnectionResponse
 }
 
 

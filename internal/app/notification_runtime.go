@@ -94,13 +94,17 @@ func StartNotificationDispatcher(ctx context.Context, pool *pgxpool.Pool, runtim
 }
 
 func notificationCredentialSealerFromEnv(serviceAccount string) (modelconnection.CredentialSealer, error) {
-	key := os.Getenv("OPENBAO_NOTIFICATION_TRANSIT_KEY")
+	return dedicatedCredentialSealerFromEnv("OPENBAO_NOTIFICATION_TRANSIT_KEY", serviceAccount)
+}
+
+func dedicatedCredentialSealerFromEnv(variable, serviceAccount string) (modelconnection.CredentialSealer, error) {
+	key := os.Getenv(variable)
 	if key == "" {
 		return modelconnection.UnavailableSealer{}, nil
 	}
 	ca, err := os.ReadFile(os.Getenv("OPENBAO_CA_FILE"))
 	if err != nil {
-		return nil, errors.New("notification OpenBao CA unavailable")
+		return nil, errors.New("credential OpenBao CA unavailable")
 	}
 	client, err := openbao.NewClient(openbao.ClientConfig{Address: os.Getenv("OPENBAO_ADDR"), ServerName: os.Getenv("OPENBAO_SERVER_NAME"), CACertBundle: ca, ServiceDomain: os.Getenv("OPENBAO_SERVICE_DOMAIN")})
 	if err != nil {

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ops.local/schemas/source-connection/v1",
+  "$defs": {
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expectedRevision",
+        "endpoint",
+        "caPem",
+        "mode",
+        "username",
+        "password",
+        "token",
+        "leaseNamespace",
+        "leaseName",
+        "controllerEndpoint",
+        "domainId"
+      ],
+      "properties": {
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 2048
+        },
+        "caPem": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "basic",
+            "bearer"
+          ]
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "password": {
+          "type": "string",
+          "maxLength": 1024,
+          "writeOnly": true
+        },
+        "token": {
+          "type": "string",
+          "maxLength": 32768,
+          "writeOnly": true
+        },
+        "leaseNamespace": {
+          "type": "string",
+          "maxLength": 63
+        },
+        "leaseName": {
+          "type": "string",
+          "maxLength": 63
+        },
+        "controllerEndpoint": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "domainId": {
+          "type": "string",
+          "maxLength": 36
+        }
+      }
+    }
+  }
+}

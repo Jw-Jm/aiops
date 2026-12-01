@@ -10,11 +10,13 @@ const labels: Record<string, string> = {
   disabled: "来源或集群已停用",
 };
 const reasons: Record<string, string> = {
+  managed_material_unavailable:
+    "已保存的连接材料不可用，或与当前引用、凭据修订、范围不匹配；采集保持停止",
   readonly_check_unavailable: "当前凭据尚无有效的只读核验证明",
   runtime_material_unobserved: "尚无运行端材料证明，保存成功不代表凭据已生效",
   registration_disabled: "来源或集群已停用",
   rotation_recorded_runtime_pending:
-    "登记修订已前进；运行配置与凭据材料更新并被核对前，采集保持停止",
+    "登记修订已前进；运行端核对当前凭据材料前，采集保持停止",
   credential_binding_matched: "凭据文件声明的引用与登记一致，材料按修订绑定",
   credential_binding_undeclared:
     "旧版凭据文件未声明引用；无法证明与登记一致，仅表示未发现不一致",
@@ -49,7 +51,9 @@ export function CredentialStatus({
       >
         {text(proof.reason) === "readonly_check_unavailable"
           ? "运行凭据暂无有效核验证明"
-          : (labels[state] ?? "尚未读取凭据状态")}
+          : text(proof.reason) === "managed_material_unavailable"
+            ? "管理凭据材料尚不可用"
+            : (labels[state] ?? "尚未读取凭据状态")}
       </Tag>
       {state && (
         <div className="muted">

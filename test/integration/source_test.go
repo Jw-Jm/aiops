@@ -260,9 +260,9 @@ func TestSourceRegistrationsAreTenantBoundRevisionedAndAudited(t *testing.T) {
 	if cluster.APIEndpointRef != "openbao://kv/clusters/review/endpoint" || cluster.ActualVersions["kubernetes"] != "v1.35.6+orb1" || !cluster.Capabilities["kubernetes"] {
 		t.Fatal("registered cluster metadata was not preserved")
 	}
-	metadata := source.ClusterCommand{ExpectedRevision: cluster.Revision, ClusterUID: cluster.ClusterUID, DisplayName: cluster.DisplayName, APIEndpointRef: cluster.APIEndpointRef, Distribution: cluster.Distribution, ActualVersions: map[string]string{"kubernetes": "v1.35.7"}, Capabilities: cluster.Capabilities}
+	metadata := source.ClusterCommand{ExpectedRevision: cluster.Revision, ClusterUID: cluster.ClusterUID, DisplayName: "Renamed Production A", APIEndpointRef: cluster.APIEndpointRef, Distribution: cluster.Distribution, ActualVersions: map[string]string{"kubernetes": "v1.35.7"}, Capabilities: cluster.Capabilities}
 	updatedCluster, err := registerClusterInTenant(ctx, pool, service, actor, metadata)
-	if err != nil || updatedCluster.Revision != cluster.Revision+1 || updatedCluster.ClusterUID != cluster.ClusterUID {
+	if err != nil || updatedCluster.Revision != cluster.Revision+1 || updatedCluster.ClusterUID != cluster.ClusterUID || updatedCluster.ClusterID != cluster.ClusterID || updatedCluster.DisplayName != "Renamed Production A" {
 		t.Fatalf("explicit cluster metadata update failed: %v", err)
 	}
 	if _, err := registerClusterInTenant(ctx, pool, service, actor, metadata); !errors.Is(err, source.ErrRevisionConflict) {

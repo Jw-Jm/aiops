@@ -91,6 +91,11 @@ RETURNING source_id`, actor.TenantID, sourceID, command.SourceType, command.Inst
 	if err != nil {
 		return SourceRegistration{}, err
 	}
+	if created.SourceType == "kubernetes" && created.Status == "active" {
+		if err := checkCollectorActivation(ctx, tx, actor.TenantID, created.SourceID, created.ClusterID, false); err != nil {
+			return SourceRegistration{}, err
+		}
+	}
 	if err := appendSourceRevision(ctx, tx, created, actor.Subject); err != nil {
 		return SourceRegistration{}, err
 	}
@@ -178,6 +183,11 @@ func (service *Service) UpdateRegistration(ctx context.Context, tx pgx.Tx, actor
 			}
 		}
 		if err := validateTypeScope(previous.SourceType, newBackend, newMapping, newClusterUID); err != nil {
+			return SourceRegistration{}, err
+		}
+	}
+	if previous.SourceType == "kubernetes" && newStatus == "active" {
+		if err := checkCollectorActivation(ctx, tx, actor.TenantID, sourceID, newClusterID, false); err != nil {
 			return SourceRegistration{}, err
 		}
 	}
@@ -371,6 +381,11 @@ func (service *Service) RollbackRegistration(ctx context.Context, tx pgx.Tx, act
 	if err := validateTypeScope(current.SourceType, scope.BackendLogicalID, scope.DataScopeMapping, rollbackClusterUID); err != nil {
 		return SourceRegistration{}, err
 	}
+	if current.SourceType == "kubernetes" && status == "active" {
+		if err := checkCollectorActivation(ctx, tx, actor.TenantID, sourceID, clusterID, false); err != nil {
+			return SourceRegistration{}, err
+		}
+	}
 	credentialRevision := current.CredentialRevision
 	if authRef != current.AuthRef {
 		credentialRevision = max(credentialRevision, targetCredentialRevision) + 1
@@ -424,6 +439,9 @@ func (service *Service) ListSources(ctx context.Context, request auth.RequestCon
 		var err error
 		result, err = listSources(ctx, tx, request.TenantID)
 		if err != nil {
+			return err
+		}
+		if err := attachConnections(ctx, tx, request.TenantID, result); err != nil {
 			return err
 		}
 		return attachCollectionObservations(ctx, tx, request.TenantID, result)

@@ -14,6 +14,9 @@ func (c *Client) workloadPolicies(role string) []any {
 	if c.notificationKey != "" && (role == "ops-api-workload" || role == "ops-worker-workload") {
 		policies = append(policies, "ops-notifications-"+c.notificationKey+"-"+role)
 	}
+	if c.sourceKey != "" && (role == "ops-api-workload" || role == "ops-worker-workload") {
+		policies = append(policies, "ops-sources-"+c.sourceKey+"-"+role)
+	}
 	return policies
 }
 

@@ -10,10 +10,13 @@ import type { SourceCredentialObservationV1 } from './sourceCredentialObservatio
 import type { SourceDataScopeMapping } from './sourceDataScopeMapping.ts';
 import type { SourcePermissionObservationV1 } from './sourcePermissionObservationV1.ts';
 import type { SourceRegistrationAllowedSchemasItem } from './sourceRegistrationAllowedSchemasItem.ts';
+import type { SourceRegistrationConnection } from './sourceRegistrationConnection.ts';
 import type { SourceRegistrationQueryCapability } from './sourceRegistrationQueryCapability.ts';
 import type { SourceRegistrationStatus } from './sourceRegistrationStatus.ts';
 
 export interface SourceRegistration {
+  /** @nullable */
+  connection?: SourceRegistrationConnection;
   tenantId: Identifier;
   sourceId: Identifier;
   sourceType: string;
@@ -34,7 +37,7 @@ export interface SourceRegistration {
   permission?: SourcePermissionObservationV1 | null;
   collection?: SourceCollectionObservationV1 | null;
   credential?: SourceCredentialObservationV1 | null;
-  /** A declaration cannot enable queries. Adapter admission requires a separately versioned verification contract. */
+  /** A declaration cannot enable queries. Enabled means the current managed binding has an unexpired adapter isolation proof; caller authorization is still required. */
   readonly queryCapability: SourceRegistrationQueryCapability;
   status: SourceRegistrationStatus;
   /** @minimum 1 */

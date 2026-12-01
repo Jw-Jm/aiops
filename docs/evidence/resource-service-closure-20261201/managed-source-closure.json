@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "managed-source-closure/v1",
+  "status": "implemented_and_scoped_qualification_passed_not_deployed",
+  "baseCommit": "b005fe97a2739fed8495c761c080832e7a50f0be",
+  "decision": "Page accepts new source endpoint and credential material; no per-source deployment file editing or reinstall",
+  "schemaHead": 86,
+  "checks": {
+    "nativeKubernetesOpenBaoWorker": {
+      "status": "passed",
+      "evidence": "source-managed-live-attempt-11/source-managed-live-owner.json",
+      "phases": [
+        {
+          "test": "TestSourceProjectedTransitLive",
+          "exitCode": 0,
+          "evidence": "source-transit-live.log"
+        },
+        {
+          "test": "TestSourceSealersActualProjectedIdentities",
+          "exitCode": 0,
+          "evidence": "source-sealer-live.log"
+        },
+        {
+          "test": "TestManagedSourceNativeRuntimeLive",
+          "exitCode": 0,
+          "evidence": "source-managed-runtime-live.log"
+        }
+      ],
+      "includes": [
+        "17 core GVR collection",
+        "same-name new UID",
+        "disable/reconnect",
+        "credential rotation",
+        "fresh observation after Worker restart",
+        "denied-source isolation without replacing healthy collector",
+        "missing-current-material negative SQL receipt",
+        "revoked replay rejected"
+      ]
+    },
+    "nativeBrowser": {
+      "status": "passed",
+      "evidence": "source-maintenance-browser-attempt-06/report.json",
+      "checks": [
+        "source created via bound native step-up; pending status does not claim collection",
+        "source scope edit revision persisted",
+        "disable and reenable each use fresh body-bound proof",
+        "rollback revision retained and selected snapshot updated",
+        "rotation remains pending and registration survives reload",
+        "cluster UID immutable; metadata edit persists after reload",
+        "direct endpoint and credentials submitted via keyed body-bound proof; proof invalidated after edits; configured view persists and credentials never read back"
+      ],
+      "probeBoundary": "TLS Basic protocol fixture; in-memory protector; actual Transit acceptance is separate"
+    },
+    "integrationRace": {
+      "status": "passed",
+      "evidence": "source-final-integration-race.log",
+      "topLevelCases": 6,
+      "terminalCases": 7
+    },
+    "queryAdmissionSQL": {
+      "status": "passed",
+      "evidence": "source-managed-query-sql-final.log",
+      "boundary": "Fixed matrix protocol fixture, actual isolation verifier and restricted SQL; not an actual Victoria backend"
+    },
+    "webFull": {
+      "status": "passed",
+      "evidence": "source-web-final-tests.log",
+      "tests": 422
+    },
+    "webFinalFocused": {
+      "status": "passed",
+      "evidence": "source-web-focused-final.log",
+      "tests": 18
+    },
+    "standardGoUnit": {
+      "status": "passed",
+      "evidence": "source-go-final-noncapacity.log",
+      "excluded": "existing Makefile capacity/native gates, not represented as passed"
+    },
+    "relatedRace": {
+      "status": "passed",
+      "evidence": "source-final-related-race.log"
+    },
+    "contractsAndCharts": {
+      "status": "passed",
+      "evidence": [
+        "source-contract-final.log",
+        "source-contract-focused-final.log"
+      ]
+    },
+    "generation": {
+      "status": "passed",
+      "evidence": "source-check-generated-final.log"
+    },
+    "ledger": {
+      "status": "passed",
+      "evidence": "source-ledger-check.log"
+    },
+    "independentReview": {
+      "status": "passed_after_three_fixes",
+      "evidence": "managed-source-review-20261202.md"
+    }
+  },
+  "environment": {
+    "mainModified": false,
+    "candidateBuilt": false,
+    "mainNamespaceUIDBefore": "9b9ff789-9889-40df-ad6b-db36b2879db3",
+    "mainNamespaceUIDAfter": "9b9ff789-9889-40df-ad6b-db36b2879db3",
+    "ownedKubernetesRemoved": true,
+    "temporaryOpenBaoRemoved": true,
+    "privateHarnessMaterialAbsentFromEvidence": true,
+    "protectedDatabaseAndS3Fixtures": "retained by existing guards; no cross-run archive retention/restore qualification claimed"
+  },
+  "notVerified": [
+    "pixel-level visual acceptance",
+    "current release candidate and ARM64 installation acceptance",
+    "actual external VictoriaLogs/DeepFlow/Redfish onboarding",
+    "arbitrary analytics templates and L7 admission",
+    "cross-run test archive key custody/restore"
+  ],
+  "deferred": [
+    "AMD64 native qualification",
+    "KubeVirt/CDI",
+    "Trace",
+    "PyRCA",
+    "production HA/DR"
+  ],
+  "sourceSHA256": {
+    "api/openapi/platform-v1.yaml": "d26f474f7b0fab11ad50b1a512aae55be08ed6394ff9df47fca643b2841eecaa",
+    "api/schemas/installation-business-values-v1.schema.json": "affc0e78de9fe5478940700470d2123a5b9ce3664fd15ef3becb9657db080af5",
+    "api/schemas/source-connection-v1.schema.json": "9158cf61c7db71ceb5fb020144818331e178ec3db070efe57ec8564d66f8a38c",
+    "cmd/opsctl/main.go": "408afdbf87a43878d92bc99bc29dd1b808aed657b6b21cb91f2fc8919a26106a",
+    "deploy/charts/ops-platform/templates/deployments.yaml": "6a9ea3896ba87f568a0beb19f1eed71facc3c53ce92369a2f206734bacf737c2",
+    "deploy/charts/ops-platform/templates/managed-source-egress.yaml": "c1d021d2f2fd2d15d55db6d75a3ee2048f96f51cb2bc81da329144ed98bce736",
+    "deploy/charts/ops-platform/values.schema.json": "8dd3f3f2efddf19800391cb3968f3153e4fad382e004319050f50108d9bf8bbe",
+    "deploy/charts/ops-platform/values.yaml": "c0ee4345513c114bfb84a6743f76e77ef525b00683f8c005989295770d34d45c",
+    "gen/api/openapi.gen.go": "6195dfb9a5f59ab37d1d8209b04de9385b24725dbed97a65e2af2772c6cef3a1",
+    "internal/app/api_runtime.go": "9a1f0039971fbf64a1eee5de9fa6e91b267c3e528f0f92c747cc7bbb2adb4e96",
+    "internal/app/notification_runtime.go": "6fc74eeb65343e642e6541e8a04610de974294df5b9091fa66ada42063c244d0",
+    "internal/app/source_connection_probe.go": "0a8c72de27c3f1783db69c51c680941613a81d56f11d2771a0ba48668e955666",
+    "internal/app/source_connection_probe_test.go": "ae098405a883c84d406beee89a659190af4a7ad4fde762cb6e8901c92ef8a362",
+    "internal/app/source_connection_runtime.go": "68f20458213a98380f5e40faeb0516089c44a5775923f33d997eb323dd9c9bb4",
+    "internal/app/source_connection_runtime_test.go": "4aa771e9025c3df79f7233bd0266cc9d3741d0a87ff3e1f5aa1657769c4ee66a",
+    "internal/app/source_credentials.go": "87b439ce5f25b5f2accea1055da97984f6e2573b792fe8c5a2975cc4672beafd",
+    "internal/app/source_credentials_binding_test.go": "cf4ff66be939d23630ec2bc26a7ba1d2b7c4b88073c297799630d46ae6c4f617",
+    "internal/app/sp04_registration.go": "5872dd460a0cd61025b5287eac71937d9794b9270e4004d02d11e52e5e1f16c9",
+    "internal/app/sp04_reload.go": "ced30c8040a70058abf4d9c52c8994de6614e8e6a9398253ec0da458e709e900",
+    "internal/app/sp04_runtime.go": "15996961afcb6decf28f2b10803ddc293e17b26fe3551ebab995f64333ae951c",
+    "internal/bundle/business_values.go": "ff8b2afe565ba0e1fe14029e4ebd44b26d077333b0911042bbd26da60f5174a8",
+    "internal/bundle/business_values_test.go": "8ee8e867f79b11572f5a894303afddd56fe2cfcad8076a6e38463166cab974f8",
+    "internal/egress/cidr.go": "a78a426bf10b74843fda2c32a4e9e960fea2f76c2ec45ce748fa05c426870726",
+    "internal/egress/http.go": "5c521e6bd3599d4126ef562b3e6fcd0f3ef0460ffe6c4e798871ee8f232a4708",
+    "internal/httpapi/foundation.go": "221ec0f085d7d2d18dc300add5553e180878443d8286f40d1dfd452e667df3f1",
+    "internal/httpapi/idempotency.go": "c42e8522970dbe335837cbfe2fcc8955f2d25424902251c9c564f45232824c03",
+    "internal/httpapi/native_write_digest.go": "c2d0ef151bdfd7c40feb7b3885df635acf9e2aa3cc97fe9ec08b91767bea090e",
+    "internal/httpapi/native_write_digest_test.go": "9e955bd21481d925aeda8d9512d94daa74aff5cb16c285e18d1161e85c3b189d",
+    "internal/httpapi/resource_handlers.go": "d4133d524200f4251fc4bbb1967438edeefe3202bb487625a7f5660a97435368",
+    "internal/httpapi/source_handlers.go": "4121d6efd65079ce5e15ab4043929ddadb807982d50c2c54fd189bf87ec62cf3",
+    "internal/integrations/openbao/bootstrap.go": "ff001e41a53f775c1d3c2e4ba3028e2a06dc7f0fcdba8f4edbfb80d1c10bf731",
+    "internal/integrations/openbao/native_mfa.go": "45094b88d825d3eb2df13d83543e80b83dc1459a38b48664723d3dc933fa7499",
+    "internal/integrations/openbao/source.go": "0a5382f21425e721796334e0db0d501e5f6b3d4b3b46a43f8b3e44f5842499ca",
+    "internal/integrations/openbao/source_live_test.go": "d9863c4d50709e0bf8c325bf806a9337c56548560f6c291e871041889fd03121",
+    "internal/integrations/openbao/status.go": "23996dfe75f6cb5d8a8fa0bfda16b4881192a6bce1f2a0e8f46dad75ae6c7365",
+    "internal/notification/egress.go": "1cea58205477ba4093213d076a237eec05d458e335f02e8b34ce15d6913424d5",
+    "internal/notification/service.go": "f31b169f9eeea8d03749d85bdb6d50d1af7500aa5750af8251678672607cb3c4",
+    "internal/persistence/dbgen/models.go": "2474a0f0153f5a53b87ffcf35f0834de89a5ee689d12de9a3c6afede021106b7",
+    "internal/resourcestore/observations.go": "5c6d4cf420cebc710368def388197d233966c086478d8c791fc15458ec1e4002",
+    "internal/source/cluster.go": "4e1cb116ba7f765d48a8cd821032ae76f8aa1f6b88876acde5144ef551934a44",
+    "internal/source/connection.go": "a9fa09ca2c5cfa30e67701d3251d74438825e225ac77a3f4d3918507eaf9e06c",
+    "internal/source/connection_test.go": "34d48cebd3f5c597aad151cf81f5f1792004c22bc5af97ce5b957118b3c91521",
+    "internal/source/domain.go": "e988ec68c9b8bef5ff7f16aa20b1b625ceff34dab4beb7cf9d15f2d96fb5d3a6",
+    "internal/source/service.go": "6efc41ec4d6295c41ee899835a87fa056f7a2b499e409d7c60e971583ab3b36d",
+    "migrations/00086_managed_source_connections.sql": "70943d7f88dbca94798b96fef4eaaa1b965dfb09b90cd12b0247adaf89938e55",
+    "scripts/dev/verify-managed-source-runtime.py": "c898137044229dad765ea7fdea891c45a2bf060679f8f077217caed55c4471a1",
+    "scripts/generate-observation-openapi.py": "11afdd4f606a1d5db70f44c8cce52c5a77b8bb5009d3fb0ee399be467c89234e",
+    "test/contract/managed_source_chart_test.go": "5a8e6d53e41f9c233134f9c51a779c35a37f373769c9b5a2be84371206ead908",
+    "test/integration/managed_source_live_test.go": "169cdd77359c0b20e953255c34a044375cdb54eddde4a317cc9daf5a878de68d",
+    "test/integration/notification_delivery_test.go": "be920553dcc8bdb1f9e08e5cc09f59aac4990da013470f61da1d3f75ef753233",
+    "test/integration/resource_history_coverage_test.go": "41c47896a7227c9c5027280137148bd103fba662b3b6b2e0fcfddabfd435f604",
+    "test/integration/source_connection_test.go": "5d4efffc324d54d6dc060e8d37e6f270de7e81345fa89265a310ff883d4dcde5",
+    "test/integration/source_maintenance_browser_test.go": "f148681b1f0d54586ea02f780ad1c3cf7465119d81ac30a7f2591cdb946716d5",
+    "test/integration/source_test.go": "eedf0120dfa025d9a605538eb68bd8aeba8c76d62107ca405ede726956c561fd",
+    "web/src/api/generated/models/index.ts": "921d66ffe3b8d806cd3ab358d6e79367b7d61fb91ae63ca16f77111e398f3e5f",
+    "web/src/api/generated/models/sourceConnectionRequest.ts": "8d6c8953aa4fe158213ca64fa2b58794c8dcf4329570b76e501a90e068f11e11",
+    "web/src/api/generated/models/sourceConnectionRequestMode.ts": "416f7c40317249defb71a06f683ac8458d62ec609274399d58346e16c162184c",
+    "web/src/api/generated/models/sourceRegistration.ts": "a9138775b121b87cd05d4ede19deb608e63c3cfc6b3faf350d7e81576275fc3b",
+    "web/src/api/generated/models/sourceRegistrationConnection.ts": "53eb9da35aceec81df0bc185643763665dd95a9e434f3a7c0efc5cc49c8d0679",
+    "web/src/api/generated/models/sourceRegistrationConnectionMode.ts": "b437a644c1b8fd42c62418d1bce495041a17566445416657366bfa868bcccda6",
+    "web/src/api/generated/models/sourceRegistrationQueryCapability.ts": "943d159121a5459626271b3c4caf98bff877ac9d565e7c5ba911e2a806271314",
+    "web/src/api/generated/models/sourceRegistrationQueryCapabilityState.ts": "fd07337227c29d6f3163d7fe8475ba96a1d37fa09db74d48bfd471d2c03c110e",
+    "web/src/api/generated/models/sourceRegistrationQueryCapabilityVerification.ts": "e1171bcc9befa88e2819d7084f95f351ef8674ca65e683a42986c48a1a3834bc",
+    "web/src/api/generated/platform.ts": "177e14c4ce1a2be1e5aeca3ac567f03cddbf9bbbb9f8680e48b0b9853661f0c9",
+    "web/src/auth/nativeWriteDigest.ts": "486b685272d6dbf1690d5f0c0cfc059a5b53b42a2d4944077fa017833202c653",
+    "web/src/components/QueryState.tsx": "06902615b8dd36e58f54d5223dcbe9980633eea420e08545e4e0e2890a912ff2",
+    "web/src/features/sources/CredentialStatus.tsx": "423a434ad6efdc5e874f080db3edd8d3c3a9923ba020dce6b06d93fd53a48c55",
+    "web/src/features/sources/SourceConnectionEditor.tsx": "bc346eb9edb8cc871222afbed845082b605d57ecf7c7d4ce11142006dde6ef3b",
+    "web/src/features/sources/SourceRegistrationEditor.tsx": "6b6579d736012879a8761333d01ef15f07599ba6d0c8b4393c7cd4609a9dfcc3",
+    "web/src/pages/admin/AdminPage.tsx": "06ab954eb682d3a67b4b70eabc400fba5631272d716cca4cf2606ce6ae018f5c",
+    "web/src/pages/admin/ClustersPage.tsx": "846e1597108db854a2a23426571201ce2f4d22b7504045b6aa161bbdf5850f9f",
+    "web/tests/clusters_page.test.tsx": "61919444d050f62fb419c6844bf689867b77b060297abb6c7dabc80f2f3a91fb",
+    "web/tests/native_write_digest.test.ts": "a7b5333ad570840fc643ec6bf1f703c47595c5a502b6cbbb43cfb5e7a5fd8c24",
+    "web/tests/source_connection_editor.test.tsx": "29e99b0f3311670d4e26da28e90b79c32c5be232e2a736ee937f16fc89c12462",
+    "web/tests/source_credential_status.test.tsx": "24123e45ffc9356473bb1c5df7487891c2c445a72b6d549812de5a1be1680cd4",
+    "web/tests/source_registration_editor.test.tsx": "95a65530c511bab8f675c4fdd1d9267a2056d700e140646f37e0a792555ad8b0",
+    "web/tests/v12/source-maintenance-browser.mjs": "0f00578788040e4f9cc28782953b09726c5490babf50bb70baf2a6827385e5c9"
+  }
+}

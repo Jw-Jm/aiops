@@ -1,3 +1,4 @@
+{{- if and .Values.managedSources.transitKey (or (eq .Values.managedSources.transitKey .Values.notifications.transitKey) (eq .Values.managedSources.transitKey .Values.runtime.nativeAuth.mfaTransitKey) (eq .Values.managedSources.transitKey .Values.runtime.nativeAuth.modelTransitKey) (has .Values.managedSources.transitKey (list "evidence-archive" "audit-signing" "investigation-signing"))) }}{{ fail "managedSources.transitKey must be dedicated" }}{{- end }}
 {{- if and .Values.notifications.transitKey (or (eq .Values.notifications.transitKey .Values.runtime.nativeAuth.mfaTransitKey) (eq .Values.notifications.transitKey .Values.runtime.nativeAuth.modelTransitKey) (has .Values.notifications.transitKey (list "evidence-archive" "audit-signing" "investigation-signing"))) }}{{ fail "notifications.transitKey must be dedicated to notification endpoints" }}{{- end }}
 {{- if and .Values.sp05.enabled (not .Values.sp04.enabled) }}{{ fail "SP05 requires the existing SP04 Graph/Evidence runtime" }}{{- end }}
 {{- if and .Values.workloadsEnabled (not .Values.networkPolicyOnly) }}
@@ -151,6 +152,14 @@ spec:
             - name: NOTIFICATION_ALLOWED_CIDRS
               value: {{ join "," $.Values.notifications.allowedCIDRs | quote }}
             {{ end }}
+            {{ if has $name (list "api" "worker") }}
+            - {name: OPENBAO_SOURCE_TRANSIT_KEY, value: {{ $.Values.managedSources.transitKey | quote }}}
+            - {name: SOURCE_ALLOWED_PORTS, value: {{ join "," $.Values.managedSources.allowedPorts | quote }}}
+            - {name: SOURCE_ALLOWED_CIDRS, value: {{ join "," $.Values.managedSources.allowedCIDRs | quote }}}
+            {{ end }}
+            {{ if eq $name "worker" }}
+            - {name: SOURCE_MATERIAL_DIRECTORY, value: /run/ops-managed-sources}
+            {{ end }}
             - name: PLATFORM_PROFILE
               value: /etc/ops/profile.yaml
             {{ if eq $name "api" }}
@@ -229,6 +238,9 @@ spec:
             - name: profile
               mountPath: /etc/ops
               readOnly: true
+            {{ if eq $name "worker" }}
+            - {name: managed-source-material, mountPath: /run/ops-managed-sources}
+            {{ end }}
             - name: tmp
               mountPath: /tmp
 {{ include "ops-platform.workloadIdentityMount" (dict "enabled" $.Values.workloadIdentity.enabled "name" $name) | indent 12 }}
@@ -300,6 +312,10 @@ spec:
         - name: profile
           configMap:
             name: ops-core-profile
+        {{ if eq $name "worker" }}
+        - name: managed-source-material
+          emptyDir: {medium: Memory, sizeLimit: 16Mi}
+        {{ end }}
         - name: tmp
           emptyDir: {}
 {{ include "ops-platform.workloadIdentityVolume" (dict "enabled" $.Values.workloadIdentity.enabled "name" $name) | indent 8 }}

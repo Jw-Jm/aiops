@@ -15,6 +15,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"ops-platform/gen/api"
 	"ops-platform/internal/auth"
+	"ops-platform/internal/egress"
 	"ops-platform/internal/persistence"
 	"ops-platform/internal/source"
 )
@@ -22,20 +23,25 @@ import (
 const adminSourcesPath = "/api/v1/admin/source-registrations"
 
 type SourceAdminHandlers struct {
-	service *source.Service
+	service     *source.Service
+	connections *source.ConnectionService
 }
 
-func NewSourceAdminRouter(service *source.Service, pool persistence.TxBeginner) (chi.Router, error) {
+func NewSourceAdminRouter(service *source.Service, pool persistence.TxBeginner, connections ...*source.ConnectionService) (chi.Router, error) {
 	if service == nil || pool == nil {
 		return nil, errors.New("source service and idempotency pool are required")
 	}
 	handlers := SourceAdminHandlers{service: service}
+	if len(connections) > 0 {
+		handlers.connections = connections[0]
+	}
 	router := chi.NewRouter()
 	router.With(auth.RequireRole(auth.PlatformAdmin)).Get(adminSourcesPath, handlers.getSources)
 	router.With(auth.RequireRole(auth.PlatformAdmin), newTenantAdminStepUpIdempotency(pool, "create-source-registration")).Post(adminSourcesPath, handlers.createSource)
 	router.With(auth.RequireRole(auth.PlatformAdmin), newTenantAdminStepUpIdempotency(pool, "update-source-registration")).Patch(adminSourcesPath+"/{sourceId}", handlers.updateSource)
 	router.With(auth.RequireRole(auth.PlatformAdmin), newTenantAdminStepUpIdempotency(pool, "rotate-source-credential")).Post(adminSourcesPath+"/{sourceId}/rotate-credential", handlers.rotateSourceCredential)
 	router.With(auth.RequireRole(auth.PlatformAdmin), newTenantAdminStepUpIdempotency(pool, "rollback-source-registration")).Post(adminSourcesPath+"/{sourceId}/rollback", handlers.rollbackSourceRegistration)
+	router.With(auth.RequireRole(auth.PlatformAdmin), requireNativeSourceConnection, newTenantAdminStepUpIdempotency(pool, "save-source-connection")).Post(adminSourcesPath+"/{sourceId}/connection", handlers.saveConnection)
 	mountClusterAdminRoutes(router, service, pool)
 	return router, nil
 }
@@ -283,15 +289,19 @@ func sourceRegistrationJSON(value source.SourceRegistration) map[string]any {
 	if !value.ScopeSupported() {
 		reason = "incompatible_data_scope_mapping"
 	}
+	capability := value.QueryCapability
+	if capability == nil {
+		capability = map[string]string{"state": "disabled", "verification": "unverified", "reason": reason}
+	}
 	return map[string]any{
 		"tenantId": value.TenantID, "sourceId": value.SourceID, "sourceType": value.SourceType,
 		"instanceKey": value.InstanceKey, "clusterId": clusterID, "clusterUid": value.ClusterUID,
 		"authRef": value.AuthRef, "credentialRevision": value.CredentialRevision,
 		"allowedSchemas":   value.AllowedSchemas,
 		"backendLogicalId": value.BackendLogicalID, "dataScopeMapping": value.DataScopeMapping,
-		"queryCapability": map[string]string{"state": "disabled", "verification": "unverified", "reason": reason},
+		"queryCapability": capability,
 		"status":          value.Status, "revision": value.Revision, "createdAt": value.CreatedAt, "updatedAt": value.UpdatedAt,
-		"collection": value.Collection, "permission": value.Permission, "credential": value.Credential,
+		"connection": value.Connection, "collection": value.Collection, "permission": value.Permission, "credential": value.Credential,
 	}
 }
 
@@ -371,6 +381,8 @@ func writeSourceServiceError(w http.ResponseWriter, err error, requestID string)
 		writeSourceError(w, http.StatusBadRequest, "INVALID_ARGUMENT", "source data scope is not supported by its source type", false, requestID)
 	case errors.Is(err, source.ErrInvalidInput):
 		writeSourceError(w, http.StatusBadRequest, "INVALID_ARGUMENT", "source or cluster registration input is invalid", false, requestID)
+	case errors.Is(err, source.ErrCollectorConflict):
+		writeSourceError(w, 409, "SOURCE_COLLECTOR_CONFLICT", "another active source owns this cluster collector", false, requestID)
 	case errors.Is(err, source.ErrRevisionConflict), errors.Is(err, source.ErrIdentityConflict):
 		writeSourceError(w, http.StatusConflict, "CONFLICT", "the requested identity or revision conflicts with current state", false, requestID)
 	case errors.Is(err, source.ErrResourceNotFound), errors.Is(err, pgx.ErrNoRows):
@@ -417,4 +429,65 @@ func decodeScopeMapping(raw json.RawMessage, target *source.DataScopeMapping) er
 	decoder := json.NewDecoder(bytes.NewReader(raw))
 	decoder.DisallowUnknownFields()
 	return decoder.Decode(target)
+}
+
+func (h SourceAdminHandlers) saveConnection(w http.ResponseWriter, r *http.Request) {
+	actor, tx, id, ok := sourceWritePathContext(w, r)
+	if !ok {
+		return
+	}
+	var body source.ConnectionInput
+	if err := decodeSourceJSON(r, &body); err != nil {
+		writeSourceError(w, 400, "INVALID_ARGUMENT", "connection input is invalid", false, actor.RequestID)
+		return
+	}
+	if h.connections == nil {
+		writeSourceError(w, 503, "SOURCE_MATERIAL_UNAVAILABLE", "source material backend unavailable", false, actor.RequestID)
+		return
+	}
+	updated, err := h.connections.Save(r.Context(), tx, actor, id, body)
+	if errors.Is(err, source.ErrMaterialUnavailable) {
+		writeSourceError(w, 503, "SOURCE_MATERIAL_UNAVAILABLE", "source material backend unavailable", true, actor.RequestID)
+		return
+	}
+	if errors.Is(err, egress.ErrDenied) {
+		writeSourceError(w, 403, "SOURCE_EGRESS_DENIED", "destination outside deployment egress policy", false, actor.RequestID)
+		return
+	}
+	if errors.Is(err, source.ErrConnectionDenied) {
+		writeSourceError(w, 422, "SOURCE_CONNECTION_DENIED", "source rejected the supplied credentials or read request", false, actor.RequestID)
+		return
+	}
+	if errors.Is(err, source.ErrConnectionUnavailable) {
+		writeSourceError(w, 503, "SOURCE_CONNECTION_UNAVAILABLE", "source connection unavailable", true, actor.RequestID)
+		return
+	}
+	if errors.Is(err, source.ErrClusterMismatch) {
+		writeSourceError(w, 409, "SOURCE_CLUSTER_MISMATCH", "endpoint does not match the registered cluster UID", false, actor.RequestID)
+		return
+	}
+	if errors.Is(err, source.ErrEndpointMissing) {
+		writeSourceError(w, 422, "SOURCE_ENDPOINT_NOT_FOUND", "read-only source endpoint not found", false, actor.RequestID)
+		return
+	}
+	if errors.Is(err, source.ErrConnectionRejected) {
+		writeSourceError(w, 422, "SOURCE_CONNECTION_REJECTED", "read-only connection probe failed", true, actor.RequestID)
+		return
+	}
+	if err != nil {
+		writeSourceServiceError(w, err, actor.RequestID)
+		return
+	}
+	writeJSON(w, 200, api.SuccessEnvelope{Data: sourceRegistrationJSON(updated), RequestId: actor.RequestID})
+}
+
+func requireNativeSourceConnection(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if _, ok := auth.NativeSessionFromContext(r.Context()); !ok {
+			actor, _ := auth.RequestContextFromContext(r.Context())
+			writeSourceError(w, http.StatusForbidden, "NATIVE_SESSION_REQUIRED", "source credential writes require a native verified session", false, actor.RequestID)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }

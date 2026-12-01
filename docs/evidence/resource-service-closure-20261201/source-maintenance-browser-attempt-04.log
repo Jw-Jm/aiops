@@ -1,0 +1,203 @@
+=== RUN   TestSourceMaintenanceNativeBrowser
+2026/12/01 22:21:50 OK   00001_roles_and_schemas.sql (7.6ms)
+2026/12/01 22:21:50 goose: successfully migrated database to version: 1
+2026/12/01 22:21:50 OK   00002_platform_meta.sql (16.85ms)
+2026/12/01 22:21:50 OK   00003_finding.sql (7.75ms)
+2026/12/01 22:21:50 OK   00004_incident.sql (5.48ms)
+2026/12/01 22:21:50 OK   00005_investigation.sql (6.7ms)
+2026/12/01 22:21:50 OK   00006_action_command.sql (6.06ms)
+2026/12/01 22:21:50 OK   00007_audit.sql (8.32ms)
+2026/12/01 22:21:50 OK   00008_rls.sql (10.09ms)
+2026/12/01 22:21:50 OK   00009_idempotency_ledger.sql (6.15ms)
+2026/12/01 22:21:50 OK   00010_tenant_provisioning.sql (2.76ms)
+2026/12/01 22:21:50 OK   00011_source_registration_history.sql (5.5ms)
+2026/12/01 22:21:50 OK   00012_config_registry_lifecycle.sql (7.65ms)
+2026/12/01 22:21:50 OK   00013_audit_signed_segments.sql (11.47ms)
+2026/12/01 22:21:50 OK   00014_audit_segment_predecessors.sql (4.82ms)
+2026/12/01 22:21:50 OK   00015_source_schema_scope.sql (3.7ms)
+2026/12/01 22:21:50 OK   00016_cluster_registration_metadata.sql (4.41ms)
+2026/12/01 22:21:50 OK   00017_source_data_scope.sql (4.03ms)
+2026/12/01 22:21:50 OK   00018_sp04_resources_evidence.sql (10.84ms)
+2026/12/01 22:21:50 OK   00019_sp04_archive_ciphertext_bytes.sql (2.25ms)
+2026/12/01 22:21:50 OK   00020_sp04_request_ledger.sql (3.8ms)
+2026/12/01 22:21:50 OK   00021_sp04_archive_protection.sql (2.95ms)
+2026/12/01 22:21:50 OK   00022_sp04_legal_hold_dependencies.sql (2.5ms)
+2026/12/01 22:21:50 OK   00023_sp04_archive_query_intent.sql (2.32ms)
+2026/12/01 22:21:50 OK   00024_sp05_finding_incident.sql (14.27ms)
+2026/12/01 22:21:50 OK   00025_sp05_incident_event_time.sql (2.49ms)
+2026/12/01 22:21:50 OK   00026_sp05_source_binding_lock.sql (3.14ms)
+2026/12/01 22:21:50 OK   00027_sp05_rca_and_poll.sql (8.36ms)
+2026/12/01 22:21:50 OK   00028_sp05_operator_lock.sql (3.22ms)
+2026/12/01 22:21:50 OK   00029_sp05_evidence_links.sql (5.18ms)
+2026/12/01 22:21:50 OK   00030_sp05_recipe_fence.sql (2.99ms)
+2026/12/01 22:21:50 OK   00031_sp05_rca_postcheck.sql (2.88ms)
+2026/12/01 22:21:50 OK   00032_sp05_transport_audit.sql (2.88ms)
+2026/12/01 22:21:50 OK   00033_sp05_poll_resolution_clock.sql (3.32ms)
+2026/12/01 22:21:50 OK   00034_sp06_investigation_ledger.sql (19.53ms)
+2026/12/01 22:21:50 OK   00035_sp06_admission_data_classes.sql (3.26ms)
+2026/12/01 22:21:50 OK   00036_sp07_command_binding.sql (16.85ms)
+2026/12/01 22:21:50 OK   00037_sp07_worker_authority.sql (3.69ms)
+2026/12/01 22:21:50 OK   00038_sp08_safe_step_input_summary.sql (3.21ms)
+2026/12/01 22:21:50 OK   00039_assistant_conversations.sql (15.1ms)
+2026/12/01 22:21:50 OK   00040_assistant_job_v3.sql (9.57ms)
+2026/12/01 22:21:50 OK   00041_assistant_binding.sql (4.34ms)
+2026/12/01 22:21:50 OK   00042_assistant_retention.sql (7.4ms)
+2026/12/01 22:21:50 OK   00043_resource_observations.sql (8.03ms)
+2026/12/01 22:21:50 OK   00044_native_identity.sql (18.82ms)
+2026/12/01 22:21:50 OK   00045_native_http_sessions.sql (13.35ms)
+2026/12/01 22:21:50 OK   00046_native_login_window_reset.sql (4.28ms)
+2026/12/01 22:21:50 OK   00047_native_authorization.sql (3.63ms)
+2026/12/01 22:21:50 OK   00048_native_authorization_found_fix.sql (3.26ms)
+2026/12/01 22:21:50 OK   00049_native_authorization_policy_restore.sql (2.53ms)
+2026/12/01 22:21:50 OK   00050_native_authorization_session_binding.sql (4.09ms)
+2026/12/01 22:21:50 OK   00051_native_mfa_stepup.sql (19.69ms)
+2026/12/01 22:21:50 OK   00052_native_mfa_lifecycle.sql (7.58ms)
+2026/12/01 22:21:50 OK   00053_native_stepup_resolution.sql (4.84ms)
+2026/12/01 22:21:50 OK   00054_resource_projection_revision.sql (2.83ms)
+2026/12/01 22:21:50 OK   00055_native_user_administration.sql (5.92ms)
+2026/12/01 22:21:50 OK   00056_native_subject_inventory.sql (7.67ms)
+2026/12/01 22:21:50 OK   00057_native_grant_scope_limits.sql (5.03ms)
+2026/12/01 22:21:50 OK   00058_native_historical_read.sql (3.69ms)
+2026/12/01 22:21:50 OK   00059_native_operator_job_authority.sql (4.6ms)
+2026/12/01 22:21:50 OK   00060_native_first_tenant.sql (2.61ms)
+2026/12/01 22:21:50 OK   00061_native_job_authority_locks.sql (3.73ms)
+2026/12/01 22:21:50 OK   00062_action_native_authority.sql (3.5ms)
+2026/12/01 22:21:50 OK   00063_native_authority_share_locks.sql (3.81ms)
+2026/12/01 22:21:50 OK   00064_native_mfa_reset_credential.sql (3ms)
+2026/12/01 22:21:50 OK   00065_native_stepup_budget.sql (10.06ms)
+2026/12/01 22:21:50 OK   00066_native_internal_session_scope.sql (3.32ms)
+2026/12/01 22:21:50 OK   00067_native_internal_task_authority.sql (3.47ms)
+2026/12/01 22:21:50 OK   00068_native_incident_job_authority.sql (5.87ms)
+2026/12/01 22:21:50 OK   00069_action_command_step_up_proof.sql (5.84ms)
+2026/12/01 22:21:50 OK   00070_native_stepup_budget_window.sql (3.16ms)
+2026/12/01 22:21:50 OK   00071_observation_queries.sql (6.06ms)
+2026/12/01 22:21:50 OK   00072_observation_native_pod_logs.sql (3.36ms)
+2026/12/01 22:21:50 OK   00073_incident_collaboration.sql (6.47ms)
+2026/12/01 22:21:50 OK   00074_investigation_admission.sql (3.95ms)
+2026/12/01 22:21:50 OK   00075_native_assistant_legal_hold.sql (4.3ms)
+2026/12/01 22:21:50 OK   00076_incident_case_drafts.sql (7.04ms)
+2026/12/01 22:21:50 OK   00077_model_connections.sql (8.49ms)
+2026/12/01 22:21:50 OK   00078_model_job_credentials.sql (5.09ms)
+2026/12/01 22:21:50 OK   00079_model_job_context_limit.sql (2.29ms)
+2026/12/01 22:21:50 OK   00080_resource_history_coverage.sql (4.22ms)
+2026/12/01 22:21:50 OK   00081_business_services.sql (9.33ms)
+2026/12/01 22:21:50 OK   00082_source_permission_checks.sql (5.04ms)
+2026/12/01 22:21:50 OK   00083_source_credential_observations.sql (4.73ms)
+2026/12/01 22:21:50 OK   00084_notification_delivery.sql (8.07ms)
+2026/12/01 22:21:50 OK   00085_notification_stepup_operation.sql (3.11ms)
+2026/12/01 22:21:50 OK   00086_managed_source_connections.sql (5.28ms)
+2026/12/01 22:21:50 goose: successfully migrated database to version: 86
+{"time":"2026-12-01T22:21:51.177826+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-bc61-7e96-b7f3-592367f40127","method":"POST","status_code":201,"duration_ms":103}
+{"time":"2026-12-01T22:21:51.368061+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-bd2a-7b4e-b8d9-cf5d79dc5f05","method":"POST","status_code":201,"duration_ms":93}
+{"time":"2026-12-01T22:21:51.376996+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-bd89-75df-9cf0-301bf2ce940d","method":"POST","status_code":201,"duration_ms":7}
+{"time":"2026-12-01T22:21:51.387129+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-bd91-70da-a8a6-af93b24f3e0f","method":"POST","status_code":201,"duration_ms":10}
+{"time":"2026-12-01T22:21:51.480314+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-bd9b-72b7-a4d1-0ab118ff5ee3","method":"POST","status_code":200,"duration_ms":93}
+{"time":"2026-12-01T22:21:51.49885+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-bdf8-7651-9958-ee35502b373c","method":"POST","status_code":200,"duration_ms":18}
+{"time":"2026-12-01T22:21:51.514529+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-be0b-703a-9279-766353d3210a","method":"POST","status_code":200,"duration_ms":15}
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60671: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60674: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60677: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60675: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60673: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60681: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60678: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60676: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60682: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60680: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60679: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60683: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60686: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60688: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60684: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60685: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60690: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60687: remote error: tls: unknown certificate
+2026/12/01 22:21:52 http: TLS handshake error from 127.0.0.1:60689: remote error: tls: unknown certificate
+{"time":"2026-12-01T22:21:52.66658+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-c292-7232-a055-b5b2839264bf","method":"GET","status_code":200,"duration_ms":8}
+{"time":"2026-12-01T22:21:52.740821+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-c2df-716f-bd49-061a9e438253","method":"GET","status_code":404,"duration_ms":5}
+{"time":"2026-12-01T22:21:52.757289+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-c2e0-7714-a8ac-faa3ec9a1437","method":"GET","status_code":200,"duration_ms":20}
+{"time":"2026-12-01T22:21:52.780934+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-c2fd-7a60-a06d-6af462340f98","method":"GET","status_code":200,"duration_ms":15}
+{"time":"2026-12-01T22:22:00.558805+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-e15e-75d4-9bcb-307bd7a773b1","method":"POST","status_code":201,"duration_ms":16}
+{"time":"2026-12-01T22:22:00.678959+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-e170-7789-b816-34bb988d67e6","method":"POST","status_code":200,"duration_ms":118}
+{"time":"2026-12-01T22:22:00.698515+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-e1e8-7493-8eca-a86d47452443","method":"POST","status_code":200,"duration_ms":18}
+{"time":"2026-12-01T22:22:00.976107+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-e2fc-77db-9147-f94022d6eec3","method":"POST","status_code":201,"duration_ms":19}
+{"time":"2026-12-01T22:22:00.988374+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fb-e312-73c4-844a-51c93011ab29","method":"GET","status_code":200,"duration_ms":10}
+{"time":"2026-12-01T22:22:11.005921+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-0a32-7bd3-bae7-f9d0f9fe78d7","method":"GET","status_code":200,"duration_ms":11}
+{"time":"2026-12-01T22:22:21.018877+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-3152-70ee-bd06-22e1f79eb96b","method":"GET","status_code":200,"duration_ms":8}
+{"time":"2026-12-01T22:22:22.745663+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-3813-753f-94ff-109ebe7a3d42","method":"GET","status_code":200,"duration_ms":6}
+{"time":"2026-12-01T22:22:22.757707+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-3821-7c8a-9197-c9afd819c1ab","method":"GET","status_code":404,"duration_ms":3}
+{"time":"2026-12-01T22:22:30.432827+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-5618-7186-9275-8534ed7a886e","method":"POST","status_code":201,"duration_ms":8}
+{"time":"2026-12-01T22:22:30.539333+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-5623-746c-a1f7-7db05b5cb318","method":"POST","status_code":200,"duration_ms":104}
+{"time":"2026-12-01T22:22:30.552826+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-568c-7b46-b474-43ca02a0718b","method":"POST","status_code":200,"duration_ms":12}
+{"time":"2026-12-01T22:22:30.814044+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-5793-7c44-879b-373cb365e304","method":"PATCH","status_code":200,"duration_ms":10}
+{"time":"2026-12-01T22:22:30.829891+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-57a4-74a7-a123-208059b153c8","method":"GET","status_code":200,"duration_ms":9}
+{"time":"2026-12-01T22:22:40.842832+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-7ec0-718a-9a14-fbeacdef9d26","method":"GET","status_code":200,"duration_ms":10}
+{"time":"2026-12-01T22:22:50.858505+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-a5df-7a64-a8ba-1b7d4d884a7a","method":"GET","status_code":200,"duration_ms":10}
+{"time":"2026-12-01T22:22:52.761573+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-ad52-7854-b630-785a5d0b4a55","method":"GET","status_code":200,"duration_ms":7}
+{"time":"2026-12-01T22:22:52.76417+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-ad58-7261-a611-8496c8b2d27d","method":"GET","status_code":404,"duration_ms":3}
+{"time":"2026-12-01T22:23:00.481407+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-cb78-7207-a3cc-fa89bf491690","method":"POST","status_code":201,"duration_ms":9}
+{"time":"2026-12-01T22:23:00.577819+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-cb86-7000-8ca8-53fddc571f8e","method":"POST","status_code":200,"duration_ms":91}
+{"time":"2026-12-01T22:23:00.5897+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-cbe2-7f0b-bd7e-ed1ed0c33907","method":"POST","status_code":200,"duration_ms":10}
+{"time":"2026-12-01T22:23:00.644142+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-cc1b-756e-9560-4777f3b7078a","method":"PATCH","status_code":200,"duration_ms":8}
+{"time":"2026-12-01T22:23:00.662049+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-cc2e-7c19-b39d-81a81659e34a","method":"GET","status_code":200,"duration_ms":7}
+{"time":"2026-12-01T22:23:10.68627+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fc-f34c-773b-8f23-027c462dcec0","method":"GET","status_code":200,"duration_ms":17}
+{"time":"2026-12-01T22:23:20.711847+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-1a74-7cf0-b94a-72a2462e1811","method":"GET","status_code":200,"duration_ms":18}
+{"time":"2026-12-01T22:23:22.782307+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-2296-78be-84a2-29ce07cbdfec","method":"GET","status_code":404,"duration_ms":7}
+{"time":"2026-12-01T22:23:22.787023+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-2296-77cc-bdb9-7061c24b6916","method":"GET","status_code":200,"duration_ms":12}
+{"time":"2026-12-01T22:23:30.330827+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-4012-7a6f-9bee-3a5e4cbaf103","method":"POST","status_code":201,"duration_ms":8}
+{"time":"2026-12-01T22:23:30.432384+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-401e-7493-b4b8-535a349af04c","method":"POST","status_code":200,"duration_ms":98}
+{"time":"2026-12-01T22:23:30.444672+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-4081-7dd3-98ce-dd94d87b60ff","method":"POST","status_code":200,"duration_ms":10}
+{"time":"2026-12-01T22:23:30.497698+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-40b4-7a5c-961e-d98c61eba25c","method":"PATCH","status_code":200,"duration_ms":12}
+{"time":"2026-12-01T22:23:30.516072+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-40c9-766c-ac3b-4cf90bf30052","method":"GET","status_code":200,"duration_ms":10}
+{"time":"2026-12-01T22:23:40.534111+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-67e8-70fd-8d3a-05f0454b43e5","method":"GET","status_code":200,"duration_ms":14}
+{"time":"2026-12-01T22:23:50.555603+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-8f0a-7ce0-a0e7-f17c12888d7b","method":"GET","status_code":200,"duration_ms":16}
+{"time":"2026-12-01T22:23:52.850199+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-97d3-7bea-a102-c2da5f65f831","method":"GET","status_code":404,"duration_ms":62}
+{"time":"2026-12-01T22:23:52.863446+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-97df-79b0-a67a-09f79096963b","method":"GET","status_code":200,"duration_ms":63}
+{"time":"2026-12-01T22:24:00.260501+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-b4fd-7ef0-8671-9ccfcea1a110","method":"POST","status_code":201,"duration_ms":6}
+{"time":"2026-12-01T22:24:00.365665+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-b50a-79c7-8512-52cb16afa4be","method":"POST","status_code":200,"duration_ms":98}
+{"time":"2026-12-01T22:24:00.376758+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-b56f-70fd-b5ac-e7b4859af578","method":"POST","status_code":200,"duration_ms":9}
+{"time":"2026-12-01T22:24:00.428981+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-b5a2-795e-a954-ade4a9600c5c","method":"POST","status_code":200,"duration_ms":10}
+{"time":"2026-12-01T22:24:00.447302+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-b5b6-783d-8fb0-e3100055042a","method":"GET","status_code":200,"duration_ms":8}
+{"time":"2026-12-01T22:24:10.469888+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fd-dcd8-7cf8-8699-a31d9dfa6734","method":"GET","status_code":200,"duration_ms":13}
+{"time":"2026-12-01T22:24:20.492636+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-03fa-7290-aaec-039c89e61835","method":"GET","status_code":200,"duration_ms":18}
+{"time":"2026-12-01T22:24:22.860323+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-0d45-76dd-85af-4378dccaf2d8","method":"GET","status_code":404,"duration_ms":6}
+{"time":"2026-12-01T22:24:22.877462+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-0d57-7309-a426-d3b3dec1a03a","method":"GET","status_code":200,"duration_ms":6}
+{"time":"2026-12-01T22:24:30.115352+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2997-7f2a-bb2c-83c85b753b03","method":"POST","status_code":201,"duration_ms":11}
+{"time":"2026-12-01T22:24:30.219994+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-29a4-7b94-8e55-e6839fc12ed0","method":"POST","status_code":200,"duration_ms":103}
+{"time":"2026-12-01T22:24:30.2358+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2a0d-7631-b22a-6887be6298a0","method":"POST","status_code":200,"duration_ms":14}
+{"time":"2026-12-01T22:24:30.302436+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2a4d-7a77-80b2-e2283642de3f","method":"POST","status_code":200,"duration_ms":16}
+{"time":"2026-12-01T22:24:30.316604+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2a61-72ab-a9e7-229d42b9d625","method":"GET","status_code":200,"duration_ms":11}
+{"time":"2026-12-01T22:24:30.433651+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2adb-7c8e-8724-b96e218823bc","method":"GET","status_code":200,"duration_ms":5}
+{"time":"2026-12-01T22:24:30.46444+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2af6-736b-916b-5960d7a0c915","method":"GET","status_code":404,"duration_ms":10}
+{"time":"2026-12-01T22:24:30.474275+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2af7-7121-9493-ec316f089730","method":"GET","status_code":200,"duration_ms":19}
+{"time":"2026-12-01T22:24:30.488808+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2b0f-7ad1-a42b-ac72742cdcef","method":"GET","status_code":200,"duration_ms":9}
+{"time":"2026-12-01T22:24:30.618019+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2b93-7173-bc04-1ea2a93486d0","method":"GET","status_code":200,"duration_ms":6}
+{"time":"2026-12-01T22:24:30.642576+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2baa-7724-bd11-6386aae585b4","method":"GET","status_code":404,"duration_ms":8}
+{"time":"2026-12-01T22:24:30.645789+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2baa-7c29-8c37-61f3840423f5","method":"GET","status_code":200,"duration_ms":10}
+{"time":"2026-12-01T22:24:30.664009+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-2bab-751c-b933-dcb9cd7afc96","method":"GET","status_code":200,"duration_ms":28}
+{"time":"2026-12-01T22:25:00.421178+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-9ff4-7dcf-96a3-01b1cfa78706","method":"POST","status_code":201,"duration_ms":16}
+{"time":"2026-12-01T22:25:00.53048+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a006-7cae-8785-e804fd9a6b48","method":"POST","status_code":200,"duration_ms":107}
+{"time":"2026-12-01T22:25:00.544026+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a074-7265-a70e-6f851fab238a","method":"POST","status_code":200,"duration_ms":11}
+{"time":"2026-12-01T22:25:00.64298+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a0dd-712c-8879-43bc30c35482","method":"GET","status_code":200,"duration_ms":5}
+{"time":"2026-12-01T22:25:00.653157+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a0e9-7971-84be-364424fe48d6","method":"GET","status_code":404,"duration_ms":3}
+{"time":"2026-12-01T22:25:00.814618+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a180-74a7-91a4-a346f2990829","method":"POST","status_code":201,"duration_ms":14}
+{"time":"2026-12-01T22:25:00.831423+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a191-7e63-92f2-053cf6eaec77","method":"GET","status_code":500,"duration_ms":13}
+{"time":"2026-12-01T22:25:00.831749+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a192-7265-af43-d6e1d32f108a","method":"GET","status_code":500,"duration_ms":13}
+{"time":"2026-12-01T22:25:00.832831+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a192-700b-bb9e-52a98f06c9b6","method":"GET","status_code":500,"duration_ms":14}
+2026/12/01 22:25:00 http: TLS handshake error from 127.0.0.1:61201: remote error: tls: unknown certificate
+2026/12/01 22:25:00 http: TLS handshake error from 127.0.0.1:61202: remote error: tls: unknown certificate
+2026/12/01 22:25:00 http: TLS handshake error from 127.0.0.1:61203: remote error: tls: unknown certificate
+2026/12/01 22:25:00 http: TLS handshake error from 127.0.0.1:61204: remote error: tls: unknown certificate
+2026/12/01 22:25:00 http: TLS handshake error from 127.0.0.1:61205: remote error: tls: unknown certificate
+2026/12/01 22:25:00 http: TLS handshake error from 127.0.0.1:61207: remote error: tls: unknown certificate
+2026/12/01 22:25:00 http: TLS handshake error from 127.0.0.1:61208: remote error: tls: unknown certificate
+2026/12/01 22:25:00 http: TLS handshake error from 127.0.0.1:61209: remote error: tls: unknown certificate
+{"time":"2026-12-01T22:25:00.882167+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a1c4-723a-8bdf-4fd3b1ed2eda","method":"GET","status_code":200,"duration_ms":13}
+{"time":"2026-12-01T22:25:00.908392+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a1e5-7626-aaaa-364e8fd03df2","method":"GET","status_code":404,"duration_ms":6}
+{"time":"2026-12-01T22:25:00.922836+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a1e5-7697-be5b-beb65505f26c","method":"GET","status_code":200,"duration_ms":21}
+{"time":"2026-12-01T22:25:00.92506+08:00","level":"INFO","msg":"http request complete","request_id":"01a231fe-a1e6-701f-a51c-0d37fb80cb58","method":"GET","status_code":200,"duration_ms":22}
+    source_maintenance_browser_test.go:50: real page/step-up/SQL: source revision=6 credential=2 history=6; cluster stable identity revision=2 preserves extra version and disabled virtualization
+    migrations_test.go:530: retained owned integration database=sp03_mig_b3f9c476e8cb4b6392c25fcfbaf42514 test=TestSourceMaintenanceNativeBrowser reason=audit.records; no automatic protected cleanup
+--- PASS: TestSourceMaintenanceNativeBrowser (190.83s)
+PASS
+ok  	ops-platform/test/integration	192.060s

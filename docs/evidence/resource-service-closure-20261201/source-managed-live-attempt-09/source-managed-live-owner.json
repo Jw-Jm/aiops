@@ -1,0 +1,32 @@
+{
+  "run": "source-live-1381b624b9",
+  "namespace": "ops-source-live-1381b624b9",
+  "mainModified": false,
+  "protectedSQLCleanup": "retained by existing test guard",
+  "mainNamespaceUID": "9b9ff789-9889-40df-ad6b-db36b2879db3",
+  "clusterUID": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+  "image": "sha256:4ca9310dd2a50c746d4227f44058088ee0470a8470031ee3f09cc8b1a69dd7f6",
+  "containerID": "a1db62de89c510ce55702fcf6f60055e88317fc1af10db5ff9a1087866da838f",
+  "checks": [
+    {
+      "test": "TestSourceProjectedTransitLive",
+      "exitCode": 0,
+      "evidence": "source-transit-live.log"
+    },
+    {
+      "test": "TestSourceSealersActualProjectedIdentities",
+      "exitCode": 0,
+      "evidence": "source-sealer-live.log"
+    },
+    {
+      "test": "TestManagedSourceNativeRuntimeLive",
+      "exitCode": 1,
+      "evidence": "source-managed-runtime-live.log"
+    }
+  ],
+  "status": "failed",
+  "failure": "TestManagedSourceNativeRuntimeLive failed; see retained evidence",
+  "containerRemoved": true,
+  "ownedKubernetesRemoved": true,
+  "mainNamespaceUIDAfter": "9b9ff789-9889-40df-ad6b-db36b2879db3"
+}

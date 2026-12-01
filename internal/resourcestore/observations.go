@@ -182,6 +182,23 @@ func observedRelations(ctx context.Context, tx pgx.Tx, tenant, canonical, source
 
 func (r Repository) ObserveCoverage(ctx context.Context, tenant, source string, gvr kubernetes.GVR, state kubernetes.GVRState) error {
 	return persistence.WithTenantTx(ctx, r.Pool, uuid.MustParse(tenant), func(tx pgx.Tx) error {
+		if r.CoverageKind == "stop" {
+			// Closing an already recorded collector is negative evidence, even
+			// after its source revision is disabled. It can never attest coverage.
+			if r.CollectorID == uuid.Nil {
+				return resource.ErrIdentity
+			}
+			result, err := tx.Exec(ctx, `INSERT INTO platform.resource_observation_coverage(tenant_id,source_id,source_revision,gvr,watch_connected,watch_continuous,has_error,collector_id,source_scope_digest,checkpoint_kind)
+			 SELECT tenant_id,source_id,source_revision,gvr,false,false,true,collector_id,source_scope_digest,'stop'
+			 FROM platform.resource_observation_coverage WHERE tenant_id=$1 AND source_id=$2 AND source_revision=$3 AND collector_id=$4 AND gvr=$5 AND checkpoint_kind IN('state','heartbeat') ORDER BY observed_at DESC LIMIT 1`, tenant, source, r.ExpectedRevision, r.CollectorID, gvr.Key())
+			if err != nil {
+				return err
+			}
+			if result.RowsAffected() != 1 {
+				return resource.ErrIdentity
+			}
+			return nil
+		}
 		var valid bool
 		if tx.QueryRow(ctx, `SELECT platform.sp05_lock_evidence_source($1,$2,$3)`, tenant, source, r.ExpectedRevision).Scan(&valid) != nil || !valid {
 			return resource.ErrIdentity

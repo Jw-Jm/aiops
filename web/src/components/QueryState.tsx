@@ -2,6 +2,39 @@ import { Alert, Button, Empty, Skeleton } from "antd";
 import type { ReactNode } from "react";
 import { ApiError } from "../api/client";
 const explanations: Record<string, { title: string; description: string }> = {
+  SOURCE_EGRESS_DENIED: {
+    title: "连接地址不在允许范围内",
+    description:
+      "此地址超出部署时允许的来源出口范围。请选择范围内地址，或由部署管理员调整出口策略。",
+  },
+  SOURCE_CONNECTION_DENIED: {
+    title: "来源拒绝访问",
+    description: "来源拒绝了当前凭据或只读请求。请核对账号、令牌及其读取权限。",
+  },
+  SOURCE_CONNECTION_UNAVAILABLE: {
+    title: "来源暂时无法连接",
+    description:
+      "网络、DNS、TLS 信任或来源服务暂不可用；没有将本次连接保存为成功。",
+  },
+  SOURCE_CLUSTER_MISMATCH: {
+    title: "集群身份不一致",
+    description:
+      "连接地址返回的集群唯一 ID 与登记不同，未保存本次凭据。请核对接入目标。",
+  },
+  SOURCE_ENDPOINT_NOT_FOUND: {
+    title: "来源读取接口不存在",
+    description:
+      "请核对来源类型及 HTTPS 地址，避免填写控制台页面或其他协议接口。",
+  },
+  SOURCE_COLLECTOR_CONFLICT: {
+    title: "此集群已有启用的采集来源",
+    description:
+      "请先停用旧来源再启用新来源，系统不会替换已有集群身份或同时启动两个采集归属。",
+  },
+  SOURCE_MATERIAL_UNAVAILABLE: {
+    title: "来源凭据密封服务不可用",
+    description: "请核对独立来源密钥和运行身份权限。凭据未以明文保存。",
+  },
   RESULT_EXPIRED: {
     title: "查询结果已过期",
     description:

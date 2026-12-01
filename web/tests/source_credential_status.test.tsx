@@ -22,7 +22,7 @@ describe("source credential observations", () => {
       />,
     );
     expect(screen.getByText("轮换已登记，运行材料待生效")).toBeTruthy();
-    expect(screen.getByText(/运行配置与凭据材料更新/)).toBeTruthy();
+    expect(screen.getByText(/运行端核对当前凭据材料前/)).toBeTruthy();
     expect(screen.getByText(/登记凭据修订 2/)).toBeTruthy();
     expect(screen.getByText(/运行生效修订 1/)).toBeTruthy();
     expect(screen.getByText(/新凭据尚未生效/)).toBeTruthy();

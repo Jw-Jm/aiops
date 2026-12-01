@@ -3,6 +3,7 @@ package app
 import (
 	"bytes"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -26,8 +27,10 @@ type httpSourceTransport struct {
 }
 
 type sourceCredentialEnvelope struct {
+	BindingNonce       string `json:"bindingNonce,omitempty"`
 	SchemaVersion      string `json:"schemaVersion"`
 	Mode               string `json:"mode"`
+	Token              string `json:"token,omitempty"`
 	Username           string `json:"username"`
 	Password           string `json:"password"`
 	AuthRef            string `json:"authRef"`
@@ -48,6 +51,12 @@ func decodeSourceCredential(raw []byte) (sourceCredentialEnvelope, error) {
 	}
 	if credential.SchemaVersion == "ops-source-http-credentials/v2" && (!authRefPattern.MatchString(credential.AuthRef) || credential.CredentialRevision < 1) {
 		return credential, errors.New("source credential envelope binding invalid")
+	}
+	if credential.BindingNonce != "" {
+		nonce, err := base64.RawStdEncoding.DecodeString(credential.BindingNonce)
+		if err != nil || len(nonce) != 32 {
+			return credential, errors.New("source credential binding nonce invalid")
+		}
 	}
 	return credential, nil
 }

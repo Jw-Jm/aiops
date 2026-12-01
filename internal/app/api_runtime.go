@@ -154,6 +154,9 @@ func (application *APIApp) Serve(ctx context.Context, listener net.Listener, run
 	if sp04.ModelCredentialSealer, err = modelCredentialSealerFromEnv(); err != nil {
 		return err
 	}
+	if sp04.SourceConnections, err = NewSourceConnectionService(pool, "ops-api"); err != nil {
+		return err
+	}
 	if sp04.Notifications, err = NewNotificationService(pool); err != nil {
 		return err
 	}

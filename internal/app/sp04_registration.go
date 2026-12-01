@@ -167,14 +167,14 @@ func verifySourceCredentialMaterial(ctx context.Context, pool persistence.TxBegi
 // effective one without granting any query admission.
 func recordSourceCredentialObservation(ctx context.Context, pool persistence.TxBeginner, tenant, sourceID uuid.UUID, sourceRevision, credentialRevision int64, authRef, digest, state, reason string) error {
 	return persistence.WithTenantTx(ctx, pool, tenant, func(tx pgx.Tx) error {
-		var priorRevision int64
+		var priorRevision, priorSourceRevision int64
 		var priorState, priorDigest string
 		var fresh bool
-		err := tx.QueryRow(ctx, `SELECT credential_revision,state,material_digest,observed_at>now()-interval '30 seconds' FROM platform.source_credential_observations WHERE tenant_id=$1 AND source_id=$2 ORDER BY observed_at DESC LIMIT 1`, tenant, sourceID).Scan(&priorRevision, &priorState, &priorDigest, &fresh)
+		err := tx.QueryRow(ctx, `SELECT source_revision,credential_revision,state,material_digest,observed_at>now()-interval '30 seconds' FROM platform.source_credential_observations WHERE tenant_id=$1 AND source_id=$2 ORDER BY observed_at DESC LIMIT 1`, tenant, sourceID).Scan(&priorSourceRevision, &priorRevision, &priorState, &priorDigest, &fresh)
 		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 			return err
 		}
-		if err == nil && priorRevision == credentialRevision && priorState == state && priorDigest == digest && fresh {
+		if err == nil && priorSourceRevision == sourceRevision && priorRevision == credentialRevision && priorState == state && priorDigest == digest && fresh {
 			return nil
 		}
 		_, err = tx.Exec(ctx, `INSERT INTO platform.source_credential_observations(tenant_id,observation_id,source_id,source_revision,credential_revision,auth_ref,material_digest,state,reason,observed_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,

@@ -1,0 +1,35 @@
+{
+  "role": {
+    "alias_name_source": "serviceaccount_uid",
+    "audience": "openbao",
+    "bound_service_account_names": [
+      "ops-api"
+    ],
+    "bound_service_account_namespace_selector": "",
+    "bound_service_account_namespaces": [
+      "ops-source-live-4f0378737c"
+    ],
+    "policies": [
+      "ops-api-workload",
+      "ops-sources-source-review-ops-api-workload"
+    ],
+    "token_bound_cidrs": [],
+    "token_explicit_max_ttl": 0,
+    "token_max_ttl": 3600,
+    "token_no_default_policy": false,
+    "token_num_uses": 0,
+    "token_period": 0,
+    "token_policies": [
+      "ops-api-workload",
+      "ops-sources-source-review-ops-api-workload"
+    ],
+    "token_strictly_bind_ip": false,
+    "token_ttl": 900,
+    "token_type": "default"
+  },
+  "kubernetesHost": "https://192.168.139.2:6443",
+  "status": 403,
+  "errors": [
+    "permission denied"
+  ]
+}

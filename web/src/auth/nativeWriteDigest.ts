@@ -20,16 +20,16 @@ export async function nativeWriteDigest(
 ) {
   const encoder = new TextEncoder();
   let value = body;
-  if (
+  const sourceConnection =
+    method === "POST" &&
+    path.startsWith("/api/v1/admin/source-registrations/") &&
+    path.endsWith("/connection");
+  const passwordWrite =
     method === "POST" &&
     (path === "/api/v1/admin/users" ||
       (path.startsWith("/api/v1/admin/users/") &&
-        path.endsWith("/password:reset"))) &&
-    body &&
-    typeof body === "object" &&
-    "initialPassword" in body &&
-    typeof body.initialPassword === "string"
-  ) {
+        path.endsWith("/password:reset")));
+  if ((sourceConnection || passwordWrite) && body && typeof body === "object") {
     if (csrf.length < 16) throw new Error("当前会话验证信息缺失，请重新登录。");
     const key = await crypto.subtle.importKey(
       "raw",
@@ -38,12 +38,34 @@ export async function nativeWriteDigest(
       false,
       ["sign"],
     );
-    const digest = await crypto.subtle.sign(
-      "HMAC",
-      key,
-      encoder.encode(body.initialPassword),
-    );
-    value = { ...body, initialPassword: "hmac-sha256:" + hex(digest) };
+    if (sourceConnection) {
+      const digest = await crypto.subtle.sign(
+        "HMAC",
+        key,
+        encoder.encode(JSON.stringify(canonical(body))),
+      );
+      return (
+        "sha256:" +
+        hex(
+          await crypto.subtle.digest(
+            "SHA-256",
+            encoder.encode("hmac-sha256:" + hex(digest)),
+          ),
+        )
+      );
+    }
+    const copy = { ...body } as Record<string, unknown>;
+    for (const field of ["initialPassword"]) {
+      if (typeof copy[field] === "string") {
+        const digest = await crypto.subtle.sign(
+          "HMAC",
+          key,
+          encoder.encode(copy[field]),
+        );
+        copy[field] = "hmac-sha256:" + hex(digest);
+      }
+    }
+    value = copy;
   }
   const bytes = encoder.encode(
     body === undefined ? "" : JSON.stringify(canonical(value)),

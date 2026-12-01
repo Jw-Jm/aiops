@@ -1,3 +1,4 @@
+import { useAuth } from "../../auth/AuthProvider";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Button, Input } from "antd";
@@ -8,20 +9,48 @@ import {
   administrativeWrite,
   useNativeWriteProof,
 } from "../../auth/useNativeWriteProof";
-import { PageHeader, Surface, Field, DataTable } from "../../components/v12/primitives";
+import {
+  PageHeader,
+  Surface,
+  Field,
+  DataTable,
+} from "../../components/v12/primitives";
 import { QueryState } from "../../components/QueryState";
 import { EnvelopeMeta } from "../../components/EnvelopeMeta";
 import { record, list, text } from "../../components/data";
 
 const LIMIT = 50;
 
-function RegisterCluster({ done }: { done: () => void }) {
-  const [clusterUid, setClusterUid] = useState("");
-  const [displayName, setDisplayName] = useState("");
-  const [distribution, setDistribution] = useState("");
-  const [apiEndpointRef, setApiEndpointRef] = useState("");
-  const [kubernetes, setKubernetes] = useState("");
-  const [capabilityKeys, setCapabilityKeys] = useState("kubernetes");
+function RegisterCluster({
+  done,
+  existing,
+}: {
+  done: () => void;
+  existing?: Record<string, unknown>;
+}) {
+  const [clusterUid, setClusterUid] = useState(
+    existing ? text(existing.clusterUid) : "",
+  );
+  const [displayName, setDisplayName] = useState(
+    existing ? text(existing.displayName) : "",
+  );
+  const [distribution, setDistribution] = useState(
+    existing ? text(existing.distribution) : "",
+  );
+  const [apiEndpointRef, setApiEndpointRef] = useState(
+    existing ? text(existing.apiEndpointRef) : "",
+  );
+  const [kubernetes, setKubernetes] = useState(
+    existing ? text(record(existing.actualVersions).kubernetes) : "",
+  );
+  const [capabilityKeys, setCapabilityKeys] = useState(
+    existing
+      ? Object.entries(record(existing.capabilities))
+          .filter(([, enabled]) => enabled === true)
+          .map(([key]) => key)
+          .join(",")
+      : "kubernetes",
+  );
   const valid =
     clusterUid.trim().length > 0 &&
     displayName.trim().length > 0 &&
@@ -34,14 +63,20 @@ function RegisterCluster({ done }: { done: () => void }) {
     displayName: displayName.trim(),
     distribution: distribution.trim(),
     apiEndpointRef: apiEndpointRef.trim(),
-    actualVersions: { kubernetes: kubernetes.trim() },
-    capabilities: Object.fromEntries(
-      capabilityKeys
-        .split(",")
-        .map((k) => k.trim())
-        .filter(Boolean)
-        .map((k) => [k, true]),
-    ),
+    actualVersions: {
+      ...(record(existing?.actualVersions) as Record<string, string>),
+      kubernetes: kubernetes.trim(),
+    },
+    ...(existing ? { expectedRevision: Number(existing.revision) } : {}),
+    capabilities: existing
+      ? (record(existing.capabilities) as Record<string, boolean>)
+      : Object.fromEntries(
+          capabilityKeys
+            .split(",")
+            .map((k) => k.trim())
+            .filter(Boolean)
+            .map((k) => [k, true]),
+        ),
   };
   const proof = useNativeWriteProof(
     valid
@@ -55,15 +90,15 @@ function RegisterCluster({ done }: { done: () => void }) {
     false,
   );
   const submit = useMutation({
-    mutationFn: () =>
-      checked(createCluster(body, proof.options())),
+    mutationFn: () => checked(createCluster(body, proof.options())),
     onSuccess: done,
   });
   return (
-    <Surface title="登记新集群">
+    <Surface title={existing ? "编辑集群登记" : "登记新集群"}>
       <Field label="集群 UID" htmlFor="cluster-uid">
         <Input
           id="cluster-uid"
+          disabled={!!existing}
           value={clusterUid}
           onChange={(e) => setClusterUid(e.target.value)}
         />
@@ -102,6 +137,7 @@ function RegisterCluster({ done }: { done: () => void }) {
       <Field label="能力键（逗号分隔）" htmlFor="cluster-caps">
         <Input
           id="cluster-caps"
+          disabled={!!existing}
           value={capabilityKeys}
           onChange={(e) => setCapabilityKeys(e.target.value)}
         />
@@ -114,17 +150,23 @@ function RegisterCluster({ done }: { done: () => void }) {
         loading={submit.isPending}
         onClick={() => submit.mutate()}
       >
-        登记集群
+        {existing ? "保存集群登记" : "登记集群"}
       </Button>
       {submit.isSuccess && (
-        <Alert type="success" title="集群已登记。" showIcon />
+        <Alert
+          type="success"
+          title={existing ? "集群登记已更新。" : "集群已登记。"}
+          showIcon
+        />
       )}
     </Surface>
   );
 }
 
 export function ClustersPage() {
+  const auth = useAuth();
   const client = useQueryClient();
+  const [editing, setEditing] = useState<Record<string, unknown>>();
   const [cursor, setCursor] = useState<string | undefined>();
   const q = useQuery({
     queryKey: ["admin-clusters", cursor],
@@ -141,7 +183,11 @@ export function ClustersPage() {
         title="集群接入"
         description="登记与核对运行集群；登记需要管理验证，凭据只保存在引用后端。"
       />
-      <QueryState loading={q.isPending} error={q.error} retry={() => void q.refetch()}>
+      <QueryState
+        loading={q.isPending}
+        error={q.error}
+        retry={() => void q.refetch()}
+      >
         <Surface title="已登记集群">
           <EnvelopeMeta value={meta} />
           <DataTable
@@ -152,6 +198,15 @@ export function ClustersPage() {
               { title: "显示名称", render: (_, r) => text(r.displayName) },
               { title: "集群 UID", render: (_, r) => text(r.clusterUid) },
               { title: "集群 ID", render: (_, r) => text(r.clusterId) },
+              { title: "修订号", render: (_, r) => text(record(r).revision) },
+              {
+                title: "操作",
+                render: (_, r) => (
+                  <Button onClick={() => setEditing(record(r))}>
+                    编辑登记
+                  </Button>
+                ),
+              },
             ]}
           />
           <div className="pagination">
@@ -166,11 +221,27 @@ export function ClustersPage() {
             </Button>
           </div>
         </Surface>
+        {editing && (
+          <Button onClick={() => setEditing(undefined)}>取消编辑</Button>
+        )}
         <RegisterCluster
-          done={() =>
-            void client.invalidateQueries({ queryKey: ["admin-clusters"] })
+          key={
+            editing
+              ? text(editing.clusterId) + ":" + text(editing.revision)
+              : "new"
           }
+          existing={editing}
+          done={() => {
+            setEditing(undefined);
+            void client.invalidateQueries({ queryKey: ["admin-clusters"] });
+            void client.invalidateQueries({ queryKey: ["config-clusters"] });
+            void auth.refresh();
+          }}
         />
+        <p className="muted">
+          登记信息不代表连接或采集已通过；修改 API
+          凭据引用后，以来源的权限、凭据和采集观测为准。
+        </p>
       </QueryState>
     </>
   );

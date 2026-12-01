@@ -26,12 +26,32 @@ func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 	if initial == nil {
 		return func() {}, nil
 	}
+	if pool == nil {
+		return nil, errors.New("source runtime persistence required")
+	}
+	managed, err := newManagedSourceLoader(pool)
+	if err != nil {
+		return nil, err
+	}
+	failed := true
+	defer func() {
+		if failed {
+			managed.Close()
+		}
+	}()
+	if err = managed.Apply(ctx, initial); err != nil {
+		return nil, err
+	}
 	if err = reconcileSP04Registrations(ctx, pool, initial); err != nil {
 		return nil, err
 	}
 	run, cancel := context.WithCancel(ctx)
 	start := func(config *SP04Config) (func(), error) {
-		return startSP04Worker(run, pool, archive, runtime, config, auditVerifier...)
+		stop, err := startSP04Worker(run, pool, archive, runtime, config, auditVerifier...)
+		if err == nil {
+			managed.Prune(config)
+		}
+		return stop, err
 	}
 	stop, err := start(initial)
 	if err != nil {
@@ -56,6 +76,9 @@ func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 				err = errors.New("source runtime boundary changed")
 			}
 			if err == nil {
+				err = managed.Apply(run, current)
+			}
+			if err == nil {
 				err = reconcileSP04Registrations(run, pool, current)
 			}
 			return current, err
@@ -72,7 +95,8 @@ func StartSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 		})
 	}()
 	var once sync.Once
-	return func() { once.Do(cancel); <-done }, nil
+	failed = false
+	return func() { once.Do(cancel); <-done; managed.Close() }, nil
 }
 
 // Source bindings may change; the service's identity, route, archive and phase

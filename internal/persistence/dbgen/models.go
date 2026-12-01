@@ -1263,6 +1263,20 @@ type PlatformRoleBinding struct {
 	UpdatedAt       pgtype.Timestamptz `json:"updated_at"`
 }
 
+type PlatformSourceConnectionMaterial struct {
+	TenantID           pgtype.UUID        `json:"tenant_id"`
+	SourceID           pgtype.UUID        `json:"source_id"`
+	MaterialID         pgtype.UUID        `json:"material_id"`
+	CredentialRevision int64              `json:"credential_revision"`
+	AuthRef            string             `json:"auth_ref"`
+	Endpoint           string             `json:"endpoint"`
+	Mode               string             `json:"mode"`
+	Envelope           []byte             `json:"envelope"`
+	SourceScope        []byte             `json:"source_scope"`
+	CreatedBy          string             `json:"created_by"`
+	CreatedAt          pgtype.Timestamptz `json:"created_at"`
+}
+
 type PlatformSourceCredentialObservation struct {
 	TenantID           pgtype.UUID        `json:"tenant_id"`
 	ObservationID      pgtype.UUID        `json:"observation_id"`

@@ -18,6 +18,7 @@ import (
 	"ops-platform/internal/audit"
 	"ops-platform/internal/auth"
 	platformcrypto "ops-platform/internal/crypto"
+	"ops-platform/internal/egress"
 	"ops-platform/internal/modelconnection"
 	"ops-platform/internal/persistence"
 )
@@ -96,31 +97,11 @@ func EndpointDigest(endpoint string) string {
 // AllowedCIDRs accepts literal addresses only; the guarded dialer resolves once
 // and connects only to matching addresses. An empty list denies everything.
 func AllowedCIDRs(raw string) (func(string) bool, error) {
-	allow := func(string) bool { return false }
-	if raw == "" {
-		return allow, nil
+	allowed, err := egress.AllowedCIDRs(raw)
+	if err != nil {
+		return nil, ErrInvalidInput
 	}
-	var ranges []*net.IPNet
-	for _, item := range strings.Split(raw, ",") {
-		_, network, err := net.ParseCIDR(strings.TrimSpace(item))
-		if err != nil {
-			return nil, ErrInvalidInput
-		}
-		ranges = append(ranges, network)
-	}
-	return func(host string) bool {
-		host = strings.Trim(host, "[]")
-		ip := net.ParseIP(host)
-		if ip == nil {
-			return false
-		}
-		for _, network := range ranges {
-			if network.Contains(ip) {
-				return true
-			}
-		}
-		return false
-	}, nil
+	return allowed, nil
 }
 
 func validSeverities(values []string) bool {

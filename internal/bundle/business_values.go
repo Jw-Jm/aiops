@@ -75,6 +75,26 @@ func ReadBusinessValues(r io.Reader) (BusinessValues, error) {
 	if json.Unmarshal(encoded, &document) != nil {
 		return BusinessValues{}, errors.New("business values invalid")
 	}
+	if managed := object(document, "managedSources"); managed != nil {
+		if cidrs, ok := managed["allowedCIDRs"]; ok {
+			if _, err := privateCIDRs(cidrs, false); err != nil {
+				return BusinessValues{}, err
+			}
+		}
+		key := textValue(managed, "transitKey")
+		if key != "" {
+			for _, reserved := range []string{"evidence-archive", "audit-signing", "investigation-signing", textValue(object(document, "notifications"), "transitKey"), textValue(object(document, "humanAuth"), "mfaTransitKey"), textValue(object(document, "humanAuth"), "modelTransitKey")} {
+				if key == reserved {
+					return BusinessValues{}, errors.New("managed source Transit key must be dedicated")
+				}
+			}
+			cidrs, _ := managed["allowedCIDRs"].([]any)
+			ports, _ := managed["allowedPorts"].([]any)
+			if len(cidrs) == 0 || len(ports) == 0 {
+				return BusinessValues{}, errors.New("managed sources require explicit egress CIDRs and ports")
+			}
+		}
+	}
 	if err := validateCollection(BusinessValues{values: document}); err != nil {
 		return BusinessValues{}, err
 	}
@@ -371,6 +391,9 @@ func applyBusinessValues(values map[string]any, b BusinessValues, images map[str
 	}
 	for _, name := range []string{"sp04", "sp05", "sp06"} {
 		values[name] = b.values[name]
+	}
+	if managed := object(b.values, "managedSources"); managed != nil {
+		values["managedSources"] = managed
 	}
 	sp06 := map[string]any{}
 	for k, v := range object(b.values, "sp06") {

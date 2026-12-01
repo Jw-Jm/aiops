@@ -1,3 +1,5 @@
+import { SourceConnectionEditor } from "../../features/sources/SourceConnectionEditor";
+import { SourceRegistrationEditor } from "../../features/sources/SourceRegistrationEditor";
 import { PermissionStatus } from "../../features/sources/PermissionStatus";
 import { CollectionStatus } from "../../features/sources/CollectionStatus";
 import { CredentialStatus } from "../../features/sources/CredentialStatus";
@@ -67,6 +69,9 @@ export function AdminPage({
   );
   const clusterScoped = section === "sources";
   const auth = useAuth();
+  const [sourceEditor, setSourceEditor] = useState<
+    "create" | "edit" | "connection"
+  >();
   const [sourceAction, setSourceAction] = useState<
     "update" | "rollback" | "rotate"
   >("update");
@@ -189,6 +194,7 @@ export function AdminPage({
     setStepExpires("");
     setRotateAuthRef("");
     setRotateRecorded(undefined);
+    setSourceEditor(undefined);
   }, [configClusterUid, configGeneration]);
   const cursor = url.get("cursor") || undefined;
   const query = useQuery({
@@ -282,7 +288,13 @@ export function AdminPage({
           sourceOptions(),
         ),
       ),
-    onSuccess: () => void query.refetch(),
+    onSuccess: (response) => {
+      const current = record(record(response).data);
+      setSelected(current);
+      setRevision(Number(current.revision));
+      setStatus(current.status as "active" | "disabled");
+      void query.refetch();
+    },
   });
   const rotate = useMutation({
     mutationFn: () =>
@@ -294,6 +306,9 @@ export function AdminPage({
         ),
       ),
     onSuccess: (response) => {
+      const current = record(record(response).data);
+      setSelected(current);
+      setRevision(Number(current.revision));
       setRotateRecorded(
         Number(text(record(record(response).data).credentialRevision)) ||
           undefined,
@@ -372,6 +387,50 @@ export function AdminPage({
           { key: "audit", label: "审计" },
         ]}
       />
+      {section === "sources" && configCluster && (
+        <Button onClick={() => setSourceEditor("create")}>新建数据来源</Button>
+      )}
+      {section === "sources" &&
+        sourceEditor &&
+        sourceEditor !== "connection" &&
+        configCluster &&
+        (sourceEditor === "create" || selected) && (
+          <SourceRegistrationEditor
+            key={
+              sourceEditor +
+              ":" +
+              configCluster.clusterUid +
+              ":" +
+              (sourceEditor === "edit" ? sourceId + ":" + revision : "new")
+            }
+            cluster={configCluster}
+            existing={sourceEditor === "edit" ? selected : undefined}
+            done={(saved) => {
+              if (sourceEditor === "create") {
+                setSelected(saved);
+                setRevision(Number(saved.revision));
+                setSourceEditor("connection");
+              } else {
+                setSourceEditor(undefined);
+                setSelected(undefined);
+              }
+              void query.refetch();
+            }}
+            cancel={() => setSourceEditor(undefined)}
+          />
+        )}
+      {section === "sources" && sourceEditor === "connection" && selected && (
+        <SourceConnectionEditor
+          key={sourceId + ":" + revision}
+          source={selected}
+          done={() => {
+            setSourceEditor(undefined);
+            setSelected(undefined);
+            void query.refetch();
+          }}
+          cancel={() => setSourceEditor(undefined)}
+        />
+      )}
       {section === "sources" && (
         <p className="muted">
           登记启用不等于连接或准入通过。采集观测仅核对当前修订的 Kubernetes
@@ -417,6 +476,9 @@ export function AdminPage({
                     type="link"
                     onClick={() => {
                       setSelected(r);
+                      setSourceEditor(undefined);
+                      setRotateAuthRef("");
+                      setRotateRecorded(undefined);
                       if (
                         section === "sources" &&
                         ["active", "disabled"].includes(text(r.status))
@@ -445,6 +507,17 @@ export function AdminPage({
               },
               ...(section === "sources"
                 ? [
+                    {
+                      title: "只读查询准入",
+                      render: (_: unknown, row: Record<string, unknown>) => (
+                        <span>
+                          {record(row.queryCapability).verification ===
+                          "verified"
+                            ? "当前修订已核验"
+                            : "尚无有效准入证明"}
+                        </span>
+                      ),
+                    },
                     {
                       title: "只读权限核验",
                       render: (_: unknown, row: Record<string, unknown>) => (
@@ -503,13 +576,19 @@ export function AdminPage({
           <StepUpControl onReady={setStepExpires} />
         </section>
       )}
-      {selected && (
+      {selected && !sourceEditor && (
         <section className="section">
           <h3>已选择配置</h3>
           <Details value={selected} />
           {section === "sources" && (
             <>
               <h4>来源变更影响范围</h4>
+              <Button onClick={() => setSourceEditor("connection")}>
+                配置连接与凭据
+              </Button>
+              <Button onClick={() => setSourceEditor("edit")}>
+                编辑来源范围
+              </Button>
               <Details
                 value={{
                   scope: selected.dataScopeMapping,
@@ -526,7 +605,7 @@ export function AdminPage({
                   showIcon
                   type="warning"
                   title={`凭据轮换已登记（凭据修订 ${rotateRecorded}），尚未生效`}
-                  description="登记只更新引用与修订；运行配置与凭据材料更新并被采集器核对前，该来源采集保持停止。请以“凭据生效”列显示的运行生效修订为准，保存成功不代表新凭据已生效。"
+                  description="登记只更新引用与修订。请通过“配置连接与凭据”提交新材料；运行端会自动核对并装载，以“凭据生效”列为准，保存成功不代表采集已恢复。"
                 />
               )}
             </>
@@ -551,11 +630,7 @@ export function AdminPage({
               <Space wrap className="status-note">
                 <label>
                   已读取的修订号{" "}
-                  <InputNumber
-                    min={1}
-                    value={revision}
-                    onChange={(v) => setRevision(v ?? 1)}
-                  />
+                  <InputNumber min={1} value={revision} disabled />
                 </label>
                 <Select
                   aria-label="来源新状态"

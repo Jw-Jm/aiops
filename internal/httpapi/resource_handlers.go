@@ -21,12 +21,14 @@ import (
 	"ops-platform/internal/observability"
 	"ops-platform/internal/persistence"
 	"ops-platform/internal/resource"
+	"ops-platform/internal/source"
 	"strconv"
 	"strings"
 	"time"
 )
 
 type SP04Handlers struct {
+	SourceConnections    *source.ConnectionService
 	AuditEndpoint        string
 	AuditEndpointAllowed func(string) bool
 	Action               *ActionHandlers

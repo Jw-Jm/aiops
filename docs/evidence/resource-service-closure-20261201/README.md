@@ -162,3 +162,23 @@ Kubernetes 凭据“生效”投影改为复用当前修订、范围及有效期
 失败尝试保留：第一次补充夹具只修改 SQL namespace，未同步 JSON payload，已同时修正；扩展下钻夹具起初省略原生 scope 合同必需的 namespaces 字段，改为显式空数组；空 namespace 选择会继承当前来源授权范围，因此最终以 apps 加集群对象为原范围、other 为越界反例。首轮相关回归另遇真实归档地址未配置，最终选择明确排除此真实来源门禁，未改测试为跳过/通过。全部命令、排除清单、来源哈希和边界见检查点。
 
 尚未通过的是独立的真实分析器/Kubernetes 故障注入/归档来源验收，逐项列在检查点 excludedFromSelection；子进程专用入口由已通过的 SIGKILL 父用例调用，不单独执行。本专项不替代全项目全量回归、页面视觉、最终独立复审或唯一候选包 ARM64 安装验收。主环境和现有包未改动，受保护测试库按既有审计保护保留。
+
+## 页面地址与凭据接入、动态运行闭环（2026-12-02）
+
+按用户明确选择实现页面直接接入新来源，不以登记既有来源替代。迁移 86 保存不可变、租户隔离的密封连接材料；API 仅可加密，Worker 仅可解密。新写端点复用原生会话、CSRF、正文绑定二次验证、乐观修订、幂等和审计。完整正文以私有会话密钥绑定，Transit 明文和临时凭据信封均带私有随机 nonce，避免无密钥摘要变成弱密码验证器。现有通知出口防护提取为共用实现，仍禁止代理、跳转和 DNS 二次解析绕过。
+
+Worker 按当前 SQL 修订装载，无需逐来源更改部署配置。未准入的 Kubernetes 在进入候选前单独排除，既有健康配置不变；新来源、重新启用、回滚和材料保存统一检查采集器冲突。停用/换代先退出旧采集器再清理私有明文。来源修订失效后，停止回执仅能关闭该采集器已存在的证明且强制为负面观测，不准许旧采集器继续写成功覆盖。
+
+`source-managed-live-attempt-11/source-managed-live-owner.json` 为最终真实运行门禁：三阶段退出码均为 0，实际隔离 TLS OpenBao、Kubernetes TokenReview 和生产 sealer 工厂验证权限分离及 AAD。实际原生账号 API→受限 SQL→真实 Kubernetes Worker 覆盖 17 类 core list/watch、ConfigMap 同名新 UID、启停重连、凭据轮换、私有旧材料清除、Worker 重启后的新时间点采集与撤权重放拒绝。归档依赖使用缓存准入镜像启动的隔离 SeaweedFS TLS/IAM 测试实例及实际 Transit；不外推为生产保留/灾备验收。另一个租户的明确 TLS 协议夹具仅用于拒绝场景：身份可读、core SSAR 拒绝不会替换健康 CollectorID；单独轮换引用缺材料可写入实际数据库负面回执，健康来源继续工作。这一反例不是第二个真实 Kubernetes 环境。
+
+最终 gate 的 OpenBao 容器及拥有的 Kubernetes namespace/RBAC 已核对 UID 和 owner 后清理，主 namespace UID 未变；实际私钥/JWT/root token 与公开证据逐项比对未发现匹配。含审计/保护归档的测试数据库与测试归档按既有保护规则保留，不绕过清理门禁。没有触碰主环境的业务配置、数据或密钥。
+
+`source-maintenance-browser-attempt-05/report.json` 为首次完整通过的真实 Chrome→原生 Foundation→隔离 SQL：新建待验证、范围编辑、启停、回滚、引用轮换、集群版本编辑及刷新持久化，另直接填写 HTTPS/CA/用户名/密码，修改材料使旧证明失效，提交成功后凭据不回显。最后当前构建的 attempt-06 重复验收也已完整通过。连接探测为明确的 TLS Basic 协议夹具、封存为内存保护器，不称其为真实 Victoria 或真实 Transit；真实封存由上述独立 live gate 证明。截图为浏览器交互记录，visual 仍 not_verified。
+
+`source-final-integration-race.log` 为迁移 86 下的六组顶层专项（七个终态）回归，包括源修订/审计、材料原子性、四种激活入口防接管、运行重绑定、引用材料绑定、历史停止覆盖及跨租户保护。`source-managed-query-sql-final.log` 补充固定矩阵协议正例：空数据不能准入；真实隔离 SQL 只对完全匹配当前端点/修订/范围的有效证明投影 verified，轮换不继承旧准入。这不是实际 Victoria 后端验收。动态查询的正例 UID 来自已观测资源，不凭空构造或用空数据放行；分析模板和 L7 不自动准入。
+
+`source-web-final-tests.log` 为 422 项全量前端测试通过；最后 UI 原生限制调整另经类型检查与四文件定向复验。`source-go-final-noncapacity.log` 为本地标准单元范围通过，明确排除 Makefile 既定容量/原生门禁；早先误含容量的 `source-go-final.log` 因主动终止大规模 graph 用例记录失败，不改写该日志。相关竞态与合同/Chart 渲染、生成一致性分别见 `source-final-related-race.log`、`source-contract-final.log` 和 `source-check-generated-final.log`。
+
+独立只读复审发现并修复三项真实问题：未准入来源拖停全部旧来源、临时凭据缺随机绑定形成密码指纹、缺材料观测违反数据库约束。最终复验未发现剩余代码阻断，具体依据见 `managed-source-review-20261202.md`。失败记录均保留：浏览器 01/02 的验证路径、03 的重复验证表单；live 01—06 的引导/raft/TokenReview 夹具问题，07 的归档依赖遗漏，08 的停止覆盖缺陷，09 的验收 SQL 误用审计列名；10 为修复前新增隔离反例前的通过记录，11 才是最终反例齐全的门禁。
+
+此检查点不宣称整个 L04 或整批完成。页面像素、外部 VictoriaLogs/DeepFlow/Redfish live、组件检查/受控补装及整批余项保留，迁移源准入在唯一候选制包时更新。尚未重建发布包或切换主环境；AMD64、KubeVirt/CDI、Trace、PyRCA、生产 HA/灾备继续延期。准备与使用条件见 `docs/release/managed-source-connections.md`。

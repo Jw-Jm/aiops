@@ -11,6 +11,10 @@ import (
 	"strings"
 )
 
+func nativeSourceConnectionWrite(method, path string) bool {
+	return method == http.MethodPost && strings.HasPrefix(path, "/api/v1/admin/source-registrations/") && strings.HasSuffix(path, "/connection")
+}
+
 func nativePasswordWrite(method, path string) bool {
 	return method == http.MethodPost && (path == "/api/v1/admin/users" || strings.HasPrefix(path, "/api/v1/admin/users/") && strings.HasSuffix(path, "/password:reset"))
 }
@@ -25,20 +29,28 @@ func nativeBoundWriteBody(csrf, method, path string, body []byte) ([]byte, error
 	if err != nil {
 		return nil, err
 	}
-	if !nativePasswordWrite(method, path) {
+	if !nativePasswordWrite(method, path) && !nativeSourceConnectionWrite(method, path) {
 		return canonical, nil
 	}
 	if len(csrf) < 16 {
 		return nil, errors.New("verified session CSRF secret required")
 	}
+	if nativeSourceConnectionWrite(method, path) {
+		mac := hmac.New(sha256.New, []byte(csrf))
+		mac.Write(canonical)
+		return []byte("hmac-sha256:" + hex.EncodeToString(mac.Sum(nil))), nil
+	}
 	var value map[string]any
 	if err := json.Unmarshal(canonical, &value); err != nil {
 		return nil, err
 	}
-	if password, ok := value["initialPassword"].(string); ok {
-		mac := hmac.New(sha256.New, []byte(csrf))
-		mac.Write([]byte(password))
-		value["initialPassword"] = "hmac-sha256:" + hex.EncodeToString(mac.Sum(nil))
+	keys := []string{"initialPassword"}
+	for _, field := range keys {
+		if password, ok := value[field].(string); ok {
+			mac := hmac.New(sha256.New, []byte(csrf))
+			mac.Write([]byte(password))
+			value[field] = "hmac-sha256:" + hex.EncodeToString(mac.Sum(nil))
+		}
 	}
 	body, err = json.Marshal(value)
 	if err != nil {

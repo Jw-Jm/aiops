@@ -10,4 +10,5 @@ export type SourceRegistrationQueryCapabilityState = typeof SourceRegistrationQu
 
 export const SourceRegistrationQueryCapabilityState = {
   disabled: 'disabled',
+  enabled: 'enabled',
 } as const;

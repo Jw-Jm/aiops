@@ -9,6 +9,7 @@ import { setNativeCredentials } from "../src/api/client";
 vi.mock("../src/auth/AuthProvider", () => ({
   useAuth: () => ({
     authMode: "native",
+    refresh: vi.fn(async () => {}),
     nativeSession: {
       sessionRef: "session:fixture",
       revocation: { sessionVersion: 1 },
@@ -37,6 +38,11 @@ const cluster = {
   clusterId: "019a0000-0000-7000-8000-0000000000c1",
   clusterUid: "fixture-cluster",
   displayName: "生产集群",
+  revision: 3,
+  apiEndpointRef: "openbao://clusters/fixture/api",
+  distribution: "kubeadm",
+  actualVersions: { kubernetes: "v1.31.2", other: "v2.0.0" },
+  capabilities: { kubernetes: true, kubevirt: false, logs: false },
 };
 
 beforeEach(() => {
@@ -57,7 +63,9 @@ beforeEach(() => {
 function renderPage() {
   render(
     <QueryClientProvider
-      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
     >
       <ClustersPage />
     </QueryClientProvider>,
@@ -101,6 +109,36 @@ it("registers a cluster after step-up verification", async () => {
         apiEndpointRef: "openbao://clusters/edge-01/api",
         actualVersions: { kubernetes: "v1.31.2" },
         capabilities: { kubernetes: true },
+      },
+      expect.anything(),
+    ),
+  );
+});
+
+it("edits metadata with a frozen revision and preserves extra metadata and stable identity", async () => {
+  renderPage();
+  fireEvent.click(await screen.findByRole("button", { name: "编辑登记" }));
+  expect(screen.getByLabelText("集群 UID")).toBeDisabled();
+  fireEvent.change(screen.getByLabelText("显示名称"), {
+    target: { value: "更名集群" },
+  });
+  fireEvent.change(screen.getByLabelText("Kubernetes 版本"), {
+    target: { value: "v1.32.0" },
+  });
+  fireEvent.click(screen.getByText("fixture verification"));
+  const submit = screen.getByRole("button", { name: "保存集群登记" });
+  await waitFor(() => expect(submit).toBeEnabled());
+  fireEvent.click(submit);
+  await waitFor(() =>
+    expect(createCluster).toHaveBeenCalledWith(
+      {
+        clusterUid: cluster.clusterUid,
+        displayName: "更名集群",
+        distribution: cluster.distribution,
+        apiEndpointRef: cluster.apiEndpointRef,
+        capabilities: cluster.capabilities,
+        expectedRevision: 3,
+        actualVersions: { kubernetes: "v1.32.0", other: "v2.0.0" },
       },
       expect.anything(),
     ),

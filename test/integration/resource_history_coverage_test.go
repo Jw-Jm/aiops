@@ -164,6 +164,19 @@ func TestResourceHistoryCoverageDatabaseAndRoles(t *testing.T) {
 			if _, err := db.ExecContext(ctx, `UPDATE platform.source_registrations SET status='disabled',revision=revision+1 WHERE tenant_id=$1 AND source_id=$2`, b.TenantID, b.SourceID); err != nil {
 				t.Fatal(err)
 			}
+			closing := resourcestore.Repository{Pool: worker, ExpectedRevision: 1, BackendLogicalID: "sp05-native", CollectorID: collector, CoverageKind: "stop"}
+			gvr := kubernetes.GVR{Version: "v1", Resource: "pods"}
+			if err := closing.ObserveCoverage(ctx, b.TenantID.String(), b.SourceID.String(), gvr, kubernetes.GVRState{WatchConnected: true, WatchContinuous: true}); err != nil {
+				t.Fatal("disabled collector closure rejected", err)
+			}
+			var connected, continuous, unhealthy bool
+			if err := db.QueryRowContext(ctx, `SELECT watch_connected,watch_continuous,has_error FROM platform.resource_observation_coverage WHERE tenant_id=$1 AND source_id=$2 AND collector_id=$3 AND checkpoint_kind='stop'`, b.TenantID, b.SourceID, collector).Scan(&connected, &continuous, &unhealthy); err != nil || connected || continuous || !unhealthy {
+				t.Fatal("stop record attested coverage", err)
+			}
+			closing.CollectorID = uuid.New()
+			if err := closing.ObserveCoverage(ctx, b.TenantID.String(), b.SourceID.String(), gvr, kubernetes.GVRState{}); err == nil {
+				t.Fatal("unknown collector closed another proof")
+			}
 			if _, err := adapter.Invoke(ctx, job, "resource_history", args); err == nil {
 				t.Fatal("withdrawn provenance still readable")
 			}

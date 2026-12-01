@@ -11,6 +11,7 @@ import (
 	"encoding/pem"
 	"net/http"
 	"net/http/httptest"
+	"ops-platform/internal/source"
 	"os"
 	"path/filepath"
 	"strings"
@@ -349,7 +350,7 @@ func clusterIDForTenant(t *testing.T, db *sql.DB, tenant uuid.UUID) uuid.UUID {
 	return id
 }
 
-func newNotificationFoundation(t *testing.T, ctx context.Context, db *sql.DB, apiPool *pgxpool.Pool, workerPool *pgxpool.Pool, tenant uuid.UUID, clusterUID string) notificationFoundation {
+func newNotificationFoundation(t *testing.T, ctx context.Context, db *sql.DB, apiPool *pgxpool.Pool, workerPool *pgxpool.Pool, tenant uuid.UUID, clusterUID string, connections ...*source.ConnectionService) notificationFoundation {
 	t.Helper()
 	sessions, err := identity.NewSessionRepository(apiPool)
 	if err != nil {
@@ -400,7 +401,11 @@ func newNotificationFoundation(t *testing.T, ctx context.Context, db *sql.DB, ap
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler, err := httpapi.NewFoundationHandlerWithNativeMFA(apiPool, authenticator, configregistry.Ed25519TrustStore{}, runtime, &httpapi.SP04Handlers{Pool: apiPool, SigningKey: signingKey, SP05: &httpapi.SP05Handlers{Pool: apiPool, Enabled: true}, Notifications: apiService}, native, nativeMFA)
+	var sourceConnections *source.ConnectionService
+	if len(connections) > 0 {
+		sourceConnections = connections[0]
+	}
+	handler, err := httpapi.NewFoundationHandlerWithNativeMFA(apiPool, authenticator, configregistry.Ed25519TrustStore{}, runtime, &httpapi.SP04Handlers{Pool: apiPool, SigningKey: signingKey, SP05: &httpapi.SP05Handlers{Pool: apiPool, Enabled: true}, Notifications: apiService, SourceConnections: sourceConnections}, native, nativeMFA)
 	if err != nil {
 		t.Fatal(err)
 	}
