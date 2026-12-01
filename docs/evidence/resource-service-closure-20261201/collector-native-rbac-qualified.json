@@ -1,0 +1,22 @@
+{
+  "applicationDeployment": false,
+  "checks": [
+    "Worker has job-control permission but cannot read collection pods",
+    "collector successfully lists pods through the actual Kubernetes API",
+    "collector cannot create jobs, delete pods, read secrets or create roles in the owned namespace",
+    "lower token issued by fixed-name TokenRequest using Worker credential",
+    "no Pod or persistent token Secret created (verified empty namespace inventories)",
+    "Worker can mint only the fixed collector identity; collector cannot mint Worker tokens"
+  ],
+  "cleanup": "verified_absent",
+  "clusterUID": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+  "kind": "actual-kubernetes-collector-rbac",
+  "mainNamespaceIdentityUnchanged": true,
+  "namespace": "ops-collector-check-4130cae3",
+  "namespaceUID": "e89927fb-ccd9-4446-bf75-c85ec7735bec",
+  "owner": "4130cae3-1ab8-4ae3-8b13-1e890e8f09db",
+  "persistentTokenSecret": false,
+  "podsCreated": false,
+  "privateCredentialsPrinted": false,
+  "status": "passed"
+}

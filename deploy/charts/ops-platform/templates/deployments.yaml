@@ -268,8 +268,8 @@ spec:
             sources:
               - serviceAccountToken:
                   path: token
-                  # Short-lived kubelet-rotated token: the collector rereads the
-                  # file per request, so rotation never interrupts collection.
+                  # Kubelet-rotated Worker issuer token; collection uses a separate
+                  # in-memory ops-collector token requested and renewed by the Worker.
                   expirationSeconds: 600
               - configMap:
                   name: kube-root-ca.crt

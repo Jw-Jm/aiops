@@ -113,9 +113,10 @@ type decodedWatch struct {
 	err        error
 }
 type Client struct {
-	base   string
-	http   *http.Client
-	budget *RateBudget
+	credential func(context.Context) (string, error)
+	base       string
+	http       *http.Client
+	budget     *RateBudget
 }
 
 // RateBudget may be shared by separate tenant credentials for the same cluster.
@@ -138,6 +139,19 @@ func NewRateBudget(qps, burst int) (*RateBudget, error) {
 	budget.gate <- struct{}{}
 	return budget, nil
 }
+
+// SetBearerCredential is construction-only; credential refresh precedes pacing
+// so a shared slow refresh cannot release a burst of already-reserved requests.
+func (c *Client) SetBearerCredential(source func(context.Context) (string, error)) error {
+	if source == nil || c.credential != nil {
+		return errors.New("invalid Kubernetes credential source")
+	}
+	c.credential = source
+	return nil
+}
+
+func (b *RateBudget) Wait(ctx context.Context) error { return b.wait(ctx) }
+
 func (c *Client) CloseIdleConnections() { c.http.CloseIdleConnections() }
 
 func (c *Client) ShareRateBudget(b *RateBudget) error {
@@ -160,6 +174,18 @@ func NewClient(base string, client *http.Client, qps, burst int) (*Client, error
 // Burst is conservatively one, below the maximum even after idle periods.
 func (c *Client) Do(ctx context.Context, method, path string, body io.Reader) (*http.Response, error) {
 
+	token := ""
+	if c.credential != nil {
+		var err error
+		token, err = c.credential(ctx)
+		if err != nil {
+			return nil, err
+		}
+		if token == "" || strings.ContainsAny(token, " \t\r\n") {
+			return nil, errors.New("Kubernetes credential unavailable")
+		}
+
+	}
 	parts := strings.Split(strings.TrimPrefix(path, "/apis/coordination.k8s.io/v1/namespaces/"), "/")
 	control := strings.HasPrefix(path, "/apis/coordination.k8s.io/v1/namespaces/") && len(parts) == 3 && parts[0] != "" && parts[1] == "leases" && parts[2] != "" && (method == "GET" || method == "PUT")
 	if err := c.budget.waitClass(ctx, control); err != nil {
@@ -169,6 +195,9 @@ func (c *Client) Do(ctx context.Context, method, path string, body io.Reader) (*
 	req, err := http.NewRequestWithContext(ctx, method, c.base+path, body)
 	if err != nil {
 		return nil, err
+	}
+	if token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
 	}
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")

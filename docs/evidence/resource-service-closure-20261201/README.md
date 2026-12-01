@@ -51,3 +51,16 @@ L04 仍未完成：当前机制不代替凭据验证、声明范围内的只读�
 
 
 本次相关五包（app、Kubernetes、graph、HTTP、source）的竞态单元检查见 `runtime-rebind-unit-scoped-race.log`，均通过。套件选择沿用 Makefile `test-unit` 对容量及 native 测试的明确分离。最初直接按包运行误带 20K 容量测量，确认仍在运行后仅取消本次拥有的该测量进程，保留 `runtime-rebind-unit-race.log` 与 `runtime-rebind-unit-selection.json`，不把容量测量记为通过；随后按仓库既定单元选择重跑通过。没有通过环境变量豁免或修改容量门槛。
+
+
+## 采集身份与 Worker 执行身份隔离
+
+Worker 同时拥有受控执行权限，不能将其身份整体声称为只读。现在本地采集 Chart 为原有 Worker 配置独立 `ops-collector` 身份：Worker 只用挂载的 kubelet 轮换凭据对固定名字申请 600 秒短期 TokenRequest，采集只使用内存中的受限身份，不增加服务、Pod、长期 Token Secret 或依赖。复用原执行凭据签发代码；缓存串行去重，在有效期 2/3 自动续期，签发/主体/期限不匹配时拒绝，不退回 Worker 或匿名身份。真实 JWT 的主体和到期时间须与签发回执一致。签发与采集共用原 QPS 预算，取凭据在采集排队前完成，避免续期解锁后突发发送。旧文件模式仍逐请求读取，32 KiB 上限修正为与有界读取一致；Kubernetes 凭据传输强制 HTTPS。监控挂载文件时明确记录它是“签发方凭据”，不误报为实际采集 Token。
+
+只读资源权限及固定控制租约权限移交给 collector，签发 Role 仅允许 Worker 为固定 collector 创建短期 TokenRequest，不给予 collector 自行签发其他身份的权限。Pod 指标 GET 从全局 ClusterRole 收窄到已声明 namespace 的 Role，节点指标维持集群级 GET。渲染合同验证独立身份、固定签发目标、只读范围、Worker 数量及现有部署数，未用修改 Golden 图来通过。
+
+`collector-native-rbac-final-bound.json`/`.log` 是实际 Orbstack Kubernetes API 验证：在随机新建的自有 namespace 中，只创建 SA/Role/RoleBinding，真实 Worker 凭据可控 Job 而不能读取采集 Pod，真实 collector 能读取 Pod；对创建 Job、删除 Pod、读取 Secret、创建 Role、签发 Worker 凭据等请求的 SelfSubjectAccessReview 为拒绝。来源签发 Role 对 Worker 自签发同样拒绝，固定 collector TokenRequest 实际成功。明确核对该 namespace 无 Pod/Secret，按集群 UID、namespace UID 与 owner 标记清理并确认不存在，主 namespace 身份未变；没有部署应用、创建全局 RBAC或验证所有来源类型。实际租约/17 GVR 全链及最终 Chart/image 组合仍待整批验收。
+
+单元/合同依据见 `collector-unit-contract-race.log`（action/app/Kubernetes/bundle/contract 五包；沿用 Makefile 对容量/native/replay 套件的分离），最终凭据边界补充见 `collector-focused-qualified-race.log` 和 `collector-app-final-race.log`。续期使用内部测试时钟验证，不冒充十分钟实际等待；真实 Kubernetes 记录证明签发、认证和所选权限。首个 native 尝试因未使用导入编译失败，未创建 Kubernetes 对象，日志保留。各次 native 成功尝试均保留各自清理记录，不覆盖失败。
+
+这是凭据隔离检查点，不是 L04 完成：仍需对配置的来源执行准入检查并持久化回执、接通接入与轮换页面及凭据引用材料，完成适用视觉和整批独立复审/发布。未切换主环境包。完整源码绑定与边界见 `collector-credential-checkpoint.json`。

@@ -266,6 +266,10 @@
                 "type": "boolean",
                 "default": false,
                 "description": "Opt in to bounded current-container logs via the registered Kubernetes source; requires namespace-scoped get on pods/log."
+              },
+              "DedicatedCollector": {
+                "type": "boolean",
+                "description": "Use the release-owned ops-collector identity via bounded TokenRequest; localCollector forces this on."
               }
             },
             "additionalProperties": false

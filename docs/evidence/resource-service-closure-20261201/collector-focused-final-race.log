@@ -1,0 +1,31 @@
+=== RUN   TestDedicatedCollectorCachesAndRenewsOnlyItsOwnShortLivedToken
+--- PASS: TestDedicatedCollectorCachesAndRenewsOnlyItsOwnShortLivedToken (0.01s)
+=== RUN   TestDedicatedCollectorNeverUsesWorkerCredentialForCollection
+--- PASS: TestDedicatedCollectorNeverUsesWorkerCredentialForCollection (0.31s)
+=== RUN   TestProjectedTokenRejectsStructurallyValidOversizeJWT
+--- PASS: TestProjectedTokenRejectsStructurallyValidOversizeJWT (0.00s)
+=== RUN   TestCollectorRejectsPlaintextBeforeCredentialAccess
+--- PASS: TestCollectorRejectsPlaintextBeforeCredentialAccess (0.00s)
+=== RUN   TestDedicatedCollectorActualKubernetesRBAC
+    sp04_collector_native_test.go:24: explicit owned native RBAC opt-in required
+--- SKIP: TestDedicatedCollectorActualKubernetesRBAC (0.00s)
+=== RUN   TestDedicatedCollectorProjectionLogIdentifiesIssuer
+--- PASS: TestDedicatedCollectorProjectionLogIdentifiesIssuer (0.00s)
+PASS
+ok  	ops-platform/internal/app	2.675s
+=== RUN   TestCredentialRefreshDoesNotReserveCollectionPacingSlots
+--- PASS: TestCredentialRefreshDoesNotReserveCollectionPacingSlots (0.05s)
+=== RUN   TestMissingBearerCredentialDoesNotSendAnonymousRequests
+--- PASS: TestMissingBearerCredentialDoesNotSendAnonymousRequests (0.00s)
+PASS
+ok  	ops-platform/internal/integrations/kubernetes	3.060s
+=== RUN   TestServiceAccountTokenValidationAndPrivateResult
+=== RUN   TestServiceAccountTokenValidationAndPrivateResult/bounded
+=== RUN   TestServiceAccountTokenValidationAndPrivateResult/expired
+=== RUN   TestServiceAccountTokenValidationAndPrivateResult/long_lived
+--- PASS: TestServiceAccountTokenValidationAndPrivateResult (0.00s)
+    --- PASS: TestServiceAccountTokenValidationAndPrivateResult/bounded (0.00s)
+    --- PASS: TestServiceAccountTokenValidationAndPrivateResult/expired (0.00s)
+    --- PASS: TestServiceAccountTokenValidationAndPrivateResult/long_lived (0.00s)
+PASS
+ok  	ops-platform/internal/action	3.012s

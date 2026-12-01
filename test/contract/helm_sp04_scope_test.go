@@ -75,6 +75,7 @@ func testSP04CollectorRBAC(t *testing.T, namespaces []string) {
 	decoder := yaml.NewDecoder(strings.NewReader(string(output)))
 	var policies []sp04PolicyResource
 	var projectedTokens []int64
+	issuerPolicies := 0
 	for {
 		var resource struct {
 			Kind     string `yaml:"kind"`
@@ -131,6 +132,25 @@ func testSP04CollectorRBAC(t *testing.T, namespaces []string) {
 		}
 		switch resource.Kind {
 		case "Role", "ClusterRole", "RoleBinding", "ClusterRoleBinding":
+			if resource.Metadata.Name == "ops-sp04-collector-token" {
+				issuerPolicies++
+				if resource.Metadata.Namespace != "ops-task" {
+					t.Fatal("collector issuer escaped release namespace")
+				}
+				if resource.Kind == "Role" {
+					if len(resource.Rules) != 1 || strings.Join(resource.Rules[0].APIGroups, ",") != "" || strings.Join(resource.Rules[0].Resources, ",") != "serviceaccounts/token" || strings.Join(resource.Rules[0].ResourceNames, ",") != "ops-collector" || strings.Join(resource.Rules[0].Verbs, ",") != "create" {
+						t.Fatal("collector issuer token scope widened")
+					}
+				} else if resource.Kind == "RoleBinding" {
+					if resource.RoleRef.Kind != "Role" || resource.RoleRef.Name != "ops-sp04-collector-token" || len(resource.Subjects) != 1 || resource.Subjects[0].Kind != "ServiceAccount" || resource.Subjects[0].Name != "ops-worker" || resource.Subjects[0].Namespace != "ops-task" {
+						t.Fatal("collector minting capability leaked to another identity")
+					}
+				} else {
+					t.Fatal("collector token issuance must be namespaced")
+				}
+				continue
+			}
+
 			if strings.Contains(resource.Metadata.Name, "sp04") {
 				policy := sp04PolicyResource{Kind: resource.Kind, RoleRef: resource.RoleRef, Rules: resource.Rules}
 				policy.Metadata.Name = resource.Metadata.Name
@@ -222,13 +242,23 @@ func testSP04CollectorRBAC(t *testing.T, namespaces []string) {
 		for _, policy := range policies {
 			if strings.Contains(policy.Metadata.Name, "sp04-collect") && policy.Metadata.Namespace == namespace {
 				counts[policy.Kind]++
-				if policy.Kind == "RoleBinding" && (policy.RoleRef.Kind != "Role" || policy.RoleRef.Name != policy.Metadata.Name || len(policy.Subjects) != 1 || policy.Subjects[0].Kind != "ServiceAccount" || policy.Subjects[0].Name != "ops-worker" || policy.Subjects[0].Namespace != "ops-task") {
+				if policy.Kind == "RoleBinding" && (policy.RoleRef.Kind != "Role" || policy.RoleRef.Name != policy.Metadata.Name || len(policy.Subjects) != 1 || policy.Subjects[0].Kind != "ServiceAccount" || policy.Subjects[0].Name != "ops-collector" || policy.Subjects[0].Namespace != "ops-task") {
 					t.Fatalf("namespace %s binding targets another identity: %+v", namespace, policy)
 				}
 			}
 		}
 		if counts["Role"] != 1 || counts["RoleBinding"] != 1 {
 			t.Fatalf("namespace %s needs exactly one Role and binding, got %v", namespace, counts)
+		}
+	}
+	if issuerPolicies != 2 {
+		t.Fatalf("expected fixed collector token Role/RoleBinding, got %d", issuerPolicies)
+	}
+	for _, policy := range policies {
+		if policy.Kind == "RoleBinding" || policy.Kind == "ClusterRoleBinding" {
+			if len(policy.Subjects) != 1 || policy.Subjects[0].Kind != "ServiceAccount" || policy.Subjects[0].Name != "ops-collector" || policy.Subjects[0].Namespace != "ops-task" {
+				t.Fatalf("collection permission assigned to noncollector: %+v", policy)
+			}
 		}
 	}
 	var leaseRole *sp04PolicyResource

@@ -51,7 +51,7 @@ func readProjectedToken(path string) (string, error) {
 	}
 	defer file.Close()
 	raw, err := io.ReadAll(io.LimitReader(file, (32<<10)+1))
-	if err != nil || len(raw) == 0 || len(raw) > 64<<10 {
+	if err != nil || len(raw) == 0 || len(raw) > 32<<10 {
 		return "", errors.New("cluster collection credential invalid")
 	}
 	token := strings.TrimSpace(string(raw))
@@ -106,13 +106,17 @@ func observeProjection(path string) (projectionMetadata, error) {
 func watchClusterCredential(ctx context.Context, logger *slog.Logger, cluster SP04Cluster) {
 	previous := projectionMetadata{}
 	previousErr := ""
+	rotatedMessage, unavailableMessage := "Cluster collection credential rotated", "Cluster collection credential unavailable"
+	if cluster.DedicatedCollector {
+		rotatedMessage, unavailableMessage = "Collector issuer credential rotated", "Collector issuer credential unavailable"
+	}
 	check := func() {
 		metadata, err := observeProjection(cluster.TokenFile)
 		if err != nil {
 			if previousErr != err.Error() {
 				previousErr = err.Error()
 				if logger != nil {
-					logger.WarnContext(ctx, "Cluster collection credential unavailable", slog.String("clusterUid", cluster.ClusterUID), slog.String("reason", err.Error()))
+					logger.WarnContext(ctx, unavailableMessage, slog.String("clusterUid", cluster.ClusterUID), slog.String("reason", err.Error()))
 				}
 			}
 			return
@@ -123,7 +127,7 @@ func watchClusterCredential(ctx context.Context, logger *slog.Logger, cluster SP
 		}
 		previous = metadata
 		if logger != nil {
-			logger.InfoContext(ctx, "Cluster collection credential rotated", slog.String("clusterUid", cluster.ClusterUID), slog.String("digestPrefix", metadata.DigestPrefix), slog.Time("issuedAt", metadata.IssuedAt), slog.Time("expiresAt", metadata.ExpiresAt), slog.Time("fileModifiedAt", metadata.ModTime))
+			logger.InfoContext(ctx, rotatedMessage, slog.String("clusterUid", cluster.ClusterUID), slog.String("digestPrefix", metadata.DigestPrefix), slog.Time("issuedAt", metadata.IssuedAt), slog.Time("expiresAt", metadata.ExpiresAt), slog.Time("fileModifiedAt", metadata.ModTime))
 		}
 	}
 	check()

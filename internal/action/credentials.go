@@ -60,18 +60,11 @@ func (c ExecutionCredentials) Issue(ctx context.Context, p Profile, b Binding, p
 		// remain short-lived (at most the 900-second Profile cap), with fixed SA RBAC
 		// and no persistent token Secret. SSH certificates retain the stricter timeout cap.
 		tokenSeconds := max(600, b.Options.TimeoutSeconds)
-		var out struct {
-			Status struct {
-				Token   string    `json:"token"`
-				Expires time.Time `json:"expirationTimestamp"`
-			} `json:"status"`
+		token, err := c.Kubernetes.ServiceAccountToken(ctx, parts[1], parts[2], tokenSeconds)
+		if err != nil {
+			return RunnerCredentials{}, err
 		}
-		input := map[string]any{"apiVersion": "authentication.k8s.io/v1", "kind": "TokenRequest", "spec": map[string]any{"expirationSeconds": tokenSeconds}}
-		err := c.Kubernetes.coreRequest(ctx, "POST", "/api/v1/namespaces/"+parts[1]+"/serviceaccounts/"+parts[2]+"/token", input, &out)
-		if err != nil || out.Status.Token == "" || !out.Status.Expires.After(time.Now()) || out.Status.Expires.After(time.Now().Add(time.Duration(tokenSeconds)*time.Second+30*time.Second)) {
-			return RunnerCredentials{}, ErrDenied
-		}
-		return RunnerCredentials{Kubernetes: &KubeCredential{Endpoint: c.Kubernetes.Endpoint, CA: c.KubernetesCA, Token: out.Status.Token, Namespace: p.Namespace}}, nil
+		return RunnerCredentials{Kubernetes: &KubeCredential{Endpoint: c.Kubernetes.Endpoint, CA: c.KubernetesCA, Token: token.Token, Namespace: p.Namespace}}, nil
 	case "ssh_user", "ssh_root":
 		if c.SSHCA == nil {
 			return RunnerCredentials{}, ErrDenied

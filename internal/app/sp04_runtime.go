@@ -17,6 +17,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"ops-platform/internal/action"
 	"ops-platform/internal/analytics"
 	"ops-platform/internal/auth"
 	"ops-platform/internal/contract"
@@ -37,6 +38,7 @@ import (
 )
 
 type SP04Cluster struct {
+	DedicatedCollector                                                                                     bool   `json:",omitempty"`
 	SourceScopeDigest                                                                                      string `json:"-"`
 	Tenant, ClusterUID, SourceID, BackendLogicalID, Endpoint, CAFile, TokenFile, LeaseNamespace, LeaseName string
 	// Namespaces is the exact namespace scope of the registered source. It is
@@ -277,6 +279,10 @@ func (t tokenTransport) RoundTrip(r *http.Request) (*http.Response, error) {
 var nativeClusterRateBudgets sync.Map
 
 func clusterClient(c SP04Cluster) (*kubernetes.Client, error) {
+	endpoint, err := url.Parse(c.Endpoint)
+	if err != nil || endpoint.Scheme != "https" {
+		return nil, errors.New("Kubernetes collection requires HTTPS")
+	}
 	raw, err := os.ReadFile(c.CAFile)
 	if err != nil {
 		return nil, err
@@ -296,18 +302,39 @@ func clusterClient(c SP04Cluster) (*kubernetes.Client, error) {
 	if qps > 10 || burst > 25 {
 		return nil, errors.New("SP04 two-worker cluster budget requires QPS<=10 and burst<=25 per worker")
 	}
-	client, err := kubernetes.NewClient(c.Endpoint, &http.Client{Transport: clusterCredentialTransport{transport, c.TokenFile}, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, qps, burst)
-	if err != nil {
-		return nil, err
-	}
 	budget, err := kubernetes.NewRateBudget(qps, burst)
 	if err != nil {
 		return nil, err
 	}
 	shared, _ := nativeClusterRateBudgets.LoadOrStore(c.ClusterUID, budget)
-	if err = client.ShareRateBudget(shared.(*kubernetes.RateBudget)); err != nil {
+	pacing := shared.(*kubernetes.RateBudget)
+	var dataTransport http.RoundTripper = clusterCredentialTransport{transport, c.TokenFile}
+	var credential func(context.Context) (string, error)
+	if c.DedicatedCollector {
+		if !validNamespaceName(c.LeaseNamespace) {
+			return nil, errors.New("collector identity namespace invalid")
+		}
+		issuer, err := action.NewKubernetesREST(c.Endpoint, c.CAFile, c.TokenFile)
+		if err != nil {
+			return nil, err
+		}
+		issuer.Client.Transport = collectorIssuerTransport{base: issuer.Client.Transport, budget: pacing}
+		credential = newCollectorCredential(issuer, c.LeaseNamespace).Token
+		dataTransport = collectorDataTransport{base: transport, issuer: issuer.Client}
+	}
+	client, err := kubernetes.NewClient(c.Endpoint, &http.Client{Transport: dataTransport, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, qps, burst)
+	if err != nil {
 		return nil, err
 	}
+	if err = client.ShareRateBudget(pacing); err != nil {
+		return nil, err
+	}
+	if credential != nil {
+		if err = client.SetBearerCredential(credential); err != nil {
+			return nil, err
+		}
+	}
+
 	return client, nil
 }
 

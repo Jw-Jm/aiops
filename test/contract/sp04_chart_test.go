@@ -32,6 +32,7 @@ func TestSP04ChartUsesExistingWorkerAndSeparateCredentials(t *testing.T) {
 	deployments := 0
 	foundRuntime := false
 	foundIngress := false
+	foundCollectorIdentity := false
 	for {
 		var obj map[string]any
 		err := decoder.Decode(&obj)
@@ -54,6 +55,13 @@ func TestSP04ChartUsesExistingWorkerAndSeparateCredentials(t *testing.T) {
 				if json.Unmarshal([]byte(data[process+".json"].(string)), &cfg) != nil {
 					t.Fatal("runtime JSON malformed")
 				}
+				if process == "worker" {
+					clusters := cfg["Clusters"].([]any)
+					if clusters[0].(map[string]any)["DedicatedCollector"] != true {
+						t.Fatal("local collection still uses Worker credential directly")
+					}
+				}
+
 				if process == "api" {
 					if _, exists := cfg["Sources"]; exists {
 						t.Fatal("API received source credentials/config")
@@ -61,6 +69,12 @@ func TestSP04ChartUsesExistingWorkerAndSeparateCredentials(t *testing.T) {
 				}
 			}
 			foundRuntime = true
+		}
+		if kind == "ServiceAccount" && name == "ops-collector" {
+			if obj["automountServiceAccountToken"] != false {
+				t.Fatal("collector mounted a persistent/default token")
+			}
+			foundCollectorIdentity = true
 		}
 		if kind == "Deployment" {
 			deployments++
@@ -106,6 +120,9 @@ func TestSP04ChartUsesExistingWorkerAndSeparateCredentials(t *testing.T) {
 			}
 			foundIngress = true
 		}
+	}
+	if !foundCollectorIdentity {
+		t.Fatal("separate collector identity missing")
 	}
 	if deployments != 3 || !foundRuntime || !foundIngress {
 		t.Fatalf("third service or incomplete wiring: deployments=%d runtime=%v ingress=%v", deployments, foundRuntime, foundIngress)

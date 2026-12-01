@@ -151,3 +151,16 @@ func TestProjectionObservationRecordsOnlyDigestAndValidity(t *testing.T) {
 type roundTripFunc func(*http.Request) (*http.Response, error)
 
 func (f roundTripFunc) RoundTrip(request *http.Request) (*http.Response, error) { return f(request) }
+
+func TestDedicatedCollectorProjectionLogIdentifiesIssuer(t *testing.T) {
+	token := projectedTestToken(t, time.Now(), time.Now().Add(600*time.Second))
+	path := writeCredentialFile(t, token)
+	var buffer strings.Builder
+	logger := slog.New(slog.NewJSONHandler(&buffer, nil))
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	watchClusterCredential(ctx, logger, SP04Cluster{ClusterUID: "owned", TokenFile: path, DedicatedCollector: true})
+	if !strings.Contains(buffer.String(), "Collector issuer credential rotated") || strings.Contains(buffer.String(), token) {
+		t.Fatal("issuer projection was mislabeled or disclosed")
+	}
+}

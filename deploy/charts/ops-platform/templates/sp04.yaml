@@ -13,7 +13,11 @@
 {{- $worker := deepCopy $common }}
 {{- $_ := set $worker "ContextPublicKeyFile" "/etc/sp04/identity/context.pub" }}
 {{- $_ := set $worker "ListenAddress" (printf ":%d" (int .Values.sp04.graphPort)) }}
-{{- $_ := set $worker "Clusters" .Values.sp04.clusters }}
+{{- $clusters := deepCopy .Values.sp04.clusters }}
+{{- if .Values.sp04.kubernetesAPI.localCollector }}
+{{- range $clusters }}{{- $_ := set . "DedicatedCollector" true }}{{- end }}
+{{- end }}
+{{- $_ := set $worker "Clusters" $clusters }}
 {{- $_ := set $worker "Sources" .Values.sp04.sources }}
 {{- range .Values.sp04.clusters }}
 {{- if or (gt (int (.QPS | default 10)) 10) (gt (int (.Burst | default 25)) 25) }}{{ fail "SP04 two-Worker QPS/burst budget exceeded" }}{{- end }}
@@ -78,6 +82,35 @@ spec:
           port: {{ $.Values.sp04.kubernetesAPI.port }}
     {{- end }}
 {{- if .Values.sp04.kubernetesAPI.localCollector }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ops-collector
+  namespace: {{ .Release.Namespace | quote }}
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ops-sp04-collector-token
+  namespace: {{ .Release.Namespace | quote }}
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+rules:
+  - apiGroups: [""]
+    resources: [serviceaccounts/token]
+    resourceNames: [ops-collector]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ops-sp04-collector-token
+  namespace: {{ .Release.Namespace | quote }}
+  labels: {ops.platform.io/release: {{ .Release.Name | quote }}}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: ops-sp04-collector-token}
+subjects: [{kind: ServiceAccount, name: ops-worker, namespace: {{ .Release.Namespace | quote }}}]
 {{- $clusterRead := printf "%s-%s-sp04-cluster-read" .Release.Namespace .Release.Name }}
 {{- $collect := printf "%s-sp04-collect" .Release.Name }}
 {{- $collectionNamespaces := list }}
@@ -88,7 +121,7 @@ spec:
 {{- end }}
 {{- range ($collectionNamespaces | uniq | sortAlpha) }}
 ---
-# Bind only explicitly configured namespaces to the release Worker identity.
+# Bind only explicitly configured namespaces to the separate collector identity.
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -114,6 +147,11 @@ rules:
   - apiGroups: [discovery.k8s.io]
     resources: [endpointslices]
     verbs: [get, list, watch]
+  {{- if $.Values.sp05.enabled }}
+  - apiGroups: [metrics.k8s.io]
+    resources: [pods]
+    verbs: [get]
+  {{- end }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -128,7 +166,7 @@ roleRef:
   name: {{ $collect | quote }}
 subjects:
   - kind: ServiceAccount
-    name: ops-worker
+    name: ops-collector
     namespace: {{ $.Release.Namespace | quote }}
 {{- end }}
 ---
@@ -157,7 +195,7 @@ rules:
 {{- end }}
 {{- if .Values.sp05.enabled }}
   - apiGroups: [metrics.k8s.io]
-    resources: [nodes, pods]
+    resources: [nodes]
     verbs: [get]
   - nonResourceURLs: [/version]
     verbs: [get]
@@ -175,7 +213,7 @@ roleRef:
   name: {{ $clusterRead | quote }}
 subjects:
   - kind: ServiceAccount
-    name: ops-worker
+    name: ops-collector
     namespace: {{ .Release.Namespace | quote }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -204,7 +242,7 @@ roleRef:
   name: ops-sp04-lease
 subjects:
   - kind: ServiceAccount
-    name: ops-worker
+    name: ops-collector
     namespace: {{ .Release.Namespace | quote }}
 {{- end }}
 {{- end }}

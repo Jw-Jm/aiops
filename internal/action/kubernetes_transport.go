@@ -138,3 +138,27 @@ func (k *KubernetesREST) VerifyProbePVC(ctx context.Context, namespace, name, ui
 	}
 	return nil
 }
+
+// IssuedServiceAccountToken stays in memory and is never a public JSON receipt.
+type IssuedServiceAccountToken struct {
+	Token     string    `json:"-"`
+	ExpiresAt time.Time `json:"-"`
+}
+
+func (k *KubernetesREST) ServiceAccountToken(ctx context.Context, namespace, name string, seconds int) (IssuedServiceAccountToken, error) {
+	if !namePattern.MatchString(namespace) || !namePattern.MatchString(name) || seconds < 600 || seconds > 900 {
+		return IssuedServiceAccountToken{}, ErrDenied
+	}
+	var out struct {
+		Status struct {
+			Token   string    `json:"token"`
+			Expires time.Time `json:"expirationTimestamp"`
+		} `json:"status"`
+	}
+	input := map[string]any{"apiVersion": "authentication.k8s.io/v1", "kind": "TokenRequest", "spec": map[string]any{"expirationSeconds": seconds}}
+	err := k.coreRequest(ctx, "POST", "/api/v1/namespaces/"+namespace+"/serviceaccounts/"+name+"/token", input, &out)
+	if err != nil || out.Status.Token == "" || !out.Status.Expires.After(time.Now()) || out.Status.Expires.After(time.Now().Add(time.Duration(seconds)*time.Second+30*time.Second)) {
+		return IssuedServiceAccountToken{}, ErrDenied
+	}
+	return IssuedServiceAccountToken{Token: out.Status.Token, ExpiresAt: out.Status.Expires}, nil
+}
