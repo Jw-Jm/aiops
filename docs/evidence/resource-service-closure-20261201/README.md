@@ -88,3 +88,11 @@ Worker 同时拥有受控执行权限，不能将其身份整体声称为只读�
 `credential-binding-integration-race.log` 为真实 Worker/SQL 闭环：v2 信封绑定修订 1 生效；轮换后 Worker 降级停止；仅更新运行配置声明（声明=2、文件=1）跨复核周期仍停止——保存成功不被当作新凭据生效；材料文件更新为 (rotated,2) 后恢复且列表显示生效修订 2 与材料摘要前缀。单元/合同、迁移连续性/角色（经迁移 83，交付基线更新为 latest=83）、生成物一致性与前端 72 文件 405 测试通过，见 checkpoint 所列日志。失败记录保留：bootstrap 信封测试先把 JSON 数值修订解码为字符串断言（测试修正为 map[string]any）；迁移连续性门禁先因交付基线仍标 82 拒绝（按门禁更新为 83）；前端组件测试首跑误用不存在匹配器并以全文匹配长文案（改为 toBeNull 与正则）。
 
 边界如实：绑定仅对 /v2 信封可证明，存量 v1/bearer 无法证明一致性、显示"未声明绑定"；"生效"证明采集器绑定到所引用的材料修订，不证明该材料能通过后端认证（认证仍是采集观测/范围探测的职责）；Kubernetes 来源无文件信封，运行材料证明复用只读权限回执（时点性、至多五分钟新鲜）；新列与轮换操作尚无浏览器/像素验收，未演练真实 OpenBao/Victoria 密钥轮换；prepare-migration-source 闭包漂移属新迁移预期，留待候选包准入证据。未构建新包、未切换主环境。完整源码绑定与边界见 `credential-binding-checkpoint.json`。
+
+## 凭据页面浏览器验收与真实 Victoria 轮换演练
+
+真实 Chrome（系统二进制、无头）+ 原生会话 + 实际 Foundation + 隔离 PostgreSQL 驱动来源页新列与轮换操作，见 `credential-browser-attempt-02/`（最终通过）与 `credential-browser-attempt-01/`（保留失败）。四组检查通过：effective/undeclared/unavailable/pending 四行凭据状态由真实 attach 查询渲染；轮换按钮在引用非法时保持禁用；页内 step-up（密码+TOTP）走真实挑战接口完成后轮换 POST 200；轮换后该行显示登记修订 2 与运行生效修订 1 的差异及未生效提示，整页刷新后保持。SQL 复核 credential_revision=2、revision=2、不可变历史=2、轮换审计=1。展示状态行的观测记录为 SQL 播种，attach 查询、轮换、step-up 与持久化均为真实链路；Worker 写观测的真实闭环见上一节集成日志。截图为运行态证据，逐切片像素比较保持 not_verified；1440px 视口下既有"登记状态"表头换行属外观观察，本轮未改布局。
+
+真实轮换演练用本机 Victoria 单节点镜像（TLS + 原生 Basic）：bootstrap 生成的 /v2 信封材料对真实后端认证 200、陈旧材料被真实服务 401 拒绝；服务端密码轮换（容器重建）后新信封 200、旧信封 401，两腿均过（`credential-victoria-drill-password1/2.log`）。演练容器与本地 TLS 材料已清除。未演练真实 OpenBao 路径同步；redfish/deepflow/victoria-logs 材料对真实后端的认证未验证。两次容器启动失败（flag 拼写 `-httpAuth.userName`、缺 `-tls=true`）发生在任何断言前，已修正并如实记录。
+
+完整源码绑定与边界见 `credential-acceptance-checkpoint.json`。整批仍未完成：统一回归、独立复审、唯一候选包、ARM64 安装/自动解封/重启验收与主环境切换；AMD64、KubeVirt/CDI、Trace、PyRCA、生产 HA/灾备保持延期。
