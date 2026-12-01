@@ -17,6 +17,7 @@ import (
 	"ops-platform/internal/graph"
 	"ops-platform/internal/modelconnection"
 	"ops-platform/internal/modelprofile"
+	"ops-platform/internal/notification"
 	"ops-platform/internal/observability"
 	"ops-platform/internal/persistence"
 	"ops-platform/internal/resource"
@@ -43,6 +44,9 @@ type SP04Handlers struct {
 	// StartSP06API; nil means no admitted profile exists, so every stored
 	// connection projects admission "unknown" instead of guessing.
 	ModelAdmissionProfile *modelprofile.Profile
+	// Notifications serves the admin channel/route/delivery routes when the
+	// app layer resolved a sealer and an egress policy; nil omits them.
+	Notifications *notification.Service
 }
 
 func (h *SP04Handlers) ServeHTTP(w http.ResponseWriter, r *http.Request) {

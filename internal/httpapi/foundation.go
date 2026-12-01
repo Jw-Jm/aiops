@@ -63,6 +63,10 @@ func NewFoundationHandlerWithNativeMFA(pool persistence.TxBeginner, authenticato
 	if err != nil {
 		return nil, err
 	}
+	notifications, err := NewNotificationAdminRouter(sp04.Notifications, pool)
+	if err != nil {
+		return nil, err
+	}
 	compiler, err := policy.NewBundleCompiler(trust)
 	if err != nil {
 		return nil, err
@@ -143,6 +147,8 @@ func NewFoundationHandlerWithNativeMFA(pool persistence.TxBeginner, authenticato
 			sourceRouter.ServeHTTP(w, r)
 		case strings.HasPrefix(r.URL.Path, adminModelConnectionsPath), strings.HasPrefix(r.URL.Path, adminModelConnectionTestsPath):
 			modelConnections.ServeHTTP(w, r)
+		case strings.HasPrefix(r.URL.Path, "/api/v1/admin/notification-channels"), strings.HasPrefix(r.URL.Path, "/api/v1/admin/notification-routes"), strings.HasPrefix(r.URL.Path, "/api/v1/admin/notification-deliveries"):
+				notifications.ServeHTTP(w, r)
 		case r.URL.Path == businessServicesPath || strings.HasPrefix(r.URL.Path, businessServicesPath+"/"):
 			BusinessServiceHandlers{Pool: pool}.ServeHTTP(w, r)
 		case strings.HasPrefix(r.URL.Path, "/api/v1/admin/"):

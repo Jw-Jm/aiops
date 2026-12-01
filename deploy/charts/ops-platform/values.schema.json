@@ -1192,6 +1192,19 @@
           }
         }
       }
+    },
+    "notifications": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowedCIDRs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Webhook channel hosts must resolve into these CIDRs; empty denies all delivery."
+        }
+      }
     }
   },
   "$schema": "http://json-schema.org/draft-07/schema#"

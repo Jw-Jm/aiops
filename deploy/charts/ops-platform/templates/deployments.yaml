@@ -142,6 +142,10 @@ spec:
               value: {{ required "runtime.oidcIssuerURL is required" $.Values.runtime.oidcIssuerURL | quote }}
             {{ end }}
             {{ end }}
+            {{ if $.Values.notifications.allowedCIDRs }}
+            - name: NOTIFICATION_ALLOWED_CIDRS
+              value: {{ join "," $.Values.notifications.allowedCIDRs | quote }}
+            {{ end }}
             - name: PLATFORM_PROFILE
               value: /etc/ops/profile.yaml
             {{ if eq $name "api" }}

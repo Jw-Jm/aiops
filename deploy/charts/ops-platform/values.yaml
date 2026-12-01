@@ -64,6 +64,11 @@ sp04:
     localCollector: false
   leaseNames: []
 
+# Notification delivery egress: webhook channel hosts must resolve into these
+# ranges or delivery fails closed. Empty denies every endpoint.
+notifications:
+  allowedCIDRs: []
+
 # SP05 runs inside the existing API/Worker, without an investigator or commands.
 sp05:
   enabled: false

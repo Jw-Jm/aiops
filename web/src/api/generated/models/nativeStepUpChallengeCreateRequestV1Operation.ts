@@ -19,4 +19,5 @@ export const NativeStepUpChallengeCreateRequestV1Operation = {
   registry_administration: 'registry_administration',
   execution_profile_administration: 'execution_profile_administration',
   model_administration: 'model_administration',
+  notification_administration: 'notification_administration',
 } as const;

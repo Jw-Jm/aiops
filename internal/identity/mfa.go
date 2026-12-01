@@ -70,6 +70,7 @@ var stepUpOperations = map[string]struct{}{
 	"mfa_reset": {}, "recovery_code_regenerate": {}, "source_administration": {},
 	"cluster_administration": {}, "registry_administration": {},
 	"execution_profile_administration": {}, "model_administration": {},
+	"notification_administration": {},
 }
 
 type MFAEnrollment struct {
@@ -239,9 +240,10 @@ func validateTarget(operation string, target map[string]any) error {
 		"registry_administration":          "registry_object",
 		"execution_profile_administration": "execution_profile",
 		"model_administration":             "model_connection",
+		"notification_administration":      "notification_object",
 	}
 	if kind == "administrative_write" {
-		if operation != "user_administration" && operation != "source_administration" && operation != "cluster_administration" && operation != "registry_administration" && operation != "execution_profile_administration" && operation != "model_administration" {
+		if operation != "user_administration" && operation != "source_administration" && operation != "cluster_administration" && operation != "registry_administration" && operation != "execution_profile_administration" && operation != "model_administration" && operation != "notification_administration" {
 			return ErrMFAChallengeInvalid
 		}
 		write, ok := target["write"].(map[string]any)

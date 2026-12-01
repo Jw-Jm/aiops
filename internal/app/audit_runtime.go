@@ -139,6 +139,11 @@ func (application *WorkerApp) Serve(ctx context.Context, runtime *observability.
 		return err
 	}
 	defer stopSP07()
+	stopNotifications, err := StartNotificationDispatcher(ctx, pool, runtime)
+	if err != nil {
+		return err
+	}
+	defer stopNotifications()
 	runtime.Ready.Store(true)
 	defer runtime.Ready.Store(false)
 	if tokenPath == "" {

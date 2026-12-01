@@ -1097,6 +1097,47 @@ type PlatformModelJobCredential struct {
 	ContextWindow      pgtype.Int4        `json:"context_window"`
 }
 
+type PlatformNotificationChannel struct {
+	TenantID         pgtype.UUID        `json:"tenant_id"`
+	ChannelID        pgtype.UUID        `json:"channel_id"`
+	Name             string             `json:"name"`
+	Kind             string             `json:"kind"`
+	EndpointEnvelope []byte             `json:"endpoint_envelope"`
+	EndpointDigest   string             `json:"endpoint_digest"`
+	Status           string             `json:"status"`
+	Revision         int64              `json:"revision"`
+	CreatedAt        pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt        pgtype.Timestamptz `json:"updated_at"`
+}
+
+type PlatformNotificationDelivery struct {
+	TenantID        pgtype.UUID        `json:"tenant_id"`
+	DeliveryID      pgtype.UUID        `json:"delivery_id"`
+	ChannelID       pgtype.UUID        `json:"channel_id"`
+	RouteID         pgtype.UUID        `json:"route_id"`
+	ServiceID       pgtype.UUID        `json:"service_id"`
+	IncidentID      pgtype.UUID        `json:"incident_id"`
+	Kind            string             `json:"kind"`
+	State           string             `json:"state"`
+	Attempt         int64              `json:"attempt"`
+	ResponseStatus  pgtype.Int4        `json:"response_status"`
+	ResponseSummary string             `json:"response_summary"`
+	DispatchedAt    pgtype.Timestamptz `json:"dispatched_at"`
+	RecordedAt      pgtype.Timestamptz `json:"recorded_at"`
+}
+
+type PlatformNotificationRoute struct {
+	TenantID  pgtype.UUID        `json:"tenant_id"`
+	RouteID   pgtype.UUID        `json:"route_id"`
+	ServiceID pgtype.UUID        `json:"service_id"`
+	ChannelID pgtype.UUID        `json:"channel_id"`
+	Severity  []string           `json:"severity"`
+	Status    string             `json:"status"`
+	Revision  int64              `json:"revision"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
+}
+
 type PlatformRegistryActivation struct {
 	TenantID     pgtype.UUID        `json:"tenant_id"`
 	ActivationID pgtype.UUID        `json:"activation_id"`

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ops.local/schemas/installation-business-values/v1",
-  "title": "Explicit nonvirtual SP03\u2013SP07 operator installation values",
+  "title": "Explicit nonvirtual SP03–SP07 operator installation values",
   "type": "object",
   "properties": {
     "schemaVersion": {
@@ -1579,6 +1579,22 @@
           ]
         }
       }
+    },
+    "notifications": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowedCIDRs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "allowedCIDRs"
+      ]
     }
   },
   "required": [

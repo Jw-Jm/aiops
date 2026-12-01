@@ -40,6 +40,8 @@ import type {
   CommandRiskAcknowledgementRequest,
   CommandRiskAssessmentRequest,
   CreateInvestigationV2,
+  CreateNotificationChannelBody,
+  CreateNotificationRouteBody,
   CreateObservationQueryParams,
   CreateStepUpSessionBody,
   CurrentRCASuccessV2,
@@ -72,6 +74,7 @@ import type {
   GetModelConnectionsParams,
   GetNativeSubjectMappingsParams,
   GetNativeUsersParams,
+  GetNotificationDeliveriesParams,
   GetObservationCapabilitiesParams,
   GetObservationQueryParams,
   GetObservationQueryResultsParams,
@@ -190,7 +193,8 @@ import type {
   SourceRegistrationRequest,
   SourceRegistrationRollbackRequest,
   SourceRegistrationUpdateRequest,
-  SuccessEnvelope
+  SuccessEnvelope,
+  UpdateNotificationChannelBody
 } from './models';
 
 export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
@@ -3793,6 +3797,461 @@ const res = await fetch(getTestModelConnectionUrl(modelConnectionId),
 
   const data: testModelConnectionResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as testModelConnectionResponse
+}
+
+
+
+export type getNotificationChannelsResponse200 = {
+  data: PageEnvelope
+  status: 200
+}
+
+export type getNotificationChannelsResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getNotificationChannelsResponseSuccess = (getNotificationChannelsResponse200) & {
+  headers: Headers;
+};
+export type getNotificationChannelsResponseError = (getNotificationChannelsResponseDefault) & {
+  headers: Headers;
+};
+
+export type getNotificationChannelsResponse = (getNotificationChannelsResponseSuccess | getNotificationChannelsResponseError)
+
+export const getGetNotificationChannelsUrl = () => {
+
+
+
+
+  return `/api/v1/admin/notification-channels`
+}
+
+/**
+ * Lists notification channels. Endpoints are secrets stored as Transit envelopes; only digests are returned.
+ */
+export const getNotificationChannels = async ( options?: RequestInit): Promise<getNotificationChannelsResponse> => {
+
+  const res = await fetch(getGetNotificationChannelsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getNotificationChannelsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getNotificationChannelsResponse
+}
+
+
+
+export type createNotificationChannelResponse201 = {
+  data: SuccessEnvelope
+  status: 201
+}
+
+export type createNotificationChannelResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type createNotificationChannelResponseSuccess = (createNotificationChannelResponse201) & {
+  headers: Headers;
+};
+export type createNotificationChannelResponseError = (createNotificationChannelResponseDefault) & {
+  headers: Headers;
+};
+
+export type createNotificationChannelResponse = (createNotificationChannelResponseSuccess | createNotificationChannelResponseError)
+
+export const getCreateNotificationChannelUrl = () => {
+
+
+
+
+  return `/api/v1/admin/notification-channels`
+}
+
+/**
+ * Creates a webhook channel. The endpoint is accepted once, sealed and never echoed.
+ */
+export const createNotificationChannel = async (createNotificationChannelBody: CreateNotificationChannelBody, options?: RequestInit): Promise<createNotificationChannelResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getCreateNotificationChannelUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createNotificationChannelBody)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createNotificationChannelResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createNotificationChannelResponse
+}
+
+
+
+export type updateNotificationChannelResponse200 = {
+  data: SuccessEnvelope
+  status: 200
+}
+
+export type updateNotificationChannelResponse409 = {
+  data: ErrorEnvelope
+  status: 409
+}
+
+export type updateNotificationChannelResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200 | 409>
+}
+
+export type updateNotificationChannelResponseSuccess = (updateNotificationChannelResponse200) & {
+  headers: Headers;
+};
+export type updateNotificationChannelResponseError = (updateNotificationChannelResponse409 | updateNotificationChannelResponseDefault) & {
+  headers: Headers;
+};
+
+export type updateNotificationChannelResponse = (updateNotificationChannelResponseSuccess | updateNotificationChannelResponseError)
+
+export const getUpdateNotificationChannelUrl = (channelId: string,) => {
+
+
+
+
+  return `/api/v1/admin/notification-channels/${channelId}`
+}
+
+/**
+ * Updates channel status or rotates the sealed endpoint with optimistic concurrency.
+ */
+export const updateNotificationChannel = async (channelId: string,
+    updateNotificationChannelBody: UpdateNotificationChannelBody, options?: RequestInit): Promise<updateNotificationChannelResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getUpdateNotificationChannelUrl(channelId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateNotificationChannelBody)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateNotificationChannelResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateNotificationChannelResponse
+}
+
+
+
+export type testNotificationChannelResponse200 = {
+  data: SuccessEnvelope
+  status: 200
+}
+
+export type testNotificationChannelResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type testNotificationChannelResponseSuccess = (testNotificationChannelResponse200) & {
+  headers: Headers;
+};
+export type testNotificationChannelResponseError = (testNotificationChannelResponseDefault) & {
+  headers: Headers;
+};
+
+export type testNotificationChannelResponse = (testNotificationChannelResponseSuccess | testNotificationChannelResponseError)
+
+export const getTestNotificationChannelUrl = (channelId: string,) => {
+
+
+
+
+  return `/api/v1/admin/notification-channels/${channelId}:test`
+}
+
+/**
+ * Dispatches one controlled test notification through the channel and records an honest delivery receipt. Verification must use an isolated receiver; no unsolicited messages.
+ */
+export const testNotificationChannel = async (channelId: string, options?: RequestInit): Promise<testNotificationChannelResponse> => {
+
+  const res = await fetch(getTestNotificationChannelUrl(channelId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: testNotificationChannelResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as testNotificationChannelResponse
+}
+
+
+
+export type getNotificationRoutesResponse200 = {
+  data: PageEnvelope
+  status: 200
+}
+
+export type getNotificationRoutesResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getNotificationRoutesResponseSuccess = (getNotificationRoutesResponse200) & {
+  headers: Headers;
+};
+export type getNotificationRoutesResponseError = (getNotificationRoutesResponseDefault) & {
+  headers: Headers;
+};
+
+export type getNotificationRoutesResponse = (getNotificationRoutesResponseSuccess | getNotificationRoutesResponseError)
+
+export const getGetNotificationRoutesUrl = () => {
+
+
+
+
+  return `/api/v1/admin/notification-routes`
+}
+
+/**
+ * Lists notification routes binding business services to channels with severity filters.
+ */
+export const getNotificationRoutes = async ( options?: RequestInit): Promise<getNotificationRoutesResponse> => {
+
+  const res = await fetch(getGetNotificationRoutesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getNotificationRoutesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getNotificationRoutesResponse
+}
+
+
+
+export type createNotificationRouteResponse201 = {
+  data: SuccessEnvelope
+  status: 201
+}
+
+export type createNotificationRouteResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type createNotificationRouteResponseSuccess = (createNotificationRouteResponse201) & {
+  headers: Headers;
+};
+export type createNotificationRouteResponseError = (createNotificationRouteResponseDefault) & {
+  headers: Headers;
+};
+
+export type createNotificationRouteResponse = (createNotificationRouteResponseSuccess | createNotificationRouteResponseError)
+
+export const getCreateNotificationRouteUrl = () => {
+
+
+
+
+  return `/api/v1/admin/notification-routes`
+}
+
+/**
+ * Binds a business service to an active channel; delivery routes against the current ownership and permissions at dispatch time.
+ */
+export const createNotificationRoute = async (createNotificationRouteBody: CreateNotificationRouteBody, options?: RequestInit): Promise<createNotificationRouteResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getCreateNotificationRouteUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createNotificationRouteBody)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createNotificationRouteResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createNotificationRouteResponse
+}
+
+
+
+export type getNotificationDeliveriesResponse200 = {
+  data: PageEnvelope
+  status: 200
+}
+
+export type getNotificationDeliveriesResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getNotificationDeliveriesResponseSuccess = (getNotificationDeliveriesResponse200) & {
+  headers: Headers;
+};
+export type getNotificationDeliveriesResponseError = (getNotificationDeliveriesResponseDefault) & {
+  headers: Headers;
+};
+
+export type getNotificationDeliveriesResponse = (getNotificationDeliveriesResponseSuccess | getNotificationDeliveriesResponseError)
+
+export const getGetNotificationDeliveriesUrl = (params?: GetNotificationDeliveriesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/admin/notification-deliveries?${stringifiedParams}` : `/api/v1/admin/notification-deliveries`
+}
+
+/**
+ * Lists delivery receipts with honest delivered/failed/unknown states and attempt counts.
+ */
+export const getNotificationDeliveries = async (params?: GetNotificationDeliveriesParams, options?: RequestInit): Promise<getNotificationDeliveriesResponse> => {
+
+  const res = await fetch(getGetNotificationDeliveriesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getNotificationDeliveriesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getNotificationDeliveriesResponse
+}
+
+
+
+export type retryNotificationDeliveryResponse200 = {
+  data: SuccessEnvelope
+  status: 200
+}
+
+export type retryNotificationDeliveryResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type retryNotificationDeliveryResponseSuccess = (retryNotificationDeliveryResponse200) & {
+  headers: Headers;
+};
+export type retryNotificationDeliveryResponseError = (retryNotificationDeliveryResponseDefault) & {
+  headers: Headers;
+};
+
+export type retryNotificationDeliveryResponse = (retryNotificationDeliveryResponseSuccess | retryNotificationDeliveryResponseError)
+
+export const getRetryNotificationDeliveryUrl = (deliveryId: string,) => {
+
+
+
+
+  return `/api/v1/admin/notification-deliveries/${deliveryId}:retry`
+}
+
+/**
+ * Re-dispatches a receipt as a new attempt; unknown outcomes stay unknown until confirmed.
+ */
+export const retryNotificationDelivery = async (deliveryId: string, options?: RequestInit): Promise<retryNotificationDeliveryResponse> => {
+
+  const res = await fetch(getRetryNotificationDeliveryUrl(deliveryId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: retryNotificationDeliveryResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as retryNotificationDeliveryResponse
 }
 
 

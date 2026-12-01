@@ -1,0 +1,46 @@
+{
+ "status": "l14_conditional_notification_loop_verified_subset_only",
+ "schemaHead": 85,
+ "sourceSHA256": {
+  "internal/notification/service.go": "27d3b0234f8cfca06ae088990568b56800b946ffa9b724d8e59b252c80f6a545",
+  "internal/notification/dispatch.go": "91bb6a3fd8429184c09a0665156af1c0313a490129b8807404a18cbaa1910692",
+  "internal/notification/notification_test.go": "08db48d8b83bf73fbae6bc527c24d934465ff6897c59d17fb2fccaac87172383",
+  "internal/httpapi/notification_handlers.go": "4c748a724ff0fb76ec6d73312e02479bad54f646e535bfd693a1eed5356a5df8",
+  "internal/app/notification_runtime.go": "bc76bc5d2aee3ce4ef902018b1c44f37936fbc8e9c951a9f9d59f772306429b6",
+  "migrations/00084_notification_delivery.sql": "261ae2bf95c446e36c8059003fa13b5f4bd0069d2aac9cd0391758ca04237967",
+  "migrations/00085_notification_stepup_operation.sql": "30e709187df3e899e3deae8e9fa3020961455850f0b43c356a75000452eb471e",
+  "test/integration/notification_delivery_test.go": "9ca0e98396bf2068a072a307604a0b1232b25127902df800a7503534a87e24a8",
+  "web/src/pages/admin/NotificationsPage.tsx": "c20e0efada0583c1839ddbbf5002350206c679042f2a22829b0428243ba23ec3",
+  "web/tests/notifications_page.test.tsx": "04688c0be04c3c0b3506a0dfc38ec3cdd5a32c188a2a053b856fc43cb0f4c764"
+ },
+ "evidence": {
+  "sqlRuntime": "notification-delivery-race.log",
+  "unitContracts": "notification-unit-contract.log",
+  "migrations": "notification-migration.log",
+  "generated": "notification-generated-check.log",
+  "web": "notification-web-full-suite.log",
+  "webTypes": "notification-web-types.log"
+ },
+ "verified": [
+  "real SQL and an isolated TLS receiver: an open incident routed by its current business-service ownership delivered exactly one receipt per matching route, with the canonical id and warning severity in the receiver payload",
+  "honest receipt states: 2xx delivered, http 500 failed, receiver timeout unknown; the second dispatcher pass added no duplicates",
+  "retry re-dispatched the unknown receipt and confirmed it delivered at attempt 2 with audit",
+  "controlled test against the isolated receiver recorded its own receipt kind; a channel outside the allowed egress ranges failed closed without a network call",
+  "channel lists expose endpoint digests only; the endpoint secret never appears in responses",
+  "eight contract endpoints declared in OpenAPI and served through the formal Foundation router; writes require notification_administration step-up (migration 85 extends the challenge operation set)",
+  "chart wires notifications.allowedCIDRs; empty denies all delivery egress"
+ ],
+ "failedAttempts": {
+  "notification-race-iterations": "Six honest failures retained across attempts: routes INSERT missed the NOT NULL status; hostOf kept the port so every endpoint looked outside the allow list; isolated receivers' self-signed certificates were correctly refused (x509) until tests injected a receiver-trusting client while production keeps full verification; the hanging receiver started unhung; a nil-body retry challenge digested 'null' instead of the actual empty body; consecutive step-up proofs needed per-window TOTP waits.",
+  "frozen-nav": "The notifications entry initially added to the global navigation broke the frozen prototype NAV test; the global navigation was restored untouched and the page is reached through a 平台管理 tab instead."
+ },
+ "limits": [
+  "Webhook channels only; silences (C-115/116/117) and alert-rule links (C-118/119/120) are the wider P7-03 scope and stay unimplemented in this batch",
+  "The notification page has component tests only; no browser/pixel acceptance yet",
+  "Tests seal endpoints with an in-memory protector; production uses the OpenBao Transit configuration shared with model credentials, which was not exercised live",
+  "L14 remains partially complete; this subset does not claim the whole workstream"
+ ],
+ "batchComplete": false,
+ "candidateBuilt": false,
+ "mainPackageChanged": false
+}

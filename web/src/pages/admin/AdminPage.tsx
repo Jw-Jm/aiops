@@ -14,6 +14,7 @@ import {
 import { useAuth } from "../../auth/AuthProvider";
 import { StepUpControl } from "../../auth/StepUpControl";
 import { RegistryEditor } from "./RegistryEditor";
+import { NotificationsPage } from "./NotificationsPage";
 import { FullText } from "../../components/Details";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
@@ -51,7 +52,12 @@ import { Tag } from "antd";
 export function AdminPage({
   section,
 }: {
-  section: "sources" | "policies" | "execution-profiles" | "deployment";
+  section:
+    | "sources"
+    | "policies"
+    | "execution-profiles"
+    | "deployment"
+    | "notifications";
 }) {
   const navigate = useNavigate();
   const { configClusterUid, configCandidates, configGeneration } =
@@ -361,6 +367,7 @@ export function AdminPage({
           { key: "sources", label: "来源" },
           { key: "policies", label: "策略" },
           { key: "execution-profiles", label: "执行配置" },
+          { key: "notifications", label: "通知路由" },
           { key: "deployment", label: "部署状态" },
           { key: "audit", label: "审计" },
         ]}
@@ -371,6 +378,7 @@ export function AdminPage({
           核心资源证明，不代表日志、指标、关系或查询准入已完成。
         </p>
       )}
+      {section === "notifications" && <NotificationsPage />}
       {clusterScoped && !configCluster ? (
         <Alert
           type="info"

@@ -1568,6 +1568,7 @@ const (
 	NativeStepUpChallengeCreateRequestV1OperationMfaEnrollment                  NativeStepUpChallengeCreateRequestV1Operation = "mfa_enrollment"
 	NativeStepUpChallengeCreateRequestV1OperationMfaReset                       NativeStepUpChallengeCreateRequestV1Operation = "mfa_reset"
 	NativeStepUpChallengeCreateRequestV1OperationModelAdministration            NativeStepUpChallengeCreateRequestV1Operation = "model_administration"
+	NativeStepUpChallengeCreateRequestV1OperationNotificationAdministration     NativeStepUpChallengeCreateRequestV1Operation = "notification_administration"
 	NativeStepUpChallengeCreateRequestV1OperationRecoveryCodeRegenerate         NativeStepUpChallengeCreateRequestV1Operation = "recovery_code_regenerate"
 	NativeStepUpChallengeCreateRequestV1OperationRegistryAdministration         NativeStepUpChallengeCreateRequestV1Operation = "registry_administration"
 	NativeStepUpChallengeCreateRequestV1OperationSourceAdministration           NativeStepUpChallengeCreateRequestV1Operation = "source_administration"
@@ -1588,6 +1589,8 @@ func (e NativeStepUpChallengeCreateRequestV1Operation) Valid() bool {
 	case NativeStepUpChallengeCreateRequestV1OperationMfaReset:
 		return true
 	case NativeStepUpChallengeCreateRequestV1OperationModelAdministration:
+		return true
+	case NativeStepUpChallengeCreateRequestV1OperationNotificationAdministration:
 		return true
 	case NativeStepUpChallengeCreateRequestV1OperationRecoveryCodeRegenerate:
 		return true
@@ -1879,6 +1882,7 @@ const (
 	NativeWriteRecheckV1WriteOperationExecutionProfileAdministration NativeWriteRecheckV1WriteOperation = "execution_profile_administration"
 	NativeWriteRecheckV1WriteOperationMfaReset                       NativeWriteRecheckV1WriteOperation = "mfa_reset"
 	NativeWriteRecheckV1WriteOperationModelAdministration            NativeWriteRecheckV1WriteOperation = "model_administration"
+	NativeWriteRecheckV1WriteOperationNotificationAdministration     NativeWriteRecheckV1WriteOperation = "notification_administration"
 	NativeWriteRecheckV1WriteOperationRegistryAdministration         NativeWriteRecheckV1WriteOperation = "registry_administration"
 	NativeWriteRecheckV1WriteOperationSourceAdministration           NativeWriteRecheckV1WriteOperation = "source_administration"
 	NativeWriteRecheckV1WriteOperationUserAdministration             NativeWriteRecheckV1WriteOperation = "user_administration"
@@ -1896,6 +1900,8 @@ func (e NativeWriteRecheckV1WriteOperation) Valid() bool {
 	case NativeWriteRecheckV1WriteOperationMfaReset:
 		return true
 	case NativeWriteRecheckV1WriteOperationModelAdministration:
+		return true
+	case NativeWriteRecheckV1WriteOperationNotificationAdministration:
 		return true
 	case NativeWriteRecheckV1WriteOperationRegistryAdministration:
 		return true
@@ -2931,6 +2937,45 @@ const (
 func (e UnavailableGraphV2SchemaVersion) Valid() bool {
 	switch e {
 	case RcaGraphUnavailablev2:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateNotificationChannelJSONBodyStatus.
+const (
+	UpdateNotificationChannelJSONBodyStatusActive   UpdateNotificationChannelJSONBodyStatus = "active"
+	UpdateNotificationChannelJSONBodyStatusDisabled UpdateNotificationChannelJSONBodyStatus = "disabled"
+)
+
+// Valid indicates whether the value is a known member of the UpdateNotificationChannelJSONBodyStatus enum.
+func (e UpdateNotificationChannelJSONBodyStatus) Valid() bool {
+	switch e {
+	case UpdateNotificationChannelJSONBodyStatusActive:
+		return true
+	case UpdateNotificationChannelJSONBodyStatusDisabled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateNotificationRouteJSONBodySeverity.
+const (
+	CreateNotificationRouteJSONBodySeverityCritical CreateNotificationRouteJSONBodySeverity = "critical"
+	CreateNotificationRouteJSONBodySeverityInfo     CreateNotificationRouteJSONBodySeverity = "info"
+	CreateNotificationRouteJSONBodySeverityWarning  CreateNotificationRouteJSONBodySeverity = "warning"
+)
+
+// Valid indicates whether the value is a known member of the CreateNotificationRouteJSONBodySeverity enum.
+func (e CreateNotificationRouteJSONBodySeverity) Valid() bool {
+	switch e {
+	case CreateNotificationRouteJSONBodySeverityCritical:
+		return true
+	case CreateNotificationRouteJSONBodySeverityInfo:
+		return true
+	case CreateNotificationRouteJSONBodySeverityWarning:
 		return true
 	default:
 		return false
@@ -6837,6 +6882,67 @@ type TestModelConnectionParams struct {
 	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
 }
 
+// CreateNotificationChannelJSONBody defines parameters for CreateNotificationChannel.
+type CreateNotificationChannelJSONBody struct {
+	Endpoint string `json:"endpoint"`
+	Name     string `json:"name"`
+}
+
+// CreateNotificationChannelParams defines parameters for CreateNotificationChannel.
+type CreateNotificationChannelParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// UpdateNotificationChannelJSONBody defines parameters for UpdateNotificationChannel.
+type UpdateNotificationChannelJSONBody struct {
+	Endpoint         *string                                  `json:"endpoint,omitempty"`
+	ExpectedRevision int64                                    `json:"expectedRevision"`
+	Status           *UpdateNotificationChannelJSONBodyStatus `json:"status,omitempty"`
+}
+
+// UpdateNotificationChannelParams defines parameters for UpdateNotificationChannel.
+type UpdateNotificationChannelParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// UpdateNotificationChannelJSONBodyStatus defines parameters for UpdateNotificationChannel.
+type UpdateNotificationChannelJSONBodyStatus string
+
+// TestNotificationChannelParams defines parameters for TestNotificationChannel.
+type TestNotificationChannelParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// GetNotificationDeliveriesParams defines parameters for GetNotificationDeliveries.
+type GetNotificationDeliveriesParams struct {
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// RetryNotificationDeliveryParams defines parameters for RetryNotificationDelivery.
+type RetryNotificationDeliveryParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// CreateNotificationRouteJSONBody defines parameters for CreateNotificationRoute.
+type CreateNotificationRouteJSONBody struct {
+	ChannelId openapi_types.UUID                        `json:"channelId"`
+	ServiceId openapi_types.UUID                        `json:"serviceId"`
+	Severity  []CreateNotificationRouteJSONBodySeverity `json:"severity"`
+}
+
+// CreateNotificationRouteParams defines parameters for CreateNotificationRoute.
+type CreateNotificationRouteParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// CreateNotificationRouteJSONBodySeverity defines parameters for CreateNotificationRoute.
+type CreateNotificationRouteJSONBodySeverity string
+
 // GetPolicyBundlesParams defines parameters for GetPolicyBundles.
 type GetPolicyBundlesParams struct {
 	// LogicalName Exact policy logical name; optional compatible filter for bounded impact previews.
@@ -7768,6 +7874,15 @@ type UpdateModelConnectionJSONRequestBody = ModelConnectionUpsertRequestV1
 
 // TestModelConnectionJSONRequestBody defines body for TestModelConnection for application/json ContentType.
 type TestModelConnectionJSONRequestBody = ModelConnectionTestRequestV1
+
+// CreateNotificationChannelJSONRequestBody defines body for CreateNotificationChannel for application/json ContentType.
+type CreateNotificationChannelJSONRequestBody CreateNotificationChannelJSONBody
+
+// UpdateNotificationChannelJSONRequestBody defines body for UpdateNotificationChannel for application/json ContentType.
+type UpdateNotificationChannelJSONRequestBody UpdateNotificationChannelJSONBody
+
+// CreateNotificationRouteJSONRequestBody defines body for CreateNotificationRoute for application/json ContentType.
+type CreateNotificationRouteJSONRequestBody CreateNotificationRouteJSONBody
 
 // PublishPolicyBundleJSONRequestBody defines body for PublishPolicyBundle for application/json ContentType.
 type PublishPolicyBundleJSONRequestBody = PolicyBundlePublishRequest
@@ -11797,6 +11912,30 @@ type ServerInterface interface {
 
 	// (POST /api/v1/admin/model-connections/{modelConnectionId}:test)
 	TestModelConnection(w http.ResponseWriter, r *http.Request, modelConnectionId openapi_types.UUID, params TestModelConnectionParams)
+
+	// (GET /api/v1/admin/notification-channels)
+	GetNotificationChannels(w http.ResponseWriter, r *http.Request)
+
+	// (POST /api/v1/admin/notification-channels)
+	CreateNotificationChannel(w http.ResponseWriter, r *http.Request, params CreateNotificationChannelParams)
+
+	// (PATCH /api/v1/admin/notification-channels/{channelId})
+	UpdateNotificationChannel(w http.ResponseWriter, r *http.Request, channelId openapi_types.UUID, params UpdateNotificationChannelParams)
+
+	// (POST /api/v1/admin/notification-channels/{channelId}:test)
+	TestNotificationChannel(w http.ResponseWriter, r *http.Request, channelId openapi_types.UUID, params TestNotificationChannelParams)
+
+	// (GET /api/v1/admin/notification-deliveries)
+	GetNotificationDeliveries(w http.ResponseWriter, r *http.Request, params GetNotificationDeliveriesParams)
+
+	// (POST /api/v1/admin/notification-deliveries/{deliveryId}:retry)
+	RetryNotificationDelivery(w http.ResponseWriter, r *http.Request, deliveryId openapi_types.UUID, params RetryNotificationDeliveryParams)
+
+	// (GET /api/v1/admin/notification-routes)
+	GetNotificationRoutes(w http.ResponseWriter, r *http.Request)
+
+	// (POST /api/v1/admin/notification-routes)
+	CreateNotificationRoute(w http.ResponseWriter, r *http.Request, params CreateNotificationRouteParams)
 	// GetPolicyBundles getPolicyBundles
 	// (GET /api/v1/admin/policy-bundles)
 	GetPolicyBundles(w http.ResponseWriter, r *http.Request, params GetPolicyBundlesParams)
@@ -12271,6 +12410,46 @@ func (_ Unimplemented) UpdateModelConnection(w http.ResponseWriter, r *http.Requ
 
 // (POST /api/v1/admin/model-connections/{modelConnectionId}:test)
 func (_ Unimplemented) TestModelConnection(w http.ResponseWriter, r *http.Request, modelConnectionId openapi_types.UUID, params TestModelConnectionParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (GET /api/v1/admin/notification-channels)
+func (_ Unimplemented) GetNotificationChannels(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/admin/notification-channels)
+func (_ Unimplemented) CreateNotificationChannel(w http.ResponseWriter, r *http.Request, params CreateNotificationChannelParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (PATCH /api/v1/admin/notification-channels/{channelId})
+func (_ Unimplemented) UpdateNotificationChannel(w http.ResponseWriter, r *http.Request, channelId openapi_types.UUID, params UpdateNotificationChannelParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/admin/notification-channels/{channelId}:test)
+func (_ Unimplemented) TestNotificationChannel(w http.ResponseWriter, r *http.Request, channelId openapi_types.UUID, params TestNotificationChannelParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (GET /api/v1/admin/notification-deliveries)
+func (_ Unimplemented) GetNotificationDeliveries(w http.ResponseWriter, r *http.Request, params GetNotificationDeliveriesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/admin/notification-deliveries/{deliveryId}:retry)
+func (_ Unimplemented) RetryNotificationDelivery(w http.ResponseWriter, r *http.Request, deliveryId openapi_types.UUID, params RetryNotificationDeliveryParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (GET /api/v1/admin/notification-routes)
+func (_ Unimplemented) GetNotificationRoutes(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/admin/notification-routes)
+func (_ Unimplemented) CreateNotificationRoute(w http.ResponseWriter, r *http.Request, params CreateNotificationRouteParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -13854,6 +14033,434 @@ func (siw *ServerInterfaceWrapper) TestModelConnection(w http.ResponseWriter, r 
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.TestModelConnection(w, r, modelConnectionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetNotificationChannels operation middleware
+func (siw *ServerInterfaceWrapper) GetNotificationChannels(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetNotificationChannels(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateNotificationChannel operation middleware
+func (siw *ServerInterfaceWrapper) CreateNotificationChannel(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateNotificationChannelParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateNotificationChannel(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateNotificationChannel operation middleware
+func (siw *ServerInterfaceWrapper) UpdateNotificationChannel(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", chi.URLParam(r, "channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateNotificationChannelParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateNotificationChannel(w, r, channelId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// TestNotificationChannel operation middleware
+func (siw *ServerInterfaceWrapper) TestNotificationChannel(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", chi.URLParam(r, "channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params TestNotificationChannelParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.TestNotificationChannel(w, r, channelId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetNotificationDeliveries operation middleware
+func (siw *ServerInterfaceWrapper) GetNotificationDeliveries(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetNotificationDeliveriesParams
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetNotificationDeliveries(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RetryNotificationDelivery operation middleware
+func (siw *ServerInterfaceWrapper) RetryNotificationDelivery(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "deliveryId" -------------
+	var deliveryId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "deliveryId", chi.URLParam(r, "deliveryId"), &deliveryId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "deliveryId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params RetryNotificationDeliveryParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RetryNotificationDelivery(w, r, deliveryId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetNotificationRoutes operation middleware
+func (siw *ServerInterfaceWrapper) GetNotificationRoutes(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetNotificationRoutes(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateNotificationRoute operation middleware
+func (siw *ServerInterfaceWrapper) CreateNotificationRoute(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateNotificationRouteParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateNotificationRoute(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -20314,6 +20921,30 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		r.Post(options.BaseURL+"/api/v1/admin/model-connections/{modelConnectionId}:test", wrapper.TestModelConnection)
 	})
 	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/admin/notification-channels", wrapper.GetNotificationChannels)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/admin/notification-channels", wrapper.CreateNotificationChannel)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v1/admin/notification-channels/{channelId}", wrapper.UpdateNotificationChannel)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/admin/notification-channels/{channelId}:test", wrapper.TestNotificationChannel)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/admin/notification-routes", wrapper.GetNotificationRoutes)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/admin/notification-routes", wrapper.CreateNotificationRoute)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/admin/notification-deliveries", wrapper.GetNotificationDeliveries)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/admin/notification-deliveries/{deliveryId}:retry", wrapper.RetryNotificationDelivery)
+	})
+	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v1/admin/model-connection-tests/{testId}", wrapper.GetModelConnectionTest)
 	})
 	r.Group(func(r chi.Router) {
@@ -21256,6 +21887,336 @@ type TestModelConnectiondefaultJSONResponse struct {
 }
 
 func (response TestModelConnectiondefaultJSONResponse) VisitTestModelConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationChannelsRequestObject struct {
+}
+
+type GetNotificationChannelsResponseObject interface {
+	VisitGetNotificationChannelsResponse(w http.ResponseWriter) error
+}
+
+type GetNotificationChannels200JSONResponse PageEnvelope
+
+func (response GetNotificationChannels200JSONResponse) VisitGetNotificationChannelsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationChannelsdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetNotificationChannelsdefaultJSONResponse) VisitGetNotificationChannelsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateNotificationChannelRequestObject struct {
+	Params CreateNotificationChannelParams
+	Body   *CreateNotificationChannelJSONRequestBody
+}
+
+type CreateNotificationChannelResponseObject interface {
+	VisitCreateNotificationChannelResponse(w http.ResponseWriter) error
+}
+
+type CreateNotificationChannel201JSONResponse SuccessEnvelope
+
+func (response CreateNotificationChannel201JSONResponse) VisitCreateNotificationChannelResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateNotificationChanneldefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response CreateNotificationChanneldefaultJSONResponse) VisitCreateNotificationChannelResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateNotificationChannelRequestObject struct {
+	ChannelId openapi_types.UUID `json:"channelId"`
+	Params    UpdateNotificationChannelParams
+	Body      *UpdateNotificationChannelJSONRequestBody
+}
+
+type UpdateNotificationChannelResponseObject interface {
+	VisitUpdateNotificationChannelResponse(w http.ResponseWriter) error
+}
+
+type UpdateNotificationChannel200JSONResponse SuccessEnvelope
+
+func (response UpdateNotificationChannel200JSONResponse) VisitUpdateNotificationChannelResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateNotificationChannel409JSONResponse ErrorEnvelope
+
+func (response UpdateNotificationChannel409JSONResponse) VisitUpdateNotificationChannelResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateNotificationChanneldefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response UpdateNotificationChanneldefaultJSONResponse) VisitUpdateNotificationChannelResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestNotificationChannelRequestObject struct {
+	ChannelId openapi_types.UUID `json:"channelId"`
+	Params    TestNotificationChannelParams
+}
+
+type TestNotificationChannelResponseObject interface {
+	VisitTestNotificationChannelResponse(w http.ResponseWriter) error
+}
+
+type TestNotificationChannel200JSONResponse SuccessEnvelope
+
+func (response TestNotificationChannel200JSONResponse) VisitTestNotificationChannelResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestNotificationChanneldefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response TestNotificationChanneldefaultJSONResponse) VisitTestNotificationChannelResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationDeliveriesRequestObject struct {
+	Params GetNotificationDeliveriesParams
+}
+
+type GetNotificationDeliveriesResponseObject interface {
+	VisitGetNotificationDeliveriesResponse(w http.ResponseWriter) error
+}
+
+type GetNotificationDeliveries200JSONResponse PageEnvelope
+
+func (response GetNotificationDeliveries200JSONResponse) VisitGetNotificationDeliveriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationDeliveriesdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetNotificationDeliveriesdefaultJSONResponse) VisitGetNotificationDeliveriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryNotificationDeliveryRequestObject struct {
+	DeliveryId openapi_types.UUID `json:"deliveryId"`
+	Params     RetryNotificationDeliveryParams
+}
+
+type RetryNotificationDeliveryResponseObject interface {
+	VisitRetryNotificationDeliveryResponse(w http.ResponseWriter) error
+}
+
+type RetryNotificationDelivery200JSONResponse SuccessEnvelope
+
+func (response RetryNotificationDelivery200JSONResponse) VisitRetryNotificationDeliveryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryNotificationDeliverydefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response RetryNotificationDeliverydefaultJSONResponse) VisitRetryNotificationDeliveryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationRoutesRequestObject struct {
+}
+
+type GetNotificationRoutesResponseObject interface {
+	VisitGetNotificationRoutesResponse(w http.ResponseWriter) error
+}
+
+type GetNotificationRoutes200JSONResponse PageEnvelope
+
+func (response GetNotificationRoutes200JSONResponse) VisitGetNotificationRoutesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationRoutesdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetNotificationRoutesdefaultJSONResponse) VisitGetNotificationRoutesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateNotificationRouteRequestObject struct {
+	Params CreateNotificationRouteParams
+	Body   *CreateNotificationRouteJSONRequestBody
+}
+
+type CreateNotificationRouteResponseObject interface {
+	VisitCreateNotificationRouteResponse(w http.ResponseWriter) error
+}
+
+type CreateNotificationRoute201JSONResponse SuccessEnvelope
+
+func (response CreateNotificationRoute201JSONResponse) VisitCreateNotificationRouteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateNotificationRoutedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response CreateNotificationRoutedefaultJSONResponse) VisitCreateNotificationRouteResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
@@ -26530,6 +27491,30 @@ type StrictServerInterface interface {
 
 	// (POST /api/v1/admin/model-connections/{modelConnectionId}:test)
 	TestModelConnection(ctx context.Context, request TestModelConnectionRequestObject) (TestModelConnectionResponseObject, error)
+
+	// (GET /api/v1/admin/notification-channels)
+	GetNotificationChannels(ctx context.Context, request GetNotificationChannelsRequestObject) (GetNotificationChannelsResponseObject, error)
+
+	// (POST /api/v1/admin/notification-channels)
+	CreateNotificationChannel(ctx context.Context, request CreateNotificationChannelRequestObject) (CreateNotificationChannelResponseObject, error)
+
+	// (PATCH /api/v1/admin/notification-channels/{channelId})
+	UpdateNotificationChannel(ctx context.Context, request UpdateNotificationChannelRequestObject) (UpdateNotificationChannelResponseObject, error)
+
+	// (POST /api/v1/admin/notification-channels/{channelId}:test)
+	TestNotificationChannel(ctx context.Context, request TestNotificationChannelRequestObject) (TestNotificationChannelResponseObject, error)
+
+	// (GET /api/v1/admin/notification-deliveries)
+	GetNotificationDeliveries(ctx context.Context, request GetNotificationDeliveriesRequestObject) (GetNotificationDeliveriesResponseObject, error)
+
+	// (POST /api/v1/admin/notification-deliveries/{deliveryId}:retry)
+	RetryNotificationDelivery(ctx context.Context, request RetryNotificationDeliveryRequestObject) (RetryNotificationDeliveryResponseObject, error)
+
+	// (GET /api/v1/admin/notification-routes)
+	GetNotificationRoutes(ctx context.Context, request GetNotificationRoutesRequestObject) (GetNotificationRoutesResponseObject, error)
+
+	// (POST /api/v1/admin/notification-routes)
+	CreateNotificationRoute(ctx context.Context, request CreateNotificationRouteRequestObject) (CreateNotificationRouteResponseObject, error)
 	// GetPolicyBundles getPolicyBundles
 	// (GET /api/v1/admin/policy-bundles)
 	GetPolicyBundles(ctx context.Context, request GetPolicyBundlesRequestObject) (GetPolicyBundlesResponseObject, error)
@@ -27456,6 +28441,234 @@ func (sh *strictHandler) TestModelConnection(w http.ResponseWriter, r *http.Requ
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(TestModelConnectionResponseObject); ok {
 		if err := validResponse.VisitTestModelConnectionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetNotificationChannels operation middleware
+func (sh *strictHandler) GetNotificationChannels(w http.ResponseWriter, r *http.Request) {
+	var request GetNotificationChannelsRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetNotificationChannels(ctx, request.(GetNotificationChannelsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetNotificationChannels")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetNotificationChannelsResponseObject); ok {
+		if err := validResponse.VisitGetNotificationChannelsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateNotificationChannel operation middleware
+func (sh *strictHandler) CreateNotificationChannel(w http.ResponseWriter, r *http.Request, params CreateNotificationChannelParams) {
+	var request CreateNotificationChannelRequestObject
+
+	request.Params = params
+
+	var body CreateNotificationChannelJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateNotificationChannel(ctx, request.(CreateNotificationChannelRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateNotificationChannel")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateNotificationChannelResponseObject); ok {
+		if err := validResponse.VisitCreateNotificationChannelResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateNotificationChannel operation middleware
+func (sh *strictHandler) UpdateNotificationChannel(w http.ResponseWriter, r *http.Request, channelId openapi_types.UUID, params UpdateNotificationChannelParams) {
+	var request UpdateNotificationChannelRequestObject
+
+	request.ChannelId = channelId
+	request.Params = params
+
+	var body UpdateNotificationChannelJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateNotificationChannel(ctx, request.(UpdateNotificationChannelRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateNotificationChannel")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateNotificationChannelResponseObject); ok {
+		if err := validResponse.VisitUpdateNotificationChannelResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// TestNotificationChannel operation middleware
+func (sh *strictHandler) TestNotificationChannel(w http.ResponseWriter, r *http.Request, channelId openapi_types.UUID, params TestNotificationChannelParams) {
+	var request TestNotificationChannelRequestObject
+
+	request.ChannelId = channelId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.TestNotificationChannel(ctx, request.(TestNotificationChannelRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "TestNotificationChannel")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(TestNotificationChannelResponseObject); ok {
+		if err := validResponse.VisitTestNotificationChannelResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetNotificationDeliveries operation middleware
+func (sh *strictHandler) GetNotificationDeliveries(w http.ResponseWriter, r *http.Request, params GetNotificationDeliveriesParams) {
+	var request GetNotificationDeliveriesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetNotificationDeliveries(ctx, request.(GetNotificationDeliveriesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetNotificationDeliveries")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetNotificationDeliveriesResponseObject); ok {
+		if err := validResponse.VisitGetNotificationDeliveriesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RetryNotificationDelivery operation middleware
+func (sh *strictHandler) RetryNotificationDelivery(w http.ResponseWriter, r *http.Request, deliveryId openapi_types.UUID, params RetryNotificationDeliveryParams) {
+	var request RetryNotificationDeliveryRequestObject
+
+	request.DeliveryId = deliveryId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RetryNotificationDelivery(ctx, request.(RetryNotificationDeliveryRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RetryNotificationDelivery")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RetryNotificationDeliveryResponseObject); ok {
+		if err := validResponse.VisitRetryNotificationDeliveryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetNotificationRoutes operation middleware
+func (sh *strictHandler) GetNotificationRoutes(w http.ResponseWriter, r *http.Request) {
+	var request GetNotificationRoutesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetNotificationRoutes(ctx, request.(GetNotificationRoutesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetNotificationRoutes")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetNotificationRoutesResponseObject); ok {
+		if err := validResponse.VisitGetNotificationRoutesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateNotificationRoute operation middleware
+func (sh *strictHandler) CreateNotificationRoute(w http.ResponseWriter, r *http.Request, params CreateNotificationRouteParams) {
+	var request CreateNotificationRouteRequestObject
+
+	request.Params = params
+
+	var body CreateNotificationRouteJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateNotificationRoute(ctx, request.(CreateNotificationRouteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateNotificationRoute")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateNotificationRouteResponseObject); ok {
+		if err := validResponse.VisitCreateNotificationRouteResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
