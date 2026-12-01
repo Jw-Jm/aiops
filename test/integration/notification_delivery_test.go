@@ -185,6 +185,24 @@ func TestNotificationRoutingControlledTestAndReceipts(t *testing.T) {
 	if !routed {
 		t.Fatal("no isolated-receiver payload showed ownership-scoped routing")
 	}
+	// A route enabled later still delivers the existing incident (per-route backlog).
+	writeProof(http.MethodPost, "/api/v1/admin/notification-routes", map[string]any{"serviceId": serviceID, "channelId": channelOutside, "severity": []string{"warning"}})
+	status, _, message = client.do(t, http.MethodPost, "/api/v1/admin/notification-routes", map[string]any{"serviceId": serviceID, "channelId": channelOutside, "severity": []string{"warning"}}, admin, uuid.NewString())
+	if status != 201 {
+		t.Fatalf("late route create=%d %s", status, message)
+	}
+	if err := foundation.dispatcher.RunPass(ctx, tenantsFromPool(t, ctx, workerPool)); err != nil {
+		t.Fatal(err)
+	}
+	var lateRoute int
+	if err := db.QueryRowContext(ctx, `SELECT count(*) FROM platform.notification_deliveries d JOIN platform.notification_routes r ON r.tenant_id=d.tenant_id AND r.route_id=d.route_id WHERE d.tenant_id=$1 AND d.incident_id=$2 AND d.kind='incident_open' AND r.severity=ARRAY['warning']::text[]`, bound.TenantID, incident).Scan(&lateRoute); err != nil || lateRoute != 1 {
+		t.Fatalf("late critical-only route did not deliver the existing incident: %d %v", lateRoute, err)
+	}
+	// The original warning routes are not re-dispatched by that pass.
+	if err := db.QueryRowContext(ctx, `SELECT count(*) FROM platform.notification_deliveries WHERE tenant_id=$1 AND incident_id=$2 AND kind='incident_open'`, bound.TenantID, incident).Scan(&deliveries); err != nil || deliveries != 4 {
+		t.Fatalf("unexpected receipt count after late route: %d %v", deliveries, err)
+	}
+
 	// The hanging receiver now answers; retry must confirm the unknown outcome.
 	hang.Lock()
 	hang.hang = false

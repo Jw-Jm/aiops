@@ -26,7 +26,6 @@ var (
 	ErrInvalidInput = errors.New("notification input is invalid")
 	ErrConflict     = errors.New("notification revision or identity conflicts with current state")
 	ErrNotFound     = errors.New("notification channel, route or delivery was not found")
-	ErrUnreachable  = errors.New("notification endpoint is not allowed for delivery")
 )
 
 var severities = map[string]bool{"critical": true, "warning": true, "info": true}
@@ -44,15 +43,15 @@ type Channel struct {
 }
 
 type Route struct {
-	TenantID   uuid.UUID `json:"tenantId"`
-	RouteID    uuid.UUID `json:"routeId"`
-	ServiceID  uuid.UUID `json:"serviceId"`
-	ChannelID  uuid.UUID `json:"channelId"`
-	Severity   []string  `json:"severity"`
-	Status     string    `json:"status"`
-	Revision   int64     `json:"revision"`
-	CreatedAt  time.Time `json:"createdAt"`
-	UpdatedAt  time.Time `json:"updatedAt"`
+	TenantID  uuid.UUID `json:"tenantId"`
+	RouteID   uuid.UUID `json:"routeId"`
+	ServiceID uuid.UUID `json:"serviceId"`
+	ChannelID uuid.UUID `json:"channelId"`
+	Severity  []string  `json:"severity"`
+	Status    string    `json:"status"`
+	Revision  int64     `json:"revision"`
+	CreatedAt time.Time `json:"createdAt"`
+	UpdatedAt time.Time `json:"updatedAt"`
 }
 
 type Delivery struct {
@@ -157,7 +156,7 @@ func NewService(pool persistence.TxBeginner, sealer modelconnection.CredentialSe
 	if pool == nil || sealer == nil || endpointAllowed == nil {
 		return nil, errors.New("notification service requires a pool, sealer and endpoint policy")
 	}
-	service := &Service{pool: pool, sealer: sealer, endpointAllowed: endpointAllowed, client: &http.Client{Timeout: 8 * time.Second}, now: time.Now}
+	service := &Service{pool: pool, sealer: sealer, endpointAllowed: endpointAllowed, client: DeliveryClient(), now: time.Now}
 	if len(client) > 1 {
 		return nil, errors.New("at most one delivery client is allowed")
 	}
@@ -168,6 +167,13 @@ func NewService(pool persistence.TxBeginner, sealer modelconnection.CredentialSe
 		service.client = client[0]
 	}
 	return service, nil
+}
+
+// DeliveryClient never follows redirects: the egress allow list applies to
+// the sealed endpoint only, so a redirect answer is the final outcome and is
+// reported as a failed delivery instead of reaching another host.
+func DeliveryClient() *http.Client {
+	return &http.Client{Timeout: 8 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 }
 
 func isConflict(err error) bool {

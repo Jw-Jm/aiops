@@ -30,9 +30,12 @@ type NotificationAdminHandlers struct {
 	retryDeliveryH http.Handler
 }
 
+// A nil service keeps the routes mounted but fail closed: deployments that
+// have not resolved a sealer and egress policy never serve notification
+// mutations, and existing Foundation callers keep constructing normally.
 func NewNotificationAdminRouter(service *notification.Service, pool persistence.TxBeginner) (*NotificationAdminHandlers, error) {
-	if service == nil || pool == nil {
-		return nil, errors.New("notification service and idempotency pool are required")
+	if pool == nil {
+		return nil, errors.New("notification idempotency pool is required")
 	}
 	h := &NotificationAdminHandlers{service: service, pool: pool}
 	role := auth.RequireRole(auth.PlatformAdmin)
@@ -46,6 +49,11 @@ func NewNotificationAdminRouter(service *notification.Service, pool persistence.
 
 func (h *NotificationAdminHandlers) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
+	if h.service == nil {
+		request, _ := auth.RequestContextFromContext(r.Context())
+		writeNotificationError(w, http.StatusServiceUnavailable, "UNAVAILABLE", "notification administration is not configured in this deployment", request.RequestID)
+		return
+	}
 	path, method := r.URL.Path, r.Method
 	switch {
 	case path == adminNotificationsPath+"/notification-channels" && method == http.MethodGet:
@@ -304,8 +312,7 @@ func writeNotificationServiceError(w http.ResponseWriter, err error, requestID s
 		writeNotificationError(w, http.StatusConflict, "CONFLICT", "notification revision or identity conflicts with current state", requestID)
 	case errors.Is(err, notification.ErrNotFound):
 		writeNotificationError(w, http.StatusNotFound, "NOT_FOUND", "notification channel, route or delivery was not found", requestID)
-	case errors.Is(err, notification.ErrUnreachable):
-		writeNotificationError(w, http.StatusForbidden, "FORBIDDEN", "notification endpoint is not allowed for delivery", requestID)
+	default:
 		writeNotificationError(w, http.StatusInternalServerError, "INTERNAL", "notification request failed", requestID)
 	}
 }

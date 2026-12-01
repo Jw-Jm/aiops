@@ -51,10 +51,9 @@ func classify(response *http.Response, err error) dispatchOutcome {
 	status := response.StatusCode
 	body, _ := io.ReadAll(io.LimitReader(response.Body, 256))
 	response.Body.Close()
-	summary := strings.TrimSpace(string(body))
-	if len(summary) > 128 {
-		summary = summary[:128]
-	}
+	// Receipt text must stay valid UTF-8 without control bytes: a poisoned
+	// summary would otherwise fail the insert and force a duplicate dispatch.
+	summary := sanitizeReceiptText(string(body))
 	outcome := dispatchOutcome{ResponseStatus: &status, ResponseSummary: fmt.Sprintf("http %d", status)}
 	if summary != "" {
 		outcome.ResponseSummary += " " + summary
@@ -65,6 +64,20 @@ func classify(response *http.Response, err error) dispatchOutcome {
 		outcome.State = "failed"
 	}
 	return outcome
+}
+
+func sanitizeReceiptText(raw string) string {
+	var clean strings.Builder
+	for _, r := range strings.TrimSpace(raw) {
+		if r < 0x20 || r == 0x7f {
+			r = ' '
+		}
+		clean.WriteRune(r)
+		if clean.Len() >= 128 {
+			break
+		}
+	}
+	return strings.TrimSpace(clean.String())
 }
 
 func errClass(err error) string {
@@ -254,7 +267,7 @@ func (service *Service) RunPass(ctx context.Context, tenants func(context.Contex
 
 func (service *Service) dispatchTenant(ctx context.Context, tenant uuid.UUID) error {
 	return persistence.WithTenantTx(ctx, service.pool, tenant, func(tx pgx.Tx) error {
-		incidents, err := tx.Query(ctx, `SELECT i.incident_id,i.resource_canonical_id,`+incidentSeverityExpr+` AS severity FROM incident.records i WHERE i.tenant_id=$1 AND i.state='open' AND COALESCE(i.resource_canonical_id,'')<>'' AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=i.tenant_id AND d.incident_id=i.incident_id AND d.kind='incident_open') ORDER BY i.created_at LIMIT 10`, tenant)
+		incidents, err := tx.Query(ctx, `SELECT i.incident_id,i.resource_canonical_id,`+incidentSeverityExpr+` AS severity FROM incident.records i WHERE i.tenant_id=$1 AND i.state='open' AND COALESCE(i.resource_canonical_id,'')<>'' AND EXISTS(SELECT 1 FROM platform.notification_routes r JOIN platform.business_service_resources b ON b.tenant_id=r.tenant_id AND b.service_id=r.service_id JOIN platform.notification_channels c ON c.tenant_id=r.tenant_id AND c.channel_id=r.channel_id WHERE r.tenant_id=i.tenant_id AND r.status='active' AND c.status='active' AND b.canonical_id=i.resource_canonical_id AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=i.tenant_id AND d.incident_id=i.incident_id AND d.route_id=r.route_id AND d.kind='incident_open')) ORDER BY i.created_at LIMIT 10`, tenant)
 		if err != nil {
 			return err
 		}
@@ -278,7 +291,10 @@ func (service *Service) dispatchTenant(ctx context.Context, tenant uuid.UUID) er
 		}
 		incidents.Close()
 		for _, item := range queue {
-			routes, err := tx.Query(ctx, `SELECT r.route_id,r.channel_id,r.service_id,c.endpoint_envelope FROM platform.notification_routes r JOIN platform.business_service_resources b ON b.tenant_id=r.tenant_id AND b.service_id=r.service_id JOIN platform.notification_channels c ON c.tenant_id=r.tenant_id AND c.channel_id=r.channel_id WHERE r.tenant_id=$1 AND r.status='active' AND c.status='active' AND b.canonical_id=$2 AND $3=ANY(r.severity)`, tenant, item.canonical, item.severity)
+			// Per-route backlog: an incident delivered on one route is still
+			// delivered on a route enabled later; the partial unique index
+			// keeps concurrent passes single-delivery per (incident, route).
+			routes, err := tx.Query(ctx, `SELECT r.route_id,r.channel_id,r.service_id,c.endpoint_envelope FROM platform.notification_routes r JOIN platform.business_service_resources b ON b.tenant_id=r.tenant_id AND b.service_id=r.service_id JOIN platform.notification_channels c ON c.tenant_id=r.tenant_id AND c.channel_id=r.channel_id WHERE r.tenant_id=$1 AND r.status='active' AND c.status='active' AND b.canonical_id=$2 AND $3=ANY(r.severity) AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=r.tenant_id AND d.incident_id=$4 AND d.route_id=r.route_id AND d.kind='incident_open')`, tenant, item.canonical, item.severity, item.id)
 			if err != nil {
 				return err
 			}

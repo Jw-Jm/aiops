@@ -28,19 +28,23 @@
   "controlled test against the isolated receiver recorded its own receipt kind; a channel outside the allowed egress ranges failed closed without a network call",
   "channel lists expose endpoint digests only; the endpoint secret never appears in responses",
   "eight contract endpoints declared in OpenAPI and served through the formal Foundation router; writes require notification_administration step-up (migration 85 extends the challenge operation set)",
-  "chart wires notifications.allowedCIDRs; empty denies all delivery egress"
+  "chart wires notifications.allowedCIDRs; empty denies all delivery egress",
+  "independent review fixes: delivery client never follows redirects so the egress allow list cannot be bypassed by 302/307; error mapping has an explicit default; receipt summaries are rune-sanitized before insert; dispatch backlog is per (incident,route) so late routes deliver once without re-dispatching existing routes"
  ],
  "failedAttempts": {
   "notification-race-iterations": "Six honest failures retained across attempts: routes INSERT missed the NOT NULL status; hostOf kept the port so every endpoint looked outside the allow list; isolated receivers' self-signed certificates were correctly refused (x509) until tests injected a receiver-trusting client while production keeps full verification; the hanging receiver started unhung; a nil-body retry challenge digested 'null' instead of the actual empty body; consecutive step-up proofs needed per-window TOTP waits.",
-  "frozen-nav": "The notifications entry initially added to the global navigation broke the frozen prototype NAV test; the global navigation was restored untouched and the page is reached through a 平台管理 tab instead."
+  "frozen-nav": "The notifications entry initially added to the global navigation broke the frozen prototype NAV test; the global navigation was restored untouched and the page is reached through a 平台管理 tab instead.",
+  "foundation-compatibility": "The first unified regression failed 60 integration tests because NewNotificationAdminRouter rejected a nil notification service, breaking every Foundation constructed without one; fixed to fail closed (503) while keeping routes mounted."
  },
  "limits": [
   "Webhook channels only; silences (C-115/116/117) and alert-rule links (C-118/119/120) are the wider P7-03 scope and stay unimplemented in this batch",
   "The notification page has component tests only; no browser/pixel acceptance yet",
   "Tests seal endpoints with an in-memory protector; production uses the OpenBao Transit configuration shared with model credentials, which was not exercised live",
-  "L14 remains partially complete; this subset does not claim the whole workstream"
+  "L14 remains partially complete; this subset does not claim the whole workstream",
+  "A DNS rebinding vector remains theoretical: AllowedCIDRs validates at check time while the transport re-resolves at dial time; closing it needs a dial-time IP check and is deferred."
  ],
  "batchComplete": false,
  "candidateBuilt": false,
- "mainPackageChanged": false
+ "mainPackageChanged": false,
+ "independentReview": "independent-review-20261201.md"
 }

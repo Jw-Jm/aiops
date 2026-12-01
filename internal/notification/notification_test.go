@@ -3,7 +3,10 @@ package notification
 import (
 	"context"
 	"errors"
+	"io"
 	"net/http"
+	"net/http/httptest"
+	"strings"
 	"testing"
 )
 
@@ -66,5 +69,36 @@ func TestClassifyKeepsTimeoutsUnknownAndNeverReportsSuccess(t *testing.T) {
 	outcome = classify(response, nil)
 	if outcome.State != "delivered" {
 		t.Fatalf("2xx must be delivered: %+v", outcome)
+	}
+}
+
+func TestClassifySanitizesReceiptText(t *testing.T) {
+	response := &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader("ok\xc3(\x00\xff" + strings.Repeat("x", 300)))}
+	outcome := classify(response, nil)
+	for _, r := range outcome.ResponseSummary {
+		if r < 0x20 || r == 0x7f {
+			t.Fatalf("receipt summary keeps control bytes: %q", outcome.ResponseSummary)
+		}
+	}
+	if len(outcome.ResponseSummary) > 160 {
+		t.Fatalf("receipt summary too long: %d", len(outcome.ResponseSummary))
+	}
+}
+
+func TestDeliveryClientNeverFollowsRedirects(t *testing.T) {
+	target := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "http://169.254.169.254/latest/meta-data/", http.StatusFound)
+	}))
+	defer target.Close()
+	client := DeliveryClient()
+	client.Transport = target.Client().Transport
+	response, err := client.Post(target.URL+"/hook", "application/json", strings.NewReader("{}"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	response.Body.Close()
+	original := target.URL[len("https://"):]
+	if response.StatusCode != http.StatusFound || response.Request.URL.Host != original {
+		t.Fatalf("redirect was followed to %v with status %d", response.Request.URL, response.StatusCode)
 	}
 }
