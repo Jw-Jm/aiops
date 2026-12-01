@@ -6,6 +6,7 @@
 {{- $analyzerHashes := dict "arm64" "6f9152ff31d2692a14e880ae73c2fe35dbc2938560d2c55227f4b0c67409af53" "amd64" "e6ce7073f35889bc678443034169d4a64e94106442a5775fe3f59ca4ae6b66a4" }}
 {{- if and .Values.sp05.enabled .Values.sp05.analyzer.enabled (or (not (hasKey $analyzerHashes $analyzerArch)) (ne .Values.sp05.analyzer.sha256 (get $analyzerHashes $analyzerArch))) }}{{ fail "SP05 requires the admitted fixed Analyzer binary SHA256 for its architecture" }}{{- end }}
 {{- $_ := set $common "SP05" (dict "Enabled" .Values.sp05.enabled "IngestionBindings" .Values.sp05.ingestionBindings "Analyzer" (dict "Enabled" (and .Values.sp05.enabled .Values.sp05.analyzer.enabled) "SHA256" .Values.sp05.analyzer.sha256 "Architecture" $analyzerArch)) }}
+{{- $_ := set $common "LeaseNames" .Values.sp04.leaseNames }}
 {{- $api := deepCopy $common }}
 {{- $_ := set $common "IdentityMode" (.Values.workloadIdentity.mode | default "file") }}
 {{- $_ := set $api "IdentityMode" (.Values.workloadIdentity.mode | default "file") }}

@@ -28,6 +28,7 @@ var (
 )
 
 type SourceRegistration struct {
+	Permission         *PermissionObservation `json:"permission,omitempty"`
 	Collection         *CollectionObservation `json:"collection,omitempty"`
 	TenantID           uuid.UUID              `json:"tenantId"`
 	SourceID           uuid.UUID              `json:"sourceId"`

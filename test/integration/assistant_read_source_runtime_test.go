@@ -108,6 +108,9 @@ func assistantReadKubernetes(t *testing.T, b source.BoundSourceContext) (app.SP0
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
+		if sp04PermissionProtocolReply(w, r, "read-fixture", "graph") {
+			return
+		}
 		if strings.Contains(r.URL.Path, "/leases/") {
 			mu.Lock()
 			defer mu.Unlock()

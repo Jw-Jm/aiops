@@ -9,7 +9,6 @@ import (
 	"errors"
 	"io"
 	"log/slog"
-	"net/http"
 	"os"
 	"strings"
 	"time"
@@ -19,28 +18,6 @@ import (
 // token. The kubelet rewrites the projected file before expiry, so the client
 // must read it on every request instead of caching it: a cached token would
 // expire and collection would stop until an operator intervened.
-type clusterCredentialTransport struct {
-	base http.RoundTripper
-	file string
-}
-
-func (t clusterCredentialTransport) CloseIdleConnections() {
-	if closer, ok := t.base.(interface{ CloseIdleConnections() }); ok {
-		closer.CloseIdleConnections()
-	}
-}
-
-func (t clusterCredentialTransport) RoundTrip(request *http.Request) (*http.Response, error) {
-	token, err := readProjectedToken(t.file)
-	if err != nil {
-		return nil, err
-	}
-	copy := request.Clone(request.Context())
-	copy.Header = request.Header.Clone()
-	copy.Header.Set("Authorization", "Bearer "+token)
-	return t.base.RoundTrip(copy)
-}
-
 // readProjectedToken accepts only a single non-empty JWT. Any other content is
 // rejected before a request is made, so a truncated, rotated-away or replaced
 // credential fails closed instead of being sent as an empty bearer value.

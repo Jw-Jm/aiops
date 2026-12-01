@@ -1594,6 +1594,37 @@ components:
           - type: string
             format: date-time
           - type: 'null'
+    SourcePermissionObservationV1:
+      type: object
+      additionalProperties: false
+      description: Latest recorded readonly core-resource check for the current source revision/scope. It does not assert continuous authority or adapter query admission. Runtime credentials are rechecked on change and expiry.
+      required: [state, reason, sourceRevision, checkId, checkedAt, validUntil]
+      properties:
+        state:
+          type: string
+          enum: [passed, failed, unknown, pending, expired, disabled]
+        reason:
+          type: string
+          enum: [readonly_scope_verified, invalid_scope, review_unavailable, invalid_review, review_incomplete, excess_permission, read_permission_missing, authentication_failed, review_denied, credential_invalid, not_checked, registration_disabled, check_expired, unsupported_source_type]
+        sourceRevision:
+          type: integer
+          format: int64
+          minimum: 1
+        checkId:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+        checkedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        validUntil:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
     SourceRegistration:
       type: object
       additionalProperties: false
@@ -1649,6 +1680,10 @@ components:
           maxLength: 512
         dataScopeMapping:
           $ref: '#/components/schemas/SourceDataScopeMapping'
+        permission:
+          anyOf:
+          - $ref: '#/components/schemas/SourcePermissionObservationV1'
+          - type: 'null'
         collection:
           anyOf:
           - $ref: '#/components/schemas/SourceCollectionObservationV1'

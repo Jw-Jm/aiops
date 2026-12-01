@@ -1,0 +1,60 @@
+{
+  "status": "core_readonly_admission_mechanisms_verified_not_deployed",
+  "sourceSHA256": {
+    "internal/integrations/kubernetes/permissions.go": "40173dd49df3e6de79c290d871e179b368691ca1a325f2da15416f01184493aa",
+    "internal/integrations/kubernetes/credential_guard.go": "44a441596451a29d1bb07f1ab1e27639defdc76e1138f8cdfad0ed2106feaf96",
+    "internal/integrations/kubernetes/permissions_test.go": "5a605de39b8c2ef46fcd855e224af840ef92d5a1bcbe09dc61e05d2d03d84fb5",
+    "internal/source/permissions.go": "a11822e246c2b4703d84106e283c7f31586480ac44b2e837c365029ca87d4535",
+    "internal/source/observation.go": "421596a6ac899e4f81b0c744acc27120dda8404ce5b3a398f5090bf6cd6b41d1",
+    "internal/app/sp04_permission_checks.go": "cc189c47788fdfad5dbc144572fb45e625a5edf3b44f6f774be2f4ffb266ab28",
+    "internal/app/sp04_runtime.go": "42e3f71255951cd7e059e59ca8ce30c1df72b388be22d822792136732e72f326",
+    "internal/app/sp04_credentials.go": "6823d16e713e68e3a592018769a452ab5eaff687e1ea09ec64a80350c4d71cb0",
+    "internal/app/sp07_postcheck.go": "6b4bbcb0d95d4386eda7a439416a78d6aa619a2a6cfb22f0bdad9f4fff5285f6",
+    "internal/app/sp04_collector_native_test.go": "62c23caae4c8c60c29703da41066414a28a8a353f09deea8db21e019714e744a",
+    "migrations/00082_source_permission_checks.sql": "21932f5c6dd9ae3aae7648b7d0350299be7ac09bbd522a6c9c93abf374da7698",
+    "api/openapi/platform-v1.yaml": "625d096342f84e021589e38da1a2f25edab12d91efdb893e33a3bf7e7064e185",
+    "deploy/charts/ops-platform/templates/sp04.yaml": "4bf5e3a4cfa583421f01442103d2cc223daf42880130c4bad4c180836f115e8a",
+    "web/src/features/sources/PermissionStatus.tsx": "c2a004886abac37c6e4a0d0bc4fb1c567c4246f1f1ac36cdce364f047a22a381",
+    "web/src/pages/admin/AdminPage.tsx": "6d219d7594335a152ceff4db7ceacceeda3f034de5f3f2489171412582953b38",
+    "web/tests/source_permission_status.test.tsx": "1f0afb625aa8810b23518c3bdc6a73f726629d5638077d4b9c060b7d7eaba977",
+    "test/integration/source_permission_observation_test.go": "8ee25f4df4410b5d7e346d8f3c0ee1833c502594fd21963eb85bbbf288bf6729",
+    "test/integration/sp04_registration_reload_test.go": "b3fe4b087754fba67b647438a405c134d59983672b2d17f610bd3d26b908bb96",
+    "test/integration/sp04_permission_fixture_test.go": "0cc6179824d596c7c85a5e300905d8072bbb2c1cddb562f5441cf74eed6c043b"
+  },
+  "evidence": {
+    "unitContracts": "permission-final-unit-contract-race.log",
+    "sqlRuntime": "permission-runtime-final-race.log",
+    "native": "permission-native-core-final.json",
+    "nativeLog": "permission-native-core-final.log",
+    "web": "permission-web-unit.log",
+    "generated": "permission-generated-check.log",
+    "migrations": "permission-migration-final.log"
+  },
+  "verified": [
+    "Server authorization reviews reject excess writes/Secret read, insufficient core read rights, incomplete/denied/authentication failures without business mutation probes.",
+    "Native Orbstack Kubernetes: excess Worker rejected; pods-only collector rejected; explicit full core read grants pass 51 resource checks; revoked core grant rejected and guarded collection GET denied.",
+    "Every native test namespace and owned cluster-wide read-only Role/Binding removed after cluster UID/owner/UID verification; main namespace identity unchanged; no application Pod or persistent token Secret.",
+    "Restricted real PostgreSQL worker writes immutable receipts and audit; API reads but cannot insert; cross-tenant reads return no rows; source revision/expiry/disabled projections do not inherit a pass.",
+    "Real Worker/TLS authorization protocol fixture and real SQL: each 17-GVR collection proof also requires a current passed permission receipt; disable/reenable/narrow/credential rotation/runtime reload checked.",
+    "Credential proof uses one pinned token across all review requests, caches by digest with expiry, refuses newly unqualified tokens and expired proof, records unknown checks when credentials cannot be obtained.",
+    "UI shows separate registration, core-readonly check and collection observation; seven permission and six collection unit cases pass; TypeScript and generated bindings checks pass."
+  ],
+  "limits": [
+    "A check is point-in-time, cached at most five minutes and capped by token expiry minus 15 seconds; this is not immediate revocation or continuous authorization proof.",
+    "Reviews cover declared namespaces, configured fixed control Leases and core cluster reads. They do not prove absence of rights in unknown namespaces; cluster-watch reads are checked separately when configured.",
+    "Core proof does not qualify metrics/log tool access, external source adapters, actual business data, or final Chart/image installation.",
+    "Native gate and SQL/runtime fixture are complementary evidence, not one full native installed-runtime acceptance.",
+    "Other source types explicitly show unknown/unsupported_source_type; source onboarding/rotation and credential material/reference linkage are still pending.",
+    "No page pixel/real browser qualification for new permission column; original ownership visuals and other batch work remain pending.",
+    "Main package, candidate and main data unchanged; migration source release admission refresh deferred until unified candidate build."
+  ],
+  "failedAttempts": {
+    "permission-runtime-attempt-01.log": "Protocol fixture mistakenly granted named control Lease updates in a non-control namespace; fail-closed scope gate rejected it.",
+    "permission-runtime-attempt-02.log": "Audit payload used credential_revision, which the existing sensitive-key guard rejects. Removed that redundant payload field; receipt retains private revision and audit binds check ID/source revision.",
+    "permission-migration-roles.log": "New migration included a refusing Down section; repository requires new migrations to have only Up. Removed the Down section; applied Up SQL unchanged."
+  },
+  "schemaHead": 82,
+  "mainPackageChanged": false,
+  "candidateBuilt": false,
+  "batchComplete": false
+}

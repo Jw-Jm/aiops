@@ -7,6 +7,7 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"ops-platform/internal/integrations/kubernetes"
 	"os"
 	"path/filepath"
 	"strings"
@@ -83,24 +84,29 @@ func TestClusterCredentialTransportSendsOnlyTheCurrentProjectedToken(t *testing.
 		seen = append(seen, request.Header.Get("Authorization"))
 		return &http.Response{StatusCode: 200, Header: http.Header{}, Body: io.NopCloser(strings.NewReader("{}"))}, nil
 	})
-	client := &http.Client{Transport: clusterCredentialTransport{base: transport, file: path}}
-	request, _ := http.NewRequestWithContext(context.Background(), "GET", "https://cluster.test/api/v1/pods", nil)
-	if _, err := client.Do(request); err != nil {
+	client, err := kubernetes.NewClient("https://cluster.test", &http.Client{Transport: transport}, 20, 25)
+	if err != nil {
 		t.Fatal(err)
 	}
+	client.SetBearerCredential(func(context.Context) (string, error) { return readProjectedToken(path) })
+	if res, err := client.Do(context.Background(), "GET", "/api/v1/pods", nil); err != nil {
+		t.Fatal(err)
+	} else {
+		res.Body.Close()
+	}
+
 	rotated := projectedTestToken(t, expires, expires.Add(600*time.Second))
 	if err := os.WriteFile(path, []byte(rotated), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	request, _ = http.NewRequestWithContext(context.Background(), "GET", "https://cluster.test/api/v1/pods", nil)
-	if _, err := client.Do(request); err != nil {
+	if res, err := client.Do(context.Background(), "GET", "/api/v1/pods", nil); err != nil {
 		t.Fatal(err)
+	} else {
+		res.Body.Close()
 	}
+
 	if len(seen) != 2 || seen[0] == seen[1] || !strings.HasPrefix(seen[0], "Bearer ") || !strings.HasPrefix(seen[1], "Bearer ") {
 		t.Fatal("rotated projected token was not used for the next request")
-	}
-	if request.Header.Get("Authorization") != "" {
-		t.Fatal("caller request was mutated with a credential")
 	}
 }
 

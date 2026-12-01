@@ -15,10 +15,11 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"ops-platform/internal/integrations/kubernetes"
 )
 
-// Real Kubernetes RBAC/TokenRequest, isolated namespaced identities only. No
-// application installation, pod, business object or cluster-wide binding.
+// Real Kubernetes RBAC/TokenRequest with owned identities and explicit core
+// read grants. No application installation, Pod or business mutation.
 func TestDedicatedCollectorActualKubernetesRBAC(t *testing.T) {
 	if os.Getenv("OPS_COLLECTOR_NATIVE_RBAC") != "1" {
 		t.Skip("explicit owned native RBAC opt-in required")
@@ -172,6 +173,17 @@ func TestDedicatedCollectorActualKubernetesRBAC(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer high.CloseIdleConnections()
+	scope := kubernetes.PermissionScope{Namespaces: []string{namespace}}
+	for _, check := range []struct {
+		client       *kubernetes.Client
+		name, reason string
+	}{{high, "worker", "excess_permission"}, {low, "pods-only-collector", "read_permission_missing"}} {
+		proof := check.client.CheckReadOnly(ctx, scope)
+		report[check.name+"ReadOnlyAdmission"] = proof
+		if proof.State != "failed" || proof.Reason != check.reason || proof.ValidUntil != nil {
+			t.Fatalf("native %s admission did not reject scope: %+v", check.name, proof)
+		}
+	}
 	pods := "/api/v1/namespaces/" + namespace + "/pods"
 	res, err := high.Do(ctx, "GET", pods, nil)
 	if err != nil {
@@ -235,6 +247,130 @@ func TestDedicatedCollectorActualKubernetesRBAC(t *testing.T) {
 			t.Fatalf("unexpected %s in owned credential-only namespace", kind)
 		}
 	}
+	// The earlier pods-only identity must fail admission. Qualify all core kinds
+	// with explicit owned read grants, then revoke the namespace grant.
+	namespacedRules, clusterRules := []any{}, []any{}
+	for _, gvr := range kubernetes.CoreRequiredGVRs() {
+		rule := map[string]any{"apiGroups": []string{gvr.Group}, "resources": []string{gvr.Resource}, "verbs": []string{"get", "list", "watch"}}
+		if gvr.Namespaced() {
+			namespacedRules = append(namespacedRules, rule)
+		} else {
+			clusterRules = append(clusterRules, rule)
+		}
+	}
+	globalName := namespace + "-core"
+	ownedGlobals := map[string]string{}
+	t.Cleanup(func() {
+		cleanupCtx, done := context.WithTimeout(context.Background(), 30*time.Second)
+		defer done()
+		run := func(args ...string) ([]byte, error) {
+			return exec.CommandContext(cleanupCtx, "kubectl", append([]string{"--context", target}, args...)...).Output()
+		}
+		uid, err := run("get", "namespace", "kube-system", "-o", "jsonpath={.metadata.uid}")
+		if err != nil || string(uid) != expected {
+			t.Error("global RBAC cleanup cluster changed")
+			return
+		}
+		for _, kind := range []string{"clusterrolebinding", "clusterrole"} {
+			data, err := run("get", kind, globalName, "--ignore-not-found", "-o", "json")
+			if err == nil && len(data) == 0 {
+				continue
+			}
+			var live struct {
+				Metadata struct {
+					UID    string            `json:"uid"`
+					Labels map[string]string `json:"labels"`
+				} `json:"metadata"`
+			}
+			if err != nil || json.Unmarshal(data, &live) != nil || live.Metadata.Labels["ops.platform.io/test-owner"] != owner || (ownedGlobals[kind] != "" && live.Metadata.UID != ownedGlobals[kind]) {
+				t.Error("global RBAC cleanup owner changed")
+				continue
+			}
+			if _, err = run("delete", kind, globalName, "--wait=true", "--timeout=15s"); err != nil {
+				t.Error("global RBAC cleanup failed")
+				continue
+			}
+			absent, err := run("get", kind, globalName, "--ignore-not-found", "-o", "name")
+			if err != nil || len(absent) != 0 {
+				t.Error("global RBAC not absent")
+				continue
+			}
+			report[kind+"Cleanup"] = "verified_absent"
+		}
+	})
+	for _, item := range []struct {
+		kind, resource string
+		object         map[string]any
+	}{
+		{"ClusterRole", "clusterrole", map[string]any{"rules": clusterRules}},
+		{"ClusterRoleBinding", "clusterrolebinding", map[string]any{"roleRef": map[string]string{"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": globalName}, "subjects": []any{map[string]string{"kind": "ServiceAccount", "name": "ops-collector", "namespace": namespace}}}},
+	} {
+		prior, err := command(nil, "get", item.resource, globalName, "--ignore-not-found", "-o", "name")
+		if err != nil || len(prior) != 0 {
+			t.Fatal("global RBAC name is not absent")
+		}
+		item.object["apiVersion"] = "rbac.authorization.k8s.io/v1"
+		item.object["kind"] = item.kind
+		item.object["metadata"] = map[string]any{"name": globalName, "labels": labels}
+		body, _ := json.Marshal(item.object)
+		data, err := command(body, "create", "-f", "-", "-o", "json")
+		var live struct {
+			Metadata struct {
+				UID string `json:"uid"`
+			} `json:"metadata"`
+		}
+		if err != nil || json.Unmarshal(data, &live) != nil || live.Metadata.UID == "" {
+			t.Fatal("owned core global read grant creation failed")
+		}
+		ownedGlobals[item.resource] = live.Metadata.UID
+	}
+	coreObjects := []any{
+		map[string]any{"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "Role", "metadata": meta("collector-core"), "rules": namespacedRules},
+		map[string]any{"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": meta("collector-core"), "roleRef": map[string]string{"apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": "collector-core"}, "subjects": []any{map[string]string{"kind": "ServiceAccount", "name": "ops-collector", "namespace": namespace}}},
+	}
+	body, _ := json.Marshal(map[string]any{"apiVersion": "v1", "kind": "List", "items": coreObjects})
+	if _, err = command(body, "create", "-f", "-"); err != nil {
+		t.Fatal("owned namespace core reads creation failed")
+	}
+	awaitPermission := func(want, reason string) kubernetes.PermissionReport {
+		t.Helper()
+		deadline := time.Now().Add(15 * time.Second)
+		for {
+			proof := low.CheckReadOnly(ctx, scope)
+			if proof.State == want && proof.Reason == reason {
+				return proof
+			}
+			if time.Now().After(deadline) || ctx.Err() != nil {
+				t.Fatalf("native core admission want %s/%s got %+v", want, reason, proof)
+			}
+			time.Sleep(100 * time.Millisecond)
+		}
+	}
+	report["fullCoreReadOnlyAdmission"] = awaitPermission("passed", "readonly_scope_verified")
+	if _, err = command(nil, "-n", namespace, "delete", "rolebinding", "collector-core", "--wait=true"); err != nil {
+		t.Fatal("owned namespace read grant revocation failed")
+	}
+	report["revokedCoreReadOnlyAdmission"] = awaitPermission("failed", "read_permission_missing")
+	report["globalReadOnlyRolesCreated"] = true
+	guarded, err := clusterClient(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer guarded.CloseIdleConnections()
+	if err = guarded.RequireCredentialCheck(func(checkCtx context.Context, pinned *kubernetes.Client, _ kubernetes.CredentialIdentity) (time.Time, error) {
+		proof := pinned.CheckReadOnly(checkCtx, scope)
+		if proof.State != "passed" || proof.ValidUntil == nil {
+			return time.Time{}, kubernetes.ErrReadOnlyQualification
+		}
+		return *proof.ValidUntil, nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if response, err := guarded.Do(ctx, "GET", pods, nil); err == nil {
+		response.Body.Close()
+		t.Fatal("revoked core grant still allowed collection through admission gate")
+	}
+	report["revokedGateDeniedCollection"] = true
 	report["checks"] = []string{"Worker has job-control permission but cannot read collection pods", "collector successfully lists pods through the actual Kubernetes API", "collector cannot create jobs, delete pods, read secrets or create roles in the owned namespace", "lower token issued by fixed-name TokenRequest using Worker credential", "no Pod or persistent token Secret created (verified empty namespace inventories)", "Worker can mint only the fixed collector identity; collector cannot mint Worker tokens"}
 	report["status"] = "passed"
 	t.Log("real Kubernetes TokenRequest/RBAC: separate collector reads data; privileged Worker credential excluded; business writes and Secret reads denied")

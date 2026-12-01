@@ -1222,6 +1222,23 @@ type PlatformRoleBinding struct {
 	UpdatedAt       pgtype.Timestamptz `json:"updated_at"`
 }
 
+type PlatformSourcePermissionCheck struct {
+	TenantID           pgtype.UUID        `json:"tenant_id"`
+	CheckID            pgtype.UUID        `json:"check_id"`
+	SourceID           pgtype.UUID        `json:"source_id"`
+	SourceRevision     int64              `json:"source_revision"`
+	CredentialRevision int64              `json:"credential_revision"`
+	CredentialDigest   string             `json:"credential_digest"`
+	SourceScopeDigest  string             `json:"source_scope_digest"`
+	EndpointDigest     string             `json:"endpoint_digest"`
+	State              string             `json:"state"`
+	Reason             string             `json:"reason"`
+	CheckedAt          pgtype.Timestamptz `json:"checked_at"`
+	ValidUntil         pgtype.Timestamptz `json:"valid_until"`
+	Report             []byte             `json:"report"`
+	RecordedAt         pgtype.Timestamptz `json:"recorded_at"`
+}
+
 type PlatformSourceRegistration struct {
 	TenantID           pgtype.UUID        `json:"tenant_id"`
 	SourceID           pgtype.UUID        `json:"source_id"`

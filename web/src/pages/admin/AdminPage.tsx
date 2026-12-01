@@ -1,3 +1,4 @@
+import { PermissionStatus } from "../../features/sources/PermissionStatus";
 import { CollectionStatus } from "../../features/sources/CollectionStatus";
 import {
   ExecutionProfilePreview,
@@ -406,6 +407,12 @@ export function AdminPage({
               },
               ...(section === "sources"
                 ? [
+                    {
+                      title: "只读权限核验",
+                      render: (_: unknown, row: Record<string, unknown>) => (
+                        <PermissionStatus value={row.permission} />
+                      ),
+                    },
                     {
                       title: "采集观测",
                       render: (_: unknown, row: Record<string, unknown>) => (

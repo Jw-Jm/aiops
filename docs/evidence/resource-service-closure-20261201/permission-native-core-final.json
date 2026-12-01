@@ -1,0 +1,58 @@
+{
+  "applicationDeployment": false,
+  "checks": [
+    "Worker has job-control permission but cannot read collection pods",
+    "collector successfully lists pods through the actual Kubernetes API",
+    "collector cannot create jobs, delete pods, read secrets or create roles in the owned namespace",
+    "lower token issued by fixed-name TokenRequest using Worker credential",
+    "no Pod or persistent token Secret created (verified empty namespace inventories)",
+    "Worker can mint only the fixed collector identity; collector cannot mint Worker tokens"
+  ],
+  "cleanup": "verified_absent",
+  "clusterUID": "b6fb49c6-61eb-450f-a1c4-a794958b5c62",
+  "clusterroleCleanup": "verified_absent",
+  "clusterrolebindingCleanup": "verified_absent",
+  "fullCoreReadOnlyAdmission": {
+    "state": "passed",
+    "reason": "readonly_scope_verified",
+    "checkedAt": "2026-12-01T04:58:23.764757Z",
+    "validUntil": "2026-12-01T05:03:25.598718Z",
+    "namespacesChecked": 1,
+    "resourceChecks": 51
+  },
+  "globalReadOnlyRolesCreated": true,
+  "kind": "actual-kubernetes-collector-rbac",
+  "mainNamespaceIdentityUnchanged": true,
+  "namespace": "ops-collector-check-197b29d6",
+  "namespaceUID": "3e19e71d-c441-4ae6-a3b6-846ba1e927ef",
+  "owner": "197b29d6-0e04-4868-b953-183db465ac5d",
+  "persistentTokenSecret": false,
+  "pods-only-collectorReadOnlyAdmission": {
+    "state": "failed",
+    "reason": "read_permission_missing",
+    "checkedAt": "2026-12-01T04:58:22.268976Z",
+    "validUntil": null,
+    "namespacesChecked": 0,
+    "resourceChecks": 4
+  },
+  "podsCreated": false,
+  "privateCredentialsPrinted": false,
+  "revokedCoreReadOnlyAdmission": {
+    "state": "failed",
+    "reason": "read_permission_missing",
+    "checkedAt": "2026-12-01T04:58:25.655542Z",
+    "validUntil": null,
+    "namespacesChecked": 0,
+    "resourceChecks": 4
+  },
+  "revokedGateDeniedCollection": true,
+  "status": "passed",
+  "workerReadOnlyAdmission": {
+    "state": "failed",
+    "reason": "excess_permission",
+    "checkedAt": "2026-12-01T04:58:22.262958Z",
+    "validUntil": null,
+    "namespacesChecked": 0,
+    "resourceChecks": 0
+  }
+}

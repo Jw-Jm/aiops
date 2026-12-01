@@ -74,7 +74,7 @@ func commandPostCheckPass(ctx context.Context, s action.Service, archive *eviden
 			if cluster.Tenant != tenant.String() || cluster.ClusterUID != e.Binding.ClusterUID {
 				continue
 			}
-			facts = collectCommandPostCheck(ctx, s, archive, registry, trust, cluster, e, completed)
+			facts = collectCommandPostCheck(ctx, s, archive, registry, trust, cluster, e, completed, c.LeaseNames)
 		}
 		if err = s.RecordPostCheck(ctx, tenant, id, facts); err != nil {
 			return err
@@ -82,7 +82,7 @@ func commandPostCheckPass(ctx context.Context, s action.Service, archive *eviden
 	}
 	return nil
 }
-func collectCommandPostCheck(ctx context.Context, s action.Service, archive *evidence.ArchiveService, registry *configregistry.Service, trust configregistry.Ed25519TrustStore, cluster SP04Cluster, e action.Execution, completed time.Time) action.PostCheckFacts {
+func collectCommandPostCheck(ctx context.Context, s action.Service, archive *evidence.ArchiveService, registry *configregistry.Service, trust configregistry.Ed25519TrustStore, cluster SP04Cluster, e action.Execution, completed time.Time, leaseNames []string) action.PostCheckFacts {
 	f := action.PostCheckFacts{CheckedAt: time.Now().UTC(), EvidenceRefs: []string{}}
 	tenant := e.Binding.TenantID
 	// The collection runs without a browser session. Use the execution's frozen
@@ -140,6 +140,10 @@ func collectCommandPostCheck(ctx context.Context, s action.Service, archive *evi
 	}
 	client, err := clusterClient(cluster)
 	if err != nil {
+		return f
+	}
+	defer client.CloseIdleConnections()
+	if validateCollectorScope(cluster, binding) != nil || qualifyClusterClient(ctx, s.Pool, client, cluster, binding, leaseNames) != nil {
 		return f
 	}
 	path := postCheckPath(kind, ns, name)

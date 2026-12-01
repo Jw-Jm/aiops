@@ -7,6 +7,7 @@
 import type { Identifier } from './identifier.ts';
 import type { SourceCollectionObservationV1 } from './sourceCollectionObservationV1.ts';
 import type { SourceDataScopeMapping } from './sourceDataScopeMapping.ts';
+import type { SourcePermissionObservationV1 } from './sourcePermissionObservationV1.ts';
 import type { SourceRegistrationAllowedSchemasItem } from './sourceRegistrationAllowedSchemasItem.ts';
 import type { SourceRegistrationQueryCapability } from './sourceRegistrationQueryCapability.ts';
 import type { SourceRegistrationStatus } from './sourceRegistrationStatus.ts';
@@ -29,6 +30,7 @@ export interface SourceRegistration {
      */
   backendLogicalId: string;
   dataScopeMapping: SourceDataScopeMapping;
+  permission?: SourcePermissionObservationV1 | null;
   collection?: SourceCollectionObservationV1 | null;
   /** A declaration cannot enable queries. Adapter admission requires a separately versioned verification contract. */
   readonly queryCapability: SourceRegistrationQueryCapability;

@@ -2,6 +2,7 @@ package integration
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"encoding/pem"
 	"net/http"
@@ -34,8 +35,11 @@ func TestSP04RegistrationRebindLifecycle(t *testing.T) {
 	var active atomic.Int64
 	var readsMu sync.Mutex
 	reads := []string{}
-	tokenA := "fixture-header.fixture-payload.fixture-signature-a"
-	tokenB := "fixture-header.fixture-payload.fixture-signature-b"
+	jwt := func(label string) string {
+		body, _ := json.Marshal(map[string]any{"sub": label, "exp": time.Now().Add(time.Hour).Unix()})
+		return "header." + base64.RawURLEncoding.EncodeToString(body) + ".fixture-signature"
+	}
+	tokenA, tokenB := jwt("fixture-a"), jwt("fixture-b")
 	var accepted atomic.Value
 	accepted.Store(tokenA)
 	var mu sync.Mutex
@@ -47,6 +51,9 @@ func TestSP04RegistrationRebindLifecycle(t *testing.T) {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
+		if sp04PermissionProtocolReply(w, r, "apps", "graph") {
+			return
+		}
 		if strings.Contains(r.URL.Path, "/leases/") {
 			mu.Lock()
 			defer mu.Unlock()
@@ -161,7 +168,11 @@ func TestSP04RegistrationRebindLifecycle(t *testing.T) {
 	proof := func(revision int64) bool {
 		var kinds int
 		err := db.QueryRowContext(ctx, `SELECT count(DISTINCT gvr) FROM platform.resource_observation_coverage WHERE tenant_id=$1 AND source_id=$2 AND source_revision=$3 AND watch_connected AND watch_continuous AND NOT has_error AND checkpoint_kind<>'stop'`, b.TenantID, b.SourceID, revision).Scan(&kinds)
-		return err == nil && kinds == 17
+		if err != nil || kinds != 17 {
+			return false
+		}
+		rows, err := registry.ListSources(ctx, actor)
+		return err == nil && len(rows) == 1 && rows[0].Permission != nil && rows[0].Permission.State == "passed" && rows[0].Permission.SourceRevision == revision
 	}
 	await(func() bool { return proof(1) })
 	update := func(revision int64, status string, mapping *source.DataScopeMapping) {

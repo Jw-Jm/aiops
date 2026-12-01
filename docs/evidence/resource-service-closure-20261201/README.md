@@ -64,3 +64,15 @@ Worker 同时拥有受控执行权限，不能将其身份整体声称为只读�
 单元/合同依据见 `collector-unit-contract-race.log`（action/app/Kubernetes/bundle/contract 五包；沿用 Makefile 对容量/native/replay 套件的分离），最终凭据边界补充见 `collector-focused-qualified-race.log` 和 `collector-app-final-race.log`。续期使用内部测试时钟验证，不冒充十分钟实际等待；真实 Kubernetes 记录证明签发、认证和所选权限。首个 native 尝试因未使用导入编译失败，未创建 Kubernetes 对象，日志保留。各次 native 成功尝试均保留各自清理记录，不覆盖失败。
 
 这是凭据隔离检查点，不是 L04 完成：仍需对配置的来源执行准入检查并持久化回执、接通接入与轮换页面及凭据引用材料，完成适用视觉和整批独立复审/发布。未切换主环境包。完整源码绑定与边界见 `collector-credential-checkpoint.json`。
+
+## 核心来源只读准入与回执检查点
+
+迁移 82 增加只追加的租户隔离权限回执；worker 可写、API 只读。回执绑定来源/凭据修订、权限范围摘要、实际凭据摘要和端点摘要，审计只包含检查 ID、来源修订及结果。当前来源页独立展示权限核验与采集观测；非 Kubernetes 来源如实显示尚无适用证明，不继承核心来源的准入结论。
+
+实际 Kubernetes gate 见 `permission-native-core-final.json`/`.log`：有业务写权限的 Worker 被拒绝，仅有 Pod 读取权限的 collector 被拒绝；明确授予全部 core 读取权限后，51 项资源权限检查通过；撤销 namespace 核心读取授权后再次核验失败，带准入门禁的 Pod GET 也被拒绝。临时 namespace 和本测试创建的只读 ClusterRole/ClusterRoleBinding 均已按集群 UID、owner、对象 UID 检查并清除；主 namespace 身份未变，未安装应用或创建 Pod/长期 token Secret。此前 `permission-native-negative-01` 仅验证拒绝场景，`permission-native-core-01` 增加完整通过/撤权；它们保留各自范围。
+
+`permission-runtime-final-race.log` 的四组真实 SQL/Worker 机制测试通过；17 GVR 的采集证明同时要求当前修订已通过的权限回执。Kubernetes TLS/授权响应仍是明确的协议夹具，不将其称为真实集群安装验收。不可变/租户隔离/API 禁写、过期/停用/修订失效及审计均经实际受限数据库角色验证。`permission-final-unit-contract-race.log` 的五个相关包通过；凭据固定、轮换拒绝、回执过期和失效凭据检查有针对性测试。`permission-web-unit.log` 为 13 组前端状态检查，类型检查通过；新增列尚无像素/浏览器验收。`permission-generated-check.log` 和 `permission-migration-final.log` 分别为生成物一致性、迁移连续性/角色/升级检查。
+
+失败记录保留：runtime attempt-01 的夹具错误地在非控制 namespace 授予 Lease 更新；attempt-02 的审计字段名触发既有敏感字段保护，删去冗余的凭据修订审计字段后成功（修订仍在私有回执表，审计按检查 ID 关联）；迁移初次检查拒绝新增 Down 段，改为仓库规定的仅 Up 迁移，实际 Up SQL 未变。
+
+权限证明是检查时点的证据，缓存至多 5 分钟，并受凭据到期前 15 秒限制；没有声称实时撤权或持续授权证明。检查覆盖声明 namespace、固定控制 Lease 和核心集群读取权限，不证明未知 namespace 中不存在其他权限，也不等同日志/指标工具、外部来源或最终 Chart/image 准入。凭据变化/回执过期后，后续网络读取与快照发布均需再过门禁；失败不回退到 Worker 或匿名凭据。完整源码绑定及剩余项见 `permission-admission-checkpoint.json`。接入/编辑/轮换页面及可信凭据引用材料仍待做；整批未完成，未构建新包、未切换主环境。

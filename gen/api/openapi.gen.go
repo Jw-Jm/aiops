@@ -2562,6 +2562,90 @@ func (e SourceCollectionObservationV1State) Valid() bool {
 	}
 }
 
+// Defines values for SourcePermissionObservationV1Reason.
+const (
+	SourcePermissionObservationV1ReasonAuthenticationFailed  SourcePermissionObservationV1Reason = "authentication_failed"
+	SourcePermissionObservationV1ReasonCheckExpired          SourcePermissionObservationV1Reason = "check_expired"
+	SourcePermissionObservationV1ReasonCredentialInvalid     SourcePermissionObservationV1Reason = "credential_invalid"
+	SourcePermissionObservationV1ReasonExcessPermission      SourcePermissionObservationV1Reason = "excess_permission"
+	SourcePermissionObservationV1ReasonInvalidReview         SourcePermissionObservationV1Reason = "invalid_review"
+	SourcePermissionObservationV1ReasonInvalidScope          SourcePermissionObservationV1Reason = "invalid_scope"
+	SourcePermissionObservationV1ReasonNotChecked            SourcePermissionObservationV1Reason = "not_checked"
+	SourcePermissionObservationV1ReasonReadPermissionMissing SourcePermissionObservationV1Reason = "read_permission_missing"
+	SourcePermissionObservationV1ReasonReadonlyScopeVerified SourcePermissionObservationV1Reason = "readonly_scope_verified"
+	SourcePermissionObservationV1ReasonRegistrationDisabled  SourcePermissionObservationV1Reason = "registration_disabled"
+	SourcePermissionObservationV1ReasonReviewDenied          SourcePermissionObservationV1Reason = "review_denied"
+	SourcePermissionObservationV1ReasonReviewIncomplete      SourcePermissionObservationV1Reason = "review_incomplete"
+	SourcePermissionObservationV1ReasonReviewUnavailable     SourcePermissionObservationV1Reason = "review_unavailable"
+	SourcePermissionObservationV1ReasonUnsupportedSourceType SourcePermissionObservationV1Reason = "unsupported_source_type"
+)
+
+// Valid indicates whether the value is a known member of the SourcePermissionObservationV1Reason enum.
+func (e SourcePermissionObservationV1Reason) Valid() bool {
+	switch e {
+	case SourcePermissionObservationV1ReasonAuthenticationFailed:
+		return true
+	case SourcePermissionObservationV1ReasonCheckExpired:
+		return true
+	case SourcePermissionObservationV1ReasonCredentialInvalid:
+		return true
+	case SourcePermissionObservationV1ReasonExcessPermission:
+		return true
+	case SourcePermissionObservationV1ReasonInvalidReview:
+		return true
+	case SourcePermissionObservationV1ReasonInvalidScope:
+		return true
+	case SourcePermissionObservationV1ReasonNotChecked:
+		return true
+	case SourcePermissionObservationV1ReasonReadPermissionMissing:
+		return true
+	case SourcePermissionObservationV1ReasonReadonlyScopeVerified:
+		return true
+	case SourcePermissionObservationV1ReasonRegistrationDisabled:
+		return true
+	case SourcePermissionObservationV1ReasonReviewDenied:
+		return true
+	case SourcePermissionObservationV1ReasonReviewIncomplete:
+		return true
+	case SourcePermissionObservationV1ReasonReviewUnavailable:
+		return true
+	case SourcePermissionObservationV1ReasonUnsupportedSourceType:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SourcePermissionObservationV1State.
+const (
+	SourcePermissionObservationV1StateDisabled SourcePermissionObservationV1State = "disabled"
+	SourcePermissionObservationV1StateExpired  SourcePermissionObservationV1State = "expired"
+	SourcePermissionObservationV1StateFailed   SourcePermissionObservationV1State = "failed"
+	SourcePermissionObservationV1StatePassed   SourcePermissionObservationV1State = "passed"
+	SourcePermissionObservationV1StatePending  SourcePermissionObservationV1State = "pending"
+	SourcePermissionObservationV1StateUnknown  SourcePermissionObservationV1State = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the SourcePermissionObservationV1State enum.
+func (e SourcePermissionObservationV1State) Valid() bool {
+	switch e {
+	case SourcePermissionObservationV1StateDisabled:
+		return true
+	case SourcePermissionObservationV1StateExpired:
+		return true
+	case SourcePermissionObservationV1StateFailed:
+		return true
+	case SourcePermissionObservationV1StatePassed:
+		return true
+	case SourcePermissionObservationV1StatePending:
+		return true
+	case SourcePermissionObservationV1StateUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SourceRegistrationAllowedSchemas.
 const (
 	SourceRegistrationAllowedSchemasFindingEnvelopev1 SourceRegistrationAllowedSchemas = "finding-envelope/v1"
@@ -6354,6 +6438,22 @@ type SourceDataScopeMapping struct {
 	} `json:"scopes,omitempty"`
 }
 
+// SourcePermissionObservationV1 Latest recorded readonly core-resource check for the current source revision/scope. It does not assert continuous authority or adapter query admission. Runtime credentials are rechecked on change and expiry.
+type SourcePermissionObservationV1 struct {
+	CheckId        *openapi_types.UUID                 `json:"checkId"`
+	CheckedAt      *time.Time                          `json:"checkedAt"`
+	Reason         SourcePermissionObservationV1Reason `json:"reason"`
+	SourceRevision int64                               `json:"sourceRevision"`
+	State          SourcePermissionObservationV1State  `json:"state"`
+	ValidUntil     *time.Time                          `json:"validUntil"`
+}
+
+// SourcePermissionObservationV1Reason defines model for SourcePermissionObservationV1.Reason.
+type SourcePermissionObservationV1Reason string
+
+// SourcePermissionObservationV1State defines model for SourcePermissionObservationV1.State.
+type SourcePermissionObservationV1State string
+
 // SourceRegistration defines model for SourceRegistration.
 type SourceRegistration struct {
 	AllowedSchemas []SourceRegistrationAllowedSchemas `json:"allowedSchemas"`
@@ -6368,8 +6468,9 @@ type SourceRegistration struct {
 	CredentialRevision int64                          `json:"credentialRevision"`
 
 	// DataScopeMapping Declared exact scopes; empty scopes grant no permission. Backend verification is read-only and unavailable until adapter admission.
-	DataScopeMapping SourceDataScopeMapping `json:"dataScopeMapping"`
-	InstanceKey      string                 `json:"instanceKey"`
+	DataScopeMapping SourceDataScopeMapping         `json:"dataScopeMapping"`
+	InstanceKey      string                         `json:"instanceKey"`
+	Permission       *SourcePermissionObservationV1 `json:"permission,omitempty"`
 
 	// QueryCapability A declaration cannot enable queries. Adapter admission requires a separately versioned verification contract.
 	QueryCapability *struct {

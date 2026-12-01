@@ -66,6 +66,7 @@ type SP04Source struct {
 	L7ScopeProbe           *evidence.Query
 }
 type SP04Config struct {
+	LeaseNames                                                                                                                                                                  []string
 	IdentityMode                                                                                                                                                                string
 	SP05                                                                                                                                                                        *SP05Config
 	ListenAddress, OwnerEndpoint, ServerName, CertificateFile, PrivateKeyFile, CAFile, CRLFile, Namespace, ContextPrivateKeyFile, ContextPublicKeyFile, ArchiveBackendLogicalID string
@@ -308,8 +309,8 @@ func clusterClient(c SP04Cluster) (*kubernetes.Client, error) {
 	}
 	shared, _ := nativeClusterRateBudgets.LoadOrStore(c.ClusterUID, budget)
 	pacing := shared.(*kubernetes.RateBudget)
-	var dataTransport http.RoundTripper = clusterCredentialTransport{transport, c.TokenFile}
-	var credential func(context.Context) (string, error)
+	var dataTransport http.RoundTripper = transport
+	credential := func(context.Context) (string, error) { return readProjectedToken(c.TokenFile) }
 	if c.DedicatedCollector {
 		if !validNamespaceName(c.LeaseNamespace) {
 			return nil, errors.New("collector identity namespace invalid")
@@ -329,10 +330,8 @@ func clusterClient(c SP04Cluster) (*kubernetes.Client, error) {
 	if err = client.ShareRateBudget(pacing); err != nil {
 		return nil, err
 	}
-	if credential != nil {
-		if err = client.SetBearerCredential(credential); err != nil {
-			return nil, err
-		}
+	if err = client.SetBearerCredential(credential); err != nil {
+		return nil, err
 	}
 
 	return client, nil
@@ -407,6 +406,7 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 	runContext, cancel := context.WithCancel(ctx)
 	var group sync.WaitGroup
 	handlers := map[string]graph.InternalHandler{}
+	qualifiedClients := map[string]*kubernetes.Client{}
 	initialized := false
 	clients := []func(){}
 	closeClients := func() {
@@ -474,6 +474,10 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 			cancel()
 			return nil, err
 		}
+		if err := qualifyClusterClient(runContext, pool, client, cluster, initialBinding, c.LeaseNames); err != nil {
+			return nil, err
+		}
+		qualifiedClients[cluster.Tenant+"|"+cluster.ClusterUID] = client
 		cluster.SourceScopeDigest = evidence.BindingScopeDigest(initialBinding)
 		graphBindings := []evidence.Binding{initialBinding}
 		group.Add(1)
@@ -487,6 +491,9 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 			}
 		}
 		validateSources := func(pass context.Context) error {
+			if err := client.CheckCredential(pass); err != nil {
+				return err
+			}
 			for _, b := range graphBindings {
 				if err := sourceRepo.CheckBinding(pass, b); err != nil {
 					return err
@@ -517,7 +524,13 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 					store.CoverageKind = "stop"
 					_ = store.ObserveCoverage(stop, cluster.Tenant, cluster.SourceID, gvr, kubernetes.GVRState{LastError: "collector_stopped"})
 				}()
-				sink := collectorSink(runContext, cluster, g, store, archiveQueue)
+				persistSnapshot := collectorSink(runContext, cluster, g, store, archiveQueue)
+				sink := func(snapshot kubernetes.Snapshot) error {
+					if err := client.CheckCredential(runContext); err != nil {
+						return err
+					}
+					return persistSnapshot(snapshot)
+				}
 				if c.SP05 != nil && c.SP05.Enabled {
 					sink = withSP05SnapshotInspection(sink, func(s kubernetes.Snapshot) error {
 						return InspectSP05Snapshot(runContext, cluster, s, archive)
@@ -637,11 +650,7 @@ func startSP04Worker(ctx context.Context, pool *pgxpool.Pool, archive *evidence.
 					var native *kubernetes.Client
 					for _, cluster := range c.Clusters {
 						if cluster.Tenant == source.Binding.Tenant && cluster.ClusterUID == source.DeepFlowLive.ClusterUID {
-							native, err = clusterClient(cluster)
-							if err != nil {
-								cancel()
-								return nil, err
-							}
+							native = qualifiedClients[cluster.Tenant+"|"+cluster.ClusterUID]
 							break
 						}
 					}
