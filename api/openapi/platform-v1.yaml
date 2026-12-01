@@ -1564,6 +1564,36 @@ components:
             minLength: 1
             maxLength: 512
             pattern: ^[^*|~\[\]{}()^$\\\t\r\n]+$
+    SourceCollectionObservationV1:
+      type: object
+      additionalProperties: false
+      description: Current-revision Kubernetes core collection proof only. Does not grant query admission or prove metrics/logs/relationship completeness. Null on mutation receipts; refresh the list for current proof.
+      required: [state, reason, checkedAt, sourceRevision, requiredKinds, healthyKinds, lastObservedAt]
+      properties:
+        state:
+          type: string
+          enum: [unknown, pending, observing, degraded, disabled, incompatible]
+        reason:
+          type: string
+          enum: [collection_proof_unavailable, registration_disabled, incompatible_data_scope_mapping, current_revision_not_observed, current_core_kinds_observed, core_collection_proof_incomplete]
+        checkedAt:
+          type: string
+          format: date-time
+        sourceRevision:
+          type: integer
+          format: int64
+          minimum: 1
+        requiredKinds:
+          type: integer
+          minimum: 0
+        healthyKinds:
+          type: integer
+          minimum: 0
+        lastObservedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
     SourceRegistration:
       type: object
       additionalProperties: false
@@ -1619,6 +1649,10 @@ components:
           maxLength: 512
         dataScopeMapping:
           $ref: '#/components/schemas/SourceDataScopeMapping'
+        collection:
+          anyOf:
+          - $ref: '#/components/schemas/SourceCollectionObservationV1'
+          - type: 'null'
         queryCapability:
           description: A declaration cannot enable queries. Adapter admission requires a separately versioned verification
             contract.

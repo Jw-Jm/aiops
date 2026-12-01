@@ -2502,6 +2502,66 @@ func (e SP04ErrorEnvelopeV2SchemaVersion) Valid() bool {
 	}
 }
 
+// Defines values for SourceCollectionObservationV1Reason.
+const (
+	SourceCollectionObservationV1ReasonCollectionProofUnavailable    SourceCollectionObservationV1Reason = "collection_proof_unavailable"
+	SourceCollectionObservationV1ReasonCoreCollectionProofIncomplete SourceCollectionObservationV1Reason = "core_collection_proof_incomplete"
+	SourceCollectionObservationV1ReasonCurrentCoreKindsObserved      SourceCollectionObservationV1Reason = "current_core_kinds_observed"
+	SourceCollectionObservationV1ReasonCurrentRevisionNotObserved    SourceCollectionObservationV1Reason = "current_revision_not_observed"
+	SourceCollectionObservationV1ReasonIncompatibleDataScopeMapping  SourceCollectionObservationV1Reason = "incompatible_data_scope_mapping"
+	SourceCollectionObservationV1ReasonRegistrationDisabled          SourceCollectionObservationV1Reason = "registration_disabled"
+)
+
+// Valid indicates whether the value is a known member of the SourceCollectionObservationV1Reason enum.
+func (e SourceCollectionObservationV1Reason) Valid() bool {
+	switch e {
+	case SourceCollectionObservationV1ReasonCollectionProofUnavailable:
+		return true
+	case SourceCollectionObservationV1ReasonCoreCollectionProofIncomplete:
+		return true
+	case SourceCollectionObservationV1ReasonCurrentCoreKindsObserved:
+		return true
+	case SourceCollectionObservationV1ReasonCurrentRevisionNotObserved:
+		return true
+	case SourceCollectionObservationV1ReasonIncompatibleDataScopeMapping:
+		return true
+	case SourceCollectionObservationV1ReasonRegistrationDisabled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SourceCollectionObservationV1State.
+const (
+	SourceCollectionObservationV1StateDegraded     SourceCollectionObservationV1State = "degraded"
+	SourceCollectionObservationV1StateDisabled     SourceCollectionObservationV1State = "disabled"
+	SourceCollectionObservationV1StateIncompatible SourceCollectionObservationV1State = "incompatible"
+	SourceCollectionObservationV1StateObserving    SourceCollectionObservationV1State = "observing"
+	SourceCollectionObservationV1StatePending      SourceCollectionObservationV1State = "pending"
+	SourceCollectionObservationV1StateUnknown      SourceCollectionObservationV1State = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the SourceCollectionObservationV1State enum.
+func (e SourceCollectionObservationV1State) Valid() bool {
+	switch e {
+	case SourceCollectionObservationV1StateDegraded:
+		return true
+	case SourceCollectionObservationV1StateDisabled:
+		return true
+	case SourceCollectionObservationV1StateIncompatible:
+		return true
+	case SourceCollectionObservationV1StateObserving:
+		return true
+	case SourceCollectionObservationV1StatePending:
+		return true
+	case SourceCollectionObservationV1StateUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SourceRegistrationAllowedSchemas.
 const (
 	SourceRegistrationAllowedSchemasFindingEnvelopev1 SourceRegistrationAllowedSchemas = "finding-envelope/v1"
@@ -2522,16 +2582,16 @@ func (e SourceRegistrationAllowedSchemas) Valid() bool {
 
 // Defines values for SourceRegistrationQueryCapabilityReason.
 const (
-	AdapterScopeVerificationPending SourceRegistrationQueryCapabilityReason = "adapter_scope_verification_pending"
-	IncompatibleDataScopeMapping    SourceRegistrationQueryCapabilityReason = "incompatible_data_scope_mapping"
+	SourceRegistrationQueryCapabilityReasonAdapterScopeVerificationPending SourceRegistrationQueryCapabilityReason = "adapter_scope_verification_pending"
+	SourceRegistrationQueryCapabilityReasonIncompatibleDataScopeMapping    SourceRegistrationQueryCapabilityReason = "incompatible_data_scope_mapping"
 )
 
 // Valid indicates whether the value is a known member of the SourceRegistrationQueryCapabilityReason enum.
 func (e SourceRegistrationQueryCapabilityReason) Valid() bool {
 	switch e {
-	case AdapterScopeVerificationPending:
+	case SourceRegistrationQueryCapabilityReasonAdapterScopeVerificationPending:
 		return true
-	case IncompatibleDataScopeMapping:
+	case SourceRegistrationQueryCapabilityReasonIncompatibleDataScopeMapping:
 		return true
 	default:
 		return false
@@ -6257,6 +6317,23 @@ type SP06CommonText = string
 // SP06CommonTimestamp defines model for SP06CommonTimestamp.
 type SP06CommonTimestamp = time.Time
 
+// SourceCollectionObservationV1 Current-revision Kubernetes core collection proof only. Does not grant query admission or prove metrics/logs/relationship completeness. Null on mutation receipts; refresh the list for current proof.
+type SourceCollectionObservationV1 struct {
+	CheckedAt      time.Time                           `json:"checkedAt"`
+	HealthyKinds   int                                 `json:"healthyKinds"`
+	LastObservedAt *time.Time                          `json:"lastObservedAt"`
+	Reason         SourceCollectionObservationV1Reason `json:"reason"`
+	RequiredKinds  int                                 `json:"requiredKinds"`
+	SourceRevision int64                               `json:"sourceRevision"`
+	State          SourceCollectionObservationV1State  `json:"state"`
+}
+
+// SourceCollectionObservationV1Reason defines model for SourceCollectionObservationV1.Reason.
+type SourceCollectionObservationV1Reason string
+
+// SourceCollectionObservationV1State defines model for SourceCollectionObservationV1.State.
+type SourceCollectionObservationV1State string
+
 // SourceCredentialRotationRequest defines model for SourceCredentialRotationRequest.
 type SourceCredentialRotationRequest struct {
 	AuthRef          string `json:"authRef"`
@@ -6283,11 +6360,12 @@ type SourceRegistration struct {
 	AuthRef        string                             `json:"authRef"`
 
 	// BackendLogicalId Stable backend identity; an empty legacy value grants no query capability.
-	BackendLogicalId   string      `json:"backendLogicalId"`
-	ClusterId          *Identifier `json:"clusterId"`
-	ClusterUid         string      `json:"clusterUid"`
-	CreatedAt          time.Time   `json:"createdAt"`
-	CredentialRevision int64       `json:"credentialRevision"`
+	BackendLogicalId   string                         `json:"backendLogicalId"`
+	ClusterId          *Identifier                    `json:"clusterId"`
+	ClusterUid         string                         `json:"clusterUid"`
+	Collection         *SourceCollectionObservationV1 `json:"collection,omitempty"`
+	CreatedAt          time.Time                      `json:"createdAt"`
+	CredentialRevision int64                          `json:"credentialRevision"`
 
 	// DataScopeMapping Declared exact scopes; empty scopes grant no permission. Backend verification is read-only and unavailable until adapter admission.
 	DataScopeMapping SourceDataScopeMapping `json:"dataScopeMapping"`

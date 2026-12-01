@@ -5,6 +5,7 @@
  * OpenAPI spec version: 1.4.0
  */
 import type { Identifier } from './identifier.ts';
+import type { SourceCollectionObservationV1 } from './sourceCollectionObservationV1.ts';
 import type { SourceDataScopeMapping } from './sourceDataScopeMapping.ts';
 import type { SourceRegistrationAllowedSchemasItem } from './sourceRegistrationAllowedSchemasItem.ts';
 import type { SourceRegistrationQueryCapability } from './sourceRegistrationQueryCapability.ts';
@@ -28,6 +29,7 @@ export interface SourceRegistration {
      */
   backendLogicalId: string;
   dataScopeMapping: SourceDataScopeMapping;
+  collection?: SourceCollectionObservationV1 | null;
   /** A declaration cannot enable queries. Adapter admission requires a separately versioned verification contract. */
   readonly queryCapability: SourceRegistrationQueryCapability;
   status: SourceRegistrationStatus;

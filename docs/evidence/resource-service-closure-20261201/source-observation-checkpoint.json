@@ -1,0 +1,29 @@
+{
+  "status": "collection_status_projection_verified_source_lifecycle_incomplete",
+  "sourceSHA256": {
+    "internal/source/observation.go": "5a63a1baffa53fe32b2cff325cb3850ed4f8224c1b237489622b2577165390a9",
+    "internal/source/observation_test.go": "9515a4af551336fa91a9a5b6485791176eb66a2dc2cb985bd986b7a4f9e9bde8",
+    "internal/source/service.go": "4c3e36ad52c638aca2bd3459f8e24ce9bf175bf661547efe02332cb853264971",
+    "internal/source/domain.go": "ed3b162d6d4adf7eaa1923dedcd442a54d3f2e6b50bb412ec3b21a1ec254fcc6",
+    "internal/httpapi/source_handlers.go": "53ae465dbcd751cef982c955e517ff692a30346cb7d521942a389d9a3bac7c08",
+    "test/integration/source_collection_observation_test.go": "34d0bd8d758dda3451b96924958f9bb3ef40d40286791970dcc9f04b9198ba24",
+    "web/src/features/sources/CollectionStatus.tsx": "115702ae8fe8d71f965970d85bf055332eefcedb147f717d6529aeece74b82c2",
+    "web/src/pages/admin/AdminPage.tsx": "b4b7e8f4bcd1f2a5a2fe70778b6f84baef041ccbe5bc0363c6c76a3df5cc702a",
+    "web/tests/source_collection_status.test.tsx": "7492ee3d06ed7fdd52b4c41841fea8adec115a236c51b2d3103b21b471a2b832",
+    "api/openapi/platform-v1.yaml": "0869be1aac9c065945e358ad2f8eeab9c09242007f7fccf8344311c4410864b1"
+  },
+  "evidence": {
+    "databaseRace": "source-observation-final-race.log",
+    "kubernetesScope": "source-kubernetes-scope-final.log",
+    "unitContract": "source-unit-contract.log",
+    "webUnit": "source-web-checks.log",
+    "webTypes": "source-web-types.log"
+  },
+  "proofMeaning": "Current source revision and exact source scope digest, all 17 Kubernetes core GVRs, nonlegacy nonstopped checkpoints, continuous connected watch, no error, list completed, probe <=45s and observation <=30s; source and cluster active. No query admission, credential least privilege, metrics/log or historical coverage claim. Other source types unknown.",
+  "queryImplementation": "one indexed latest coverage row lookup per source and required GVR; retained history not scanned",
+  "runtimeGap": "Worker currently freezes source revisions/configuration on start. Status/rotation/scope changes are not yet a complete automatic reconnect flow. Credential verification and read-only permission qualification still required.",
+  "visual": "not_verified",
+  "liveExternalSource": "not_verified",
+  "mainModified": false,
+  "packageBuilt": false
+}

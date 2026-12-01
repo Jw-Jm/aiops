@@ -423,7 +423,10 @@ func (service *Service) ListSources(ctx context.Context, request auth.RequestCon
 		}
 		var err error
 		result, err = listSources(ctx, tx, request.TenantID)
-		return err
+		if err != nil {
+			return err
+		}
+		return attachCollectionObservations(ctx, tx, request.TenantID, result)
 	})
 	if err != nil {
 		return nil, fmt.Errorf("list current tenant sources: %w", err)

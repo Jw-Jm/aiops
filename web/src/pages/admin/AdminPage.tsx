@@ -1,3 +1,4 @@
+import { CollectionStatus } from "../../features/sources/CollectionStatus";
 import {
   ExecutionProfilePreview,
   parseSignedProfile,
@@ -174,6 +175,7 @@ export function AdminPage({
   const query = useQuery({
     queryKey: ["admin", section, cursor, configClusterUid, configGeneration],
     enabled: !clusterScoped || !!configCluster?.clusterId,
+    refetchInterval: section === "sources" ? 10_000 : false,
     queryFn: async ({ signal }) => {
       if (section === "sources" && configCluster?.clusterId) {
         let next: string | undefined;
@@ -332,6 +334,12 @@ export function AdminPage({
           { key: "audit", label: "审计" },
         ]}
       />
+      {section === "sources" && (
+        <p className="muted">
+          登记启用不等于连接或准入通过。采集观测仅核对当前修订的 Kubernetes
+          核心资源证明，不代表日志、指标、关系或查询准入已完成。
+        </p>
+      )}
       {clusterScoped && !configCluster ? (
         <Alert
           type="info"
@@ -391,11 +399,21 @@ export function AdminPage({
                 ),
               },
               {
-                title: "状态",
+                title: section === "sources" ? "登记状态" : "状态",
                 render: (_, r) => (
                   <Status value={r.status ?? r.state ?? "unknown"} />
                 ),
               },
+              ...(section === "sources"
+                ? [
+                    {
+                      title: "采集观测",
+                      render: (_: unknown, row: Record<string, unknown>) => (
+                        <CollectionStatus value={row.collection} />
+                      ),
+                    },
+                  ]
+                : []),
               {
                 title: "版本 / 修订号",
                 render: (_, r) =>

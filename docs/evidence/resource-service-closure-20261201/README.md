@@ -26,3 +26,12 @@
 `browser-attempt-02/report.json` 记录真实 Chrome、原生会话、实际 Foundation 和隔离 PostgreSQL 的登记→整页刷新→编辑→已提交响应丢失→同请求重试→相关故障链。SQL 复核最终 revision=2、不可变历史=2、创建/更新审计各1，未重复更新。资源目录元数据为明确的夹具并显示 partial/unknown，所有归属、成员、故障请求均由实际后端处理；无真实采集/TLS部署验收主张。截图仅为运行态证据，原五切片像素比较仍 not_verified。首轮失败由测试脚本在选择后按 Escape 关闭编辑窗引起，脚本改为点击名称字段收起选择器；失败截图、报告和日志保留。
 
 当前检查通过：前端构建及类型检查、8组表单测试、13组真实SQL竞态回归、业务/HTTP/合同包测试与隔离代码生成比对。当前检查点详见 `ownership-ui-checkpoint.json`。L04 来源运行配置维护、逐态像素比较、适用通知、独立复审及统一发布仍未完成；主环境未切换。
+
+
+## 来源登记与采集观测分离
+
+来源列表新增只读 `collection` 投影，后台页面将“登记状态”与“采集观测”分栏，10 秒重读并展示核对时间、来源修订、核心类型覆盖数。仅当前修订、当前范围摘要、17 个核心 GVR 均有未停止/非 legacy/无错误的连续连接证明，LIST 已完成、心跳与连接探测未过期时，显示核心资源正在观测。缺当前修订为 pending；断连、缺类型、过期为 degraded；停用与不兼容分别呈现。其他来源类型保持 unknown，写入回执 collection=null，必须重读来源列表。没有开放额外查询权限或把空采集当作日志/指标数据存在。
+
+复用既有覆盖事件、租户 RLS 与运行角色；没有新增表、迁移、服务或依赖。读取按每个来源/所需 GVR 使用主键倒序 LIMIT 1，不扫描保留的历史事件。`source-observation-final-race.log` 覆盖真实 SQL/受限 API 角色读取与 Worker 写证明、17 类通过、断连、修订后不继承、停用，另回归历史迁移和登记审计；`source-kubernetes-scope-final.log` 单独回归 Kubernetes 范围规则。`source-unit-contract.log`、`source-web-checks.log`、`source-web-types.log` 记录合同、前端 14 组及类型检查。
+
+这仍是 L04 的局部检查点：运行器仍固定启动时来源修订；凭据验证、只读权限核验及配置变化后的完整重新接入待完成。采集状态组件并未完成浏览器/像素验收，真实外部来源未验。原始 attempt-01 日志保留；随后改为有界索引读取后重跑 final-race。详见 `source-observation-checkpoint.json`。

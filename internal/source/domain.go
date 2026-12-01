@@ -28,21 +28,22 @@ var (
 )
 
 type SourceRegistration struct {
-	TenantID           uuid.UUID        `json:"tenantId"`
-	SourceID           uuid.UUID        `json:"sourceId"`
-	SourceType         string           `json:"sourceType"`
-	InstanceKey        string           `json:"instanceKey"`
-	ClusterID          uuid.UUID        `json:"clusterId,omitempty"`
-	ClusterUID         string           `json:"clusterUid,omitempty"`
-	AuthRef            string           `json:"authRef"`
-	AllowedSchemas     []string         `json:"allowedSchemas"`
-	BackendLogicalID   string           `json:"backendLogicalId"`
-	DataScopeMapping   DataScopeMapping `json:"dataScopeMapping"`
-	CredentialRevision int64            `json:"credentialRevision"`
-	Status             string           `json:"status"`
-	Revision           int64            `json:"revision"`
-	CreatedAt          time.Time        `json:"createdAt"`
-	UpdatedAt          time.Time        `json:"updatedAt"`
+	Collection         *CollectionObservation `json:"collection,omitempty"`
+	TenantID           uuid.UUID              `json:"tenantId"`
+	SourceID           uuid.UUID              `json:"sourceId"`
+	SourceType         string                 `json:"sourceType"`
+	InstanceKey        string                 `json:"instanceKey"`
+	ClusterID          uuid.UUID              `json:"clusterId,omitempty"`
+	ClusterUID         string                 `json:"clusterUid,omitempty"`
+	AuthRef            string                 `json:"authRef"`
+	AllowedSchemas     []string               `json:"allowedSchemas"`
+	BackendLogicalID   string                 `json:"backendLogicalId"`
+	DataScopeMapping   DataScopeMapping       `json:"dataScopeMapping"`
+	CredentialRevision int64                  `json:"credentialRevision"`
+	Status             string                 `json:"status"`
+	Revision           int64                  `json:"revision"`
+	CreatedAt          time.Time              `json:"createdAt"`
+	UpdatedAt          time.Time              `json:"updatedAt"`
 }
 
 // ScopeSupported reports whether the stored declaration can be collected by its
