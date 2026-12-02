@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "ownership-security-visual-baseline/v1",
+  "version": "1.0.0",
+  "asOf": "2026-12-02",
+  "authority": [
+    "ui-handoff/ops-platform-v1.2-20261020/shared/platform.css",
+    "ui-handoff/ops-platform-v1.2-20261020/slices/SL-124/index.html",
+    "ui-handoff/ops-platform-v1.2-20261020/slices/SL-341/index.html",
+    "ui-handoff/ops-platform-v1.2-20261020/slices/SL-342/index.html",
+    "ui-handoff/ops-platform-v1.2-20261020/slices/SL-343/index.html",
+    "ui-handoff/ops-platform-v1.2-20261020/slices/SL-434/index.html",
+    "web/tests/v12/model-security-reference/design.css",
+    "api/schemas/business-service-v1.schema.json"
+  ],
+  "canvas": {"width":1440,"height":960,"deviceScaleFactor":1,"locale":"zh-CN","timezone":"Asia/Shanghai"},
+  "pixelTolerance": 0,
+  "masks": [],
+  "states": [
+    {"id":"SL-124","kind":"drawer","title":"服务与资源归属","width":540},
+    {"id":"SL-341","kind":"modal","title":"编辑服务归属","width":660,"fields":5,"reviewed":false},
+    {"id":"SL-342","kind":"drawer","title":"服务相关故障","width":540},
+    {"id":"SL-343","kind":"modal","title":"登记业务服务","width":660,"fields":5,"reviewed":false},
+    {"id":"SL-434","kind":"modal","title":"编辑服务归属","width":660,"fields":5,"reviewed":false,"validation":"请核对范围并勾选确认。"}
+  ],
+  "geometry": {
+    "layerHeaderPadding":"22px 25px",
+    "layerTitleSize":17,
+    "bodyPadding":"24px 25px",
+    "footerPadding":"15px 25px",
+    "footerGap":10,
+    "modalMaxHeight":"88vh",
+    "formGap":18,
+    "labelSize":12,
+    "labelWeight":500,
+    "controlHeight":42,
+    "tableHeaderPadding":"12px 18px",
+    "tableCellPadding":"15px 18px",
+    "tableSize":12,
+    "tableHeaderSize":11,
+    "tableHeaderWeight":500,
+    "bodyText":"#20263a",
+    "secondaryText":"#505a70",
+    "mutedText":"#788196",
+    "line":"#e8ebf2",
+    "primary":"#5451d6",
+    "mask":"#141a3540",
+    "backdropBlur":2
+  },
+  "extensions": [
+    {"id":"OWN-V01","subject":"实际身份与授权壳","rule":"使用明确声明的原生运维角色视觉夹具；原型演示账号、虚构范围和演示提示不进入实际页面。公共壳固定几何继续对照已冻结独立公共设计。"},
+    {"id":"OWN-V02","subject":"稳定资源与受限负责人","rule":"资源和负责人可多选，值保持canonical ID与user ID；选项显示类型与namespace区分同名对象。不可用/删除/撤权状态不得隐藏或替换成其他对象。"},
+    {"id":"OWN-V03","subject":"明确提交与失败","rule":"保留独立确认框，未确认不写入。合法字段仅缺确认时显示原型的请核对范围并勾选确认；缺字段/无授权时另作真实错误。请求中锁定配置和关闭，保存结果未知时保留同一请求身份。"},
+    {"id":"OWN-V04","subject":"真实合同字段","rule":"相关故障只展示API实际返回的编号、处理状态和更新时间；未返回的严重度明确未提供，不虚构演示标题、根因结论、发现时间或资源。"},
+    {"id":"OWN-V05","subject":"说明文案","rule":"保留不改变资源访问权限、技术关系与实测网络关系分开的说明，放在原型字段后；删除本次仅演示的虚假文案。"},
+    {"id":"OWN-V06","subject":"有限空间与层次","rule":"抽屉footer随内容而非固定屏幕底部，顶层modal在既有drawer之上；modal内容溢出只滚动内容区，固定标题和操作区，并比较底部补充视图。"}
+  ],
+  "prohibited": ["由产品截图生成金图","从产品DOM/computed style/CSS反推期望","导入生产Ownership组件作参考","改写原型或历史失败","用遮罩/容差/隐藏安全提示消除差异","将协议夹具视觉通过冒充live验收"]
+}
