@@ -1,15 +1,9 @@
 // Explicit visual protocol fixture for the production router/AppShell. This is
 // neither a verified login nor a real source/API acceptance environment.
-export const visualIdentity = Object.freeze({
-  tenantId: '11111111-1111-4111-8111-111111111111',
-  userId: '22222222-2222-4222-8222-222222222222',
-  clusterId: '33333333-3333-4333-8333-333333333333',
-  clusterUid: 'visual-east',
-  clusterName: '视觉验收集群',
-  observedAt: '2026-12-02T01:40:00Z',
-});
+import {visualIdentity,pageVisualFixture} from './page-visual-data.mjs';
+export {visualIdentity,pageVisualFixture};
 const envelope = data => ({ data, requestId: 'visual-protocol-fixture' });
-export function visualNativeSession({roles=['operator','platform_admin'], displayName='Visual Fixture', clusters, ...overrides}={}) {
+export function visualNativeSession({roles=['operator','platform_admin'], displayName='视觉验收账号', clusters, ...overrides}={}) {
   const clusterRows=clusters??[{clusterId:visualIdentity.clusterId,clusterUid:visualIdentity.clusterUid,displayName:visualIdentity.clusterName}];
   return {
     sessionRef:'session:visual-protocol-fixture',accountRevision:1,
@@ -31,7 +25,7 @@ export function visualNativeSession({roles=['operator','platform_admin'], displa
 // object (e.g. {json:{data:...}}), or undefined for the common defaults below.
 // Unhandled APIs fail closed with 501, never falling through to a live backend.
 export async function installPageVisualFixture(page, {session,roles,displayName,clusters,license,handler}={}) {
-  const fixture={identity:visualIdentity,session:session??visualNativeSession({roles,displayName,clusters}),clusters:clusters??[{clusterId:visualIdentity.clusterId,clusterUid:visualIdentity.clusterUid,displayName:visualIdentity.clusterName,status:'active',revision:1,distribution:'kubernetes',actualVersions:{kubernetes:'v1.35.6'},capabilities:{kubernetes:true,kubevirt:false,cdi:false}}]};
+  const fixture={identity:visualIdentity,session:session??visualNativeSession({roles,displayName,clusters}),clusters:clusters??pageVisualFixture.clusters};
   const requests=[],unhandled=[];
   await page.route('**/runtime-config.json',route=>route.fulfill({json:{auth:{mode:'native'}}}));
   await page.route('**/api/v1/**',async route=>{
