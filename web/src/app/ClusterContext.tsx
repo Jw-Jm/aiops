@@ -166,8 +166,7 @@ export function ClusterScopeProvider({
   // Selector changes deliberately discard object-bound parameters. A validated
   // URL/history navigation keeps the newly committed full location.
   const apply = useCallback(
-    (next: string) =>
-      applyLocation(next, scopeUrl(params, "clusterUid", next)),
+    (next: string) => applyLocation(next, scopeUrl(params, "clusterUid", next)),
     [applyLocation, params],
   );
 
@@ -265,7 +264,15 @@ export function ClusterScopeProvider({
 
   // First authorized load, and no saved URL: select the first real scope.
   useEffect(() => {
-    if (loading || requested || clusterUid || invalid || !clusters.length || generation !== 0) return;
+    if (
+      loading ||
+      requested ||
+      clusterUid ||
+      invalid ||
+      !clusters.length ||
+      generation !== 0
+    )
+      return;
     setClusterUid(clusters[0].clusterUid);
     setInvalid(false);
   }, [clusters, clusterUid, generation, invalid, loading, requested]);
@@ -310,13 +317,14 @@ export function ClusterScopeProvider({
     if (loading || configLoading || !requestedConfig) return;
     if (requestedConfig === configClusterUid) return;
     if (!configCandidates.some((c) => c.clusterUid === requestedConfig)) {
+      if (configInvalid && !configClusterUid) return;
       clearData();
       setConfigClusterUid("");
       setConfigInvalid(true);
       return;
     }
     if ([...configDrafts.current].some((guard) => guard())) {
-        setPendingConfig(requestedConfig);
+      setPendingConfig(requestedConfig);
       return;
     }
     applyConfig(requestedConfig);
@@ -324,6 +332,7 @@ export function ClusterScopeProvider({
     applyConfig,
     clearData,
     configClusterUid,
+    configInvalid,
     configCandidates,
     configDrafts,
     configLoading,
@@ -343,36 +352,55 @@ export function ClusterScopeProvider({
     setPendingTarget(null);
     setClusterUid("");
     setInvalid(true);
-    navigate({ pathname: location.pathname, search: "", hash: "" }, {
-      replace: true,
-    });
+    navigate(
+      { pathname: location.pathname, search: "", hash: "" },
+      {
+        replace: true,
+      },
+    );
   }, [clearData, clusterUid, clusters, invalid, location, navigate]);
   useEffect(() => {
-    if (configLoading || requestedConfig || configClusterUid || !configCandidates.length || configGeneration !== 0 || configAutoSelected.current) return;
+    if (
+      configLoading ||
+      requestedConfig ||
+      configClusterUid ||
+      !configCandidates.length ||
+      configGeneration !== 0 ||
+      configAutoSelected.current
+    )
+      return;
     configAutoSelected.current = true;
     setConfigClusterUid(configCandidates[0].clusterUid);
     setConfigInvalid(false);
-  }, [configCandidates, configClusterUid, configGeneration, configLoading, requestedConfig]);
+  }, [
+    configCandidates,
+    configClusterUid,
+    configGeneration,
+    configLoading,
+    requestedConfig,
+  ]);
   useEffect(() => {
-    if (!configClusterUid && !configInvalid) return;
+    // A pending catalog is not revocation, and an already empty invalid
+    // selection must not clear the catalog query again on each render.
+    if (loading || configLoading || !configClusterUid) return;
     if (configCandidates.some((c) => c.clusterUid === configClusterUid)) return;
     setPendingConfig(null);
     clearData();
     setConfigClusterUid("");
     setConfigInvalid(true);
-  }, [clearData, configClusterUid, configCandidates, configInvalid]);
+  }, [clearData, configClusterUid, configCandidates, configLoading, loading]);
 
   const urlTransition = Boolean(
     !loading &&
-      requested &&
-      requested !== clusterUid &&
-      clusters.some((cluster) => cluster.clusterUid === requested),
+    requested &&
+    requested !== clusterUid &&
+    clusters.some((cluster) => cluster.clusterUid === requested),
   );
   const urlUnauthorizedTransition = Boolean(
     !loading &&
-      requested &&
-      requested !== clusterUid &&
-      !clusters.some((cluster) => cluster.clusterUid === requested),
+    requested &&
+    requested !== clusterUid &&
+    !clusters.some((cluster) => cluster.clusterUid === requested),
   );
 
   const value = useMemo<ClusterScope>(
@@ -434,9 +462,7 @@ export function ClusterScopeProvider({
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 
-function fallbackScope(
-  clusters: AuthorizedClusterV1[],
-): ClusterScope {
+function fallbackScope(clusters: AuthorizedClusterV1[]): ClusterScope {
   const uid = clusters[0]?.clusterUid ?? "";
   return {
     clusterUid: uid,
