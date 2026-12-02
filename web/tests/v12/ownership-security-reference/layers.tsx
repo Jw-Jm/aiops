@@ -17,9 +17,9 @@ function OwnershipRows(){return <Table className="v12-table" size="middle" rowKe
  ]}/>}
 function IncidentRows(){return <><Note>按当前服务归属读取已授权故障；归属变化不会改写原故障事实。</Note><Table className="v12-table" size="middle" rowKey="incidentId" pagination={false} dataSource={[fixture.incident]} columns={[
  {title:'故障',render:()=> <a href={'/events/incidents/'+fixture.incident.incidentId+'?clusterUid='+fixture.identity.clusterUid}>{fixture.incident.incidentId}</a>},
- {title:'级别',render:()=> '未提供'},
- {title:'状态',render:()=> <span><span className="v12-status" data-tone="warning"><span aria-hidden>●</span>未确认</span></span>},
- {title:'最近更新',render:()=> '2026-12-02 09:40:00'},
+ {title:'严重度',render:()=> '未提供'},
+ {title:'状态',render:()=> <span><span className="v12-status" data-tone="warning"><span aria-hidden>●</span>待处理</span></span>},
+ {title:'最近更新',render:()=> '2026年12月2日 09:40:00 UTC+08:00'},
  {title:'操作',render:()=> <a href={'/events/incidents/'+fixture.incident.incidentId+'?clusterUid='+fixture.identity.clusterUid}>进入处理 →</a>}
  ]}/></>}
 function Editor({state}:{state:string}){
