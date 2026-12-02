@@ -1,0 +1,271 @@
+{
+  "tenantId": "11111111-1111-4111-8111-111111111111",
+  "cluster": {
+    "clusterId": "019a0000-0000-7000-8000-0000000000c1",
+    "clusterUid": "prod-east",
+    "displayName": "华东生产集群",
+    "status": "active",
+    "revision": 3,
+    "apiEndpointRef": "openbao://visual/clusters/prod-east",
+    "distribution": "kubeadm",
+    "actualVersions": {
+      "kubernetes": "v1.35.6"
+    },
+    "capabilities": {
+      "kubernetes": true,
+      "kubevirt": false
+    }
+  },
+  "sources": [
+    {
+      "sourceId": "019a0000-0000-7000-8000-0000000000d1",
+      "sourceType": "kubernetes",
+      "instanceKey": "kubernetes-east",
+      "status": "active",
+      "revision": 3,
+      "credentialRevision": 2,
+      "authRef": "openbao://visual/kubernetes",
+      "backendLogicalId": "visual-kubernetes",
+      "collection": {
+        "state": "observing",
+        "reason": "current_core_kinds_observed",
+        "sourceRevision": 3,
+        "healthyKinds": 17,
+        "requiredKinds": 17,
+        "checkedAt": "2026-12-02T01:40:00Z",
+        "lastObservedAt": "2026-12-02T01:40:00Z"
+      },
+      "permission": {
+        "state": "passed",
+        "reason": "readonly_scope_qualified",
+        "checkedAt": "2026-12-02T01:40:00Z",
+        "validUntil": "2099-01-01T00:00:00Z"
+      },
+      "credential": {
+        "state": "effective",
+        "reason": "readonly_check_material_bound",
+        "credentialRevision": 2,
+        "observedAt": "2026-12-02T01:40:00Z"
+      },
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "clusterId": "019a0000-0000-7000-8000-0000000000c1",
+      "clusterUid": "prod-east",
+      "allowedSchemas": [
+        "finding-envelope/v2"
+      ],
+      "dataScopeMapping": {
+        "scopes": {
+          "cluster": [
+            "prod-east"
+          ],
+          "namespace": [
+            "commerce"
+          ]
+        }
+      },
+      "queryCapability": {
+        "state": "disabled",
+        "verification": "unverified",
+        "reason": "adapter_scope_verification_pending"
+      }
+    },
+    {
+      "sourceId": "019a0000-0000-7000-8000-0000000000d2",
+      "sourceType": "victoriametrics",
+      "instanceKey": "victoriametrics-east",
+      "status": "active",
+      "revision": 2,
+      "credentialRevision": 2,
+      "authRef": "openbao://visual/vm",
+      "backendLogicalId": "visual-vm",
+      "connection": {
+        "endpoint": "https://metrics.example.invalid",
+        "mode": "basic",
+        "configured": true,
+        "credentialRevision": 2
+      },
+      "collection": {
+        "state": "unknown",
+        "reason": "collection_proof_unavailable",
+        "sourceRevision": 2,
+        "healthyKinds": 0,
+        "requiredKinds": 0
+      },
+      "permission": {
+        "state": "unknown",
+        "reason": "permission_proof_unavailable"
+      },
+      "credential": {
+        "state": "effective",
+        "reason": "credential_binding_matched",
+        "credentialRevision": 2,
+        "observedAt": "2026-12-02T01:40:00Z"
+      },
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "clusterId": "019a0000-0000-7000-8000-0000000000c1",
+      "clusterUid": "prod-east",
+      "allowedSchemas": [
+        "finding-envelope/v2"
+      ],
+      "dataScopeMapping": {
+        "scopes": {
+          "cluster": [
+            "prod-east"
+          ],
+          "namespace": [
+            "commerce"
+          ]
+        }
+      },
+      "queryCapability": {
+        "state": "disabled",
+        "verification": "unverified",
+        "reason": "adapter_scope_verification_pending"
+      }
+    },
+    {
+      "sourceId": "019a0000-0000-7000-8000-0000000000d3",
+      "sourceType": "victorialogs",
+      "instanceKey": "victorialogs-east",
+      "status": "active",
+      "revision": 4,
+      "credentialRevision": 3,
+      "authRef": "openbao://visual/vl",
+      "backendLogicalId": "visual-vl",
+      "collection": {
+        "state": "unknown",
+        "reason": "collection_proof_unavailable",
+        "sourceRevision": 4,
+        "healthyKinds": 0,
+        "requiredKinds": 0
+      },
+      "permission": {
+        "state": "unknown",
+        "reason": "permission_proof_unavailable"
+      },
+      "credential": {
+        "state": "unavailable",
+        "reason": "managed_material_unavailable",
+        "credentialRevision": 3
+      },
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "clusterId": "019a0000-0000-7000-8000-0000000000c1",
+      "clusterUid": "prod-east",
+      "allowedSchemas": [
+        "finding-envelope/v2"
+      ],
+      "dataScopeMapping": {
+        "scopes": {
+          "cluster": [
+            "prod-east"
+          ],
+          "namespace": [
+            "commerce"
+          ]
+        }
+      },
+      "queryCapability": {
+        "state": "disabled",
+        "verification": "unverified",
+        "reason": "adapter_scope_verification_pending"
+      }
+    },
+    {
+      "sourceId": "019a0000-0000-7000-8000-0000000000d4",
+      "sourceType": "deepflow",
+      "instanceKey": "deepflow-east",
+      "status": "active",
+      "revision": 2,
+      "credentialRevision": 1,
+      "authRef": "openbao://visual/df",
+      "backendLogicalId": "visual-df",
+      "collection": {
+        "state": "degraded",
+        "reason": "core_collection_proof_incomplete",
+        "sourceRevision": 2,
+        "healthyKinds": 12,
+        "requiredKinds": 17,
+        "checkedAt": "2026-12-02T01:40:00Z",
+        "lastObservedAt": "2026-12-02T01:40:00Z"
+      },
+      "permission": {
+        "state": "failed",
+        "reason": "readonly_scope_denied",
+        "checkedAt": "2026-12-02T01:40:00Z"
+      },
+      "credential": {
+        "state": "unavailable",
+        "reason": "readonly_check_unavailable",
+        "credentialRevision": 1
+      },
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "clusterId": "019a0000-0000-7000-8000-0000000000c1",
+      "clusterUid": "prod-east",
+      "allowedSchemas": [
+        "finding-envelope/v2"
+      ],
+      "dataScopeMapping": {
+        "scopes": {
+          "cluster": [
+            "prod-east"
+          ],
+          "namespace": [
+            "commerce"
+          ]
+        }
+      },
+      "queryCapability": {
+        "state": "disabled",
+        "verification": "unverified",
+        "reason": "adapter_scope_verification_pending"
+      }
+    },
+    {
+      "sourceId": "019a0000-0000-7000-8000-0000000000d5",
+      "sourceType": "redfish",
+      "instanceKey": "redfish-east",
+      "status": "disabled",
+      "revision": 2,
+      "credentialRevision": 1,
+      "authRef": "openbao://visual/redfish",
+      "backendLogicalId": "visual-redfish",
+      "collection": {
+        "state": "disabled",
+        "reason": "registration_disabled",
+        "sourceRevision": 2,
+        "healthyKinds": 0,
+        "requiredKinds": 0
+      },
+      "permission": {
+        "state": "disabled",
+        "reason": "registration_disabled"
+      },
+      "credential": {
+        "state": "disabled",
+        "reason": "registration_disabled",
+        "credentialRevision": 1
+      },
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "clusterId": "019a0000-0000-7000-8000-0000000000c1",
+      "clusterUid": "prod-east",
+      "allowedSchemas": [
+        "finding-envelope/v2"
+      ],
+      "dataScopeMapping": {
+        "scopes": {
+          "cluster": [
+            "prod-east"
+          ],
+          "namespace": [
+            "commerce"
+          ]
+        }
+      },
+      "queryCapability": {
+        "state": "disabled",
+        "verification": "unverified",
+        "reason": "adapter_scope_verification_pending"
+      }
+    }
+  ]
+}
