@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "access-security-visual-baseline/v1",
+  "version": "1.0.0",
+  "canvas": {
+    "width": 1440,
+    "height": 960,
+    "deviceScaleFactor": 1,
+    "locale": "zh-CN",
+    "timezone": "Asia/Shanghai"
+  },
+  "sourceHashes": {
+    "shared/platform.css": "f64e56478ef4b9077b740f7c912ae6da0df46410274ea32e8b44dee28982b5f5",
+    "slices/SL-019/index.html": "72b70c55afeebdc9f2fedf8648d9e6bd8c207e7d891f9180e56ff0a359b95319",
+    "slices/SL-020/index.html": "85d07553878dfa11763a7004854c1b6b1957ed3cc07daecf51d8c8e93ef1c5e4",
+    "slices/SL-104/index.html": "d69db23ec28660ebfa9730668327893919fe2c68bf7cc2188da18dab90bac01c",
+    "slices/SL-168/index.html": "c32733a3977452e16e534d0730e5f564fa9c8bdc5e4eed286015f71262846a38",
+    "slices/SL-169/index.html": "eaa769ba2e1e72e99b0adcbeaecd3302f2efbdedfb84d75c781eafef259ea286",
+    "slices/SL-170/index.html": "7392864ec84b602e67e3c8985b88cf7290755d28774e1753e0ba0b7dbc9e21b8",
+    "slices/SL-171/index.html": "3afb370d6e3a030953797cd0e0415f2353999cb8482b761fc90d196839bfe12e",
+    "slices/SL-172/index.html": "c6efb59038988aa662a6e917cd8bded15681fc4c5fbfd8f4ef4e2b9d98b2dd19",
+    "slices/SL-364/index.html": "15a694dbce80b5d4be9cf042f7b48e8ff87dbec0e347d9fd7cda714ebefdfc15",
+    "slices/SL-365/index.html": "ec6f9d5173817f889bc1142b6ecf54b7791868c21093a6acd5d49f5172ea5334",
+    "slices/SL-366/index.html": "0175861119e19d679147ab396499fa63652e4c32732e0a578f2db982837f0b21"
+  },
+  "scope": "原始演示参考和安全扩展逐像素结果分别记录，不能互相替代",
+  "geometry": {
+    "sidebarWidth": 238,
+    "cardHeaderHeight": 60,
+    "cardHeaderPadding": [
+      17,
+      20
+    ],
+    "toolbarPadding": [
+      16,
+      20
+    ],
+    "toolbarGap": 10,
+    "searchWidth": 235,
+    "modalWidth": 660,
+    "modalMaxHeight": "88vh",
+    "drawerWidth": 540,
+    "drawerHeight": "100vh",
+    "dialogHeadPadding": [
+      22,
+      25
+    ],
+    "dialogBodyPadding": [
+      24,
+      25
+    ],
+    "formGap": 18,
+    "controlHeight": 42,
+    "lineColor": "#e8ebf2",
+    "surfaceColor": "#fff",
+    "canvasColor": "#f5f6fa",
+    "primaryColor": "#5451d6"
+  },
+  "extensions": [
+    {
+      "id": "ACC-SEC-01",
+      "rule": "保留当前原生账号、角色、配置集群和许可状态，不填演示授权。"
+    },
+    {
+      "id": "ACC-SEC-02",
+      "rule": "登记/凭据/权限/采集/查询证明分开。列表保留登记和异常摘要；检查抽屉展示全部维度。"
+    },
+    {
+      "id": "ACC-SEC-03",
+      "rule": "保留正文绑定双因子、不回显凭据、稳定集群身份及修订。登记与提供材料两阶段分开。"
+    },
+    {
+      "id": "ACC-SEC-04",
+      "rule": "后端、引用、协议字段作为高级登记信息保留，不改接口或后端。"
+    },
+    {
+      "id": "ACC-SEC-05",
+      "rule": "弹窗/抽屉固定边界，内容滚动，不遮罩安全控件。"
+    }
+  ],
+  "states": [
+    {
+      "id": "SL-019",
+      "type": "page"
+    },
+    {
+      "id": "SL-020",
+      "type": "page"
+    },
+    {
+      "id": "SL-104",
+      "type": "page"
+    },
+    {
+      "id": "SL-168",
+      "type": "modal"
+    },
+    {
+      "id": "SL-169",
+      "type": "modal"
+    },
+    {
+      "id": "SL-170",
+      "type": "modal"
+    },
+    {
+      "id": "SL-171",
+      "type": "drawer"
+    },
+    {
+      "id": "SL-172",
+      "type": "modal"
+    },
+    {
+      "id": "SL-364",
+      "type": "modal"
+    },
+    {
+      "id": "SL-365",
+      "type": "modal"
+    },
+    {
+      "id": "SL-366",
+      "type": "modal"
+    }
+  ],
+  "comparison": {
+    "masks": [],
+    "pixelTolerance": 0,
+    "scope": "full-frame",
+    "negative": "product-only CSS mutation must fail; reference unchanged",
+    "referenceImportsProductCode": false
+  }
+}
