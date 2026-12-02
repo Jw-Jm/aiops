@@ -17,10 +17,14 @@ export function SourceConnectionEditor({
   source,
   done,
   cancel,
+  inLayer = false,
+  onBusy,
 }: {
   source: Record<string, unknown>;
   done: () => void;
   cancel: () => void;
+  inLayer?: boolean;
+  onBusy?: (value: boolean) => void;
 }) {
   const native = useAuth().authMode === "native";
   const kind = String(source.sourceType ?? "");
@@ -87,6 +91,8 @@ export function SourceConnectionEditor({
     false,
   );
   const save = useMutation({
+    onMutate: () => onBusy?.(true),
+    onSettled: () => onBusy?.(false),
     mutationFn: () => checked(saveSourceConnection(id, body, proof.options())),
     onSuccess: () => {
       setPassword("");
@@ -95,7 +101,7 @@ export function SourceConnectionEditor({
     },
   });
   return (
-    <Surface title="配置来源连接与凭据">
+    <Surface title={inLayer ? undefined : "配置来源连接与凭据"}>
       <Alert
         type="info"
         showIcon
@@ -119,6 +125,7 @@ export function SourceConnectionEditor({
           </p>
           <Field label="来源 HTTPS 地址" htmlFor="connection-endpoint">
             <Input
+              disabled={save.isPending}
               id="connection-endpoint"
               value={endpoint}
               onChange={(e) => setEndpoint(e.target.value)}
@@ -126,6 +133,7 @@ export function SourceConnectionEditor({
           </Field>
           <Field label="来源 CA 证书" htmlFor="connection-ca">
             <Input.TextArea
+              disabled={save.isPending}
               id="connection-ca"
               rows={4}
               value={caPem}
@@ -138,6 +146,7 @@ export function SourceConnectionEditor({
             kind !== "redfish" && (
               <Field label="认证方式" htmlFor="connection-mode">
                 <Select
+                  disabled={save.isPending}
                   id="connection-mode"
                   value={mode}
                   onChange={(value) => {
@@ -156,6 +165,7 @@ export function SourceConnectionEditor({
             <>
               <Field label="来源用户名" htmlFor="connection-user">
                 <Input
+                  disabled={save.isPending}
                   id="connection-user"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
@@ -164,6 +174,7 @@ export function SourceConnectionEditor({
               </Field>
               <Field label="来源密码" htmlFor="connection-password">
                 <Input.Password
+                  disabled={save.isPending}
                   id="connection-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -174,6 +185,7 @@ export function SourceConnectionEditor({
           ) : (
             <Field label="来源访问令牌" htmlFor="connection-token">
               <Input.Password
+                disabled={save.isPending}
                 id="connection-token"
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
@@ -188,6 +200,7 @@ export function SourceConnectionEditor({
                 htmlFor="connection-lease-namespace"
               >
                 <Input
+                  disabled={save.isPending}
                   id="connection-lease-namespace"
                   value={leaseNamespace}
                   onChange={(e) => setLeaseNamespace(e.target.value)}
@@ -195,6 +208,7 @@ export function SourceConnectionEditor({
               </Field>
               <Field label="采集协调对象名称" htmlFor="connection-lease-name">
                 <Input
+                  disabled={save.isPending}
                   id="connection-lease-name"
                   value={leaseName}
                   onChange={(e) => setLeaseName(e.target.value)}
@@ -213,6 +227,7 @@ export function SourceConnectionEditor({
                 htmlFor="connection-controller"
               >
                 <Input
+                  disabled={save.isPending}
                   id="connection-controller"
                   value={controllerEndpoint}
                   onChange={(e) => setControllerEndpoint(e.target.value)}
@@ -220,6 +235,7 @@ export function SourceConnectionEditor({
               </Field>
               <Field label="DeepFlow Domain UUID" htmlFor="connection-domain">
                 <Input
+                  disabled={save.isPending}
                   id="connection-domain"
                   value={domainId}
                   onChange={(e) => setDomainId(e.target.value)}

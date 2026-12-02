@@ -1,9 +1,12 @@
 import { useAuth } from "../../auth/AuthProvider";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Button, Input } from "antd";
+import { Alert, Button, Input, Space } from "antd";
+import { Link } from "react-router-dom";
+import { PlusOutlined } from "@ant-design/icons";
+import { V12Modal } from "../../components/v12/Layer";
+import "./access-pages.css";
 import { getClusters, createCluster } from "../../api/generated/platform";
-import type { AuthorizedClusterV1 } from "../../api/generated/models";
 import { checked, requestOptions } from "../../api/client";
 import {
   administrativeWrite,
@@ -24,9 +27,11 @@ const LIMIT = 50;
 function RegisterCluster({
   done,
   existing,
+  busy,
 }: {
   done: () => void;
   existing?: Record<string, unknown>;
+  busy: (value: boolean) => void;
 }) {
   const [clusterUid, setClusterUid] = useState(
     existing ? text(existing.clusterUid) : "",
@@ -92,9 +97,10 @@ function RegisterCluster({
   const submit = useMutation({
     mutationFn: () => checked(createCluster(body, proof.options())),
     onSuccess: done,
+    onSettled: () => busy(false),
   });
   return (
-    <Surface title={existing ? "编辑集群登记" : "登记新集群"}>
+    <div className="v12-access-form">
       <Field label="集群 UID" htmlFor="cluster-uid">
         <Input
           id="cluster-uid"
@@ -148,7 +154,10 @@ function RegisterCluster({
         type="primary"
         disabled={!valid || !proof.ready}
         loading={submit.isPending}
-        onClick={() => submit.mutate()}
+        onClick={() => {
+          busy(true);
+          submit.mutate();
+        }}
       >
         {existing ? "保存集群登记" : "登记集群"}
       </Button>
@@ -159,90 +168,203 @@ function RegisterCluster({
           showIcon
         />
       )}
-    </Surface>
+    </div>
   );
 }
 
 export function ClustersPage() {
   const auth = useAuth();
   const client = useQueryClient();
-  const [editing, setEditing] = useState<Record<string, unknown>>();
-  const [cursor, setCursor] = useState<string | undefined>();
+  const [editor, setEditor] = useState<{
+    existing?: Record<string, unknown>;
+  }>();
+  const [busy, setBusy] = useState(false);
+  const [cursor, setCursor] = useState<string>();
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("");
   const q = useQuery({
     queryKey: ["admin-clusters", cursor],
     queryFn: ({ signal }) =>
       checked(getClusters({ limit: LIMIT, cursor }, requestOptions(signal))),
   });
-  const rows = list(record(q.data).data).map(
-    (r) => record(r) as unknown as AuthorizedClusterV1,
+  const rows = list(record(q.data).data).map(record);
+  const visible = rows.filter((r) =>
+    (text(r.displayName) + " " + text(r.clusterUid))
+      .toLowerCase()
+      .includes(filter.toLowerCase()),
   );
-  const meta = record(q.data).meta;
+  const meta = record(record(q.data).meta);
+  const close = () => {
+    if (!busy) setEditor(undefined);
+  };
   return (
-    <>
+    <div className="v12-access-page">
       <PageHeader
         title="集群接入"
-        description="登记与核对运行集群；登记需要管理验证，凭据只保存在引用后端。"
+        description="维护集群登记与来源接入；连接、权限和采集状态分别核对。"
+        actions={
+          <Button
+            type="primary"
+            icon={<PlusOutlined aria-hidden="true" />}
+            onClick={() => setEditor({})}
+          >
+            添加集群
+          </Button>
+        }
       />
-      <QueryState
-        loading={q.isPending}
-        error={q.error}
-        retry={() => void q.refetch()}
-      >
-        <Surface title="已登记集群">
-          <EnvelopeMeta value={meta} />
+      <Surface title="集群列表">
+        <form
+          className="v12-access-toolbar"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setFilter(search.trim());
+          }}
+        >
+          <Input
+            type="search"
+            aria-label="搜索集群"
+            placeholder="集群名称或标识"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <Button htmlType="submit">筛选</Button>
+          <Button
+            type="text"
+            onClick={() => {
+              setSearch("");
+              setFilter("");
+            }}
+          >
+            重置
+          </Button>
+        </form>
+        <QueryState
+          loading={q.isPending}
+          error={q.error}
+          retry={() => void q.refetch()}
+        >
           <DataTable
             rowKey={(r) => text(r.clusterId)}
-            dataSource={rows}
+            dataSource={visible}
             pagination={false}
+            locale={{
+              emptyText: filter ? "没有匹配的集群" : "当前范围暂无登记集群",
+            }}
             columns={[
-              { title: "显示名称", render: (_, r) => text(r.displayName) },
-              { title: "集群 UID", render: (_, r) => text(r.clusterUid) },
-              { title: "集群 ID", render: (_, r) => text(r.clusterId) },
-              { title: "修订号", render: (_, r) => text(record(r).revision) },
+              {
+                title: "集群",
+                render: (_, r) => (
+                  <div>
+                    <strong>{text(r.displayName)}</strong>
+                    <div className="v12-access-secondary">
+                      {text(r.clusterUid)}
+                    </div>
+                  </div>
+                ),
+              },
+              {
+                title: "连接登记",
+                render: (_, r) =>
+                  r.apiEndpointRef ? "凭据引用已登记" : "连接信息未提供",
+              },
+              {
+                title: "Kubernetes 版本",
+                render: (_, r) =>
+                  text(record(r.actualVersions).kubernetes) || "未提供",
+              },
+              {
+                title: "登记状态",
+                render: (_, r) =>
+                  r.status === "active"
+                    ? "已启用"
+                    : r.status === "disabled"
+                      ? "已停用"
+                      : "状态未提供",
+              },
               {
                 title: "操作",
                 render: (_, r) => (
-                  <Button onClick={() => setEditing(record(r))}>
-                    编辑登记
-                  </Button>
+                  <Space size={8} wrap>
+                    <Button
+                      size="small"
+                      type="text"
+                      onClick={() => setEditor({ existing: r })}
+                    >
+                      编辑登记
+                    </Button>
+                    <Link
+                      to={
+                        "/access/readiness?" +
+                        new URLSearchParams({
+                          configClusterUid: text(r.clusterUid),
+                        })
+                      }
+                    >
+                      接入状态
+                    </Link>
+                    <Link
+                      to={
+                        "/access/sources?" +
+                        new URLSearchParams({
+                          configClusterUid: text(r.clusterUid),
+                          action: "new",
+                        })
+                      }
+                    >
+                      添加数据来源
+                    </Link>
+                  </Space>
                 ),
               },
             ]}
           />
-          <div className="pagination">
-            <Button disabled={!cursor} onClick={() => setCursor(undefined)}>
-              回到第一页
-            </Button>{" "}
-            <Button
-              disabled={!record(meta).nextCursor}
-              onClick={() => setCursor(text(record(meta).nextCursor))}
-            >
-              下一页
-            </Button>
-          </div>
-        </Surface>
-        {editing && (
-          <Button onClick={() => setEditing(undefined)}>取消编辑</Button>
-        )}
-        <RegisterCluster
-          key={
-            editing
-              ? text(editing.clusterId) + ":" + text(editing.revision)
-              : "new"
-          }
-          existing={editing}
-          done={() => {
-            setEditing(undefined);
-            void client.invalidateQueries({ queryKey: ["admin-clusters"] });
-            void client.invalidateQueries({ queryKey: ["config-clusters"] });
-            void auth.refresh();
-          }}
-        />
-        <p className="muted">
-          登记信息不代表连接或采集已通过；修改 API
-          凭据引用后，以来源的权限、凭据和采集观测为准。
-        </p>
-      </QueryState>
-    </>
+          {(!!cursor || !!meta.nextCursor) && (
+            <div className="v12-access-pagination">
+              <Button disabled={!cursor} onClick={() => setCursor(undefined)}>
+                回到第一页
+              </Button>
+              <Button
+                disabled={!meta.nextCursor}
+                onClick={() => setCursor(text(meta.nextCursor))}
+              >
+                下一页
+              </Button>
+            </div>
+          )}
+          <EnvelopeMeta value={meta} />
+        </QueryState>
+      </Surface>
+      <p className="v12-access-note">
+        登记不代表连接或采集已通过。筛选仅作用于当前页；来源的权限、凭据和采集观测请在数据来源中核对。
+      </p>
+      {editor && (
+        <V12Modal
+          open
+          title={editor.existing ? "编辑集群登记" : "添加集群"}
+          onClose={close}
+          closeDisabled={busy}
+          rootClassName="v12-access-layer"
+        >
+          <RegisterCluster
+            key={
+              editor.existing
+                ? text(editor.existing.clusterId) +
+                  ":" +
+                  text(editor.existing.revision)
+                : "new"
+            }
+            existing={editor.existing}
+            busy={setBusy}
+            done={() => {
+              setBusy(false);
+              setEditor(undefined);
+              void client.invalidateQueries({ queryKey: ["admin-clusters"] });
+              void client.invalidateQueries({ queryKey: ["config-clusters"] });
+              void auth.refresh();
+            }}
+          />
+        </V12Modal>
+      )}
+    </div>
   );
 }

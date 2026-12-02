@@ -106,7 +106,7 @@ const selectSource = async () => {
 };
 try {
   await page.goto(c.origin + "/access/sources");
-  await page.getByRole("button", { name: "新建数据来源" }).click();
+  await page.getByRole("button", { name: "添加数据来源" }).click();
   for (const [label, value] of [
     ["来源标识", "browser-new-k8s"],
     ["后端稳定标识", "browser-managed-k8s"],
@@ -215,7 +215,7 @@ try {
     "cluster UID immutable; metadata edit persists after reload",
   );
   await page.goto(c.origin + "/access/sources");
-  await page.getByRole("button", { name: "新建数据来源" }).click();
+  await page.getByRole("button", { name: "添加数据来源" }).click();
   await choose("来源类型", "VictoriaMetrics");
   for (const [label, value] of [
     ["来源标识", "browser-direct-vm"],

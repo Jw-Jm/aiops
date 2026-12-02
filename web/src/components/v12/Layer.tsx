@@ -59,10 +59,13 @@ function useLayer(
     // neither falls back to its first body control.
     const focusInitial = () => {
       const body = containerRef.current;
-      const root = body?.closest<HTMLElement>(".ant-modal, .ant-drawer") ?? body;
+      const root =
+        body?.closest<HTMLElement>(".ant-modal, .ant-drawer") ?? body;
       const target =
         root?.querySelector<HTMLElement>("[data-autofocus]") ??
-        root?.querySelector<HTMLElement>(".ant-modal-close, .ant-drawer-close") ??
+        root?.querySelector<HTMLElement>(
+          ".ant-modal-close, .ant-drawer-close",
+        ) ??
         body?.querySelector<HTMLElement>(
           "button,[href],input,select,textarea,[tabindex]:not([tabindex='-1'])",
         );
@@ -75,7 +78,8 @@ function useLayer(
     // the prototype's "close button focused" state instead of a lost focus.
     const settle = window.setTimeout(() => {
       const body = containerRef.current;
-      const root = body?.closest<HTMLElement>(".ant-modal, .ant-drawer") ?? body;
+      const root =
+        body?.closest<HTMLElement>(".ant-modal, .ant-drawer") ?? body;
       if (!root) return;
       const active = document.activeElement;
       if (!root.contains(active) || active === root) focusInitial();
@@ -143,6 +147,7 @@ export function V12Drawer({
   children,
   footer,
   width = 540,
+  rootClassName,
 }: {
   open: boolean;
   title: ReactNode;
@@ -150,6 +155,7 @@ export function V12Drawer({
   children: ReactNode;
   footer?: ReactNode;
   width?: number;
+  rootClassName?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   useLayer(open, onClose, box);
@@ -161,7 +167,9 @@ export function V12Drawer({
       keyboard={false}
       mask={{ closable: false }}
       width={width}
-      rootClassName="v12-layer-root"
+      rootClassName={["v12-layer-root", rootClassName]
+        .filter(Boolean)
+        .join(" ")}
       destroyOnHidden
       footer={footer}
     >

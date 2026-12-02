@@ -1,6 +1,7 @@
 // UI mechanism fixture; no database, browser visual or live authorization claim.
 import { beforeEach, expect, it, vi } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ClustersPage } from "../src/pages/admin/ClustersPage";
 import { getClusters, createCluster } from "../src/api/generated/platform";
@@ -67,7 +68,9 @@ function renderPage() {
         new QueryClient({ defaultOptions: { queries: { retry: false } } })
       }
     >
-      <ClustersPage />
+      <MemoryRouter>
+        <ClustersPage />
+      </MemoryRouter>
     </QueryClientProvider>,
   );
 }
@@ -80,6 +83,9 @@ it("lists registered clusters", async () => {
 
 it("registers a cluster after step-up verification", async () => {
   renderPage();
+  fireEvent.click(
+    screen.getByRole("button", { name: "添加集群" }),
+  );
   fireEvent.change(await screen.findByLabelText("集群 UID"), {
     target: { value: "edge-01" },
   });

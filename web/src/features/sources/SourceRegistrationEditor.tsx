@@ -40,11 +40,15 @@ export function SourceRegistrationEditor({
   existing,
   done,
   cancel,
+  inLayer = false,
+  onBusy,
 }: {
   cluster: { clusterId: string; clusterUid: string };
   existing?: Record<string, unknown>;
   done: (saved: Record<string, unknown>) => void;
   cancel: () => void;
+  inLayer?: boolean;
+  onBusy?: (value: boolean) => void;
 }) {
   const mapping = record(existing?.dataScopeMapping);
   const [sourceType, setSourceType] =
@@ -162,6 +166,8 @@ export function SourceRegistrationEditor({
     false,
   );
   const save = useMutation({
+    onMutate: () => onBusy?.(true),
+    onSettled: () => onBusy?.(false),
     mutationFn: () =>
       existing
         ? checked(updateSourceRegistration(sourceId, patch, proof.options()))
@@ -169,7 +175,9 @@ export function SourceRegistrationEditor({
     onSuccess: (response) => done(record(record(response).data)),
   });
   return (
-    <Surface title={existing ? "编辑来源范围" : "登记数据来源"}>
+    <Surface
+      title={inLayer ? undefined : existing ? "编辑来源范围" : "登记数据来源"}
+    >
       <Alert
         type="info"
         showIcon
@@ -180,7 +188,7 @@ export function SourceRegistrationEditor({
         <Select
           id="source-type"
           value={sourceType}
-          disabled={!!existing}
+          disabled={!!existing || save.isPending}
           onChange={setSourceType}
           options={Object.entries({
             kubernetes: "Kubernetes",
@@ -199,7 +207,7 @@ export function SourceRegistrationEditor({
         <Input
           id="source-instance"
           value={instanceKey}
-          disabled={!!existing}
+          disabled={!!existing || save.isPending}
           onChange={(e) => setInstanceKey(e.target.value)}
         />
       </Field>
@@ -207,13 +215,14 @@ export function SourceRegistrationEditor({
         <Input
           id="source-backend"
           value={backend}
-          disabled={!!existing}
+          disabled={!!existing || save.isPending}
           onChange={(e) => setBackend(e.target.value)}
         />
       </Field>
       {!existing && (
         <Field label="凭据引用" htmlFor="source-auth">
           <Input
+            disabled={save.isPending}
             id="source-auth"
             value={authRef}
             onChange={(e) => setAuthRef(e.target.value)}
@@ -234,6 +243,7 @@ export function SourceRegistrationEditor({
             htmlFor={"source-scope-" + key}
           >
             <Input
+              disabled={save.isPending}
               id={"source-scope-" + key}
               value={scope[key]}
               onChange={(e) => setScope({ ...scope, [key]: e.target.value })}
@@ -244,6 +254,7 @@ export function SourceRegistrationEditor({
         <>
           <Field label="后端租户" htmlFor="source-native">
             <Input
+              disabled={save.isPending}
               id="source-native"
               value={nativeTenant}
               onChange={(e) => setNativeTenant(e.target.value)}
@@ -251,6 +262,7 @@ export function SourceRegistrationEditor({
           </Field>
           <Field label="必需隔离标签" htmlFor="source-labels">
             <Input
+              disabled={save.isPending}
               id="source-labels"
               placeholder="名称=值，多个标签用逗号分隔"
               value={labels}
@@ -261,6 +273,7 @@ export function SourceRegistrationEditor({
       )}
       <Field label="接收协议版本" htmlFor="source-schemas">
         <Select
+          disabled={save.isPending}
           id="source-schemas"
           mode="multiple"
           value={schemas}

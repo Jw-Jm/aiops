@@ -1,3 +1,4 @@
+import "./ownership.css";
 import { useEffect, useId, useRef, useState } from "react";
 import {
   useInfiniteQuery,
@@ -53,12 +54,17 @@ const memberText = (service: BusinessServiceViewV1) =>
     )
     .join("、");
 
-function identityOptions<T extends { value: string; label: string }>(options: T[]) {
+function identityOptions<T extends { value: string; label: string }>(
+  options: T[],
+) {
   return options.map((option) => ({
     ...option,
     title: option.value,
-    label: options.some((other) => other.value !== option.value && other.label === option.label)
-      ? `${option.label} · ${option.value.slice(-8)}` : option.label,
+    label: options.some(
+      (other) => other.value !== option.value && other.label === option.label,
+    )
+      ? `${option.label} · ${option.value.slice(-8)}`
+      : option.label,
   }));
 }
 
@@ -182,6 +188,7 @@ function OwnershipDrawer({
   return (
     <>
       <V12Drawer
+        rootClassName="v12-ownership-layer"
         open
         title={incidentService ? "服务相关故障" : "服务与资源归属"}
         onClose={close}
@@ -249,7 +256,7 @@ function OwnershipDrawer({
                 {
                   title: "操作",
                   render: (_, service) => (
-                    <Space wrap>
+                    <Space orientation="vertical" align="start" size={0}>
                       <Button
                         size="small"
                         type="text"
@@ -545,9 +552,6 @@ export function ServiceEditor({
         </>
       }
     >
-      <Note>
-        仅维护业务归属，不改变资源访问权限；技术关系与实测网络关系分别查看。
-      </Note>
       <Form
         id={formId}
         layout="vertical"
@@ -649,6 +653,9 @@ export function ServiceEditor({
             加载更多授权资源
           </Button>
         )}
+        <Note>
+          仅维护业务归属，不改变资源访问权限；技术关系与实测网络关系分别查看。
+        </Note>
         <Checkbox
           checked={reviewed}
           disabled={locked}

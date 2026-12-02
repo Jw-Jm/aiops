@@ -1,3 +1,6 @@
+import { V12Modal, V12Drawer } from "../../components/v12/Layer";
+import { PlusOutlined } from "@ant-design/icons";
+import "./access-pages.css";
 import { SourceConnectionEditor } from "../../features/sources/SourceConnectionEditor";
 import { SourceRegistrationEditor } from "../../features/sources/SourceRegistrationEditor";
 import { PermissionStatus } from "../../features/sources/PermissionStatus";
@@ -51,6 +54,17 @@ import { Status } from "../../components/Status";
 import { record, list, text } from "../../components/data";
 import { useClusterScope, useConfigDraft } from "../../app/ClusterContext";
 import { Tag } from "antd";
+const sourceNames: Record<string, string> = {
+  kubernetes: "Kubernetes API",
+  victoriametrics: "VictoriaMetrics",
+  victorialogs: "VictoriaLogs",
+  deepflow: "DeepFlow",
+  redfish: "Redfish",
+  ipmi: "IPMI",
+  smart: "SMART",
+  object_storage: "对象存储",
+  model: "模型来源",
+};
 export function AdminPage({
   section,
 }: {
@@ -69,6 +83,11 @@ export function AdminPage({
   );
   const clusterScoped = section === "sources";
   const auth = useAuth();
+  const [sourceBusy, setSourceBusy] = useState(false);
+  const [search, setSearch] = useState("");
+  const [sourceFilter, setSourceFilter] = useState("");
+  const [sourceTypeFilter, setSourceTypeFilter] = useState("");
+  const [appliedType, setAppliedType] = useState("");
   const [sourceEditor, setSourceEditor] = useState<
     "create" | "edit" | "connection"
   >();
@@ -353,83 +372,302 @@ export function AdminPage({
       ),
     onSuccess: () => void query.refetch(),
   });
+  const selectedPanel =
+    selected && !sourceEditor ? (
+      <section className="section">
+        {section === "sources" ? (
+          <>
+            <h3>{text(selected.instanceKey)}</h3>
+            <p className="muted">
+              登记、连接、凭据、权限、采集与查询准入分别核验。
+            </p>
+            <div className="v12-source-proof-grid">
+              <div>
+                <h4>只读权限核验</h4>
+                <PermissionStatus value={selected.permission} />
+              </div>
+              <div>
+                <h4>凭据生效</h4>
+                <CredentialStatus
+                  value={selected.credential}
+                  credentialRevision={selected.credentialRevision}
+                />
+              </div>
+              <div>
+                <h4>采集观测</h4>
+                <CollectionStatus value={selected.collection} />
+              </div>
+              <div>
+                <h4>只读查询准入</h4>
+                {record(selected.queryCapability).verification === "verified"
+                  ? "当前修订已核验"
+                  : "尚无有效准入证明"}
+              </div>
+            </div>
+            <details>
+              <summary>查看登记信息</summary>
+              <Details value={selected} />
+            </details>
+          </>
+        ) : (
+          <>
+            <h3>已选择配置</h3>
+            <Details value={selected} />
+          </>
+        )}
+        {section === "sources" && (
+          <>
+            <h4>来源变更影响范围</h4>
+            <Button onClick={() => setSourceEditor("connection")}>
+              配置连接与凭据
+            </Button>
+            <Button onClick={() => setSourceEditor("edit")}>
+              编辑来源范围
+            </Button>
+            <Details
+              value={{
+                scope: selected.dataScopeMapping,
+                allowedSchemas: selected.allowedSchemas,
+                backendLogicalId: selected.backendLogicalId,
+              }}
+            />
+            <p>
+              启停或回滚影响此来源后续采集与上述授权范围；既有 Evidence
+              与审计记录保留。
+            </p>
+            {rotateRecorded !== undefined && (
+              <Alert
+                showIcon
+                type="warning"
+                title={`凭据轮换已登记（凭据修订 ${rotateRecorded}），尚未生效`}
+                description="登记只更新引用与修订。请通过“配置连接与凭据”提交新材料；运行端会自动核对并装载，以“凭据生效”列为准，保存成功不代表采集已恢复。"
+              />
+            )}
+          </>
+        )}
+        {section === "execution-profiles" && (
+          <>
+            <h4>执行配置作用域与引用</h4>
+            <Details
+              value={{
+                scope: selected.scope ?? selected.allowedTargets,
+                referenceCount: selected.referenceCount,
+                referenceCountScope: selected.referenceCountScope,
+              }}
+            />
+            <p>
+              版本发布不替换既有版本；引用信息缺失不代表无人使用。退役时服务端仍校验实际引用和权限。
+            </p>
+          </>
+        )}
+        {section === "sources" && (
+          <>
+            <Space wrap className="status-note">
+              <label>
+                已读取的修订号 <InputNumber min={1} value={revision} disabled />
+              </label>
+              <Select
+                aria-label="来源新状态"
+                value={status}
+                onChange={setStatus}
+                options={[
+                  { value: "active", label: "启用" },
+                  { value: "disabled", label: "停用" },
+                ]}
+              />
+              {auth.authMode === "native" ? (
+                <Select
+                  aria-label="待验证来源操作"
+                  value={sourceAction}
+                  onChange={setSourceAction}
+                  options={[
+                    { value: "update", label: "修改来源状态" },
+                    { value: "rollback", label: "按修订号回滚" },
+                    { value: "rotate", label: "轮换凭据引用" },
+                  ]}
+                />
+              ) : null}
+              <Button
+                disabled={
+                  !ready ||
+                  (auth.authMode === "native" && sourceAction !== "update")
+                }
+                loading={update.isPending}
+                onClick={() => update.mutate()}
+              >
+                保存来源状态
+              </Button>
+              <label>
+                回滚到修订号{" "}
+                <InputNumber
+                  min={1}
+                  value={rollbackRevision}
+                  onChange={(v) => setRollbackRevision(v ?? 1)}
+                />
+              </label>
+              <Button
+                disabled={
+                  !ready ||
+                  rollbackRevision === revision ||
+                  (auth.authMode === "native" && sourceAction !== "rollback")
+                }
+                loading={rollback.isPending}
+                onClick={() => rollback.mutate()}
+              >
+                按修订号回滚来源
+              </Button>
+              <label>
+                新凭据引用{" "}
+                <Input
+                  aria-label="新凭据引用 openbao://"
+                  placeholder="openbao://kv/platform/sources/…"
+                  value={rotateAuthRef}
+                  onChange={(e) => setRotateAuthRef(e.target.value)}
+                  style={{ width: 260 }}
+                />
+              </label>
+              <Button
+                disabled={
+                  !ready ||
+                  !rotateAuthRef.startsWith("openbao://") ||
+                  rotateAuthRef === text(selected?.authRef) ||
+                  (auth.authMode === "native" && sourceAction !== "rotate")
+                }
+                loading={rotate.isPending}
+                onClick={() => rotate.mutate()}
+              >
+                登记凭据轮换
+              </Button>
+            </Space>
+            {sourceProof.verification}
+          </>
+        )}
+        {section === "execution-profiles" && (
+          <>
+            {retireProof.verification}
+            <Button
+              danger
+              disabled={!retireProof.ready}
+              loading={retire.isPending}
+              onClick={() => retire.mutate()}
+            >
+              退役此精确版本
+            </Button>
+          </>
+        )}
+      </section>
+    ) : null;
   return (
-    <>
+    <div className={section === "sources" ? "v12-access-page" : undefined}>
       <PageHeading
-        title="平台管理"
-        description="管理配置不赋予命令执行权限。更新使用已读取的 revision，发布需要可验证签名。"
+        title={section === "sources" ? "数据来源" : "平台管理"}
+        description={
+          section === "sources"
+            ? "选择数据类型、连接名称和已保存的连接配置。"
+            : "管理配置不赋予命令执行权限。更新使用已读取的 revision，发布需要可验证签名。"
+        }
         extra={
-          <Tag color="geekblue">
-            {clusterScoped
-              ? `配置集群 · ${configCluster?.displayName || "未选择"}`
-              : "租户级配置"}
-          </Tag>
+          section === "sources" ? (
+            <Button
+              type="primary"
+              icon={<PlusOutlined aria-hidden="true" />}
+              disabled={!configCluster}
+              onClick={() => setSourceEditor("create")}
+            >
+              添加数据来源
+            </Button>
+          ) : (
+            <Tag color="geekblue">
+              {clusterScoped
+                ? `配置集群 · ${configCluster?.displayName || "未选择"}`
+                : "租户级配置"}
+            </Tag>
+          )
         }
       />
-      <Tabs
-        activeKey={section}
-        onChange={(v) => {
-          const path: Record<string, string> = {
-            sources: "/access/sources",
-            policies: "/settings/policies",
-            "execution-profiles": "/settings/execution",
-            deployment: "/settings/deployment",
-            audit: "/settings/audit",
-          };
-          navigate(path[v] || "/access/sources");
-        }}
-        items={[
-          { key: "sources", label: "来源" },
-          { key: "policies", label: "策略" },
-          { key: "execution-profiles", label: "执行配置" },
-          { key: "notifications", label: "通知路由" },
-          { key: "deployment", label: "部署状态" },
-          { key: "audit", label: "审计" },
-        ]}
-      />
-      {section === "sources" && configCluster && (
-        <Button onClick={() => setSourceEditor("create")}>新建数据来源</Button>
+      {section !== "sources" && (
+        <Tabs
+          activeKey={section}
+          onChange={(v) => {
+            const path: Record<string, string> = {
+              sources: "/access/sources",
+              policies: "/settings/policies",
+              "execution-profiles": "/settings/execution",
+              deployment: "/settings/deployment",
+              audit: "/settings/audit",
+            };
+            navigate(path[v] || "/access/sources");
+          }}
+          items={[
+            { key: "sources", label: "来源" },
+            { key: "policies", label: "策略" },
+            { key: "execution-profiles", label: "执行配置" },
+            { key: "notifications", label: "通知路由" },
+            { key: "deployment", label: "部署状态" },
+            { key: "audit", label: "审计" },
+          ]}
+        />
       )}
       {section === "sources" &&
         sourceEditor &&
         sourceEditor !== "connection" &&
         configCluster &&
         (sourceEditor === "create" || selected) && (
-          <SourceRegistrationEditor
-            key={
-              sourceEditor +
-              ":" +
-              configCluster.clusterUid +
-              ":" +
-              (sourceEditor === "edit" ? sourceId + ":" + revision : "new")
-            }
-            cluster={configCluster}
-            existing={sourceEditor === "edit" ? selected : undefined}
-            done={(saved) => {
-              if (sourceEditor === "create") {
-                setSelected(saved);
-                setRevision(Number(saved.revision));
-                setSourceEditor("connection");
-              } else {
-                setSourceEditor(undefined);
-                setSelected(undefined);
+          <V12Modal
+            open
+            title={sourceEditor === "create" ? "添加数据来源" : "编辑来源范围"}
+            rootClassName="v12-access-layer"
+            closeDisabled={sourceBusy}
+            onClose={() => setSourceEditor(undefined)}
+          >
+            <SourceRegistrationEditor
+              inLayer
+              onBusy={setSourceBusy}
+              key={
+                sourceEditor +
+                ":" +
+                configCluster.clusterUid +
+                ":" +
+                (sourceEditor === "edit" ? sourceId + ":" + revision : "new")
               }
+              cluster={configCluster}
+              existing={sourceEditor === "edit" ? selected : undefined}
+              done={(saved) => {
+                if (sourceEditor === "create") {
+                  setSelected(saved);
+                  setRevision(Number(saved.revision));
+                  setSourceEditor("connection");
+                } else {
+                  setSourceEditor(undefined);
+                  setSelected(undefined);
+                }
+                void query.refetch();
+              }}
+              cancel={() => setSourceEditor(undefined)}
+            />
+          </V12Modal>
+        )}
+      {section === "sources" && sourceEditor === "connection" && selected && (
+        <V12Modal
+          open
+          title="编辑连接"
+          rootClassName="v12-access-layer"
+          closeDisabled={sourceBusy}
+          onClose={() => setSourceEditor(undefined)}
+        >
+          <SourceConnectionEditor
+            inLayer
+            onBusy={setSourceBusy}
+            key={sourceId + ":" + revision}
+            source={selected}
+            done={() => {
+              setSourceEditor(undefined);
+              setSelected(undefined);
               void query.refetch();
             }}
             cancel={() => setSourceEditor(undefined)}
           />
-        )}
-      {section === "sources" && sourceEditor === "connection" && selected && (
-        <SourceConnectionEditor
-          key={sourceId + ":" + revision}
-          source={selected}
-          done={() => {
-            setSourceEditor(undefined);
-            setSelected(undefined);
-            void query.refetch();
-          }}
-          cancel={() => setSourceEditor(undefined)}
-        />
+        </V12Modal>
       )}
       {section === "sources" && (
         <p className="muted">
@@ -446,7 +684,56 @@ export function AdminPage({
           description="数据来源按注册集群读取；未选择时不会展示其他集群的来源。"
         />
       ) : null}
-      <section className="section">
+      <section
+        className={section === "sources" ? "v12-source-table-card" : "section"}
+      >
+        {section === "sources" && (
+          <>
+            <div className="v12-surface-head">
+              <h2>数据连接</h2>
+            </div>
+            <form
+              className="v12-access-toolbar"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSourceFilter(search.trim());
+                setAppliedType(sourceTypeFilter);
+              }}
+            >
+              <Input
+                type="search"
+                aria-label="搜索来源"
+                placeholder="连接名称或数据类型"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              <Select
+                aria-label="筛选来源类型"
+                value={sourceTypeFilter}
+                onChange={setSourceTypeFilter}
+                options={[
+                  { value: "", label: "全部类型" },
+                  ...Object.entries(sourceNames).map(([value, label]) => ({
+                    value,
+                    label,
+                  })),
+                ]}
+              />
+              <Button htmlType="submit">筛选</Button>
+              <Button
+                type="text"
+                onClick={() => {
+                  setSearch("");
+                  setSourceFilter("");
+                  setSourceTypeFilter("");
+                  setAppliedType("");
+                }}
+              >
+                重置
+              </Button>
+            </form>
+          </>
+        )}
         <QueryState
           loading={query.isPending}
           error={query.error}
@@ -464,13 +751,32 @@ export function AdminPage({
                   i,
               ) + text(r.version)
             }
-            dataSource={rows}
+            dataSource={
+              section === "sources"
+                ? rows.filter(
+                    (r) =>
+                      (!appliedType || r.sourceType === appliedType) &&
+                      (text(r.instanceKey) + " " + text(r.sourceType))
+                        .toLowerCase()
+                        .includes(sourceFilter.toLowerCase()),
+                  )
+                : rows
+            }
             pagination={false}
             scroll={{ x: 780 }}
             expandable={{ expandedRowRender: (r) => <Details value={r} /> }}
             columns={[
+              ...(section === "sources"
+                ? [
+                    {
+                      title: "数据类型",
+                      render: (_: unknown, r: Record<string, unknown>) =>
+                        sourceNames[text(r.sourceType)] || text(r.sourceType),
+                    },
+                  ]
+                : []),
               {
-                title: "配置名称",
+                title: section === "sources" ? "连接名称" : "配置名称",
                 render: (_, r) => (
                   <Button
                     type="link"
@@ -508,50 +814,58 @@ export function AdminPage({
               ...(section === "sources"
                 ? [
                     {
-                      title: "只读查询准入",
-                      render: (_: unknown, row: Record<string, unknown>) => (
-                        <span>
-                          {record(row.queryCapability).verification ===
-                          "verified"
-                            ? "当前修订已核验"
-                            : "尚无有效准入证明"}
-                        </span>
-                      ),
+                      title: "最近观测",
+                      render: (_: unknown, r: Record<string, unknown>) =>
+                        text(record(r.collection).lastObservedAt) ||
+                        "尚无采集证明",
                     },
                     {
-                      title: "只读权限核验",
-                      render: (_: unknown, row: Record<string, unknown>) => (
-                        <PermissionStatus value={row.permission} />
-                      ),
-                    },
-                    {
-                      title: "凭据生效",
-                      render: (_: unknown, row: Record<string, unknown>) => (
-                        <CredentialStatus
-                          value={row.credential}
-                          credentialRevision={row.credentialRevision}
-                        />
-                      ),
-                    },
-                    {
-                      title: "采集观测",
-                      render: (_: unknown, row: Record<string, unknown>) => (
-                        <CollectionStatus value={row.collection} />
+                      title: "操作",
+                      render: (_: unknown, r: Record<string, unknown>) => (
+                        <Space size={8}>
+                          <Button
+                            size="small"
+                            type="text"
+                            onClick={() => {
+                              setSelected(r);
+                              setRevision(Number(r.revision));
+                              setSourceEditor(undefined);
+                              setSourceAction("update");
+                              setStatus(
+                                r.status === "active" ? "active" : "disabled",
+                              );
+                            }}
+                          >
+                            检查连接
+                          </Button>
+                          <Button
+                            size="small"
+                            type="text"
+                            onClick={() => {
+                              setSelected(r);
+                              setRevision(Number(r.revision));
+                              setSourceEditor("connection");
+                            }}
+                          >
+                            编辑连接
+                          </Button>
+                        </Space>
                       ),
                     },
                   ]
-                : []),
-              {
-                title: "版本 / 修订号",
-                render: (_, r) =>
-                  text(r.version ?? r.versionNumber ?? r.revision),
-              },
-              {
-                title: "内容摘要（Digest）",
-                render: (_, r) => (
-                  <FullText value={r.digest ?? r.profileDigest} />
-                ),
-              },
+                : [
+                    {
+                      title: "版本 / 修订号",
+                      render: (_: unknown, r: Record<string, unknown>) =>
+                        text(r.version ?? r.versionNumber ?? r.revision),
+                    },
+                    {
+                      title: "内容摘要（Digest）",
+                      render: (_: unknown, r: Record<string, unknown>) => (
+                        <FullText value={r.digest ?? r.profileDigest} />
+                      ),
+                    },
+                  ]),
             ]}
           />
           <Space className="status-note">
@@ -576,153 +890,24 @@ export function AdminPage({
           <StepUpControl onReady={setStepExpires} />
         </section>
       )}
-      {selected && !sourceEditor && (
-        <section className="section">
-          <h3>已选择配置</h3>
-          <Details value={selected} />
-          {section === "sources" && (
-            <>
-              <h4>来源变更影响范围</h4>
-              <Button onClick={() => setSourceEditor("connection")}>
-                配置连接与凭据
-              </Button>
-              <Button onClick={() => setSourceEditor("edit")}>
-                编辑来源范围
-              </Button>
-              <Details
-                value={{
-                  scope: selected.dataScopeMapping,
-                  allowedSchemas: selected.allowedSchemas,
-                  backendLogicalId: selected.backendLogicalId,
-                }}
-              />
-              <p>
-                启停或回滚影响此来源后续采集与上述授权范围；既有 Evidence
-                与审计记录保留。
-              </p>
-              {rotateRecorded !== undefined && (
-                <Alert
-                  showIcon
-                  type="warning"
-                  title={`凭据轮换已登记（凭据修订 ${rotateRecorded}），尚未生效`}
-                  description="登记只更新引用与修订。请通过“配置连接与凭据”提交新材料；运行端会自动核对并装载，以“凭据生效”列为准，保存成功不代表采集已恢复。"
-                />
-              )}
-            </>
-          )}
-          {section === "execution-profiles" && (
-            <>
-              <h4>执行配置作用域与引用</h4>
-              <Details
-                value={{
-                  scope: selected.scope ?? selected.allowedTargets,
-                  referenceCount: selected.referenceCount,
-                  referenceCountScope: selected.referenceCountScope,
-                }}
-              />
-              <p>
-                版本发布不替换既有版本；引用信息缺失不代表无人使用。退役时服务端仍校验实际引用和权限。
-              </p>
-            </>
-          )}
-          {section === "sources" && (
-            <>
-              <Space wrap className="status-note">
-                <label>
-                  已读取的修订号{" "}
-                  <InputNumber min={1} value={revision} disabled />
-                </label>
-                <Select
-                  aria-label="来源新状态"
-                  value={status}
-                  onChange={setStatus}
-                  options={[
-                    { value: "active", label: "启用" },
-                    { value: "disabled", label: "停用" },
-                  ]}
-                />
-                {auth.authMode === "native" ? (
-                  <Select
-                    aria-label="待验证来源操作"
-                    value={sourceAction}
-                    onChange={setSourceAction}
-                    options={[
-                      { value: "update", label: "修改来源状态" },
-                      { value: "rollback", label: "按修订号回滚" },
-                      { value: "rotate", label: "轮换凭据引用" },
-                    ]}
-                  />
-                ) : null}
-                <Button
-                  disabled={
-                    !ready ||
-                    (auth.authMode === "native" && sourceAction !== "update")
-                  }
-                  loading={update.isPending}
-                  onClick={() => update.mutate()}
-                >
-                  保存来源状态
-                </Button>
-                <label>
-                  回滚到修订号{" "}
-                  <InputNumber
-                    min={1}
-                    value={rollbackRevision}
-                    onChange={(v) => setRollbackRevision(v ?? 1)}
-                  />
-                </label>
-                <Button
-                  disabled={
-                    !ready ||
-                    rollbackRevision === revision ||
-                    (auth.authMode === "native" && sourceAction !== "rollback")
-                  }
-                  loading={rollback.isPending}
-                  onClick={() => rollback.mutate()}
-                >
-                  按修订号回滚来源
-                </Button>
-                <label>
-                  新凭据引用{" "}
-                  <Input
-                    aria-label="新凭据引用 openbao://"
-                    placeholder="openbao://kv/platform/sources/…"
-                    value={rotateAuthRef}
-                    onChange={(e) => setRotateAuthRef(e.target.value)}
-                    style={{ width: 260 }}
-                  />
-                </label>
-                <Button
-                  disabled={
-                    !ready ||
-                    !rotateAuthRef.startsWith("openbao://") ||
-                    rotateAuthRef === text(selected?.authRef) ||
-                    (auth.authMode === "native" && sourceAction !== "rotate")
-                  }
-                  loading={rotate.isPending}
-                  onClick={() => rotate.mutate()}
-                >
-                  登记凭据轮换
-                </Button>
-              </Space>
-              {sourceProof.verification}
-            </>
-          )}
-          {section === "execution-profiles" && (
-            <>
-              {retireProof.verification}
-              <Button
-                danger
-                disabled={!retireProof.ready}
-                loading={retire.isPending}
-                onClick={() => retire.mutate()}
-              >
-                退役此精确版本
-              </Button>
-            </>
-          )}
-        </section>
-      )}
+      {section === "sources"
+        ? selectedPanel && (
+            <V12Drawer
+              open
+              title="检查连接"
+              onClose={() => {
+                if (
+                  !update.isPending &&
+                  !rollback.isPending &&
+                  !rotate.isPending
+                )
+                  setSelected(undefined);
+              }}
+            >
+              {selectedPanel}
+            </V12Drawer>
+          )
+        : selectedPanel}
       {section === "policies" && (
         <RegistryEditor
           selected={selected}
@@ -854,6 +1039,6 @@ export function AdminPage({
             )}
           </div>
         ))}
-    </>
+    </div>
   );
 }
