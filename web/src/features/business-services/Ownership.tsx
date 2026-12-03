@@ -462,7 +462,7 @@ export function ServiceEditor({
       label: member.displayName,
       disabled: false,
     });
-  const valid =
+  const fieldsValid =
     !!cluster &&
     !invalid &&
     !!name.trim() &&
@@ -475,8 +475,8 @@ export function ServiceEditor({
     users.every((id) => eligible.has(id)) &&
     memberCandidates.isSuccess &&
     !memberCandidates.isFetching &&
-    resourceIds.every((id) => knownResources.has(id)) &&
-    reviewed;
+    resourceIds.every((id) => knownResources.has(id));
+  const valid = fieldsValid && reviewed;
   const changed = () => {
     setDirty(true);
     setReviewed(false);
@@ -667,7 +667,11 @@ export function ServiceEditor({
           <Alert
             type="error"
             showIcon
-            title="请填写服务、环境、责任团队和有效资源/负责人，并核对变更。"
+            title={
+              fieldsValid && !reviewed
+                ? "请核对范围并勾选确认。"
+                : "请填写服务、环境、责任团队和有效资源/负责人，并核对变更。"
+            }
           />
         )}
         {uncertain ? (
@@ -740,9 +744,14 @@ function ServiceIncidents({ serviceId }: { serviceId: string }) {
               ),
             },
             {
-              title: "级别",
+              title: "严重度",
               dataIndex: "severity",
-              render: (value) => <Status value={value} />,
+              render: (value) =>
+                value === undefined || value === null ? (
+                  "未提供"
+                ) : (
+                  <Status value={value} />
+                ),
             },
             {
               title: "状态",

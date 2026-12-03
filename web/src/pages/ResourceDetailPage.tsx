@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Button, Tabs, Space, Typography } from "antd";
+import { Button, Space, Typography } from "antd";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   getResources,
@@ -11,6 +11,7 @@ import {
 } from "../api/generated/platform";
 import type {
   ResourceEntityV2,
+  ResourceGraphV2,
   FindingPageV2,
   IncidentPageV2,
 } from "../api/generated/models";
@@ -25,11 +26,14 @@ import { EnvelopeMeta } from "../components/EnvelopeMeta";
 import { Status } from "../components/Status";
 import { list, record, text, displayTime } from "../components/data";
 import { symptomLabel } from "../components/FaultSummary";
-import { Surface, DataTable } from "../components/v12/primitives";
+import { Surface, DataTable, StatusPill } from "../components/v12/primitives";
 import { V12Drawer } from "../components/v12/Layer";
 import { ResourceGraphExplorer } from "../features/graph/ResourceGraphExplorer";
 import { TopologyResult } from "../features/graph/TopologyResult";
 import { AskAssistantEntry } from "../features/assistant/AskAssistantEntry";
+import { stateLabel } from "../components/presentation";
+import { edgeExpired } from "../features/graph/layout";
+import "./resource-detail.css";
 
 export function ResourceDetailPage() {
   const { clusterUid, invalid, scopeKey } = useOperationalCluster();
@@ -147,26 +151,40 @@ function ResourceDetail({ cluster, id }: { cluster: string; id: string }) {
         >
           {current && graph && (
             <>
-              <div className="v12-resource-meta">
+              <div
+                className="v12-resource-meta"
+                data-health={text(current.attributes.health)}
+              >
                 <Status value={current.attributes.health ?? "unknown"} />
                 <span>当前资源投影；来源覆盖与资源健康分别记录。</span>
                 <span className="v12-resource-uid">{current.stableId}</span>
               </div>
               <EnvelopeMeta value={graph} />
-              <Tabs
-                activeKey={tab}
-                onChange={(value) => {
-                  const next = new URLSearchParams(url);
-                  next.set("tab", value);
-                  setUrl(next);
-                }}
-                items={[
-                  { key: "summary", label: "资源概况" },
-                  { key: "relations", label: "关系与影响" },
-                  { key: "observations", label: "指标与证据" },
-                  { key: "events", label: "关联事件" },
-                ]}
-              />
+              <div
+                className="v12-detail-tabs"
+                role="tablist"
+                aria-label="资源详情页签"
+              >
+                {[
+                  ["summary", "资源概况"],
+                  ["relations", "关系与影响"],
+                  ["observations", "指标与证据"],
+                  ["events", "关联事件"],
+                ].map(([value, label]) => (
+                  <button
+                    key={value}
+                    role="tab"
+                    aria-selected={tab === value}
+                    onClick={() => {
+                      const next = new URLSearchParams(url);
+                      next.set("tab", value);
+                      setUrl(next);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
               {tab === "summary" && (
                 <>
                   <div className="v12-resource-grid">
@@ -194,10 +212,16 @@ function ResourceDetail({ cluster, id }: { cluster: string; id: string }) {
                           <dd>{current.namespace || "集群级资源"}</dd>
                           <dt>唯一身份</dt>
                           <dd>
-                            <FullText value={current.canonicalId} />
+                            <span className="v12-resource-identity">
+                              {current.canonicalId}
+                            </span>
                           </dd>
                           <dt>UID</dt>
-                          <dd>{current.stableId}</dd>
+                          <dd>
+                            <span className="v12-resource-identity">
+                              {current.stableId}
+                            </span>
+                          </dd>
                           <dt>数据来源</dt>
                           <dd>
                             {current.sourceRefs.join(", ") || "未提供来源标识"}
@@ -213,9 +237,15 @@ function ResourceDetail({ cluster, id }: { cluster: string; id: string }) {
                     </Surface>
                     <Surface title="状态与标签">
                       <div className="v12-resource-pad">
-                        <Status
-                          value={current.attributes.health ?? "unknown"}
-                        />
+                        <p
+                          className="v12-detail-health-line"
+                          data-health={text(current.attributes.health)}
+                        >
+                          <Status
+                            value={current.attributes.health ?? "unknown"}
+                          />
+                        </p>
+                        <div className="v12-detail-rule" />
                         <dl className="v12-resource-kv v12-resource-labels">
                           {Object.entries(current.labels).map(
                             ([key, value]) => (
@@ -229,7 +259,7 @@ function ResourceDetail({ cluster, id }: { cluster: string; id: string }) {
                         {Object.keys(current.labels).length === 0 && (
                           <p className="muted">当前投影未提供标签。</p>
                         )}
-                        <p className="muted">
+                        <p className="muted v12-detail-notice">
                           仅显示脱敏安全投影；未知状态保留为未知。
                         </p>
                         <details>
@@ -239,46 +269,52 @@ function ResourceDetail({ cluster, id }: { cluster: string; id: string }) {
                       </div>
                     </Surface>
                   </div>
-                  <Surface title="来源版本与覆盖说明">
-                    <div className="v12-resource-pad">
-                      <p className="muted">
-                        来源登记版本用于追溯本次资源投影，不代表连续覆盖或业务正常。
-                      </p>
-                      <DataTable
-                        rowKey={(source) =>
-                          source.sourceRegistrationId + "@" + source.revision
-                        }
-                        dataSource={graph.observationSources || []}
-                        pagination={false}
-                        locale={{
-                          emptyText: "当前读取未提供来源版本；不推断为已验证。",
-                        }}
-                        expandable={{
-                          expandedRowRender: (source) => (
-                            <Details value={source} />
-                          ),
-                        }}
-                        columns={[
-                          {
-                            title: "来源登记",
-                            dataIndex: "sourceRegistrationId",
-                            render: (value) => <FullText value={value} />,
-                          },
-                          { title: "登记版本", dataIndex: "revision" },
-                        ]}
-                      />
-                      <Details
-                        value={{
-                          graphRevision: graph.graphRevision,
-                          collectedAt: graph.collectedAt,
-                          freshness: graph.freshness,
-                          partial: graph.partial,
-                          warnings: graph.warnings,
-                          degradedSources: graph.degradedSources,
-                        }}
-                      />
-                    </div>
-                  </Surface>
+                  <div className="v12-detail-coverage">
+                    <Surface title="来源版本与覆盖说明">
+                      <div className="v12-resource-pad">
+                        <p className="muted">
+                          来源登记版本用于追溯本次资源投影，不代表连续覆盖或业务正常。
+                        </p>
+                        <DataTable
+                          rowKey={(source) =>
+                            source.sourceRegistrationId + "@" + source.revision
+                          }
+                          dataSource={graph.observationSources || []}
+                          pagination={false}
+                          locale={{
+                            emptyText:
+                              "当前读取未提供来源版本；不推断为已验证。",
+                          }}
+                          expandable={{
+                            expandedRowRender: (source) => (
+                              <Details value={source} />
+                            ),
+                          }}
+                          columns={[
+                            {
+                              title: "来源登记",
+                              dataIndex: "sourceRegistrationId",
+                              render: (value) => <FullText value={value} />,
+                            },
+                            { title: "登记版本", dataIndex: "revision" },
+                          ]}
+                        />
+                        <details>
+                          <summary>查看完整覆盖元数据</summary>
+                          <Details
+                            value={{
+                              graphRevision: graph.graphRevision,
+                              collectedAt: graph.collectedAt,
+                              freshness: graph.freshness,
+                              partial: graph.partial,
+                              warnings: graph.warnings,
+                              degradedSources: graph.degradedSources,
+                            }}
+                          />
+                        </details>
+                      </div>
+                    </Surface>
+                  </div>
                 </>
               )}
               {tab === "relations" &&
@@ -306,7 +342,7 @@ function ResourceDetail({ cluster, id }: { cluster: string; id: string }) {
                         current.kind === "Pod");
                     return (
                       <Surface key={path} title={title}>
-                        <div className="v12-resource-pad">
+                        <div className="v12-resource-pad v12-detail-workspace">
                           <p className="muted">
                             以 {current.name}{" "}
                             的规范身份进入工作台，查询前重新核对资源与来源资格。
@@ -418,47 +454,57 @@ function ResourceRelations({
         </Link>
       }
     >
-      <div className="v12-topology-toolbar">
-        <label>
-          关系深度{" "}
-          <select
-            aria-label="关系深度"
-            value={depth}
-            onChange={(event) => change("graphDepth", event.target.value)}
-          >
-            <option value="1">1 层</option>
-            <option value="2">2 层</option>
-          </select>
-        </label>
-        <div className="v12-topology-modes">
-          <button
-            className={!listView ? "active" : ""}
-            onClick={() => change("graphView", "graph")}
-          >
-            关系图
-          </button>
-          <button
-            className={listView ? "active" : ""}
-            onClick={() => change("graphView", "list")}
-          >
-            关系列表
-          </button>
+      <div className="v12-resource-pad v12-detail-relations">
+        {" "}
+        <div className="v12-topology-toolbar">
+          <label>
+            关系深度{" "}
+            <select
+              aria-label="关系深度"
+              value={depth}
+              onChange={(event) => change("graphDepth", event.target.value)}
+            >
+              <option value="1">1 层</option>
+              <option value="2">2 层</option>
+            </select>
+          </label>
+          <div className="v12-topology-modes">
+            <button
+              className={!listView ? "active" : ""}
+              onClick={() => change("graphView", "graph")}
+            >
+              关系图
+            </button>
+            <button
+              className={listView ? "active" : ""}
+              onClick={() => change("graphView", "list")}
+            >
+              关系列表
+            </button>
+          </div>
         </div>
+        <QueryState
+          loading={query.isPending}
+          error={query.error}
+          retry={() => void query.refetch()}
+        >
+          {query.data &&
+            (listView ? (
+              <TopologyResult
+                graph={query.data.data}
+                rootId={resource.canonicalId}
+                listView={listView}
+                select={setSelected}
+              />
+            ) : (
+              <DetailRelationGraph
+                graph={query.data.data}
+                rootId={resource.canonicalId}
+                select={setSelected}
+              />
+            ))}
+        </QueryState>
       </div>
-      <QueryState
-        loading={query.isPending}
-        error={query.error}
-        retry={() => void query.refetch()}
-      >
-        {query.data && (
-          <TopologyResult
-            graph={query.data.data}
-            rootId={resource.canonicalId}
-            listView={listView}
-            select={setSelected}
-          />
-        )}
-      </QueryState>
       <V12Drawer
         open={!!selected && !query.isError}
         title="资源详情"
@@ -526,7 +572,7 @@ function ResourceEventList({
     setUrl(next);
   };
   return (
-    <div role="region" aria-label={title}>
+    <div role="region" aria-label={title} className="v12-detail-events">
       <Surface title={title}>
         <div className="v12-resource-pad">
           <p className="muted">
@@ -567,7 +613,18 @@ function ResourceEventList({
                 },
                 {
                   title: "严重度",
-                  render: (_, row) => <Status value={row.severity} />,
+                  render: (_, row) =>
+                    row.severity == null ? (
+                      <span title="当前合同未提供严重度">
+                        <StatusPill
+                          value="unknown"
+                          label="未知"
+                          tone="neutral"
+                        />
+                      </span>
+                    ) : (
+                      <Status value={row.severity} />
+                    ),
                 },
                 {
                   title: "状态",
@@ -608,5 +665,211 @@ function ResourceEventList({
         </div>
       </Surface>
     </div>
+  );
+}
+
+// The first four neighbor slots are the original SL-192 SVG coordinates. Each
+// further group occupies another full band; no actual node is truncated.
+export function detailGraphLayout(nodes: ResourceEntityV2[], rootId: string) {
+  const priority: Record<string, number> = {
+    Deployment: 0,
+    Node: 1,
+    Service: 2,
+    EndpointSlice: 3,
+  };
+  const root = nodes.find((node) => node.canonicalId === rootId);
+  const neighbors = nodes
+    .filter((node) => node.canonicalId !== rootId)
+    .sort(
+      (a, b) =>
+        (priority[a.kind] ?? 4) - (priority[b.kind] ?? 4) ||
+        a.canonicalId.localeCompare(b.canonicalId),
+    );
+  return [
+    ...(root ? [{ node: root, x: 400, y: 170 }] : []),
+    ...neighbors.map((node, index) => ({
+      node,
+      x: index % 4 < 2 ? 180 : 620,
+      y: (index % 2 === 0 ? 70 : 265) + Math.floor(index / 4) * 390,
+    })),
+  ];
+}
+
+function DetailRelationGraph({
+  graph,
+  rootId,
+  select,
+}: {
+  graph: ResourceGraphV2;
+  rootId: string;
+  select: (node: ResourceEntityV2) => void;
+}) {
+  const positions = detailGraphLayout(graph.nodes, rootId);
+  const byId = new Map(
+    positions.map((position) => [position.node.canonicalId, position]),
+  );
+  const height = Math.max(350, ...positions.map((position) => position.y + 85));
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const dragging = useRef<{
+    x: number;
+    y: number;
+    panX: number;
+    panY: number;
+  } | null>(null);
+  const reset = () => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  };
+  return (
+    <>
+      <div className="v12-detail-meta">
+        <EnvelopeMeta value={graph} />
+        <p className="muted">
+          {`${graph.nodes.length} 个节点 · ${graph.edges.length} 条关系 · 图版本 ${graph.graphRevision.ownerEpoch}/${graph.graphRevision.graphGeneration}${graph.budgets.truncated ? " · 已达查询预算，结果截断" : ""}`}
+        </p>
+      </div>
+      {!byId.has(rootId) && (
+        <p role="status">
+          当前关系结果未提供根资源；不会将同名资源当作根资源。
+        </p>
+      )}
+      {graph.nodes.length > 5 && (
+        <p className="muted">
+          关系较多，已按稳定身份展开全部 {graph.nodes.length}{" "}
+          个节点；也可切换关系列表核对。
+        </p>
+      )}
+      {graph.edges.length === 0 && (
+        <p role="status">当前仅有资源投影，没有可用的关系数据。</p>
+      )}
+      <div className="v12-detail-svg">
+        <div className="v12-detail-graph-controls">
+          <button
+            aria-label="缩小关系图"
+            onClick={() => setZoom((v) => Math.max(0.15, v / 1.2))}
+          >
+            −
+          </button>
+          <button onClick={reset}>重置</button>
+          <button
+            aria-label="放大关系图"
+            onClick={() => setZoom((v) => Math.min(2.5, v * 1.2))}
+          >
+            +
+          </button>
+        </div>
+        <svg
+          viewBox={`0 0 800 ${height}`}
+          style={height > 350 ? { height } : undefined}
+          role="img"
+          aria-label="当前集群资源关系图，节点可点击；也可用键盘选择资源。"
+          onPointerDown={(event) => {
+            if ((event.target as Element).closest('[role="button"]')) return;
+            dragging.current = {
+              x: event.clientX,
+              y: event.clientY,
+              panX: pan.x,
+              panY: pan.y,
+            };
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            const drag = dragging.current;
+            if (!drag) return;
+            const scale = event.currentTarget.getScreenCTM()?.a || 1;
+            setPan({
+              x: drag.panX + (event.clientX - drag.x) / scale,
+              y: drag.panY + (event.clientY - drag.y) / scale,
+            });
+          }}
+          onPointerUp={() => {
+            dragging.current = null;
+          }}
+          onPointerCancel={() => {
+            dragging.current = null;
+          }}
+        >
+          <g transform={`translate(${pan.x},${pan.y}) scale(${zoom})`}>
+            {graph.edges.map((edge, index) => {
+              const from = byId.get(edge.from),
+                to = byId.get(edge.to);
+              return from && to ? (
+                <path
+                  key={index}
+                  d={`M${from.x} ${from.y} L${to.x} ${to.y}`}
+                  style={
+                    edgeExpired(edge)
+                      ? { strokeDasharray: "5 4", opacity: 0.45 }
+                      : undefined
+                  }
+                >
+                  <title>{edge.kind}</title>
+                </path>
+              ) : null;
+            })}
+            {positions.map(({ node, x, y }) => (
+              <g
+                key={node.canonicalId}
+                role="button"
+                tabIndex={0}
+                aria-label={`查看 ${node.kind} / ${node.name}`}
+                onClick={() => select(node)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    select(node);
+                  }
+                }}
+              >
+                <title>
+                  {node.kind} / {node.name} · {node.canonicalId}
+                </title>
+                <rect
+                  data-root={node.canonicalId === rootId}
+                  x={x - 88}
+                  y={y - 29}
+                  width="176"
+                  height="58"
+                  rx="8"
+                />
+                <text
+                  className="node-label"
+                  x={x}
+                  y={y - 2}
+                  textAnchor="middle"
+                >
+                  {node.name}
+                </text>
+                <text className="node-sub" x={x} y={y + 16} textAnchor="middle">
+                  {node.kind} ·{" "}
+                  {stateLabel(text(node.attributes.health) || "unknown")}
+                </text>
+              </g>
+            ))}
+          </g>
+        </svg>
+      </div>
+      <label className="v12-topology-keyboard">
+        查看图中资源{" "}
+        <select
+          aria-label="查看图中资源"
+          value=""
+          onChange={(event) => {
+            const node = graph.nodes.find(
+              (node) => node.canonicalId === event.target.value,
+            );
+            if (node) select(node);
+          }}
+        >
+          <option value="">选择资源查看详情</option>
+          {graph.nodes.map((node) => (
+            <option key={node.canonicalId} value={node.canonicalId}>
+              {node.kind} / {node.name} · {node.namespace || "集群资源"}
+            </option>
+          ))}
+        </select>
+      </label>
+    </>
   );
 }

@@ -9,7 +9,10 @@ import {
 } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ResourceDetailPage } from "../src/pages/ResourceDetailPage";
+import {
+  detailGraphLayout,
+  ResourceDetailPage,
+} from "../src/pages/ResourceDetailPage";
 import { ApiError, setCredentials } from "../src/api/client";
 import { resource as fixture } from "./fixtures";
 const api = vi.hoisted(() => ({
@@ -185,12 +188,16 @@ it("loads bounded relations only on the tab and opens a freshly read neighbor", 
   render(view());
   await screen.findByRole("heading", { name: node.name });
   fireEvent.click(screen.getByRole("tab", { name: "关系与影响" }));
-  await screen.findByTestId("graph");
+  await screen.findByRole("img", {
+    name: "当前集群资源关系图，节点可点击；也可用键盘选择资源。",
+  });
   expect(api.neighbors).toHaveBeenCalledWith(
     { canonicalId: node.canonicalId, depth: 2, maxNodes: 200, maxEdges: 400 },
     expect.anything(),
   );
-  fireEvent.click(screen.getByRole("button", { name: neighbor.name }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "查看 Service / " + neighbor.name }),
+  );
   expect(
     await screen.findByRole("link", { name: "进入资源详情" }),
   ).toHaveAttribute(
@@ -363,4 +370,40 @@ it("does not present disabled SP05 as zero associated events", async () => {
     expect(within(region).getByText("尚无可显示的读取结果")).toBeVisible();
     expect(within(region).queryByText(/本页 0 条/)).toBeNull();
   }
+});
+
+it("uses the frozen four-neighbor slots and retains every additional canonical identity", () => {
+  const kinds = ["Deployment", "Node", "Service", "EndpointSlice"];
+  const neighbors = kinds.map((kind, index) => ({
+    ...node,
+    kind,
+    canonicalId: `k8s+v1://tenant/cluster-a/core/${kind}/neighbor-${index}`,
+  }));
+  const expected = [
+    [400, 170],
+    [180, 70],
+    [180, 265],
+    [620, 70],
+    [620, 265],
+  ];
+  expect(
+    detailGraphLayout([node, ...neighbors], node.canonicalId).map((p) => [
+      p.x,
+      p.y,
+    ]),
+  ).toEqual(expected);
+  const extra = Array.from({ length: 20 }, (_, index) => ({
+    ...node,
+    kind: "Pod",
+    canonicalId: `k8s+v1://tenant/cluster-a/core/Pod/extra-${index}`,
+  }));
+  const positions = detailGraphLayout(
+    [...extra, ...neighbors, node],
+    node.canonicalId,
+  );
+  expect(new Set(positions.map((p) => p.node.canonicalId)).size).toBe(25);
+  expect(new Set(positions.map((p) => `${p.x},${p.y}`)).size).toBe(25);
+  expect(
+    positions.find((p) => p.node.canonicalId === node.canonicalId),
+  ).toEqual({ node, x: 400, y: 170 });
 });

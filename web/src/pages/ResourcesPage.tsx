@@ -1,6 +1,7 @@
+import "../features/business-services/resource-catalog.css";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Input, Select, Button, Space } from "antd";
+import { Input, Select, Button, Space, type InputRef } from "antd";
 import { DataTable as Table } from "../components/v12/primitives";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -37,9 +38,13 @@ function ResourceCatalog() {
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<Error>();
   const operation = useRef<AbortController | undefined>(undefined);
+  const searchInput = useRef<InputRef>(null);
   useEffect(() => () => operation.current?.abort(), []);
   const [url, setUrl] = useSearchParams();
-  const { clusterUid: cluster, invalid } = useOperationalCluster();
+  const { clusterUid: cluster, invalid, candidates } = useOperationalCluster();
+  const clusterName =
+    candidates?.find((candidate) => candidate.clusterUid === cluster)
+      ?.displayName || cluster;
   const params: GetResourcesParams = {
     limit: [5, 10, 20, 50].includes(Number(url.get("limit")))
       ? Number(url.get("limit"))
@@ -207,14 +212,42 @@ function ResourceCatalog() {
   const shownDetail = detail.data?.data.nodes.find(
     (node) => node.canonicalId === selected?.canonicalId,
   );
+  const dimensionFilter = (k: "kind" | "namespace") => (
+    <div className="filter" key={k}>
+      <label htmlFor={"resource-" + k}>
+        {k === "kind" ? "资源类型" : "命名空间"}
+      </label>
+      <Select
+        key={k + ":" + query.isError}
+        id={"resource-" + k}
+        allowClear
+        showSearch
+        optionFilterProp="label"
+        loading={query.isFetching}
+        disabled={invalid || query.isPending || query.isError}
+        placeholder={k === "kind" ? "全部类型" : "全部授权命名空间"}
+        value={params[k] || undefined}
+        options={[
+          ...(Array.isArray(options[k === "kind" ? "kinds" : "namespaces"])
+            ? (options[k === "kind" ? "kinds" : "namespaces"] as string[]).map(
+                (value) => ({ value, label: value }),
+              )
+            : []),
+          ...(k === "namespace" && options.clusterScoped === true
+            ? [{ value: "__cluster__", label: "集群级资源" }]
+            : []),
+        ]}
+        onChange={(value) => update(k, value || "")}
+      />
+    </div>
+  );
   return (
-    <>
+    <div className="v12-ownership-catalog">
       <PageHeading
         title="资源目录"
         description="以资源身份为中心查看状态、关系、告警与观测。"
         extra={
           <Space>
-            <BusinessServicesEntry />
             <Button
               loading={exporting}
               disabled={!page?.data.length || query.isError || invalid}
@@ -233,24 +266,31 @@ function ResourceCatalog() {
             >
               刷新
             </Button>
-            <Link
-              to={
-                "/resources/topology?" +
-                new URLSearchParams({ clusterUid: cluster })
-              }
-            >
-              <Button>关系拓扑</Button>
-            </Link>
           </Space>
         }
       />
+      <div className="v12-catalog-tools">
+        <BusinessServicesEntry />{" "}
+        <Link
+          to={
+            "/resources/topology?" +
+            new URLSearchParams({ clusterUid: cluster })
+          }
+        >
+          <Button>关系拓扑</Button>
+        </Link>
+      </div>
+      <div className="v12-catalog-scope">
+        <span>{clusterName}</span>
+        <code>{cluster}</code>
+        <span> / </span>
+        <span>Asia/Shanghai · UTC+08:00</span>
+      </div>
       <section className="section">
-        <h2>授权资源</h2>
+        <header className="v12-catalog-card-head">
+          <h2>授权资源</h2>
+        </header>
         <AssistantDrillNotice />
-        <p className="muted">
-          导出仅包含本页资源的重新授权投影，不代表全部匹配结果；选择 2 至 4
-          个本页资源可对比静态字段。
-        </p>
         {exportError && <QueryState loading={false} error={exportError} />}
         {selection.length > 0 && (
           <Space className="status-note">
@@ -266,173 +306,160 @@ function ResourceCatalog() {
             <Button onClick={() => setSelection([])}>取消选择</Button>
           </Space>
         )}
-        <div className="filters">
-          <div className="filter">
-            <label htmlFor="resource-q">搜索资源</label>
-            <Input
-              id="resource-q"
-              type="search"
-              maxLength={256}
-              placeholder="资源名称、类型或 UID"
-              defaultValue={params.q || ""}
-              onPressEnter={(event) => update("q", event.currentTarget.value)}
-              onBlur={(event) => {
-                if (event.target.value !== (params.q || ""))
-                  update("q", event.target.value);
-              }}
-            />
-          </div>
-          <ScopeFilter value={params.clusterUid} />
-          <div className="filter">
-            <label htmlFor="resource-domain">资源领域</label>
-            <Select
-              id="resource-domain"
-              allowClear
-              value={params.domain}
-              placeholder="全部领域"
-              options={[
-                { value: "hardware", label: "硬件" },
-                { value: "kubernetes", label: "Kubernetes" },
-                { value: "network", label: "网络" },
-                { value: "storage", label: "存储" },
-              ]}
-              onChange={(v) => update("domain", v || "")}
-            />
-          </div>
-          {(["kind", "namespace"] as const).map((k) => (
-            <div className="filter" key={k}>
-              <label htmlFor={"resource-" + k}>
-                {k === "kind" ? "资源类型" : "命名空间"}
-              </label>
-              <Select
-                key={k + ":" + query.isError}
-                id={"resource-" + k}
-                allowClear
-                showSearch
-                optionFilterProp="label"
-                loading={query.isFetching}
-                disabled={invalid || query.isPending || query.isError}
-                placeholder={k === "kind" ? "全部类型" : "全部授权命名空间"}
-                value={params[k] || undefined}
-                options={[
-                  ...(Array.isArray(
-                    options[k === "kind" ? "kinds" : "namespaces"],
-                  )
-                    ? (
-                        options[
-                          k === "kind" ? "kinds" : "namespaces"
-                        ] as string[]
-                      ).map((value) => ({ value, label: value }))
-                    : []),
-                  ...(k === "namespace" && options.clusterScoped === true
-                    ? [{ value: "__cluster__", label: "集群级资源" }]
-                    : []),
-                ]}
-                onChange={(value) => update(k, value || "")}
-              />
-            </div>
-          ))}
-          {["name", "label"].map((k) => (
-            <div className="filter" key={k}>
-              <label htmlFor={"resource-" + k}>
-                {
-                  {
-                    name: "名称",
-                    kind: "资源类型",
-                    namespace: "命名空间",
-                    health: "健康状态",
-                    label: "标签（key=value）",
-                  }[k]
-                }
-              </label>
+        <div className="v12-catalog-toolbar">
+          <div className="filters">
+            <div className="filter">
+              <label htmlFor="resource-q">搜索资源</label>
               <Input
-                id={"resource-" + k}
-                defaultValue={url.get(k) || ""}
-                key={k + location.search}
-                allowClear
-                onPressEnter={(e) => update(k, e.currentTarget.value)}
-                onBlur={(e) => {
-                  if (e.target.value !== (url.get(k) || ""))
-                    update(k, e.target.value);
+                ref={searchInput}
+                id="resource-q"
+                type="search"
+                maxLength={256}
+                placeholder="资源名称、类型或 UID"
+                defaultValue={params.q || ""}
+                onPressEnter={(event) => update("q", event.currentTarget.value)}
+                onBlur={(event) => {
+                  if (event.target.value !== (params.q || ""))
+                    update("q", event.target.value);
                 }}
               />
             </div>
-          ))}
-          <div className="filter">
-            <label htmlFor="resource-health">健康状态</label>
-            <Select
-              id="resource-health"
-              allowClear
-              placeholder="全部状态"
-              value={params.health || undefined}
-              options={[
-                { value: "normal", label: "正常" },
-                { value: "abnormal", label: "异常" },
-                { value: "unknown", label: "未知" },
-                { value: "degraded", label: "已降级" },
-              ]}
-              onChange={(v) => update("health", v || "")}
-            />
+
+            <div className="filter">
+              <label htmlFor="resource-domain">资源领域</label>
+              <Select
+                id="resource-domain"
+                allowClear
+                value={params.domain}
+                placeholder="全部领域"
+                options={[
+                  { value: "hardware", label: "硬件" },
+                  { value: "kubernetes", label: "Kubernetes" },
+                  { value: "network", label: "网络" },
+                  { value: "storage", label: "存储" },
+                ]}
+                onChange={(v) => update("domain", v || "")}
+              />
+            </div>
+            {dimensionFilter("namespace")}
+            <div className="filter">
+              <label htmlFor="resource-health">健康状态</label>
+              <Select
+                id="resource-health"
+                allowClear
+                placeholder="全部状态"
+                value={params.health || undefined}
+                options={[
+                  { value: "normal", label: "正常" },
+                  { value: "abnormal", label: "异常" },
+                  { value: "unknown", label: "未知" },
+                  { value: "degraded", label: "已降级" },
+                ]}
+                onChange={(v) => update("health", v || "")}
+              />
+            </div>
+            {dimensionFilter("kind")}
+            <Button
+              type="primary"
+              onClick={() =>
+                update("q", searchInput.current?.input?.value ?? params.q ?? "")
+              }
+            >
+              筛选
+            </Button>
+            <Button
+              type="text"
+              onClick={() => {
+                const next = new URLSearchParams(url);
+                for (const key of [
+                  "q",
+                  "domain",
+                  "kind",
+                  "namespace",
+                  "name",
+                  "health",
+                  "label",
+                  "cursor",
+                  "assistantQueryResultId",
+                  "assistantGroup",
+                  "aiFrom",
+                  "aiDataset",
+                  "aiScopeDigest",
+                  "aiSnapshotAt",
+                  "aiWindow",
+                  "aiVersion",
+                  "aiCount",
+                  "sort",
+                  "order",
+                ])
+                  next.delete(key);
+                setUrl(next);
+              }}
+            >
+              重置
+            </Button>
           </div>
-          <div className="filter">
-            <label htmlFor="resource-sort">排序</label>
-            <Select
-              id="resource-sort"
-              value={params.sort || "name"}
-              options={["name", "kind", "updatedAt"].map((v) => ({
-                label: (
-                  {
-                    name: "名称",
-                    kind: "资源类型",
-                    updatedAt: "更新时间",
-                  } as Record<string, string>
-                )[v],
-                value: v,
-              }))}
-              onChange={(v) => update("sort", v)}
-            />
-          </div>
-          <Button
-            onClick={() =>
-              update("order", params.order === "asc" ? "desc" : "asc")
-            }
-          >
-            {params.order === "asc" ? "升序" : "降序"}
-          </Button>
-          <Button
-            onClick={() => {
-              const next = new URLSearchParams(url);
-              for (const key of [
-                "q",
-                "domain",
-                "kind",
-                "namespace",
-                "name",
-                "health",
-                "label",
-                "cursor",
-                "assistantQueryResultId",
-                "assistantGroup",
-                "aiFrom",
-                "aiDataset",
-                "aiScopeDigest",
-                "aiSnapshotAt",
-                "aiWindow",
-                "aiVersion",
-                "aiCount",
-                "sort",
-                "order",
-              ])
-                next.delete(key);
-              setUrl(next);
-            }}
-          >
-            重置
-          </Button>
         </div>
-        <p className="muted">
-          类型和命名空间候选来自当前授权范围的完整资源投影，不受本页或筛选条件限制；不代表来源完整覆盖。
-        </p>
+        <details
+          className="v12-catalog-advanced"
+          open={["name", "label", "sort", "order"].some((key) => url.has(key))}
+        >
+          <summary>更多筛选</summary>
+          <div className="filters">
+            <ScopeFilter value={params.clusterUid} />
+            {["name", "label"].map((k) => (
+              <div className="filter" key={k}>
+                <label htmlFor={"resource-" + k}>
+                  {
+                    {
+                      name: "名称",
+                      kind: "资源类型",
+                      namespace: "命名空间",
+                      health: "健康状态",
+                      label: "标签（key=value）",
+                    }[k]
+                  }
+                </label>
+                <Input
+                  id={"resource-" + k}
+                  defaultValue={url.get(k) || ""}
+                  key={k + location.search}
+                  allowClear
+                  onPressEnter={(e) => update(k, e.currentTarget.value)}
+                  onBlur={(e) => {
+                    if (e.target.value !== (url.get(k) || ""))
+                      update(k, e.target.value);
+                  }}
+                />
+              </div>
+            ))}
+            <div className="filter">
+              <label htmlFor="resource-sort">排序</label>
+              <Select
+                id="resource-sort"
+                value={params.sort || "name"}
+                options={["name", "kind", "updatedAt"].map((v) => ({
+                  label: (
+                    {
+                      name: "名称",
+                      kind: "资源类型",
+                      updatedAt: "更新时间",
+                    } as Record<string, string>
+                  )[v],
+                  value: v,
+                }))}
+                onChange={(v) => update("sort", v)}
+              />
+            </div>
+            <Button
+              onClick={() =>
+                update("order", params.order === "asc" ? "desc" : "asc")
+              }
+            >
+              {params.order === "asc" ? "升序" : "降序"}
+            </Button>
+          </div>
+        </details>
         <QueryState
           loading={query.isPending && !!params.clusterUid}
           error={query.error}
@@ -440,7 +467,9 @@ function ResourceCatalog() {
           noScope={!params.clusterUid || invalid}
           empty={page?.data.length === 0}
         >
-          <EnvelopeMeta value={page?.meta} />
+          <div className="v12-catalog-observation">
+            <EnvelopeMeta value={page?.meta} />
+          </div>
           <Table<ResourceEntityV2>
             rowKey="canonicalId"
             rowSelection={{
@@ -567,8 +596,7 @@ function ResourceCatalog() {
           />
           <div className="pagination">
             <span className="muted">
-              本页 {page?.data.length ?? 0} 条 · 当前授权匹配{" "}
-              {text(record(page?.meta.summary).total)} 条
+              {`本页 ${page?.data.length ?? 0} 条 · 当前授权匹配 ${text(record(page?.meta.summary).total)} 条`}
             </span>
             <Space>
               <label>
@@ -608,6 +636,16 @@ function ResourceCatalog() {
           </div>
         </QueryState>
       </section>
+      <details className="v12-implementation">
+        <summary>功能实现范围说明</summary>
+        <p>
+          导出仅包含本页资源的重新授权投影，不代表全部匹配结果；选择 2 至 4
+          个本页资源可对比静态字段。
+        </p>
+        <p>
+          类型和命名空间候选来自当前授权范围的完整资源投影，不受本页或筛选条件限制；不代表来源完整覆盖。
+        </p>
+      </details>
       <V12Modal
         open={comparisonIds.length > 0 && !query.isError && !invalid}
         title="资源对比"
@@ -757,6 +795,6 @@ function ResourceCatalog() {
           )}
         </QueryState>
       </V12Drawer>
-    </>
+    </div>
   );
 }

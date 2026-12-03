@@ -142,3 +142,36 @@ it("uses the service filter for related incident reads instead of inferring from
   expect(await screen.findByText("当前关联资源暂无可见故障")).toBeInTheDocument();
   expect(getIncidents).toHaveBeenCalledWith(expect.objectContaining({ clusterUid: "cluster-a", businessServiceId: service.serviceId }), expect.anything());
 });
+
+it("uses the original confirmation-only validation when all authorized fields are ready", async () => {
+  mount(<ServiceEditor initial={service} close={vi.fn()} reload={vi.fn()} />);
+  await screen.findByRole("option", { name: "Lin Wei" });
+  fireEvent.click(screen.getByText("保存归属"));
+  expect(await screen.findByText("请核对范围并勾选确认。")).toBeInTheDocument();
+  expect(updateBusinessService).not.toHaveBeenCalled();
+});
+
+it("keeps absent incident severity explicit rather than manufacturing an assessment", async () => {
+  vi.mocked(getIncidents).mockResolvedValueOnce(
+    response({
+      data: [
+        {
+          incidentId: "fixture-incident",
+          state: "open",
+          updatedAt: "2026-12-02T01:40:00Z",
+        },
+      ],
+      meta: {},
+      requestId: "fixture",
+    }) as never,
+  );
+  mount(<BusinessServicesEntry />);
+  fireEvent.click(screen.getByText("服务与责任归属"));
+  fireEvent.click(await screen.findByText("相关故障"));
+  expect(
+    await screen.findByRole("columnheader", { name: "严重度" }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("未提供")).toBeInTheDocument();
+  expect(screen.getByText("待处理")).toBeInTheDocument();
+  expect(screen.queryByText("可能根因")).not.toBeInTheDocument();
+});

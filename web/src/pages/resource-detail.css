@@ -1,0 +1,312 @@
+/* Detail design values are taken from the frozen V1.2 shared/platform.css:
+   page-head, incident-meta, tabbar, card-head/body, dl.kv and graph. */
+.v12-resource-detail .v12-surface {
+  padding: 0;
+  overflow: hidden;
+}
+.v12-resource-detail .v12-surface-head {
+  padding: 17px 20px;
+  min-height: 60px;
+  margin: 0;
+  border-bottom: 1px solid #e8ebf2;
+  align-items: center;
+}
+.v12-resource-detail .v12-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.v12-resource-detail .v12-resource-pad {
+  padding: 20px;
+}
+.v12-resource-detail .v12-resource-kv {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 13px 18px;
+  margin: 0;
+  font-size: 12px;
+}
+.v12-resource-detail .v12-resource-kv dt {
+  color: #788196;
+  overflow-wrap: anywhere;
+}
+.v12-resource-detail .v12-resource-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.v12-resource-detail .v12-resource-labels {
+  margin-top: 20px;
+}
+.v12-resource-detail .v12-resource-labels > div {
+  display: contents;
+}
+.v12-resource-detail .v12-resource-meta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 18px;
+  background: #fff;
+  border: 1px solid #e8ebf2;
+  border-radius: 8px;
+  margin-bottom: 22px;
+  font-size: 12px;
+}
+.v12-resource-detail .v12-resource-uid {
+  margin-left: auto;
+  color: #788196;
+  font-family: monospace;
+}
+.v12-resource-detail .v12-resource-identity {
+  font-family: monospace;
+}
+.v12-detail-tabs {
+  display: flex;
+  gap: 25px;
+  border-bottom: 1px solid #e8ebf2;
+  margin-bottom: 22px;
+  align-items: center;
+}
+.v12-detail-tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 11px 1px;
+  color: #788196;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.v12-detail-tabs button[aria-selected="true"] {
+  color: #5451d6;
+  border-color: #5451d6;
+  font-weight: 600;
+}
+.v12-detail-health-line {
+  margin: 0;
+}
+.v12-detail-rule {
+  height: 1px;
+  background: #e8ebf2;
+  margin: 20px 0;
+}
+.v12-detail-notice {
+  margin-top: 20px;
+}
+.v12-resource-detail .v12-detail-coverage {
+  margin-top: 20px;
+}
+.v12-detail-coverage p {
+  margin: 0 0 16px;
+}
+.v12-detail-coverage details {
+  margin-top: 16px;
+}
+.v12-detail-workspace p {
+  margin: 0 0 20px;
+  font-size: 12px;
+}
+.v12-detail-workspace .ant-btn {
+  height: 30px;
+  min-height: 30px;
+  font-size: 11px;
+}
+.v12-detail-tabs button:focus-visible,
+.v12-detail-svg [role="button"]:focus-visible {
+  outline: 2px solid #5451d6;
+  outline-offset: 3px;
+}
+.v12-detail-relations .v12-topology-toolbar {
+  margin: 0 0 18px;
+  padding: 0;
+}
+.v12-detail-svg {
+  position: relative;
+  background: #fafbff;
+  border: 1px solid #e8ebf2;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.v12-detail-svg svg {
+  display: block;
+  width: 100%;
+  height: 350px;
+}
+.v12-detail-svg .v12-detail-graph-controls {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  gap: 4px;
+  z-index: 2;
+}
+.v12-detail-svg .v12-detail-graph-controls button {
+  height: 30px;
+  padding: 3px 10px;
+  border: 1px solid #dfe3ed;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11px;
+}
+.v12-detail-svg rect {
+  fill: #fff;
+  stroke: #d9dced;
+  stroke-width: 1.2;
+  cursor: pointer;
+}
+.v12-detail-svg rect[data-root="true"] {
+  stroke: #5451d6;
+  stroke-width: 2;
+}
+.v12-detail-svg .node-label {
+  font-size: 12px;
+  fill: #20263a;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  pointer-events: none;
+}
+.v12-detail-svg .node-sub {
+  font-size: 10px;
+  fill: #788196;
+  pointer-events: none;
+}
+.v12-detail-svg path {
+  stroke: #d6d7e8;
+  stroke-width: 1.5;
+  fill: none;
+}
+.v12-detail-events .v12-resource-pad > p {
+  margin: 0 0 16px;
+}
+.v12-detail-events .v12-surface + .v12-surface {
+  margin-top: 20px;
+}
+.v12-detail-meta {
+  margin: 0 0 12px;
+}
+@media (max-width: 900px) {
+  .v12-resource-detail .v12-resource-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.v12-resource-detail [data-health="abnormal"] .v12-status {
+  color: #c94753;
+  background: #fdf0f1;
+}
+/* 1.0.2: original table/muted rules (platform.css 540-564), and the
+   pre-task public metadata/control adapter (2d8f8bd3 styles.css 172-185,
+   287-292; v12.css 1284-1299). This is not harvested from rendered pixels. */
+.v12-resource-detail .muted {
+  color: #788196;
+}
+.v12-resource-detail .status-note {
+  margin: 12px 0;
+  color: #617183;
+  line-height: 1.7;
+}
+.v12-resource-detail .status-note:empty {
+  display: none;
+  margin: 0;
+}
+.v12-resource-detail .full-text {
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-width: 100%;
+}
+.v12-resource-detail .pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.v12-resource-detail .ant-table-wrapper .ant-table {
+  font-size: 12px;
+}
+.v12-resource-detail .ant-table-wrapper .ant-table .ant-table-thead > tr > th {
+  background: #fafbfe;
+  color: #7b8499;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 12px 18px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e8ebf2;
+}
+.v12-resource-detail
+  .ant-table-wrapper
+  .ant-table
+  .ant-table-thead
+  > tr
+  > th:before {
+  display: none;
+}
+.v12-resource-detail .ant-table-wrapper .ant-table .ant-table-tbody > tr > td {
+  padding: 15px 18px;
+  border-bottom: 1px solid #eff1f6;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.v12-resource-detail
+  .ant-table-wrapper
+  .ant-table
+  .ant-table-tbody
+  > tr:last-child
+  > td {
+  border-bottom: 0;
+}
+.v12-detail-relations .v12-topology-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #e8ebf2;
+}
+.v12-detail-relations .v12-topology-toolbar label,
+.v12-detail-relations .v12-topology-keyboard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.v12-detail-relations .v12-topology-toolbar select {
+  max-width: 400px;
+}
+.v12-detail-relations .v12-topology-modes {
+  margin-left: auto;
+  display: flex;
+  padding: 3px;
+  border-radius: 7px;
+  background: #f0f1f7;
+}
+.v12-detail-relations .v12-topology-modes button {
+  border: 0;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 5px;
+  color: #788196;
+  font-size: 12px;
+  cursor: pointer;
+}
+.v12-detail-relations .v12-topology-modes button.active {
+  background: #fff;
+  color: #5451d6;
+  box-shadow: 0 1px 4px #20263a14;
+}
+.v12-detail-relations .v12-topology-keyboard {
+  margin-top: 12px;
+}
+.v12-detail-relations .v12-topology-toolbar select,
+.v12-detail-relations .v12-topology-keyboard select {
+  min-height: 32px;
+  border: 1px solid #e8ebf2;
+  border-radius: 6px;
+  padding: 4px 10px;
+  background: #fff;
+  color: #20263a;
+}
