@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "topology-security-visual-baseline/v1",
+  "version": "1.0.0",
+  "canvas": {
+    "width": 1440,
+    "height": 960,
+    "deviceScaleFactor": 1,
+    "locale": "zh-CN",
+    "timezone": "Asia/Shanghai"
+  },
+  "sourceHashes": {
+    "shared/platform.css": "f64e56478ef4b9077b740f7c912ae6da0df46410274ea32e8b44dee28982b5f5",
+    "slices/SL-009/index.html": "af1dc6bf088259aecc78c0b77c3297595a240544ca605815738ad0e3d0794a3f",
+    "slices/SL-126/index.html": "3e52d01153083ce95c3008bbe531ac00056cf2250533798a201d642c10134a1f",
+    "slices/SL-127/index.html": "d32df98be75fe6a8092f91a86d4d9bcfcde055ab19f79cddcf6492c6a3fa0c0a"
+  },
+  "scope": "原始演示参考和安全扩展逐像素结果分别记录，不能互相替代",
+  "authority": [
+    "ui-handoff/ops-platform-v1.2-20261020/slices/SL-009|SL-126|SL-127",
+    "shared/platform.css topology/toolbar/segmented/graph rules (live 1440x960 measurements)",
+    "frozen shared shell page-visual-reference 1.0.1",
+    "model security visual SEC-V01..06"
+  ],
+  "geometry": {
+    "sidebarWidth": 238,
+    "cardHeadHeight": 60,
+    "toolbarPadding": [16, 20],
+    "toolbarSelectHeight": 38,
+    "toolbarSelectMaxWidth": 190,
+    "graph": {
+      "viewBox": [800, 350],
+      "cssHeight": 350,
+      "node": [176, 58, 8],
+      "rootCenter": [400, 170],
+      "slots": [[180, 70], [620, 70], [180, 265], [620, 265]],
+      "edge": { "color": "#d6d7e8", "width": 1.5 },
+      "zoomControls": "absolute right 12 top 12, btn small 29px"
+    },
+    "drawer": { "width": 540, "headPadding": [22, 25], "bodyPadding": [24, 25], "footPadding": [15, 25] },
+    "timeFormat": "zh-CN medium + ' UTC+08:00'（与已验收 displayTime/参考 when() 原语一致）"
+  },
+  "necessaryExtensions": [
+    "真实角色壳与授权 Tag（SEC-V01，来自冻结公共壳）；原型演示页脚/演示丝带由壳的正式语义替代",
+    "面包屑对单页模块只渲染 组 / 名称 两段（原型一致；壳 1.0.2 修订记录）",
+    "图卡片保留 'N 个节点 · N 条关系 · 图版本 ownerEpoch/generation' 摘要行：保留图来源修订与截断警示可见性，原型无此行",
+    "scope 行快照文本用 '快照 ' + 实际观测时间（原型为演示快照标签）；真实数据来源以来源登记标识呈现（原型显示演示展示名）",
+    "列表视图保留资源邻居关系说明（由真实边类型映射：owned_by→工作负载归属、scheduled_on→运行节点、selected_by/discovered_as→服务关联）；原型无的命名空间列与独立边表不进入该视图，边证据仍在图视图与资源详情可查",
+    "关系深度/根资源选择保留产品真实候选列表；未接入的更多根资源/刷新控件按产品真实状态呈现"
+  ],
+  "fixtureInput": [
+    "data.json 声明的 15 个根候选、5 节点 4 边邻居图、抽屉明细；非真实后端读取"
+  ],
+  "revisionReason": "初版：拓扑页三态（SL-009/126/127）独立参考，先于任何产品截图提交。",
+  "states": ["SL-009", "SL-126", "SL-127"]
+}

@@ -1,0 +1,150 @@
+{
+  "tenantId": "11111111-1111-4111-8111-111111111111",
+  "userId": "019a0000-0000-7000-8000-0000000000a1",
+  "displayName": "视觉验收账号",
+  "loginName": "visual-fixture",
+  "observedAt": "2026-12-02T01:40:00Z",
+  "clusters": [
+    {
+      "clusterId": "019a0000-0000-7000-8000-0000000000c1",
+      "clusterUid": "prod-east",
+      "displayName": "华东生产集群",
+      "status": "active",
+      "revision": 3
+    },
+    {
+      "clusterId": "019a0000-0000-7000-8000-0000000000c2",
+      "clusterUid": "staging-north",
+      "displayName": "华北预发布集群",
+      "status": "active",
+      "revision": 1
+    }
+  ],
+  "overview": {
+    "prod-east": {
+      "counts": {
+        "activeFinding": 3,
+        "openIncident": 2,
+        "resource": 15,
+        "runningInvestigation": 0
+      },
+      "observedAt": "2026-12-02T01:40:00Z",
+      "priorityIncidents": [
+        {
+          "incidentId": "019b0000-0000-7000-8000-000000000101",
+          "title": "网关服务重复重启，部分副本不可用",
+          "resourceName": "gateway-api-7f9c",
+          "severity": "critical",
+          "state": "open",
+          "rcaStatus": "probable",
+          "startedAt": "2026-12-02T01:12:08Z"
+        },
+        {
+          "incidentId": "019b0000-0000-7000-8000-000000000102",
+          "title": "订单数据卷等待存储绑定",
+          "resourceName": "order-volume",
+          "severity": "warning",
+          "state": "acknowledged",
+          "rcaStatus": "inconclusive",
+          "startedAt": "2026-12-02T01:26:10Z"
+        }
+      ]
+    },
+    "staging-north": {
+      "counts": {
+        "activeFinding": 1,
+        "openIncident": 1,
+        "resource": 3,
+        "runningInvestigation": 0
+      },
+      "observedAt": "2026-12-02T01:40:00Z",
+      "priorityIncidents": [
+        {
+          "incidentId": "019b0000-0000-7000-8000-000000000301",
+          "title": "预发布网关等待调度",
+          "resourceName": "gateway-api-4f1a",
+          "severity": "warning",
+          "state": "open",
+          "rcaStatus": "inconclusive",
+          "startedAt": "2026-12-02T01:30:00Z"
+        }
+      ]
+    }
+  },
+  "findings": {
+    "prod-east": [
+      {
+        "findingId": "019b0000-0000-7000-8000-000000000201",
+        "code": "ALT-4101",
+        "title": "gateway-api 容器异常终止并持续重启",
+        "symptom": "容器异常终止并持续重启",
+        "resourceName": "gateway-api-7f9c",
+        "namespace": "commerce",
+        "severity": "critical",
+        "state": "firing",
+        "startsAt": "2026-12-02T01:12:08Z",
+        "observedAt": "2026-12-02T01:39:54Z",
+        "resolvedAt": null,
+        "source": "kubernetes-east",
+        "incidentCode": "INC-2101",
+        "incidentId": "019b0000-0000-7000-8000-000000000101"
+      },
+      {
+        "findingId": "019b0000-0000-7000-8000-000000000202",
+        "code": "ALT-4102",
+        "title": "gateway-api 可用副本低于期望",
+        "symptom": "可用副本低于期望",
+        "resourceName": "gateway-api",
+        "namespace": "commerce",
+        "severity": "warning",
+        "state": "firing",
+        "startsAt": "2026-12-02T01:13:25Z",
+        "observedAt": "2026-12-02T01:39:54Z",
+        "resolvedAt": null,
+        "source": "inspection-east",
+        "incidentCode": "INC-2101",
+        "incidentId": "019b0000-0000-7000-8000-000000000101"
+      },
+      {
+        "findingId": "019b0000-0000-7000-8000-000000000203",
+        "code": "ALT-4103",
+        "title": "order-volume 持续等待存储绑定",
+        "symptom": "持续等待存储绑定",
+        "resourceName": "order-volume",
+        "namespace": "commerce",
+        "severity": "warning",
+        "state": "firing",
+        "startsAt": "2026-12-02T01:26:10Z",
+        "observedAt": "2026-12-02T01:39:54Z",
+        "resolvedAt": null,
+        "source": "inspection-east",
+        "incidentCode": "INC-2102",
+        "incidentId": "019b0000-0000-7000-8000-000000000102"
+      }
+    ],
+    "staging-north": [
+      {
+        "findingId": "019b0000-0000-7000-8000-000000000401",
+        "code": "ALT-5101",
+        "title": "gateway-api 等待调度",
+        "symptom": "等待调度",
+        "resourceName": "gateway-api-4f1a",
+        "namespace": "staging",
+        "severity": "warning",
+        "state": "firing",
+        "startsAt": "2026-12-02T01:30:00Z",
+        "observedAt": "2026-12-02T01:39:54Z",
+        "resolvedAt": null,
+        "source": "kubernetes-east",
+        "incidentCode": "INC-3101",
+        "incidentId": "019b0000-0000-7000-8000-000000000301"
+      }
+    ]
+  },
+  "linkIncidents": [
+    { "incidentId": "019b0000-0000-7000-8000-000000000101", "code": "INC-2101", "title": "网关服务重复重启，部分副本不可用", "revision": 1 },
+    { "incidentId": "019b0000-0000-7000-8000-000000000102", "code": "INC-2102", "title": "订单数据卷等待存储绑定", "revision": 1 },
+    { "incidentId": "019b0000-0000-7000-8000-000000000103", "code": "INC-2096", "title": "节点短时不可达后已恢复", "revision": 1 }
+  ],
+  "sourceLabels": { "kubernetes-east": "Kubernetes Event", "inspection-east": "Inspection" }
+}

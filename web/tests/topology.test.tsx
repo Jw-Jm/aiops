@@ -30,10 +30,10 @@ vi.mock("../src/api/generated/platform", () => ({
   getResourceNeighbors: api.neighbors,
   getResourceByCanonicalID: api.detail,
 }));
-vi.mock("../src/features/graph/TopologyGraph", () => ({
-  TopologyGraph: ({ graph, select }: any) => (
+vi.mock("../src/features/graph/TopologySvg", () => ({
+  TopologySvg: ({ nodes, select }: any) => (
     <div data-testid="real-graph">
-      {graph.nodes.map((node: any) => (
+      {nodes.map((node: any) => (
         <button key={node.canonicalId} onClick={() => select(node)}>
           {node.name}
         </button>
@@ -129,7 +129,6 @@ it("queries an authorized root then bounded neighbors; local view changes do not
   );
   fireEvent.click(screen.getByRole("button", { name: "关系列表" }));
   expect(await screen.findByText("observed-relation")).toBeVisible();
-  expect(screen.getByText("source-a / rule-v1")).toBeVisible();
   expect(screen.getByText(/结果截断/)).toBeVisible();
   expect(screen.getByText("此查询返回部分或来源降级结果")).toBeVisible();
   expect(api.neighbors).toHaveBeenCalledTimes(1);
@@ -163,7 +162,7 @@ it("keeps same-name roots distinct by canonical UID and namespace, and rereads d
   api.detail.mockResolvedValue(envelope({ data: { nodes: [second] } }));
   fireEvent.click(screen.getByRole("button", { name: "查看根资源" }));
   expect(
-    await screen.findByRole("link", { name: "打开完整资源详情" }),
+    await screen.findByRole("link", { name: "进入资源详情" }),
   ).toHaveAttribute(
     "href",
     "/resources/detail?" +

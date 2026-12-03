@@ -91,7 +91,19 @@ export function AlertLinkDialog({
   });
   const rows = list(record(incidents.data).data);
   return (
-    <V12Modal open={open} title="关联告警与故障" onClose={onClose}>
+    <V12Modal
+      open={open}
+      title="关联告警与故障"
+      onClose={onClose}
+      footer={
+        <div className="v12-layer-footer">
+          <Button onClick={onClose}>取消</Button>
+          <Button type="primary" htmlType="submit" form="v12-alert-link-form" disabled={link.isPending} loading={link.isPending}>
+            保存关联
+          </Button>
+        </div>
+      }
+    >
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -157,14 +169,6 @@ export function AlertLinkDialog({
             {error}
           </p>
         )}
-        <Button
-          type="primary"
-          htmlType="submit"
-          disabled={link.isPending}
-          loading={link.isPending}
-        >
-          保存关联
-        </Button>
       </form>
     </V12Modal>
   );
