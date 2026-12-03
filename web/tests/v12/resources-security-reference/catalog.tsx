@@ -14,11 +14,11 @@ const observed='2026年12月2日 09:40:00 UTC+08:00';
 function Field({label,children}:{label:string,children:React.ReactNode}){const names:Record<string,string>={'搜索资源':'q','资源领域':'domain','命名空间':'namespace','健康状态':'health','资源类型':'kind','名称':'name','标签（key=value）':'label','排序':'sort','运行集群':'cluster'};const id='resource-'+names[label];return <div className="filter"><label htmlFor={id}>{label}</label>{cloneElement(children as ReactElement<{id:string}>,{id})}</div>}
 function Pill({value}:{value:string}){const tone=['normal','fresh'].includes(value)?'success':'warning';return <span><span className="v12-status" data-tone={tone}><span aria-hidden>●</span>{{normal:'正常',abnormal:'异常',unknown:'未知',fresh:'最新观测'}[value]??value}</span></span>}
 export function ResourcesReferenceCatalog(){return <div className="v12-ownership-catalog">
- <header className="v12-page-head"><div><h1>资源目录</h1><p>以资源身份为中心查看状态、关系、告警与观测。</p></div><div className="v12-actions"><Space><Button>导出当前结果</Button><Button>刷新</Button></Space></div></header>
+ <header className="v12-page-head"><div><h1>资源目录</h1><p>以资源身份为中心查看状态、关系、告警与观测。</p></div><div className="v12-actions"><Space><Button disabled={state==='SL-098'}>导出当前结果</Button><Button>刷新</Button></Space></div></header>
  <div className="v12-catalog-tools"><Button>服务与责任归属</Button><a href="/resources/topology?clusterUid=prod-east"><Button>关系拓扑</Button></a></div>
  <div className="v12-catalog-scope"><span>华东生产集群</span><code>prod-east</code><span> / </span><span>Asia/Shanghai · UTC+08:00</span></div>
  <section className="section"><header className="v12-catalog-card-head"><h2>授权资源</h2></header>
- {state==='SL-298'&&<Alert type="info" title="助手快照口径：resources 计数 1（读取于 2026-12-02T01:40:00Z）。" action={<Button size="small">退出下钻，查看当前列表</Button>} description="原查询范围和筛选保持约束，页面筛选只会进一步收紧。以下是当前授权范围内的实时投影（范围摘要 sha256:visual），可能与快照计数不同；快照与列表不视为同一结果。"/>}
+ {state==='SL-298'&&<Alert type="info" title="助手快照口径：resources 计数 1（读取于 2026-12-02T01:40:00Z）。" action={<Button>退出下钻，查看当前列表</Button>} description="原查询范围和筛选保持约束，页面筛选只会进一步收紧。以下是当前授权范围内的实时投影（范围摘要 sha256:visual），可能与快照计数不同；快照与列表不视为同一结果。"/>}
  {state==='SL-043'&&<Space className="status-note"><span>已选择 2 项</span><Button>对比资源</Button><Button>取消选择</Button></Space>}
  <div className="v12-catalog-toolbar"><div className="filters">
 <Field label="搜索资源"><Input type="search" maxLength={256} placeholder="资源名称、类型或 UID" value={state==='SL-098'?'没有匹配':''} onChange={noop}/></Field>
