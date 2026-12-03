@@ -37,7 +37,7 @@ export function ResourcesReferenceCatalog(){return <div className="v12-ownership
  {title:'来源 / 最近观测',width:200,render:(_,row)=><><Typography.Paragraph className="full-text" copyable={{text:row.sourceRefs.join(', ')}}>{row.sourceRefs.join(', ')}</Typography.Paragraph><div className="muted">{observed}</div></>},
  {title:'操作',render:(_,row)=><Space><button className="link">速览</button><a href={href(row.canonicalId)}>详情</a></Space>}
  ]}/>
- <div className="pagination"><span className="muted">本页 {rows.length} 条 · 当前授权匹配 {rows.length} 条</span><Space><label>每页 <select value={10} onChange={noop}>{[5,10,20,50].map(n=><option key={n} value={n}>{n} 条</option>)}</select></label><Button disabled>回到第一页</Button><Button disabled>下一页</Button></Space></div>
+ <div className="pagination"><span className="muted">{`本页 ${rows.length} 条 · 当前授权匹配 ${rows.length} 条`}</span><Space><label>每页 <select value={10} onChange={noop}>{[5,10,20,50].map(n=><option key={n} value={n}>{n} 条</option>)}</select></label><Button disabled>回到第一页</Button><Button disabled>下一页</Button></Space></div>
  </>}
  </section>
  <details className="v12-implementation"><summary>功能实现范围说明</summary><p>导出仅包含本页资源的重新授权投影，不代表全部匹配结果；选择 2 至 4 个本页资源可对比静态字段。</p><p>类型和命名空间候选来自当前授权范围的完整资源投影，不受本页或筛选条件限制；不代表来源完整覆盖。</p></details>

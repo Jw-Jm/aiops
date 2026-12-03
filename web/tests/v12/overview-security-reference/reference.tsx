@@ -4,6 +4,7 @@ import { ConfigProvider, App, Button, Drawer, Modal, Space, Table, Tag } from "a
 import zhCN from "antd/locale/zh_CN";
 import { PageVisualReferenceShell, referenceTheme } from "../page-visual-reference/Shell";
 import { NativeAccountReference } from "../page-visual-reference/Account";
+import {findingRow} from "./finding-data.mjs";
 import dataRaw from "./data.json";
 const data = dataRaw as Record<string, any>;
 import "./overview-design.css";
@@ -237,7 +238,7 @@ function Page() {
               {findings.map((finding: any) => (
                 <tr key={finding.findingId}>
                   <td>
-                    <strong>{finding.title}</strong>
+                    <strong>{[finding.resourceName,finding.symptom].filter(Boolean).join(" ")}</strong>
                     <div className="v12-overview-meta">{finding.findingId}</div>
                   </td>
                   <td>
@@ -339,7 +340,7 @@ function Page() {
               {["告警概况", "状态时间线", "原始数据"].map((tab: any) => (
                 <button
                   key={tab}
-                  className={tab === alertTab ? "active" : ""}
+                  className={"tab"+(tab === alertTab ? " active" : "")}
                   role="tab"
                   aria-selected={tab === alertTab}
                 >
@@ -374,17 +375,7 @@ function Page() {
             {alertTab === "原始数据" ? (
               <pre className="v12-overview-code">
                 {JSON.stringify(
-                  {
-                    schemaVersion: "finding-envelope/v2",
-                    findingId: alert.findingId,
-                    clusterUid,
-                    resourceCanonicalId: "k8s+v1://" + data.tenantId + "/" + clusterUid + "/core/Pod/demo-east-1",
-                    severity: alert.severity,
-                    state: alert.state,
-                    startsAt: day(alert.startsAt) + " " + hhmmss(alert.startsAt),
-                    resolvedAt: alert.resolvedAt,
-                    source: data.sourceLabels[alert.source],
-                  },
+                  findingRow(alert,data.tenantId),
                   null,
                   2,
                 )}
