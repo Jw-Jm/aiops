@@ -1164,6 +1164,48 @@ type PlatformNotificationRoute struct {
 	UpdatedAt pgtype.Timestamptz `json:"updated_at"`
 }
 
+type PlatformNotificationRuleLink struct {
+	TenantID            pgtype.UUID        `json:"tenant_id"`
+	RuleLinkID          pgtype.UUID        `json:"rule_link_id"`
+	Name                string             `json:"name"`
+	MatchMode           string             `json:"match_mode"`
+	RuleIdentity        string             `json:"rule_identity"`
+	ClusterUid          string             `json:"cluster_uid"`
+	Namespace           string             `json:"namespace"`
+	ResourceCanonicalID pgtype.Text        `json:"resource_canonical_id"`
+	Status              string             `json:"status"`
+	Revision            int64              `json:"revision"`
+	CreatedAt           pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt           pgtype.Timestamptz `json:"updated_at"`
+}
+
+type PlatformNotificationSilence struct {
+	TenantID            pgtype.UUID        `json:"tenant_id"`
+	SilenceID           pgtype.UUID        `json:"silence_id"`
+	Name                string             `json:"name"`
+	ClusterUid          string             `json:"cluster_uid"`
+	Namespace           string             `json:"namespace"`
+	ResourceCanonicalID pgtype.Text        `json:"resource_canonical_id"`
+	StartsAt            pgtype.Timestamptz `json:"starts_at"`
+	EndsAt              pgtype.Timestamptz `json:"ends_at"`
+	Reason              string             `json:"reason"`
+	Status              string             `json:"status"`
+	EndedAt             pgtype.Timestamptz `json:"ended_at"`
+	Revision            int64              `json:"revision"`
+	CreatedAt           pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt           pgtype.Timestamptz `json:"updated_at"`
+}
+
+type PlatformNotificationSuppression struct {
+	TenantID      pgtype.UUID        `json:"tenant_id"`
+	SuppressionID pgtype.UUID        `json:"suppression_id"`
+	SilenceID     pgtype.UUID        `json:"silence_id"`
+	RuleLinkID    pgtype.UUID        `json:"rule_link_id"`
+	IncidentID    pgtype.UUID        `json:"incident_id"`
+	RouteID       pgtype.UUID        `json:"route_id"`
+	DecidedAt     pgtype.Timestamptz `json:"decided_at"`
+}
+
 type PlatformRegistryActivation struct {
 	TenantID     pgtype.UUID        `json:"tenant_id"`
 	ActivationID pgtype.UUID        `json:"activation_id"`

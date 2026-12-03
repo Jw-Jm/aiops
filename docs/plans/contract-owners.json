@@ -1,12 +1,12 @@
 {
   "schemaVersion": "contract-owner-inventory/v1",
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-03",
   "scope": "exact 179-operation UI contract inventory; public-contract declaration and validated source symbols; no behavioral or product acceptance promotion",
   "counts": {
     "operations": 179,
     "ownedTechnicalTasks": 23,
-    "exactPublicDeclarations": 132,
-    "missingExactPublicOperations": 47
+    "exactPublicDeclarations": 138,
+    "missingExactPublicOperations": 41
   },
   "caveats": [
     "Legacy step-up and ingestion endpoints can have explicit runtime restrictions despite source references.",
@@ -2450,12 +2450,20 @@
       "workstreamIds": [
         "L14"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "createNotificationSilence",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-115",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-03"
     },
     {
       "contractId": "C-116",
@@ -2466,12 +2474,20 @@
       "workstreamIds": [
         "L14"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "getNotificationSilences",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-116",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-03"
     },
     {
       "contractId": "C-117",
@@ -2482,12 +2498,20 @@
       "workstreamIds": [
         "L14"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "endNotificationSilence",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-117",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-03"
     },
     {
       "contractId": "C-118",
@@ -2498,12 +2522,20 @@
       "workstreamIds": [
         "L14"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "createNotificationRuleLink",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-118",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-03"
     },
     {
       "contractId": "C-119",
@@ -2514,12 +2546,20 @@
       "workstreamIds": [
         "L14"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "getNotificationRuleLinks",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-119",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-03"
     },
     {
       "contractId": "C-120",
@@ -2530,12 +2570,20 @@
       "workstreamIds": [
         "L14"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "updateNotificationRuleLink",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-120",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-03"
     },
     {
       "contractId": "C-121",
@@ -3901,6 +3949,48 @@
       ],
       "scope": "permission-filtered active responsible users for selected stable resources; not a general account inventory",
       "productAcceptance": "backend_isolated_http_verified_not_ui_or_release_accepted"
+    },
+    {
+      "id": "EXT-NOTIFY-SILENCE-UPDATE-001",
+      "method": "PATCH",
+      "path": "/api/v1/admin/silences/{silenceId}",
+      "operationId": "updateNotificationSilence",
+      "technicalOwnerTask": "P7-03",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": true,
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64
+        }
+      ],
+      "scope": "restricted edit of a not-yet-ended silence window: endsAt and reason only; scope identity and start instant immutable",
+      "productAcceptance": "not_established_by_this_inventory"
+    },
+    {
+      "id": "EXT-NOTIFY-SUPPRESSIONS-001",
+      "method": "GET",
+      "path": "/api/v1/admin/notification-suppressions",
+      "operationId": "getNotificationSuppressions",
+      "technicalOwnerTask": "P7-03",
+      "workstreamIds": [
+        "L14"
+      ],
+      "publicOperationDeclared": true,
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64
+        }
+      ],
+      "scope": "append-only suppression decision trace answering why a notification was withheld; not a delivery receipt",
+      "productAcceptance": "not_established_by_this_inventory"
     }
   ]
 }

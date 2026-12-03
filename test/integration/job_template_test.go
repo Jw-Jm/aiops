@@ -165,4 +165,23 @@ func TestJobTemplatePersistenceRevisionsPreviewAndHistoricBinding(t *testing.T) 
 	} else if visible != 0 {
 		t.Fatalf("RLS leak: %d templates visible without tenant context", visible)
 	}
+
+	t.Run("ReviewReviseReplay", func(t *testing.T) {
+		_, err := service.Revise(ctx, actor, created.TemplateID, jobtemplate.ReviseRequest{ExpectedRevision: 1, Name: "查看容器日志", Kind: "logs", Namespace: "apps", Status: "published"}, "revise-key-1")
+		if err != nil {
+			t.Fatalf("same successful revision replay rejected: %v", err)
+		}
+	})
+	t.Run("ReviewPreviewTargetBinding", func(t *testing.T) {
+		p, err := service.Preview(ctx, actor, created.TemplateID, jobtemplate.PreviewRequest{Target: jobtemplate.PreviewTargetIn{Namespace: "apps", Name: "gateway-api-7f9c"}, Params: map[string]any{"name": "some-other-pod", "lines": float64(100)}})
+		if err == nil {
+			t.Fatalf("accepted mismatched target: target=%s command=%s", p.Target.Name, p.Command)
+		}
+	})
+	t.Run("ReviewReviseOldScope", func(t *testing.T) {
+		p, err := service.Revise(ctx, narrow, created.TemplateID, jobtemplate.ReviseRequest{ExpectedRevision: 2, Name: "被窄授权用户移走", Kind: "logs", Namespace: "payments", Status: "published"}, "review-out-of-scope-revise")
+		if !errors.Is(err, jobtemplate.ErrDenied) {
+			t.Fatalf("operator who cannot list original template changed it: err=%v namespace=%s revision=%d", err, p.Namespace, p.Revision)
+		}
+	})
 }

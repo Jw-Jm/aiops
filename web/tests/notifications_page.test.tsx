@@ -13,9 +13,17 @@ import {
   getNotificationChannels,
   getNotificationRoutes,
   getNotificationDeliveries,
+  getNotificationSilences,
+  getNotificationRuleLinks,
+  getNotificationSuppressions,
   getBusinessServices,
   createNotificationChannel,
   createNotificationRoute,
+  createNotificationSilence,
+  updateNotificationSilence,
+  endNotificationSilence,
+  createNotificationRuleLink,
+  updateNotificationRuleLink,
   testNotificationChannel,
   retryNotificationDelivery,
 } from "../src/api/generated/platform";
@@ -51,9 +59,17 @@ vi.mock("../src/api/generated/platform", async (original) => ({
   getNotificationChannels: vi.fn(),
   getNotificationRoutes: vi.fn(),
   getNotificationDeliveries: vi.fn(),
+  getNotificationSilences: vi.fn(),
+  getNotificationRuleLinks: vi.fn(),
+  getNotificationSuppressions: vi.fn(),
   getBusinessServices: vi.fn(),
   createNotificationChannel: vi.fn(),
   createNotificationRoute: vi.fn(),
+  createNotificationSilence: vi.fn(),
+  updateNotificationSilence: vi.fn(),
+  endNotificationSilence: vi.fn(),
+  createNotificationRuleLink: vi.fn(),
+  updateNotificationRuleLink: vi.fn(),
   testNotificationChannel: vi.fn(),
   retryNotificationDelivery: vi.fn(),
 }));
@@ -69,6 +85,11 @@ beforeEach(() => {
   for (const method of [
     createNotificationChannel,
     createNotificationRoute,
+    createNotificationSilence,
+    updateNotificationSilence,
+    endNotificationSilence,
+    createNotificationRuleLink,
+    updateNotificationRuleLink,
     testNotificationChannel,
     retryNotificationDelivery,
   ])
@@ -121,6 +142,89 @@ beforeEach(() => {
     ]) as never,
   );
   vi.mocked(getBusinessServices).mockResolvedValue(envelope([]) as never);
+  vi.mocked(getNotificationSilences).mockResolvedValue(
+    envelope([
+      {
+        silenceId: "sl-active",
+        name: "维护窗口",
+        clusterUid: "cluster-a",
+        namespace: "apps",
+        startsAt: "2020-01-01T00:00:00Z",
+        endsAt: "2090-01-01T00:00:00Z",
+        reason: "计划内维护",
+        status: "active",
+        revision: 1,
+      },
+      {
+        silenceId: "sl-pending",
+        name: "未来窗口",
+        clusterUid: "cluster-a",
+        namespace: "",
+        startsAt: "2090-01-01T00:00:00Z",
+        endsAt: "2091-01-01T00:00:00Z",
+        reason: "待开始",
+        status: "active",
+        revision: 1,
+      },
+      {
+        silenceId: "sl-expired",
+        name: "过期窗口",
+        clusterUid: "cluster-a",
+        namespace: "",
+        startsAt: "2019-01-01T00:00:00Z",
+        endsAt: "2020-06-01T00:00:00Z",
+        reason: "已到期",
+        status: "active",
+        revision: 1,
+      },
+      {
+        silenceId: "sl-ended",
+        name: "已结束窗口",
+        clusterUid: "cluster-a",
+        namespace: "",
+        startsAt: "2019-01-01T00:00:00Z",
+        endsAt: "2019-06-01T00:00:00Z",
+        reason: "手动结束",
+        status: "ended",
+        endedAt: "2019-05-01T00:00:00Z",
+        revision: 2,
+      },
+    ]) as never,
+  );
+  vi.mocked(getNotificationRuleLinks).mockResolvedValue(
+    envelope([
+      {
+        ruleLinkId: "rl-1",
+        name: "噪音规则",
+        matchMode: "rule_id",
+        ruleIdentity: "KubePodCrashLooping",
+        clusterUid: "cluster-a",
+        namespace: "",
+        status: "active",
+        revision: 1,
+      },
+    ]) as never,
+  );
+  vi.mocked(getNotificationSuppressions).mockResolvedValue(
+    envelope([
+      {
+        suppressionId: "sup-1",
+        silenceId: "sl-active",
+        ruleLinkId: null,
+        incidentId: "inc-1",
+        routeId: "rt-1",
+        decidedAt: "2026-12-01T01:00:00Z",
+      },
+      {
+        suppressionId: "sup-2",
+        silenceId: null,
+        ruleLinkId: "rl-1",
+        incidentId: "inc-2",
+        routeId: "rt-1",
+        decidedAt: "2026-12-01T01:05:00Z",
+      },
+    ]) as never,
+  );
 });
 
 function renderPage() {
@@ -152,6 +256,101 @@ describe("notifications admin page", () => {
     renderPage();
     expect((await screen.findAllByText("受控测试")).length).toBeGreaterThan(1);
     expect(screen.getByText("故障开启")).toBeTruthy();
+  });
+  it("derives silence window states from absolute instants", async () => {
+    renderPage();
+    await screen.findByText("维护窗口");
+    await waitFor(() =>
+      expect(screen.getAllByText("生效中").length).toBeGreaterThan(0),
+    );
+    expect(screen.getAllByText("未开始").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("已到期").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("已结束").length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText("cluster-a · 全部命名空间 · 全部资源").length,
+    ).toBeGreaterThan(0);
+    expect(screen.getAllByText("cluster-a · apps · 全部资源").length).toBeGreaterThan(
+      0,
+    );
+  });
+  it("explains why notifications were suppressed", async () => {
+    renderPage();
+    await screen.findByText("抑制记录");
+    await waitFor(() =>
+      expect(screen.getAllByText("停用的规则关联").length).toBeGreaterThan(0),
+    );
+    // One row traces a silence, the other a disabled rule link.
+    expect(screen.getAllByText("静默窗口").length).toBeGreaterThan(1);
+    expect(screen.getAllByText("inc-1").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("inc-2").length).toBeGreaterThan(0);
+  });
+  it("ends an active silence with its exact revision", async () => {
+    renderPage();
+    await screen.findByText("维护窗口");
+    const button = screen.getAllByRole("button", { name: "结束静默" })[0];
+    const group = button.closest(".ant-space")!;
+    fireEvent.click(
+      within(group as HTMLElement).getByText("fixture verification"),
+    );
+    await waitFor(() => expect(button).not.toBeDisabled());
+    fireEvent.click(button);
+    await waitFor(() => expect(endNotificationSilence).toHaveBeenCalledOnce());
+    const [silenceId, body, options] = vi.mocked(endNotificationSilence).mock
+      .calls[0];
+    expect(silenceId).toBe("sl-active");
+    expect(body).toEqual({ expectedRevision: 1 });
+    const headers = (options as RequestInit).headers as Record<string, string>;
+    expect(headers["X-Ops-Step-Up-Challenge"]).toBe("fixture-proof");
+    expect(headers["X-CSRF-Token"]).toBe("fixture-csrf-key-0001");
+    expect(headers["Idempotency-Key"]).toBeTruthy();
+  });
+  it("submits silence windows as absolute instants from UTC+08:00 input", async () => {
+    renderPage();
+    await screen.findByText("维护窗口");
+    fireEvent.change(screen.getByLabelText("静默名称"), {
+      target: { value: "演练窗口" },
+    });
+    fireEvent.change(screen.getByLabelText("静默集群 UID"), {
+      target: { value: "cluster-a" },
+    });
+    fireEvent.change(screen.getByLabelText("静默开始时间"), {
+      target: { value: "2026-12-03T09:00:00" },
+    });
+    fireEvent.change(screen.getByLabelText("静默结束时间"), {
+      target: { value: "2026-12-03T11:00:00" },
+    });
+    fireEvent.change(screen.getByLabelText("静默原因"), {
+      target: { value: "计划内维护" },
+    });
+    const button = screen.getByRole("button", { name: "登记静默窗口" });
+    const group = button.closest(".ant-space")!;
+    fireEvent.click(
+      within(group as HTMLElement).getByText("fixture verification"),
+    );
+    await waitFor(() => expect(button).not.toBeDisabled());
+    fireEvent.click(button);
+    await waitFor(() => expect(createNotificationSilence).toHaveBeenCalledOnce());
+    const [body] = vi.mocked(createNotificationSilence).mock.calls[0];
+    expect(body.startsAt).toBe("2026-12-03T01:00:00.000Z");
+    expect(body.endsAt).toBe("2026-12-03T03:00:00.000Z");
+    expect(body.name).toBe("演练窗口");
+  });
+  it("disables an active rule link through the contract patch", async () => {
+    renderPage();
+    const button = await screen.findByRole("button", { name: "停用关联" });
+    const group = button.closest(".ant-space")!;
+    fireEvent.click(
+      within(group as HTMLElement).getByText("fixture verification"),
+    );
+    await waitFor(() => expect(button).not.toBeDisabled());
+    fireEvent.click(button);
+    await waitFor(() =>
+      expect(updateNotificationRuleLink).toHaveBeenCalledOnce(),
+    );
+    const [ruleLinkId, body] = vi.mocked(updateNotificationRuleLink).mock
+      .calls[0];
+    expect(ruleLinkId).toBe("rl-1");
+    expect(body).toEqual({ expectedRevision: 1, status: "disabled" });
   });
 });
 

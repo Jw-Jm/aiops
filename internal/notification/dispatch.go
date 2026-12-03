@@ -173,6 +173,16 @@ func (service *Service) Retry(ctx context.Context, actor auth.RequestContext, de
 				}
 				return err
 			}
+			// An explicit retry is a new send: an active silence or a disabled
+			// rule link currently suppressing the incident blocks it with a
+			// named reference instead of silently ignoring the request.
+			blockingKind, ruleID, guardErr := blockingRule(ctx, tx, actor.TenantID, *incidentID)
+			if guardErr != nil {
+				return guardErr
+			}
+			if blockingKind != "" {
+				return &ErrSilenced{Reference: loadRuleName(ctx, tx, actor.TenantID, blockingKind, ruleID)}
+			}
 		}
 		next := attempt + 1
 		outcome := service.post(ctx, endpoint, notificationPayload{SchemaVersion: "ops-notification/v1", Kind: kind, ServiceID: idString(serviceID), IncidentID: idString(incidentID), Severity: severity, ResourceCanonicalID: canonical, Attempt: next, OccurredAt: service.now().UTC().Format(time.RFC3339Nano)})
@@ -249,7 +259,22 @@ func (service *Service) dispatchTenant(ctx context.Context, tenant uuid.UUID) er
 	type pair struct{ incident, route uuid.UUID }
 	var pairs []pair
 	err := persistence.WithTenantTx(ctx, service.pool, tenant, func(tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, `SELECT i.incident_id,r.route_id`+notificationTargetFrom+` AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=i.tenant_id AND d.incident_id=i.incident_id AND d.route_id=r.route_id AND d.kind='incident_open') ORDER BY i.created_at,i.incident_id,r.route_id LIMIT 10`, tenant)
+		rows, err := tx.Query(ctx, `SELECT i.incident_id,r.route_id`+notificationTargetFrom+` AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=i.tenant_id AND d.incident_id=i.incident_id AND d.route_id=r.route_id AND d.kind='incident_open')
+	 AND NOT EXISTS(SELECT 1 FROM platform.notification_suppressions sup
+	   LEFT JOIN platform.notification_silences s ON s.tenant_id=sup.tenant_id AND s.silence_id=sup.silence_id
+	   LEFT JOIN platform.notification_rule_links rl ON rl.tenant_id=sup.tenant_id AND rl.rule_link_id=sup.rule_link_id
+	   WHERE sup.tenant_id=i.tenant_id AND sup.incident_id=i.incident_id AND sup.route_id=r.route_id
+	     AND ((s.silence_id IS NOT NULL AND s.status='active' AND clock_timestamp()>=s.starts_at AND clock_timestamp()<s.ends_at
+	         AND s.cluster_uid=i.cluster_uid AND (s.namespace='' OR s.namespace=i.namespace)
+	         AND (s.resource_canonical_id IS NULL OR s.resource_canonical_id=COALESCE(i.resource_canonical_id,'')))
+	       OR (rl.rule_link_id IS NOT NULL AND rl.status='disabled'
+	         AND rl.cluster_uid=i.cluster_uid AND (rl.namespace='' OR rl.namespace=i.namespace)
+	         AND (rl.resource_canonical_id IS NULL OR rl.resource_canonical_id=COALESCE(i.resource_canonical_id,''))
+	         AND EXISTS(SELECT 1 FROM incident.finding_links fl JOIN finding.records fr ON fr.tenant_id=fl.tenant_id AND fr.finding_id=fl.finding_id
+	           WHERE fl.tenant_id=i.tenant_id AND fl.incident_id=i.incident_id AND fr.lifecycle_state='firing'
+	             AND ((rl.match_mode='rule_id' AND fr.payload->>'ruleId'=rl.rule_identity)
+	               OR (rl.match_mode='rule_family' AND fr.payload->>'ruleFamily'=rl.rule_identity))))))
+	 ORDER BY i.created_at,i.incident_id,r.route_id LIMIT 10`, tenant)
 		if err != nil {
 			return err
 		}
@@ -283,10 +308,23 @@ func (service *Service) dispatchTenant(ctx context.Context, tenant uuid.UUID) er
 			if !claimed {
 				return nil
 			}
+			// The suppression decision is made under the claim so concurrent
+			// passes agree on one trace. A vanished incident just skips the
+			// pair like the send path does.
+			kind, ruleID, err := blockingRule(receiptContext, tx, tenant, p.incident)
+			if err != nil {
+				if errors.Is(err, ErrNotFound) {
+					return nil
+				}
+				return err
+			}
+			if kind != "" {
+				return recordSuppression(receiptContext, tx, tenant, p.incident, p.route, kind, ruleID)
+			}
 			var channelID, serviceID uuid.UUID
 			var canonical, severity string
 			var envelope []byte
-			err := tx.QueryRow(receiptContext, `SELECT c.channel_id,r.service_id,i.resource_canonical_id,`+incidentSeverityExpr+`,c.endpoint_envelope`+notificationTargetFrom+` AND i.incident_id=$2 AND r.route_id=$3 AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=i.tenant_id AND d.incident_id=i.incident_id AND d.route_id=r.route_id AND d.kind='incident_open')`, tenant, p.incident, p.route).Scan(&channelID, &serviceID, &canonical, &severity, &envelope)
+			err = tx.QueryRow(receiptContext, `SELECT c.channel_id,r.service_id,i.resource_canonical_id,`+incidentSeverityExpr+`,c.endpoint_envelope`+notificationTargetFrom+` AND i.incident_id=$2 AND r.route_id=$3 AND NOT EXISTS(SELECT 1 FROM platform.notification_deliveries d WHERE d.tenant_id=i.tenant_id AND d.incident_id=i.incident_id AND d.route_id=r.route_id AND d.kind='incident_open')`, tenant, p.incident, p.route).Scan(&channelID, &serviceID, &canonical, &severity, &envelope)
 			if errors.Is(err, pgx.ErrNoRows) {
 				return nil
 			}

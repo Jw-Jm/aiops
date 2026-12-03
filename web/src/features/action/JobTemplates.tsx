@@ -181,8 +181,9 @@ function UseTemplateDialog({
         previewJobTemplate(
           template.templateId,
           {
+            version: template.latestVersion,
             target: { namespace: template.namespace, name: pod },
-            params: template.kind === "logs" ? { lines } : {},
+            params: template.kind === "logs" ? { name: pod, lines } : { name: pod },
           },
           requestOptions(undefined, true),
         ),

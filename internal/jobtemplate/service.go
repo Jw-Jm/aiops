@@ -48,11 +48,11 @@ type Template struct {
 }
 
 type CreateRequest struct {
-	Name      string `json:"name"`
-	Kind      string `json:"kind"`
-	Namespace string `json:"namespace"`
+	Name       string `json:"name"`
+	Kind       string `json:"kind"`
+	Namespace  string `json:"namespace"`
 	ClusterUID string `json:"clusterUid"`
-	Status    string `json:"status"`
+	Status     string `json:"status"`
 }
 
 type ReviseRequest struct {
@@ -64,9 +64,9 @@ type ReviseRequest struct {
 }
 
 type PreviewRequest struct {
-	Version int            `json:"version"`
-	Target  PreviewTargetIn    `json:"target"`
-	Params  map[string]any `json:"params"`
+	Version int             `json:"version"`
+	Target  PreviewTargetIn `json:"target"`
+	Params  map[string]any  `json:"params"`
 }
 
 type PreviewTargetIn struct {
@@ -249,8 +249,8 @@ func (s *Service) Revise(ctx context.Context, a auth.RequestContext, templateID 
 		if err != nil {
 			return err
 		}
-		if revision != in.ExpectedRevision {
-			return ErrConflict
+		if _, err := clusterAuthority(ctx, tx, a, clusterUID, namespace); err != nil {
+			return err
 		}
 		if _, err := clusterAuthority(ctx, tx, a, clusterUID, in.Namespace); err != nil {
 			return err
@@ -263,6 +263,9 @@ func (s *Service) Revise(ctx context.Context, a auth.RequestContext, templateID 
 			return json.Unmarshal(decision.Response.Body, &out)
 		}
 		if decision.Kind != persistence.DecisionProceed {
+			return ErrConflict
+		}
+		if revision != in.ExpectedRevision {
 			return ErrConflict
 		}
 		next := latest + 1
@@ -337,6 +340,9 @@ func (s *Service) Preview(ctx context.Context, a auth.RequestContext, templateID
 	if in.Target.Namespace == "" || in.Target.Name == "" {
 		return out, ErrInvalid
 	}
+	if name, ok := in.Params["name"].(string); !ok || name != in.Target.Name {
+		return out, ErrInvalid
+	}
 	err := s.with(ctx, a, func(tx pgx.Tx) error {
 		version := in.Version
 		if version < 1 {
@@ -381,15 +387,15 @@ func (s *Service) Preview(ctx context.Context, a auth.RequestContext, templateID
 			return ErrDenied
 		}
 		out = Preview{
-			SchemaVersion: "job-template-preview/v1",
-			TemplateID:    templateID,
-			Version:       version,
-			Status:        status,
-			Target:        PreviewTarget{CanonicalID: canonicalID, Name: in.Target.Name, Namespace: namespace, ClusterUID: clusterUID},
-			Scope:         PreviewScope{Cluster: clusterUID, Namespace: namespace},
-			Params:        in.Params,
-			Command:       command,
-			Risk:          action.Classify(command),
+			SchemaVersion:   "job-template-preview/v1",
+			TemplateID:      templateID,
+			Version:         version,
+			Status:          status,
+			Target:          PreviewTarget{CanonicalID: canonicalID, Name: in.Target.Name, Namespace: namespace, ClusterUID: clusterUID},
+			Scope:           PreviewScope{Cluster: clusterUID, Namespace: namespace},
+			Params:          in.Params,
+			Command:         command,
+			Risk:            action.Classify(command),
 			ExecutesNothing: true,
 		}
 		return appendAudit(ctx, tx, a, templateID, "job.template_previewed", map[string]any{"version": version, "commandDigest": commandDigest(command), "targetCanonicalId": canonicalID})

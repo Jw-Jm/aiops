@@ -13,8 +13,8 @@ import (
 )
 
 var (
-	ErrInvalid = errors.New("job template input is invalid")
-	ErrDenied  = errors.New("job template request is not authorized")
+	ErrInvalid  = errors.New("job template input is invalid")
+	ErrDenied   = errors.New("job template request is not authorized")
 	ErrConflict = errors.New("job template revision or identity conflicts with current state")
 	ErrNotFound = errors.New("job template or version was not found")
 )
@@ -22,7 +22,7 @@ var (
 // The controlled command families. Adding a family means adding a server-side
 // spec and composer here; templates cannot carry arbitrary commands.
 const (
-	KindLogs    = "logs"
+	KindLogs     = "logs"
 	KindDescribe = "describe"
 )
 

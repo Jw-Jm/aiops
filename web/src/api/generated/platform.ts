@@ -42,10 +42,13 @@ import type {
   CreateInvestigationV2,
   CreateNotificationChannelBody,
   CreateNotificationRouteBody,
+  CreateNotificationRuleLinkBody,
+  CreateNotificationSilenceBody,
   CreateObservationQueryParams,
   CreateStepUpSessionBody,
   CurrentRCASuccessV2,
   DiagnosticGraphBuildRequest,
+  EndNotificationSilenceBody,
   ErrorEnvelope,
   EvidenceQueryRequest,
   EvidenceResultSuccessV2,
@@ -75,6 +78,7 @@ import type {
   GetNativeSubjectMappingsParams,
   GetNativeUsersParams,
   GetNotificationDeliveriesParams,
+  GetNotificationSuppressionsParams,
   GetObservationCapabilitiesParams,
   GetObservationQueryParams,
   GetObservationQueryResultsParams,
@@ -202,7 +206,9 @@ import type {
   SourceRegistrationRollbackRequest,
   SourceRegistrationUpdateRequest,
   SuccessEnvelope,
-  UpdateNotificationChannelBody
+  UpdateNotificationChannelBody,
+  UpdateNotificationRuleLinkBody,
+  UpdateNotificationSilenceBody
 } from './models';
 
 export type HTTPStatusCode1xx = 100 | 101 | 102 | 103;
@@ -4511,6 +4517,501 @@ export const retryNotificationDelivery = async (deliveryId: string, options?: Re
 
   const data: retryNotificationDeliveryResponse['data'] = body ? JSON.parse(body) : {}
   return { data, status: res.status, headers: res.headers } as retryNotificationDeliveryResponse
+}
+
+
+
+export type getNotificationSilencesResponse200 = {
+  data: PageEnvelope
+  status: 200
+}
+
+export type getNotificationSilencesResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getNotificationSilencesResponseSuccess = (getNotificationSilencesResponse200) & {
+  headers: Headers;
+};
+export type getNotificationSilencesResponseError = (getNotificationSilencesResponseDefault) & {
+  headers: Headers;
+};
+
+export type getNotificationSilencesResponse = (getNotificationSilencesResponseSuccess | getNotificationSilencesResponseError)
+
+export const getGetNotificationSilencesUrl = () => {
+
+
+
+
+  return `/api/v1/admin/silences`
+}
+
+/**
+ * Lists alert silences. A silence only gates notification dispatch; findings, incidents and evidence stay unchanged. A pending window has not started, an active window matches the current instant and an ended silence never matches again.
+ */
+export const getNotificationSilences = async ( options?: RequestInit): Promise<getNotificationSilencesResponse> => {
+
+  const res = await fetch(getGetNotificationSilencesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getNotificationSilencesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getNotificationSilencesResponse
+}
+
+
+
+export type createNotificationSilenceResponse201 = {
+  data: SuccessEnvelope
+  status: 201
+}
+
+export type createNotificationSilenceResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type createNotificationSilenceResponseSuccess = (createNotificationSilenceResponse201) & {
+  headers: Headers;
+};
+export type createNotificationSilenceResponseError = (createNotificationSilenceResponseDefault) & {
+  headers: Headers;
+};
+
+export type createNotificationSilenceResponse = (createNotificationSilenceResponseSuccess | createNotificationSilenceResponseError)
+
+export const getCreateNotificationSilenceUrl = () => {
+
+
+
+
+  return `/api/v1/admin/silences`
+}
+
+/**
+ * Creates a silence window scoped to a registered cluster, an optional namespace and an optional canonical resource, with absolute RFC3339 start and end instants. Suppressed notifications are traced; pending pairs dispatch after the window ends.
+ */
+export const createNotificationSilence = async (createNotificationSilenceBody: CreateNotificationSilenceBody, options?: RequestInit): Promise<createNotificationSilenceResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getCreateNotificationSilenceUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createNotificationSilenceBody)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createNotificationSilenceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createNotificationSilenceResponse
+}
+
+
+
+export type updateNotificationSilenceResponse200 = {
+  data: SuccessEnvelope
+  status: 200
+}
+
+export type updateNotificationSilenceResponse409 = {
+  data: ErrorEnvelope
+  status: 409
+}
+
+export type updateNotificationSilenceResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200 | 409>
+}
+
+export type updateNotificationSilenceResponseSuccess = (updateNotificationSilenceResponse200) & {
+  headers: Headers;
+};
+export type updateNotificationSilenceResponseError = (updateNotificationSilenceResponse409 | updateNotificationSilenceResponseDefault) & {
+  headers: Headers;
+};
+
+export type updateNotificationSilenceResponse = (updateNotificationSilenceResponseSuccess | updateNotificationSilenceResponseError)
+
+export const getUpdateNotificationSilenceUrl = (silenceId: string,) => {
+
+
+
+
+  return `/api/v1/admin/silences/${silenceId}`
+}
+
+/**
+ * Adjusts the window end or the reason of a not-yet-ended silence with optimistic concurrency. The scope identity and the start instant are immutable.
+ */
+export const updateNotificationSilence = async (silenceId: string,
+    updateNotificationSilenceBody: UpdateNotificationSilenceBody, options?: RequestInit): Promise<updateNotificationSilenceResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getUpdateNotificationSilenceUrl(silenceId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateNotificationSilenceBody)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateNotificationSilenceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateNotificationSilenceResponse
+}
+
+
+
+export type endNotificationSilenceResponse200 = {
+  data: SuccessEnvelope
+  status: 200
+}
+
+export type endNotificationSilenceResponse409 = {
+  data: ErrorEnvelope
+  status: 409
+}
+
+export type endNotificationSilenceResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200 | 409>
+}
+
+export type endNotificationSilenceResponseSuccess = (endNotificationSilenceResponse200) & {
+  headers: Headers;
+};
+export type endNotificationSilenceResponseError = (endNotificationSilenceResponse409 | endNotificationSilenceResponseDefault) & {
+  headers: Headers;
+};
+
+export type endNotificationSilenceResponse = (endNotificationSilenceResponseSuccess | endNotificationSilenceResponseError)
+
+export const getEndNotificationSilenceUrl = (silenceId: string,) => {
+
+
+
+
+  return `/api/v1/admin/silences/${silenceId}:end`
+}
+
+/**
+ * Ends a silence before its window closes; ending is terminal and the history stays readable.
+ */
+export const endNotificationSilence = async (silenceId: string,
+    endNotificationSilenceBody: EndNotificationSilenceBody, options?: RequestInit): Promise<endNotificationSilenceResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getEndNotificationSilenceUrl(silenceId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(endNotificationSilenceBody)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: endNotificationSilenceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as endNotificationSilenceResponse
+}
+
+
+
+export type getNotificationRuleLinksResponse200 = {
+  data: PageEnvelope
+  status: 200
+}
+
+export type getNotificationRuleLinksResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getNotificationRuleLinksResponseSuccess = (getNotificationRuleLinksResponse200) & {
+  headers: Headers;
+};
+export type getNotificationRuleLinksResponseError = (getNotificationRuleLinksResponseDefault) & {
+  headers: Headers;
+};
+
+export type getNotificationRuleLinksResponse = (getNotificationRuleLinksResponseSuccess | getNotificationRuleLinksResponseError)
+
+export const getGetNotificationRuleLinksUrl = () => {
+
+
+
+
+  return `/api/v1/admin/alert-rule-links`
+}
+
+/**
+ * Lists source alert-rule associations. An active association changes no behavior; a disabled association suppresses new dispatch for its rule within its scope. Source facts never change.
+ */
+export const getNotificationRuleLinks = async ( options?: RequestInit): Promise<getNotificationRuleLinksResponse> => {
+
+  const res = await fetch(getGetNotificationRuleLinksUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getNotificationRuleLinksResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getNotificationRuleLinksResponse
+}
+
+
+
+export type createNotificationRuleLinkResponse201 = {
+  data: SuccessEnvelope
+  status: 201
+}
+
+export type createNotificationRuleLinkResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type createNotificationRuleLinkResponseSuccess = (createNotificationRuleLinkResponse201) & {
+  headers: Headers;
+};
+export type createNotificationRuleLinkResponseError = (createNotificationRuleLinkResponseDefault) & {
+  headers: Headers;
+};
+
+export type createNotificationRuleLinkResponse = (createNotificationRuleLinkResponseSuccess | createNotificationRuleLinkResponseError)
+
+export const getCreateNotificationRuleLinkUrl = () => {
+
+
+
+
+  return `/api/v1/admin/alert-rule-links`
+}
+
+/**
+ * Associates a source alert rule identity (exact ruleId or ruleFamily) with a registered cluster scope. Creating or enabling an association does not change which notifications are sent.
+ */
+export const createNotificationRuleLink = async (createNotificationRuleLinkBody: CreateNotificationRuleLinkBody, options?: RequestInit): Promise<createNotificationRuleLinkResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getCreateNotificationRuleLinkUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(createNotificationRuleLinkBody)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createNotificationRuleLinkResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createNotificationRuleLinkResponse
+}
+
+
+
+export type updateNotificationRuleLinkResponse200 = {
+  data: SuccessEnvelope
+  status: 200
+}
+
+export type updateNotificationRuleLinkResponse409 = {
+  data: ErrorEnvelope
+  status: 409
+}
+
+export type updateNotificationRuleLinkResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200 | 409>
+}
+
+export type updateNotificationRuleLinkResponseSuccess = (updateNotificationRuleLinkResponse200) & {
+  headers: Headers;
+};
+export type updateNotificationRuleLinkResponseError = (updateNotificationRuleLinkResponse409 | updateNotificationRuleLinkResponseDefault) & {
+  headers: Headers;
+};
+
+export type updateNotificationRuleLinkResponse = (updateNotificationRuleLinkResponseSuccess | updateNotificationRuleLinkResponseError)
+
+export const getUpdateNotificationRuleLinkUrl = (ruleId: string,) => {
+
+
+
+
+  return `/api/v1/admin/alert-rule-links/${ruleId}`
+}
+
+/**
+ * Enables or disables an association with optimistic concurrency. Disabling suppresses new dispatch of matching incidents; existing receipts and source facts stay unchanged, and re-enabling stops suppressing on the next pass.
+ */
+export const updateNotificationRuleLink = async (ruleId: string,
+    updateNotificationRuleLinkBody: UpdateNotificationRuleLinkBody, options?: RequestInit): Promise<updateNotificationRuleLinkResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getUpdateNotificationRuleLinkUrl(ruleId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateNotificationRuleLinkBody)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateNotificationRuleLinkResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateNotificationRuleLinkResponse
+}
+
+
+
+export type getNotificationSuppressionsResponse200 = {
+  data: PageEnvelope
+  status: 200
+}
+
+export type getNotificationSuppressionsResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getNotificationSuppressionsResponseSuccess = (getNotificationSuppressionsResponse200) & {
+  headers: Headers;
+};
+export type getNotificationSuppressionsResponseError = (getNotificationSuppressionsResponseDefault) & {
+  headers: Headers;
+};
+
+export type getNotificationSuppressionsResponse = (getNotificationSuppressionsResponseSuccess | getNotificationSuppressionsResponseError)
+
+export const getGetNotificationSuppressionsUrl = (params?: GetNotificationSuppressionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/admin/notification-suppressions?${stringifiedParams}` : `/api/v1/admin/notification-suppressions`
+}
+
+/**
+ * Lists suppression decisions so any prevented notification stays explainable: each row names the silence or disabled rule link that first suppressed a (incident, route) pair. Suppressions are traces, not receipts; the pending notification still dispatches once the rule stops matching.
+ */
+export const getNotificationSuppressions = async (params?: GetNotificationSuppressionsParams, options?: RequestInit): Promise<getNotificationSuppressionsResponse> => {
+
+  const res = await fetch(getGetNotificationSuppressionsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getNotificationSuppressionsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getNotificationSuppressionsResponse
 }
 
 

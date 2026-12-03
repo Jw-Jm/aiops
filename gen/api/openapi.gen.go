@@ -2988,6 +2988,42 @@ func (e UnavailableGraphV2SchemaVersion) Valid() bool {
 	}
 }
 
+// Defines values for CreateNotificationRuleLinkJSONBodyMatchMode.
+const (
+	RuleFamily CreateNotificationRuleLinkJSONBodyMatchMode = "rule_family"
+	RuleId     CreateNotificationRuleLinkJSONBodyMatchMode = "rule_id"
+)
+
+// Valid indicates whether the value is a known member of the CreateNotificationRuleLinkJSONBodyMatchMode enum.
+func (e CreateNotificationRuleLinkJSONBodyMatchMode) Valid() bool {
+	switch e {
+	case RuleFamily:
+		return true
+	case RuleId:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateNotificationRuleLinkJSONBodyStatus.
+const (
+	UpdateNotificationRuleLinkJSONBodyStatusActive   UpdateNotificationRuleLinkJSONBodyStatus = "active"
+	UpdateNotificationRuleLinkJSONBodyStatusDisabled UpdateNotificationRuleLinkJSONBodyStatus = "disabled"
+)
+
+// Valid indicates whether the value is a known member of the UpdateNotificationRuleLinkJSONBodyStatus enum.
+func (e UpdateNotificationRuleLinkJSONBodyStatus) Valid() bool {
+	switch e {
+	case UpdateNotificationRuleLinkJSONBodyStatusActive:
+		return true
+	case UpdateNotificationRuleLinkJSONBodyStatusDisabled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateNotificationChannelJSONBodyStatus.
 const (
 	UpdateNotificationChannelJSONBodyStatusActive   UpdateNotificationChannelJSONBodyStatus = "active"
@@ -6979,6 +7015,40 @@ type DismissActionPlanParams struct {
 	IdempotencyKey string `json:"Idempotency-Key"`
 }
 
+// CreateNotificationRuleLinkJSONBody defines parameters for CreateNotificationRuleLink.
+type CreateNotificationRuleLinkJSONBody struct {
+	ClusterUid          string                                      `json:"clusterUid"`
+	MatchMode           CreateNotificationRuleLinkJSONBodyMatchMode `json:"matchMode"`
+	Name                string                                      `json:"name"`
+	Namespace           *string                                     `json:"namespace,omitempty"`
+	ResourceCanonicalId *string                                     `json:"resourceCanonicalId,omitempty"`
+	RuleIdentity        string                                      `json:"ruleIdentity"`
+}
+
+// CreateNotificationRuleLinkParams defines parameters for CreateNotificationRuleLink.
+type CreateNotificationRuleLinkParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// CreateNotificationRuleLinkJSONBodyMatchMode defines parameters for CreateNotificationRuleLink.
+type CreateNotificationRuleLinkJSONBodyMatchMode string
+
+// UpdateNotificationRuleLinkJSONBody defines parameters for UpdateNotificationRuleLink.
+type UpdateNotificationRuleLinkJSONBody struct {
+	ExpectedRevision int64                                    `json:"expectedRevision"`
+	Status           UpdateNotificationRuleLinkJSONBodyStatus `json:"status"`
+}
+
+// UpdateNotificationRuleLinkParams defines parameters for UpdateNotificationRuleLink.
+type UpdateNotificationRuleLinkParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// UpdateNotificationRuleLinkJSONBodyStatus defines parameters for UpdateNotificationRuleLink.
+type UpdateNotificationRuleLinkJSONBodyStatus string
+
 // GetClustersParams defines parameters for GetClusters.
 type GetClustersParams struct {
 	// Cursor Opaque cursor for keyset pagination.
@@ -7125,6 +7195,14 @@ type CreateNotificationRouteParams struct {
 // CreateNotificationRouteJSONBodySeverity defines parameters for CreateNotificationRoute.
 type CreateNotificationRouteJSONBodySeverity string
 
+// GetNotificationSuppressionsParams defines parameters for GetNotificationSuppressions.
+type GetNotificationSuppressionsParams struct {
+	Limit      *int                `form:"limit,omitempty" json:"limit,omitempty"`
+	IncidentId *openapi_types.UUID `form:"incidentId,omitempty" json:"incidentId,omitempty"`
+	SilenceId  *openapi_types.UUID `form:"silenceId,omitempty" json:"silenceId,omitempty"`
+	RuleLinkId *openapi_types.UUID `form:"ruleLinkId,omitempty" json:"ruleLinkId,omitempty"`
+}
+
 // GetPolicyBundlesParams defines parameters for GetPolicyBundles.
 type GetPolicyBundlesParams struct {
 	// LogicalName Exact policy logical name; optional compatible filter for bounded impact previews.
@@ -7199,6 +7277,47 @@ type SetOperatorRoleBindingStatusJSONBody struct {
 // SetOperatorRoleBindingStatusParams defines parameters for SetOperatorRoleBindingStatus.
 type SetOperatorRoleBindingStatusParams struct {
 	IdempotencyKey string `json:"Idempotency-Key"`
+}
+
+// CreateNotificationSilenceJSONBody defines parameters for CreateNotificationSilence.
+type CreateNotificationSilenceJSONBody struct {
+	ClusterUid          string    `json:"clusterUid"`
+	EndsAt              time.Time `json:"endsAt"`
+	Name                string    `json:"name"`
+	Namespace           *string   `json:"namespace,omitempty"`
+	Reason              string    `json:"reason"`
+	ResourceCanonicalId *string   `json:"resourceCanonicalId,omitempty"`
+	StartsAt            time.Time `json:"startsAt"`
+}
+
+// CreateNotificationSilenceParams defines parameters for CreateNotificationSilence.
+type CreateNotificationSilenceParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// UpdateNotificationSilenceJSONBody defines parameters for UpdateNotificationSilence.
+type UpdateNotificationSilenceJSONBody struct {
+	EndsAt           *time.Time `json:"endsAt,omitempty"`
+	ExpectedRevision int64      `json:"expectedRevision"`
+	Reason           *string    `json:"reason,omitempty"`
+}
+
+// UpdateNotificationSilenceParams defines parameters for UpdateNotificationSilence.
+type UpdateNotificationSilenceParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
+}
+
+// EndNotificationSilenceJSONBody defines parameters for EndNotificationSilence.
+type EndNotificationSilenceJSONBody struct {
+	ExpectedRevision int64 `json:"expectedRevision"`
+}
+
+// EndNotificationSilenceParams defines parameters for EndNotificationSilence.
+type EndNotificationSilenceParams struct {
+	IdempotencyKey      string             `json:"Idempotency-Key"`
+	XOpsStepUpChallenge openapi_types.UUID `json:"X-Ops-Step-Up-Challenge"`
 }
 
 // GetSourceRegistrationsParams defines parameters for GetSourceRegistrations.
@@ -8070,6 +8189,12 @@ type AcceptActionPlanJSONRequestBody = JSONRequest
 // DismissActionPlanJSONRequestBody defines body for DismissActionPlan for application/json ContentType.
 type DismissActionPlanJSONRequestBody = JSONRequest
 
+// CreateNotificationRuleLinkJSONRequestBody defines body for CreateNotificationRuleLink for application/json ContentType.
+type CreateNotificationRuleLinkJSONRequestBody CreateNotificationRuleLinkJSONBody
+
+// UpdateNotificationRuleLinkJSONRequestBody defines body for UpdateNotificationRuleLink for application/json ContentType.
+type UpdateNotificationRuleLinkJSONRequestBody UpdateNotificationRuleLinkJSONBody
+
 // CreateClusterJSONRequestBody defines body for CreateCluster for application/json ContentType.
 type CreateClusterJSONRequestBody = ClusterRegistrationRequest
 
@@ -8123,6 +8248,15 @@ type CreateRoleBindingJSONRequestBody = JSONRequest
 
 // SetOperatorRoleBindingStatusJSONRequestBody defines body for SetOperatorRoleBindingStatus for application/json ContentType.
 type SetOperatorRoleBindingStatusJSONRequestBody SetOperatorRoleBindingStatusJSONBody
+
+// CreateNotificationSilenceJSONRequestBody defines body for CreateNotificationSilence for application/json ContentType.
+type CreateNotificationSilenceJSONRequestBody CreateNotificationSilenceJSONBody
+
+// UpdateNotificationSilenceJSONRequestBody defines body for UpdateNotificationSilence for application/json ContentType.
+type UpdateNotificationSilenceJSONRequestBody UpdateNotificationSilenceJSONBody
+
+// EndNotificationSilenceJSONRequestBody defines body for EndNotificationSilence for application/json ContentType.
+type EndNotificationSilenceJSONRequestBody EndNotificationSilenceJSONBody
 
 // CreateSourceRegistrationJSONRequestBody defines body for CreateSourceRegistration for application/json ContentType.
 type CreateSourceRegistrationJSONRequestBody = SourceRegistrationRequest
@@ -12169,6 +12303,15 @@ type ServerInterface interface {
 	// DismissActionPlan dismissActionPlan
 	// (POST /api/v1/action-plans/{actionPlanId}:dismiss)
 	DismissActionPlan(w http.ResponseWriter, r *http.Request, actionPlanId string, params DismissActionPlanParams)
+
+	// (GET /api/v1/admin/alert-rule-links)
+	GetNotificationRuleLinks(w http.ResponseWriter, r *http.Request)
+
+	// (POST /api/v1/admin/alert-rule-links)
+	CreateNotificationRuleLink(w http.ResponseWriter, r *http.Request, params CreateNotificationRuleLinkParams)
+
+	// (PATCH /api/v1/admin/alert-rule-links/{ruleId})
+	UpdateNotificationRuleLink(w http.ResponseWriter, r *http.Request, ruleId openapi_types.UUID, params UpdateNotificationRuleLinkParams)
 	// GetClusters getClusters
 	// (GET /api/v1/admin/clusters)
 	GetClusters(w http.ResponseWriter, r *http.Request, params GetClustersParams)
@@ -12232,6 +12375,9 @@ type ServerInterface interface {
 
 	// (POST /api/v1/admin/notification-routes)
 	CreateNotificationRoute(w http.ResponseWriter, r *http.Request, params CreateNotificationRouteParams)
+
+	// (GET /api/v1/admin/notification-suppressions)
+	GetNotificationSuppressions(w http.ResponseWriter, r *http.Request, params GetNotificationSuppressionsParams)
 	// GetPolicyBundles getPolicyBundles
 	// (GET /api/v1/admin/policy-bundles)
 	GetPolicyBundles(w http.ResponseWriter, r *http.Request, params GetPolicyBundlesParams)
@@ -12268,6 +12414,18 @@ type ServerInterface interface {
 	// SetOperatorRoleBindingStatus Revoke or restore an operator binding while preserving its exact identity and scopes.
 	// (PATCH /api/v1/admin/role-bindings/{bindingId}/status)
 	SetOperatorRoleBindingStatus(w http.ResponseWriter, r *http.Request, bindingId openapi_types.UUID, params SetOperatorRoleBindingStatusParams)
+
+	// (GET /api/v1/admin/silences)
+	GetNotificationSilences(w http.ResponseWriter, r *http.Request)
+
+	// (POST /api/v1/admin/silences)
+	CreateNotificationSilence(w http.ResponseWriter, r *http.Request, params CreateNotificationSilenceParams)
+
+	// (PATCH /api/v1/admin/silences/{silenceId})
+	UpdateNotificationSilence(w http.ResponseWriter, r *http.Request, silenceId openapi_types.UUID, params UpdateNotificationSilenceParams)
+
+	// (POST /api/v1/admin/silences/{silenceId}:end)
+	EndNotificationSilence(w http.ResponseWriter, r *http.Request, silenceId openapi_types.UUID, params EndNotificationSilenceParams)
 	// GetSourceRegistrations getSourceRegistrations
 	// (GET /api/v1/admin/source-registrations)
 	GetSourceRegistrations(w http.ResponseWriter, r *http.Request, params GetSourceRegistrationsParams)
@@ -12651,6 +12809,21 @@ func (_ Unimplemented) DismissActionPlan(w http.ResponseWriter, r *http.Request,
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// (GET /api/v1/admin/alert-rule-links)
+func (_ Unimplemented) GetNotificationRuleLinks(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/admin/alert-rule-links)
+func (_ Unimplemented) CreateNotificationRuleLink(w http.ResponseWriter, r *http.Request, params CreateNotificationRuleLinkParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (PATCH /api/v1/admin/alert-rule-links/{ruleId})
+func (_ Unimplemented) UpdateNotificationRuleLink(w http.ResponseWriter, r *http.Request, ruleId openapi_types.UUID, params UpdateNotificationRuleLinkParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetClusters getClusters
 // (GET /api/v1/admin/clusters)
 func (_ Unimplemented) GetClusters(w http.ResponseWriter, r *http.Request, params GetClustersParams) {
@@ -12764,6 +12937,11 @@ func (_ Unimplemented) CreateNotificationRoute(w http.ResponseWriter, r *http.Re
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// (GET /api/v1/admin/notification-suppressions)
+func (_ Unimplemented) GetNotificationSuppressions(w http.ResponseWriter, r *http.Request, params GetNotificationSuppressionsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetPolicyBundles getPolicyBundles
 // (GET /api/v1/admin/policy-bundles)
 func (_ Unimplemented) GetPolicyBundles(w http.ResponseWriter, r *http.Request, params GetPolicyBundlesParams) {
@@ -12833,6 +13011,26 @@ func (_ Unimplemented) CreateRoleBinding(w http.ResponseWriter, r *http.Request,
 // SetOperatorRoleBindingStatus Revoke or restore an operator binding while preserving its exact identity and scopes.
 // (PATCH /api/v1/admin/role-bindings/{bindingId}/status)
 func (_ Unimplemented) SetOperatorRoleBindingStatus(w http.ResponseWriter, r *http.Request, bindingId openapi_types.UUID, params SetOperatorRoleBindingStatusParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (GET /api/v1/admin/silences)
+func (_ Unimplemented) GetNotificationSilences(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/admin/silences)
+func (_ Unimplemented) CreateNotificationSilence(w http.ResponseWriter, r *http.Request, params CreateNotificationSilenceParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (PATCH /api/v1/admin/silences/{silenceId})
+func (_ Unimplemented) UpdateNotificationSilence(w http.ResponseWriter, r *http.Request, silenceId openapi_types.UUID, params UpdateNotificationSilenceParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/admin/silences/{silenceId}:end)
+func (_ Unimplemented) EndNotificationSilence(w http.ResponseWriter, r *http.Request, silenceId openapi_types.UUID, params EndNotificationSilenceParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -13695,6 +13893,165 @@ func (siw *ServerInterfaceWrapper) DismissActionPlan(w http.ResponseWriter, r *h
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.DismissActionPlan(w, r, actionPlanId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetNotificationRuleLinks operation middleware
+func (siw *ServerInterfaceWrapper) GetNotificationRuleLinks(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetNotificationRuleLinks(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateNotificationRuleLink operation middleware
+func (siw *ServerInterfaceWrapper) CreateNotificationRuleLink(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateNotificationRuleLinkParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateNotificationRuleLink(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateNotificationRuleLink operation middleware
+func (siw *ServerInterfaceWrapper) UpdateNotificationRuleLink(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "ruleId" -------------
+	var ruleId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "ruleId", chi.URLParam(r, "ruleId"), &ruleId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ruleId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateNotificationRuleLinkParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateNotificationRuleLink(w, r, ruleId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -14807,6 +15164,78 @@ func (siw *ServerInterfaceWrapper) CreateNotificationRoute(w http.ResponseWriter
 	handler.ServeHTTP(w, r)
 }
 
+// GetNotificationSuppressions operation middleware
+func (siw *ServerInterfaceWrapper) GetNotificationSuppressions(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetNotificationSuppressionsParams
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "incidentId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "incidentId", r.URL.Query(), &params.IncidentId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "incidentId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "incidentId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "silenceId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "silenceId", r.URL.Query(), &params.SilenceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "silenceId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "silenceId", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "ruleLinkId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "ruleLinkId", r.URL.Query(), &params.RuleLinkId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ruleLinkId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ruleLinkId", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetNotificationSuppressions(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetPolicyBundles operation middleware
 func (siw *ServerInterfaceWrapper) GetPolicyBundles(w http.ResponseWriter, r *http.Request) {
 
@@ -15371,6 +15800,242 @@ func (siw *ServerInterfaceWrapper) SetOperatorRoleBindingStatus(w http.ResponseW
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.SetOperatorRoleBindingStatus(w, r, bindingId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetNotificationSilences operation middleware
+func (siw *ServerInterfaceWrapper) GetNotificationSilences(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetNotificationSilences(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateNotificationSilence operation middleware
+func (siw *ServerInterfaceWrapper) CreateNotificationSilence(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateNotificationSilenceParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateNotificationSilence(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateNotificationSilence operation middleware
+func (siw *ServerInterfaceWrapper) UpdateNotificationSilence(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "silenceId" -------------
+	var silenceId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "silenceId", chi.URLParam(r, "silenceId"), &silenceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "silenceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateNotificationSilenceParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateNotificationSilence(w, r, silenceId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EndNotificationSilence operation middleware
+func (siw *ServerInterfaceWrapper) EndNotificationSilence(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "silenceId" -------------
+	var silenceId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "silenceId", chi.URLParam(r, "silenceId"), &silenceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "silenceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params EndNotificationSilenceParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Required header parameter "X-Ops-Step-Up-Challenge" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-Ops-Step-Up-Challenge")]; found {
+		var XOpsStepUpChallenge openapi_types.UUID
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-Ops-Step-Up-Challenge", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-Ops-Step-Up-Challenge", valueList[0], &XOpsStepUpChallenge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+			return
+		}
+
+		params.XOpsStepUpChallenge = XOpsStepUpChallenge
+
+	} else {
+		err := fmt.Errorf("Header parameter X-Ops-Step-Up-Challenge is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "X-Ops-Step-Up-Challenge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EndNotificationSilence(w, r, silenceId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -21617,6 +22282,30 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		r.Post(options.BaseURL+"/api/v1/admin/notification-deliveries/{deliveryId}:retry", wrapper.RetryNotificationDelivery)
 	})
 	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/admin/silences", wrapper.GetNotificationSilences)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/admin/silences", wrapper.CreateNotificationSilence)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v1/admin/silences/{silenceId}", wrapper.UpdateNotificationSilence)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/admin/silences/{silenceId}:end", wrapper.EndNotificationSilence)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/admin/alert-rule-links", wrapper.GetNotificationRuleLinks)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/admin/alert-rule-links", wrapper.CreateNotificationRuleLink)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v1/admin/alert-rule-links/{ruleId}", wrapper.UpdateNotificationRuleLink)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/admin/notification-suppressions", wrapper.GetNotificationSuppressions)
+	})
+	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v1/admin/model-connection-tests/{testId}", wrapper.GetModelConnectionTest)
 	})
 	r.Group(func(r chi.Router) {
@@ -22016,6 +22705,139 @@ type DismissActionPlandefaultJSONResponse struct {
 }
 
 func (response DismissActionPlandefaultJSONResponse) VisitDismissActionPlanResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationRuleLinksRequestObject struct {
+}
+
+type GetNotificationRuleLinksResponseObject interface {
+	VisitGetNotificationRuleLinksResponse(w http.ResponseWriter) error
+}
+
+type GetNotificationRuleLinks200JSONResponse PageEnvelope
+
+func (response GetNotificationRuleLinks200JSONResponse) VisitGetNotificationRuleLinksResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationRuleLinksdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetNotificationRuleLinksdefaultJSONResponse) VisitGetNotificationRuleLinksResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateNotificationRuleLinkRequestObject struct {
+	Params CreateNotificationRuleLinkParams
+	Body   *CreateNotificationRuleLinkJSONRequestBody
+}
+
+type CreateNotificationRuleLinkResponseObject interface {
+	VisitCreateNotificationRuleLinkResponse(w http.ResponseWriter) error
+}
+
+type CreateNotificationRuleLink201JSONResponse SuccessEnvelope
+
+func (response CreateNotificationRuleLink201JSONResponse) VisitCreateNotificationRuleLinkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateNotificationRuleLinkdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response CreateNotificationRuleLinkdefaultJSONResponse) VisitCreateNotificationRuleLinkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateNotificationRuleLinkRequestObject struct {
+	RuleId openapi_types.UUID `json:"ruleId"`
+	Params UpdateNotificationRuleLinkParams
+	Body   *UpdateNotificationRuleLinkJSONRequestBody
+}
+
+type UpdateNotificationRuleLinkResponseObject interface {
+	VisitUpdateNotificationRuleLinkResponse(w http.ResponseWriter) error
+}
+
+type UpdateNotificationRuleLink200JSONResponse SuccessEnvelope
+
+func (response UpdateNotificationRuleLink200JSONResponse) VisitUpdateNotificationRuleLinkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateNotificationRuleLink409JSONResponse ErrorEnvelope
+
+func (response UpdateNotificationRuleLink409JSONResponse) VisitUpdateNotificationRuleLinkResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateNotificationRuleLinkdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response UpdateNotificationRuleLinkdefaultJSONResponse) VisitUpdateNotificationRuleLinkResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
@@ -22903,6 +23725,45 @@ func (response CreateNotificationRoutedefaultJSONResponse) VisitCreateNotificati
 	return err
 }
 
+type GetNotificationSuppressionsRequestObject struct {
+	Params GetNotificationSuppressionsParams
+}
+
+type GetNotificationSuppressionsResponseObject interface {
+	VisitGetNotificationSuppressionsResponse(w http.ResponseWriter) error
+}
+
+type GetNotificationSuppressions200JSONResponse PageEnvelope
+
+func (response GetNotificationSuppressions200JSONResponse) VisitGetNotificationSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationSuppressionsdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetNotificationSuppressionsdefaultJSONResponse) VisitGetNotificationSuppressionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetPolicyBundlesRequestObject struct {
 	Params GetPolicyBundlesParams
 }
@@ -23372,6 +24233,194 @@ type SetOperatorRoleBindingStatusdefaultJSONResponse struct {
 }
 
 func (response SetOperatorRoleBindingStatusdefaultJSONResponse) VisitSetOperatorRoleBindingStatusResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationSilencesRequestObject struct {
+}
+
+type GetNotificationSilencesResponseObject interface {
+	VisitGetNotificationSilencesResponse(w http.ResponseWriter) error
+}
+
+type GetNotificationSilences200JSONResponse PageEnvelope
+
+func (response GetNotificationSilences200JSONResponse) VisitGetNotificationSilencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetNotificationSilencesdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GetNotificationSilencesdefaultJSONResponse) VisitGetNotificationSilencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateNotificationSilenceRequestObject struct {
+	Params CreateNotificationSilenceParams
+	Body   *CreateNotificationSilenceJSONRequestBody
+}
+
+type CreateNotificationSilenceResponseObject interface {
+	VisitCreateNotificationSilenceResponse(w http.ResponseWriter) error
+}
+
+type CreateNotificationSilence201JSONResponse SuccessEnvelope
+
+func (response CreateNotificationSilence201JSONResponse) VisitCreateNotificationSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateNotificationSilencedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response CreateNotificationSilencedefaultJSONResponse) VisitCreateNotificationSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateNotificationSilenceRequestObject struct {
+	SilenceId openapi_types.UUID `json:"silenceId"`
+	Params    UpdateNotificationSilenceParams
+	Body      *UpdateNotificationSilenceJSONRequestBody
+}
+
+type UpdateNotificationSilenceResponseObject interface {
+	VisitUpdateNotificationSilenceResponse(w http.ResponseWriter) error
+}
+
+type UpdateNotificationSilence200JSONResponse SuccessEnvelope
+
+func (response UpdateNotificationSilence200JSONResponse) VisitUpdateNotificationSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateNotificationSilence409JSONResponse ErrorEnvelope
+
+func (response UpdateNotificationSilence409JSONResponse) VisitUpdateNotificationSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateNotificationSilencedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response UpdateNotificationSilencedefaultJSONResponse) VisitUpdateNotificationSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EndNotificationSilenceRequestObject struct {
+	SilenceId openapi_types.UUID `json:"silenceId"`
+	Params    EndNotificationSilenceParams
+	Body      *EndNotificationSilenceJSONRequestBody
+}
+
+type EndNotificationSilenceResponseObject interface {
+	VisitEndNotificationSilenceResponse(w http.ResponseWriter) error
+}
+
+type EndNotificationSilence200JSONResponse SuccessEnvelope
+
+func (response EndNotificationSilence200JSONResponse) VisitEndNotificationSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EndNotificationSilence409JSONResponse ErrorEnvelope
+
+func (response EndNotificationSilence409JSONResponse) VisitEndNotificationSilenceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type EndNotificationSilencedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response EndNotificationSilencedefaultJSONResponse) VisitEndNotificationSilenceResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
@@ -28329,6 +29378,15 @@ type StrictServerInterface interface {
 	// DismissActionPlan dismissActionPlan
 	// (POST /api/v1/action-plans/{actionPlanId}:dismiss)
 	DismissActionPlan(ctx context.Context, request DismissActionPlanRequestObject) (DismissActionPlanResponseObject, error)
+
+	// (GET /api/v1/admin/alert-rule-links)
+	GetNotificationRuleLinks(ctx context.Context, request GetNotificationRuleLinksRequestObject) (GetNotificationRuleLinksResponseObject, error)
+
+	// (POST /api/v1/admin/alert-rule-links)
+	CreateNotificationRuleLink(ctx context.Context, request CreateNotificationRuleLinkRequestObject) (CreateNotificationRuleLinkResponseObject, error)
+
+	// (PATCH /api/v1/admin/alert-rule-links/{ruleId})
+	UpdateNotificationRuleLink(ctx context.Context, request UpdateNotificationRuleLinkRequestObject) (UpdateNotificationRuleLinkResponseObject, error)
 	// GetClusters getClusters
 	// (GET /api/v1/admin/clusters)
 	GetClusters(ctx context.Context, request GetClustersRequestObject) (GetClustersResponseObject, error)
@@ -28392,6 +29450,9 @@ type StrictServerInterface interface {
 
 	// (POST /api/v1/admin/notification-routes)
 	CreateNotificationRoute(ctx context.Context, request CreateNotificationRouteRequestObject) (CreateNotificationRouteResponseObject, error)
+
+	// (GET /api/v1/admin/notification-suppressions)
+	GetNotificationSuppressions(ctx context.Context, request GetNotificationSuppressionsRequestObject) (GetNotificationSuppressionsResponseObject, error)
 	// GetPolicyBundles getPolicyBundles
 	// (GET /api/v1/admin/policy-bundles)
 	GetPolicyBundles(ctx context.Context, request GetPolicyBundlesRequestObject) (GetPolicyBundlesResponseObject, error)
@@ -28428,6 +29489,18 @@ type StrictServerInterface interface {
 	// SetOperatorRoleBindingStatus Revoke or restore an operator binding while preserving its exact identity and scopes.
 	// (PATCH /api/v1/admin/role-bindings/{bindingId}/status)
 	SetOperatorRoleBindingStatus(ctx context.Context, request SetOperatorRoleBindingStatusRequestObject) (SetOperatorRoleBindingStatusResponseObject, error)
+
+	// (GET /api/v1/admin/silences)
+	GetNotificationSilences(ctx context.Context, request GetNotificationSilencesRequestObject) (GetNotificationSilencesResponseObject, error)
+
+	// (POST /api/v1/admin/silences)
+	CreateNotificationSilence(ctx context.Context, request CreateNotificationSilenceRequestObject) (CreateNotificationSilenceResponseObject, error)
+
+	// (PATCH /api/v1/admin/silences/{silenceId})
+	UpdateNotificationSilence(ctx context.Context, request UpdateNotificationSilenceRequestObject) (UpdateNotificationSilenceResponseObject, error)
+
+	// (POST /api/v1/admin/silences/{silenceId}:end)
+	EndNotificationSilence(ctx context.Context, request EndNotificationSilenceRequestObject) (EndNotificationSilenceResponseObject, error)
 	// GetSourceRegistrations getSourceRegistrations
 	// (GET /api/v1/admin/source-registrations)
 	GetSourceRegistrations(ctx context.Context, request GetSourceRegistrationsRequestObject) (GetSourceRegistrationsResponseObject, error)
@@ -28942,6 +30015,97 @@ func (sh *strictHandler) DismissActionPlan(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(DismissActionPlanResponseObject); ok {
 		if err := validResponse.VisitDismissActionPlanResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetNotificationRuleLinks operation middleware
+func (sh *strictHandler) GetNotificationRuleLinks(w http.ResponseWriter, r *http.Request) {
+	var request GetNotificationRuleLinksRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetNotificationRuleLinks(ctx, request.(GetNotificationRuleLinksRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetNotificationRuleLinks")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetNotificationRuleLinksResponseObject); ok {
+		if err := validResponse.VisitGetNotificationRuleLinksResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateNotificationRuleLink operation middleware
+func (sh *strictHandler) CreateNotificationRuleLink(w http.ResponseWriter, r *http.Request, params CreateNotificationRuleLinkParams) {
+	var request CreateNotificationRuleLinkRequestObject
+
+	request.Params = params
+
+	var body CreateNotificationRuleLinkJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateNotificationRuleLink(ctx, request.(CreateNotificationRuleLinkRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateNotificationRuleLink")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateNotificationRuleLinkResponseObject); ok {
+		if err := validResponse.VisitCreateNotificationRuleLinkResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateNotificationRuleLink operation middleware
+func (sh *strictHandler) UpdateNotificationRuleLink(w http.ResponseWriter, r *http.Request, ruleId openapi_types.UUID, params UpdateNotificationRuleLinkParams) {
+	var request UpdateNotificationRuleLinkRequestObject
+
+	request.RuleId = ruleId
+	request.Params = params
+
+	var body UpdateNotificationRuleLinkJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateNotificationRuleLink(ctx, request.(UpdateNotificationRuleLinkRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateNotificationRuleLink")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateNotificationRuleLinkResponseObject); ok {
+		if err := validResponse.VisitUpdateNotificationRuleLinkResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -29568,6 +30732,32 @@ func (sh *strictHandler) CreateNotificationRoute(w http.ResponseWriter, r *http.
 	}
 }
 
+// GetNotificationSuppressions operation middleware
+func (sh *strictHandler) GetNotificationSuppressions(w http.ResponseWriter, r *http.Request, params GetNotificationSuppressionsParams) {
+	var request GetNotificationSuppressionsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetNotificationSuppressions(ctx, request.(GetNotificationSuppressionsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetNotificationSuppressions")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetNotificationSuppressionsResponseObject); ok {
+		if err := validResponse.VisitGetNotificationSuppressionsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetPolicyBundles operation middleware
 func (sh *strictHandler) GetPolicyBundles(w http.ResponseWriter, r *http.Request, params GetPolicyBundlesParams) {
 	var request GetPolicyBundlesRequestObject
@@ -29933,6 +31123,131 @@ func (sh *strictHandler) SetOperatorRoleBindingStatus(w http.ResponseWriter, r *
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(SetOperatorRoleBindingStatusResponseObject); ok {
 		if err := validResponse.VisitSetOperatorRoleBindingStatusResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetNotificationSilences operation middleware
+func (sh *strictHandler) GetNotificationSilences(w http.ResponseWriter, r *http.Request) {
+	var request GetNotificationSilencesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetNotificationSilences(ctx, request.(GetNotificationSilencesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetNotificationSilences")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetNotificationSilencesResponseObject); ok {
+		if err := validResponse.VisitGetNotificationSilencesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateNotificationSilence operation middleware
+func (sh *strictHandler) CreateNotificationSilence(w http.ResponseWriter, r *http.Request, params CreateNotificationSilenceParams) {
+	var request CreateNotificationSilenceRequestObject
+
+	request.Params = params
+
+	var body CreateNotificationSilenceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateNotificationSilence(ctx, request.(CreateNotificationSilenceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateNotificationSilence")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateNotificationSilenceResponseObject); ok {
+		if err := validResponse.VisitCreateNotificationSilenceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateNotificationSilence operation middleware
+func (sh *strictHandler) UpdateNotificationSilence(w http.ResponseWriter, r *http.Request, silenceId openapi_types.UUID, params UpdateNotificationSilenceParams) {
+	var request UpdateNotificationSilenceRequestObject
+
+	request.SilenceId = silenceId
+	request.Params = params
+
+	var body UpdateNotificationSilenceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateNotificationSilence(ctx, request.(UpdateNotificationSilenceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateNotificationSilence")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateNotificationSilenceResponseObject); ok {
+		if err := validResponse.VisitUpdateNotificationSilenceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// EndNotificationSilence operation middleware
+func (sh *strictHandler) EndNotificationSilence(w http.ResponseWriter, r *http.Request, silenceId openapi_types.UUID, params EndNotificationSilenceParams) {
+	var request EndNotificationSilenceRequestObject
+
+	request.SilenceId = silenceId
+	request.Params = params
+
+	var body EndNotificationSilenceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.EndNotificationSilence(ctx, request.(EndNotificationSilenceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "EndNotificationSilence")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(EndNotificationSilenceResponseObject); ok {
+		if err := validResponse.VisitEndNotificationSilenceResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
