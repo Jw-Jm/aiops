@@ -256,3 +256,16 @@ it("makes no resource request without an authorized cluster", async () => {
   await screen.findByText("没有可用的集群范围");
   expect(api.resources).not.toHaveBeenCalled();
 });
+
+it("clears cached neighbor identity after a denied reread", async()=>{
+ const client=new QueryClient({defaultOptions:{queries:{retry:false}}});
+ render(<QueryClientProvider client={client}><MemoryRouter initialEntries={["/resources/topology?clusterUid=cluster-a"]}><TopologyPage/></MemoryRouter></QueryClientProvider>);
+ await screen.findByTestId("real-graph");
+ fireEvent.click(screen.getByRole("button",{name:"查看根资源"}));
+ await screen.findByText(node.stableId,{exact:true});
+ api.detail.mockRejectedValue(new ApiError(403,"FORBIDDEN","revoked"));
+ await act(async()=>{await client.invalidateQueries({queryKey:["topology-detail"]})});
+ await waitFor(()=>expect(api.detail).toHaveBeenCalledTimes(2));
+ expect(screen.queryByText(node.stableId,{exact:true})).toBeNull();
+ expect(screen.getByText("没有此范围的访问权限")).toBeInTheDocument();
+});

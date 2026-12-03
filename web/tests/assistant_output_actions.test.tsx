@@ -718,6 +718,8 @@ it("reads the turn before copying a diagnosis without query references and refus
   expect(remove).toHaveBeenCalledWith({
     queryKey: ["assistant", expect.stringContaining("tenant-fixture")],
   });
+  // Wait for the first action to release its lock before starting export.
+  await waitFor(() => expect(screen.getByText("导出结果").closest("button")).not.toHaveClass("ant-btn-loading"));
   // The export of the same refused turn downloads nothing.
   fireEvent.click(screen.getByText("导出结果"));
   await waitFor(() => expect(getAssistantTurn).toHaveBeenCalledTimes(2));

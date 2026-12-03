@@ -1,7 +1,9 @@
+import "./resource-layers.css";
 import "../features/business-services/resource-catalog.css";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Input, Select, Button, Space, type InputRef } from "antd";
+import { Note } from "../components/v12/primitives";
 import { DataTable as Table } from "../components/v12/primitives";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -649,6 +651,7 @@ function ResourceCatalog() {
       <V12Modal
         open={comparisonIds.length > 0 && !query.isError && !invalid}
         title="资源对比"
+        rootClassName="v12-resource-comparison-layer"
         width={920}
         onClose={() => setComparisonIds([])}
       >
@@ -728,42 +731,15 @@ function ResourceCatalog() {
       <V12Drawer
         open={!!selected && !invalid && !query.isError}
         title={selected?.name || "资源速览"}
+        rootClassName="v12-resource-quick-layer"
         onClose={() => setSelected(undefined)}
         footer={
           shownDetail && !detail.isError && !detail.isFetching ? (
-            <Space>
-              <AskAssistantEntry
-                entry={{
-                  clusterUid: cluster,
-                  canonicalId: shownDetail.canonicalId,
-                  mode: "troubleshoot",
-                }}
-                label="发起排查"
-                primary
-              />
-              <Link
-                to={
-                  "/resources/detail?" +
-                  new URLSearchParams({
-                    clusterUid: cluster,
-                    canonicalId: shownDetail.canonicalId,
-                  })
-                }
-              >
-                进入资源详情
-              </Link>
-              <Link
-                to={
-                  "/resources/topology?" +
-                  new URLSearchParams({
-                    clusterUid: cluster,
-                    canonicalId: shownDetail.canonicalId,
-                  })
-                }
-              >
-                查看关系
-              </Link>
-            </Space>
+            <div className="v12-layer-footer">
+              <Link to={"/resources/detail?"+new URLSearchParams({clusterUid:cluster,canonicalId:shownDetail.canonicalId})}><Button type="primary">进入资源详情</Button></Link>
+              <AskAssistantEntry entry={{clusterUid:cluster,canonicalId:shownDetail.canonicalId,mode:"troubleshoot"}} label="发起排查"/>
+              <Link to={"/resources/topology?"+new URLSearchParams({clusterUid:cluster,canonicalId:shownDetail.canonicalId})}><Button>查看关系</Button></Link>
+            </div>
           ) : null
         }
       >
@@ -775,10 +751,19 @@ function ResourceCatalog() {
         >
           {shownDetail && (
             <>
-              <Status value={shownDetail.attributes.health ?? "unknown"} />
-              <p>
-                {shownDetail.kind} · {shownDetail.namespace || "集群级资源"}
-              </p>
+              <div className="v12-resource-quick-tags"><Status value={shownDetail.attributes.health ?? "unknown"}/><span className="v12-tag">{shownDetail.kind}</span></div>
+              <div className="v12-resource-quick-rule"/>
+              <dl className="v12-key-values">
+                <div><dt>所属集群</dt><dd>{clusterName}</dd></div>
+                <div><dt>命名空间</dt><dd>{shownDetail.namespace||"集群级资源"}</dd></div>
+                {shownDetail.attributes.summary != null && <div><dt>状态摘要</dt><dd>{String(shownDetail.attributes.summary)}</dd></div>}
+                <div><dt>资源 UID</dt><dd><span className="v12-mono">{shownDetail.stableId}</span></dd></div>
+                <div><dt>唯一资源标识</dt><dd><span className="v12-mono">{shownDetail.canonicalId}</span></dd></div>
+                <div><dt>数据来源</dt><dd>{shownDetail.sourceRefs.join(" / ")}</dd></div>
+                <div><dt>最近观测</dt><dd>{displayTime(shownDetail.lastObservedAt)}</dd></div>
+              </dl>
+              <div className="v12-resource-quick-note"><Note>资源关系表示关联与依赖，不能单独证明因果。</Note></div>
+              <details className="v12-resource-quick-extra"><summary>查看安全投影元数据</summary>
               <Details
                 value={{
                   clusterUid: shownDetail.scope,
@@ -791,6 +776,7 @@ function ResourceCatalog() {
                   labels: shownDetail.labels,
                 }}
               />
+              </details>
             </>
           )}
         </QueryState>

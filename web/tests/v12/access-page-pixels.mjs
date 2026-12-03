@@ -22,10 +22,8 @@ const lock = JSON.parse(
   await readFile(join(sourceRoot, "reference-lock.json"), "utf8"),
 );
 const referenceFiles = Object.keys(lock.sha256).map((f) => join(sourceRoot, f));
-referenceFiles.push(
-  join(root, "web/tests/v12/page-visual-reference/Shell.tsx"),
-  join(root, "web/tests/v12/page-visual-reference/design.css"),
-);
+const shellLock = JSON.parse(await readFile(join(root,"web/tests/v12/page-visual-reference/baseline.json"),"utf8"));
+referenceFiles.push(...Object.keys(shellLock.sourceSHA256).map(name=>join(root,"web/tests/v12/page-visual-reference",name)));
 const hashes = async () =>
   Object.fromEntries(
     await Promise.all(
@@ -52,9 +50,6 @@ for (const [file, hash] of Object.entries(baseline.sourceHashes))
 for (const [file, hash] of Object.entries(lock.sha256))
   assert.equal(before[join(sourceRoot, file)], hash, "reference lock drift");
 const shellRoot = join(root, "web/tests/v12/page-visual-reference");
-const shellLock = JSON.parse(
-  await readFile(join(shellRoot, "baseline.json"), "utf8"),
-);
 for (const [file, hash] of Object.entries(shellLock.sourceSHA256))
   assert.equal(
     before[join(shellRoot, file)],
@@ -106,6 +101,7 @@ const browser = await chromium.launch({
   headless: true,
   args: [
     "--force-color-profile=srgb",
+    "--disable-gpu",
     "--disable-partial-raster",
     "--run-all-compositor-stages-before-draw",
     "--num-raster-threads=1",
@@ -144,6 +140,7 @@ const report = {
       "blur activeElement after settling; keyboard behavior checked separately",
     args: [
       "--force-color-profile=srgb",
+    "--disable-gpu",
       "--disable-partial-raster",
       "--run-all-compositor-stages-before-draw",
       "--num-raster-threads=1",

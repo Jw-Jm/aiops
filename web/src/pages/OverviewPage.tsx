@@ -8,7 +8,7 @@ import { checked, requestOptions } from "../api/client";
 import { PageHeading } from "../components/PageHeading";
 import { QueryState } from "../components/QueryState";
 import { EnvelopeMeta } from "../components/EnvelopeMeta";
-import { record, text, list, displayTime } from "../components/data";
+import { record, text, list, displayTime, publicValue } from "../components/data";
 import { StatusPill, Note } from "../components/v12/primitives";
 import { V12Drawer } from "../components/v12/Layer";
 import { AlertLinkDialog } from "../features/collab/AlertLinkDialog";
@@ -119,7 +119,7 @@ export function OverviewPage() {
         getFindings({ clusterUid: cluster, limit: 50 }, requestOptions(signal)),
       ),
   });
-  const findingRows = list(record(record(findings.data).data).data).map(
+  const findingRows = list(record(findings.data).data).map(
     record,
   );
   const firingRows = findingRows.filter(
@@ -223,7 +223,7 @@ export function OverviewPage() {
                         <Link className="link" to={href}>{text(incident.title) || id}</Link>
                       </strong>
                       <div className="v12-overview-meta">
-                        {[id, text(incident.resourceName)].filter(Boolean).join(" · ")}
+                        {id}{incident.resourceName ? <> · {String(incident.resourceName)}</> : null}
                       </div>
                     </td>
                     <td>
@@ -370,7 +370,7 @@ export function OverviewPage() {
         rootClassName="v12-overview-layer"
         footer={
           alert ? (
-            <Space wrap>
+            <div className="v12-layer-footer">
               <Button type="primary" onClick={() => navigate("/events/incidents/" + encodeURIComponent(text(alert.incidentId)) + "?clusterUid=" + encodeURIComponent(cluster))}>
                 进入关联故障
               </Button>
@@ -387,7 +387,7 @@ export function OverviewPage() {
               >
                 关联 / 纠正故障
               </Button>
-            </Space>
+            </div>
           ) : null
         }
       >
@@ -405,7 +405,7 @@ export function OverviewPage() {
                   key={key}
                   role="tab"
                   aria-selected={tab === key}
-                  className={tab === key ? "active" : ""}
+                  className={"tab"+(tab === key ? " active" : "")}
                   onClick={() => setTab(key)}
                 >
                   {labelText}
@@ -446,7 +446,7 @@ export function OverviewPage() {
               </div>
             ) : null}
             {tab === "raw" ? (
-              <pre className="v12-overview-code">{JSON.stringify(alert, null, 2)}</pre>
+              <pre className="v12-overview-code">{JSON.stringify(publicValue(alert), null, 2)}</pre>
             ) : null}
           </div>
         ) : null}
@@ -477,7 +477,7 @@ function SummaryRow({
     queryFn: ({ signal }) =>
       checked(getOverview({ clusterUid }, requestOptions(signal))),
   });
-  const counts = record(record(record(summary.data).data).data).counts;
+  const counts = record(record(summary.data).data).counts;
   const value = (key: string) => {
     const v = record(counts)[key];
     return v === null || v === undefined ? "未知" : text(v);

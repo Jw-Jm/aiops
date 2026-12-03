@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button, Input, Select } from "antd";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { linkIncidentAlerts } from "../../api/collab";
@@ -24,6 +24,7 @@ export function AlertLinkDialog({
   onClose: () => void;
 }) {
   const client = useQueryClient();
+  const formId = useId();
   const [target, setTarget] = useState<string | undefined>(undefined);
   const [reason, setReason] = useState("");
   const [reviewed, setReviewed] = useState(false);
@@ -98,13 +99,14 @@ export function AlertLinkDialog({
       footer={
         <div className="v12-layer-footer">
           <Button onClick={onClose}>取消</Button>
-          <Button type="primary" htmlType="submit" form="v12-alert-link-form" disabled={link.isPending} loading={link.isPending}>
+          <Button type="primary" htmlType="submit" form={formId} disabled={link.isPending} loading={link.isPending}>
             保存关联
           </Button>
         </div>
       }
     >
       <form
+        id={formId}
         onSubmit={(e) => {
           e.preventDefault();
           if (!target || !reason.trim() || !reviewed) {

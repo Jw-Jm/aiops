@@ -12,6 +12,7 @@ vi.mock("../src/auth/AuthProvider", () => ({
   }),
 }));
 vi.mock("../src/api/generated/platform", () => ({
+  getFindings: vi.fn(async () => ({ status: 200, headers: new Headers(), data: { data: [], meta: {} } })),
   getOverview: vi.fn(async () => ({
     status: 200,
     headers: new Headers(),
@@ -53,6 +54,13 @@ vi.mock("../src/api/generated/platform", () => ({
     },
   })),
 }));
+it("renders the findings page envelope without dropping current firing rows", async () => {
+  setCredentials("test-token");
+  const { getFindings } = await import("../src/api/generated/platform");
+  vi.mocked(getFindings).mockResolvedValueOnce({status: 200, headers: new Headers(), data: {data: [{findingId:"finding-real",resourceName:"真实告警Pod",normalizedSymptom:"持续重启",lifecycleState:"firing",namespace:"apps",sourceRegistrationId:"source-real",severity:"warning"}],meta:{}}} as never);
+  render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><MemoryRouter><OverviewPage/></MemoryRouter></QueryClientProvider>);
+  expect(await screen.findByText("真实告警Pod 持续重启")).toBeVisible();
+});
 it("renders partial source, long real fields and cursor pagination", async () => {
   setCredentials("test-token");
   render(

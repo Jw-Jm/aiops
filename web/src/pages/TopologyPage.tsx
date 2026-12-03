@@ -153,9 +153,9 @@ function TopologyWorkspace({
       : base;
   };
   const result = !root.isError && !neighbors.isError ? graph : undefined;
-  const shownDetail = detail.data?.data.nodes.find(
+  const shownDetail = !detail.isError && !detail.isFetching ? detail.data?.data.nodes.find(
     (node) => node.canonicalId === selected?.canonicalId,
-  );
+  ) : undefined;
   // 每个邻居的边类型：关系说明的依据；多条边取第一条真实观测。
   const edgeKind = (canonicalId: string) =>
     graph?.edges.find(
@@ -328,6 +328,7 @@ function TopologyWorkspace({
                     <TopologySvg
                       key={rootId + ":" + depth}
                       nodes={result.nodes}
+                      edges={result.edges}
                       rootId={rootId}
                       select={setSelected}
                     />

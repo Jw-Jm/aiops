@@ -1,9 +1,10 @@
 import { useState } from "react";
-import type { ResourceEntityV2 } from "../../api/generated/models";
+import type { ResourceEntityV2, ResourceGraphV2 } from "../../api/generated/models";
 
-// Deterministic SVG rendering of the neighbour star graph. Geometry is frozen
+// Deterministic SVG rendering of the authorized graph. Base geometry is frozen
 // V1.2 prototype geometry (176x58 node boxes, root centre (400,170), fixed
-// slots, straight centre-to-centre edges, 800x350 viewBox): identical input
+// slots, straight centre-to-centre edges, 800x350 base viewBox; extra nodes
+// extend in four-node bands): identical input
 // always produces identical pixels, unlike a force-directed canvas layout.
 const WIDTH = 800;
 const HEIGHT = 350;
@@ -15,22 +16,32 @@ const SLOTS: [number, number][] = [
   [180, 265],
   [620, 265],
 ];
+// Frozen prototype slot assignment for the neighbour order the list renders.
+const SLOT_OF_ROW = [0, 2, 1, 3];
 
 export function TopologySvg({
   nodes,
   rootId,
+  edges,
   select,
 }: {
   nodes: ResourceEntityV2[];
   rootId: string;
+  edges: ResourceGraphV2["edges"];
   select: (node: ResourceEntityV2) => void;
 }) {
   const [transform, setTransform] = useState("translate(0,0) scale(1)");
-  const rows = nodes.slice(0, 1 + SLOTS.length);
-  const slots = rows
-    .slice(1)
-    .map((_, index) => SLOTS[index % SLOTS.length]);
-  const points = [ROOT, ...slots];
+  const root = nodes.find((node) => node.canonicalId === rootId);
+  const neighbors = nodes.filter((node) => node.canonicalId !== rootId);
+  const rows = root ? [root, ...neighbors] : neighbors;
+  const points = rows.map((node, index): [number, number] => {
+    if (node.canonicalId === rootId) return ROOT;
+    const neighborIndex = root ? index - 1 : index;
+    const [x, y] = SLOTS[SLOT_OF_ROW[neighborIndex % SLOTS.length]];
+    return [x, y + Math.floor(neighborIndex / SLOTS.length) * 390];
+  });
+  const positions = new Map(rows.map((node, index) => [node.canonicalId, points[index]]));
+  const height = Math.max(HEIGHT, ...points.map(([, y]) => y + 85));
   const label = (health: unknown) =>
     health === "normal" ? "正常" : health === "abnormal" ? "异常" : "未知";
   const zoom = (factor: number) => {
@@ -52,19 +63,17 @@ export function TopologySvg({
         </button>
       </div>
       <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={`0 0 ${WIDTH} ${height}`}
+        style={{ height }}
         role="img"
         aria-label="当前集群资源关系图，点击节点查看详情"
       >
         <g transform={transform}>
-          {slots.map(([x, y], index) => (
-            <path
-              key={index}
-              d={`M${ROOT[0]} ${ROOT[1]} L${x} ${y}`}
-              stroke="#d6d7e8"
-              strokeWidth={1.5}
-            />
-          ))}
+          {edges.map((edge, index) => {
+            const from = positions.get(edge.from), to = positions.get(edge.to);
+            if (!from || !to) return null;
+            return <path key={index} d={`M${from[0]} ${from[1]} L${to[0]} ${to[1]}`} stroke="#d6d7e8" strokeWidth={1.5} />;
+          })}
           {rows.map((node, index) => {
             const [x, y] = points[index];
             const selected = node.canonicalId === rootId;

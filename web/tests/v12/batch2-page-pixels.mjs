@@ -1,6 +1,8 @@
+import {findingRow as declaredFindingRow} from "./overview-security-reference/finding-data.mjs";
 // Batch-2 page pixel driver: production router + explicit visual protocol
 // fixture vs independently authored static references. Not a login, live
 // source or API acceptance environment; unknown endpoints fail closed.
+import { pageVisualFixture as catalogData } from "./page-visual-data.mjs";
 import { chromium } from "@playwright/test";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -33,9 +35,10 @@ const ALL = {
   SL004: ["SL-004", "overview"],
   SL118: ["SL-118", "overview"],
 };
+for (const id of ["SL-008","SL-043","SL-096","SL-098","SL-125","SL-298","SL-328","SL-433"]) ALL[id.replace("-","")]=[id,"resources"];
 const order = statesArg
   ? statesArg.split(",")
-  : ["SL009", "SL126", "SL127"];
+  : Object.keys(ALL);
 await mkdir(output, { recursive: true });
 const original =
   "/Users/mssc/Documents/Code/ops/ui-handoff/ops-platform-v1.2-20261020";
@@ -61,8 +64,7 @@ const referenceFiles = Object.keys(lock.sha256).map((f) =>
   join(root, "web/tests/v12/topology-security-reference", f),
 );
 referenceFiles.push(
-  join(root, "web/tests/v12/page-visual-reference/Shell.tsx"),
-  join(root, "web/tests/v12/page-visual-reference/design.css"),
+  ...Object.keys(shellLock.sourceSHA256).map(name=>join(root,"web/tests/v12/page-visual-reference",name)),
 );
 const hashes = async () =>
   Object.fromEntries(
@@ -89,6 +91,12 @@ for (const file of Object.keys(overviewBaseline.sourceHashes))
 const overviewData = JSON.parse(await readFile(join(overviewDir, "data.json"), "utf8"));
 for (const file of Object.keys(baseline.sourceHashes))
   referenceFiles.push(join(original, file));
+const resourceDir=join(root,"web/tests/v12/resources-security-reference");
+const resourceLock=JSON.parse(await readFile(join(resourceDir,"reference-lock.json"),"utf8"));
+const resourceBaseline=JSON.parse(await readFile(join(resourceDir,"baseline.json"),"utf8"));
+for(const name of Object.keys(resourceLock.sha256))referenceFiles.push(join(resourceDir,name));
+for(const name of Object.keys(resourceBaseline.originalSourceSHA256))referenceFiles.push(join(original,name));
+referenceFiles.push(join(root,"web/tests/v12/page-visual-data.mjs"),join(root,"web/tests/v12/ownership-security-reference/fixture.ts"),join(root,"web/tests/v12/ownership-security-reference/catalog.css"));
 const before = await hashes();
 for (const [file, hash] of Object.entries(baseline.sourceHashes))
   assert.equal(before[join(original, file)], hash, "Frozen original drift");
@@ -101,10 +109,12 @@ for (const [file, hash] of Object.entries(shellLock.sourceSHA256))
     "Shared shell lock drift",
   );
 
+for(const [name,hash] of Object.entries(resourceLock.sha256))assert.equal(before[join(resourceDir,name)],hash,"resource reference drift");
 const productDist = join(root, "web/dist");
 const referenceDists = {
   topology: "/tmp/ops-topology-reference-dist",
   overview: "/tmp/ops-overview-reference-dist",
+  resources: "/tmp/ops-resources-reference-dist",
 };
 const mime = {
   ".html": "text/html",
@@ -126,6 +136,8 @@ const server = createServer(async (req, res) => {
     } else if (path.startsWith("/__overview_reference/")) {
       base = referenceDists.overview;
       relative = path.slice("/__overview_reference/".length);
+    } else if (path.startsWith("/__resources_reference/")) {
+      base=referenceDists.resources;relative=path.slice("/__resources_reference/".length);
     } else if (path.startsWith("/__original/")) {
       base = original;
       relative = path.slice("/__original/".length);
@@ -156,6 +168,7 @@ const browser = await chromium.launch({
   headless: true,
   args: [
     "--force-color-profile=srgb",
+    "--disable-gpu",
     "--disable-partial-raster",
     "--run-all-compositor-stages-before-draw",
     "--num-raster-threads=1",
@@ -172,7 +185,8 @@ const context = await browser.newContext({
 context.setDefaultTimeout(8000);
 const FAMILY_BASELINE = {
   topology: "topology-security-visual-baseline/1.0.0",
-  overview: "overview-security-visual-baseline/1.0.0",
+  overview: "overview-security-visual-baseline/"+overviewBaseline.version,
+  resources:"resources-security-visual-baseline/"+resourceBaseline.version,
 };
 const report = {
   baselineVersion: FAMILY_BASELINE,
@@ -198,13 +212,15 @@ const report = {
       "blur activeElement after settling; keyboard behavior checked separately",
     args: [
       "--force-color-profile=srgb",
+    "--disable-gpu",
       "--disable-partial-raster",
       "--run-all-compositor-stages-before-draw",
       "--num-raster-threads=1",
       "--disable-threaded-scrolling",
     ],
+    viewportPreparation:"both sides scroll document to bottom then return all containers to zero before main capture",
     compositor:
-      ".v12-main,.ant-modal,.ant-modal-container,.ant-modal-mask{will-change:transform}",
+      ".v12-main,.ant-modal,.ant-modal-container,.ant-modal-mask,.ant-drawer-content,.ant-drawer .ant-btn,.ant-drawer .v12-note{will-change:transform}",
     stability:
       "first pair of byte-identical consecutive same-side screenshots, bounded at 6; preserves every unsettled frame; never compares sides during sampling",
   },
@@ -216,7 +232,7 @@ async function capture(page, file) {
       const style = document.createElement("style");
       style.id = "pixel-capture-compositor";
       style.textContent =
-        ".v12-main,.ant-modal,.ant-modal-container,.ant-modal-mask{will-change:transform}";
+        ".v12-main,.ant-modal,.ant-modal-container,.ant-modal-mask,.ant-drawer-content,.ant-drawer .ant-btn,.ant-drawer .v12-note{will-change:transform}";
       document.head.append(style);
     }
   });
@@ -404,39 +420,8 @@ const clusterEnvelope = (c) => ({
   status: "active",
   revision: 3,
 });
-const findingRow = (f) => ({
-  eventId: "visual-" + f.findingId,
-  idempotencyKey: "visual-" + f.findingId,
-  tenantId,
-  sourceRegistrationId: f.source,
-  clusterUid: f.namespace === "staging" ? "staging-north" : "prod-east",
-  resourceCanonicalId:
-    "k8s+v1://" + tenantId + "/prod-east/core/Pod/demo-east-1",
-  namespace: f.namespace,
-  ruleId: "visual-rule/v1",
-  ruleFamily: "pod",
-  normalizedSymptom: f.symptom,
-  occurrenceId: "visual-occ-1",
-  severity: f.severity,
-  schemaVersion: "finding-envelope/v2",
-  startsAt: f.startsAt,
-  observedAt: f.observedAt,
-  sourceSequence: 1,
-  timeReliable: true,
-  lifecycleState: f.state,
-  payload: {},
-  evidenceRefs: [],
-  findingId: f.findingId,
-  sourceFingerprint: "sha256:" + "a".repeat(64),
-  aggregateRevision: 1,
-  receivedAt: f.observedAt,
-  firstReceivedAt: f.observedAt,
-  sourceRevision: 3,
-  digest: "sha256:" + "b".repeat(64),
-  resourceName: f.resourceName,
-  title: f.title,
-  incidentId: f.incidentId,
-});
+
+const findingRow=(row)=>declaredFindingRow(row,tenantId);
 const overviewEnvelope = (clusterUid) => {
   const entry = overviewData.overview[clusterUid];
   return {
@@ -541,7 +526,24 @@ async function overviewFixture(page) {
     },
   });
 }
+const deniedResource=(id)=>["SL-096","SL-328","SL-433"].includes(id);
+async function resourcesFixture(page,id){return installPageVisualFixture(page,{
+ roles:deniedResource(id)?["platform_admin"]:["operator","platform_admin"],
+ handler:({method,path,url})=>{
+  if(method!=="GET")return undefined;
+  if(path==="/api/v1/resources"){
+   let rows=[catalogData.root,...catalogData.neighbors];
+   const ids=url.searchParams.getAll("canonicalIds").flatMap(x=>x.split(","));
+   if(ids.length)rows=rows.filter(n=>ids.includes(n.canonicalId));
+   if(url.searchParams.get("q"))rows=rows.filter(n=>n.name.includes(url.searchParams.get("q")));
+   if(url.searchParams.get("health"))rows=rows.filter(n=>n.attributes.health===url.searchParams.get("health"));
+   return {json:{...envelope(rows),meta:{nextCursor:null,freshness:"fresh",collectedAt:catalogData.identity.observedAt,partial:false,warnings:[],degradedSources:[],summary:{total:rows.length,filterOptions:{kinds:["Pod","Deployment","Node","Service","EndpointSlice"],namespaces:["commerce"],clusterScoped:true}}}}};
+  }
+  if(path==="/api/v1/resources/by-canonical-id")return {json:envelope(catalogData.graph)};
+ }
+})}
 const FAMILY = {
+ resources:{fixture:resourcesFixture,referencePrefix:"/__resources_reference/",route:(id)=>(deniedResource(id)?"/resources":"/resources?clusterUid=prod-east")+(id==="SL-298"?"&health=abnormal&assistantQueryResultId=019b0000-0000-7000-8000-000000000701&aiFrom=assistant&aiDataset=resources&aiCount=1&aiSnapshotAt=2026-12-02T01%3A40%3A00Z&aiScopeDigest=sha256%3Avisual":""),ready:(page,id)=>page.getByRole("heading",{name:deniedResource(id)?"访问范围受限":"资源目录",exact:true}).waitFor()},
   topology: {
     fixture: topologyFixture,
     referencePrefix: "/__topology_reference/",
@@ -558,6 +560,27 @@ const FAMILY = {
   },
 };
 async function reach(id, family, page) {
+  if(family==="resources"){
+    if(id==="SL-043"){
+      for(const node of [catalogData.root,catalogData.neighbors[0]])await page.getByRole("checkbox",{name:"选择 "+node.name+" · "+node.kind+" · "+(node.namespace||"集群级资源"),exact:true}).check();
+      await page.getByRole("button",{name:"对比资源",exact:true}).click();
+      await page.getByRole("dialog",{name:"资源对比"}).waitFor();
+    }
+    if(id==="SL-098"){
+      await page.getByLabel("搜索资源",{exact:true}).fill("没有匹配");
+      await page.getByRole("button",{name:/^筛\s*选$/}).click();
+      await page.getByText("当前筛选范围没有正式数据",{exact:true}).waitFor();
+    }
+    if(id==="SL-125"){
+      await page.getByRole("button",{name:"速览",exact:true}).first().click();
+      await page.getByRole("button",{name:"发起排查",exact:true}).waitFor();
+    }
+    if(id==="SL-328"||id==="SL-433"){
+      await page.getByRole("button",{name:"查看当前身份",exact:true}).click();
+      await page.getByText("可操作集群",{exact:true}).waitFor();
+      if(id==="SL-433")await page.getByRole("button",{name:"修改密码",exact:true}).click();
+    }
+  }
   if (id === "SL-097") {
     await page
       .getByRole("button", { name: "切换运行集群", exact: true })
@@ -588,11 +611,10 @@ async function reach(id, family, page) {
   }
   if (id === "SL-003" || id === "SL-004" || id === "SL-118") {
     await page.getByRole("button", { name: "我的账号", exact: true }).click();
-    await page.getByText(
-      id === "SL-003" ? "可操作集群" : "仅修改当前账号密码，不扩大角色与数据权限。",
-    ).waitFor();
+    await page.getByText("可操作集群").waitFor();
     if (id !== "SL-003") {
       await page.getByRole("button", { name: "修改密码", exact: true }).click();
+      await page.getByText("仅修改当前账号密码，不扩大角色与数据权限。").waitFor();
       if (id === "SL-118") {
         await page.getByLabel("密码", { exact: true }).fill("short");
         await page.getByRole("button", { name: "保存密码", exact: true }).click();
@@ -656,6 +678,7 @@ const geometry = (side) =>
         };
       }),
   );
+let activePage;
 try {
   for (const key of order) {
     const [id, familyName] = ALL[key];
@@ -663,6 +686,7 @@ try {
     const page = await context.newPage(),
       reference = await context.newPage(),
       originalPage = await context.newPage();
+    activePage=page;
     page.on("pageerror", (e) => report.errors.push({ id, error: e.message }));
     reference.on("pageerror", (e) =>
       report.errors.push({ id, side: "reference", error: e.message }),
@@ -675,9 +699,9 @@ try {
           error: "Reference attempted product API",
         });
     });
-    const mock = await family.fixture(page);
-    await page.goto(origin + family.route);
-    await family.ready(page);
+    const mock = await family.fixture(page,id);
+    await page.goto(origin + (typeof family.route==="function"?family.route(id):family.route));
+    await family.ready(page,id);
     await page.waitForTimeout(200);
     await reach(id, familyName, page);
     await reference.goto(
@@ -685,10 +709,27 @@ try {
     );
     await reference
       .getByRole("heading", {
-        name: familyName === "overview" ? "运行总览" : "关系拓扑",
+        name: familyName === "overview" ? "运行总览" : familyName === "resources" ? (deniedResource(id)?"访问范围受限":"资源目录") : "关系拓扑",
         exact: true,
       })
       .waitFor();
+    // Normalize fixed/sticky backdrop paint after opening a layer. Both pages
+    // traverse their document once, then capture the same unscrolled viewport.
+    for (const side of [page, reference]) {
+      await side.bringToFront();
+      await side.evaluate(()=>{document.scrollingElement.scrollTop=document.scrollingElement.scrollHeight});
+      await side.waitForTimeout(60);
+      await side.evaluate(() => {
+        const nodes = [document.scrollingElement, document.querySelector('.v12-main'), ...document.querySelectorAll('.ant-modal-body,.ant-drawer-body')].filter(Boolean);
+        nodes.forEach((node) => node.scrollTop = 0);
+      });
+      await side.waitForTimeout(60);
+    }
+    if(id==='SL-125') {
+      await page.waitForTimeout(500);await reference.waitForTimeout(500);
+      const inspect=side=>side.evaluate(()=>[...document.querySelectorAll('.v12-resource-quick-layer .ant-drawer-footer button,.v12-resource-quick-layer .v12-note,.v12-resource-quick-layer .v12-note svg')].map(n=>{const c=getComputedStyle(n);return {tag:n.tagName,text:n.textContent,rect:n.getBoundingClientRect().toJSON(),style:Object.fromEntries([...c].map(k=>[k,c.getPropertyValue(k)]))}}));
+      await writeFile(join(output,'SL-125-style-diagnostic.json'),JSON.stringify({product:await inspect(page),reference:await inspect(reference)},null,2));
+    }
     const product = id + "-product.png",
       expected = id + "-reference.png";
     await capture(page, product);
@@ -752,58 +793,13 @@ try {
       product,
       reference: id + "-original.png",
     });
-    if (id === "SL-009") {
-      const probe = () =>
-        page.evaluate(() => window.scrollY).then((v) => console.log("scroll-probe", v));
-      await probe();
-      await page.bringToFront();
-      await probe();
-      const again = await page.screenshot({ animations: "disabled" }),
-        first = await readFile(join(output, product));
-      if (!again.equals(first)) {
-        await writeFile(join(output, "repeat-unstable.png"), again);
-        const outline = await page.evaluate(() =>
-          [
-            ...document.querySelector(".v12-main-shell").children,
-          ].map((n) => ({
-            tag: n.tagName,
-            cls: String(n.className).slice(0, 60),
-            h: n.getBoundingClientRect().height,
-            text: (n.textContent || "").trim().slice(0, 40),
-          })),
-        );
-        const scrollInfo = await page.evaluate(() => ({
-          scrollY: window.scrollY,
-          docScrollTop: document.scrollingElement.scrollTop,
-          headerSticky: getComputedStyle(
-            document.querySelector(".v12-header"),
-          ).position,
-          focused: document.activeElement?.tagName,
-        }));
-        console.log("SCROLL", JSON.stringify(scrollInfo));
-        console.log("SHELL-CHILDREN", JSON.stringify(outline, null, 1));
-        const { execSync } = await import("node:child_process");
-        console.log(
-          execSync(
-            `python3 -c "from PIL import Image,ImageChops; a=Image.open('${join(output, product)}').convert('RGB'); b=Image.open('${join(output, 'repeat-unstable.png')}').convert('RGB'); d=ImageChops.difference(a,b); print('diffbbox', d.getbbox(), 'diffpixels', sum(1 for p in d.getdata() if p!=(0,0,0)))"`,
-          ).toString(),
-        );
-        throw new Error("Product capture unstable");
-      }
-      report.repeatCaptureIdentical = true;
-      const tag = await page.addStyleTag({
-        content:
-          ".v12-topology-card-head h2{color:#ff0000!important}",
-      });
-      await capture(page, "negative-product.png");
-      await tag.evaluate((n) => n.remove());
-      await capture(reference, "negative-reference.png");
-      report.negativeChecks.push({
-        name: "product-only-card-title-color",
-        product: "negative-product.png",
-        reference: "negative-reference.png",
-        goldenReference: expected,
-      });
+    if(report.states.length===0){
+      await capture(page,"repeat-product.png");
+      assert.ok((await readFile(join(output,"repeat-product.png"))).equals(await readFile(join(output,product))),"Product capture unstable");
+      report.repeatCaptureIdentical=true;
+      const tag=await page.addStyleTag({content:".v12-topology-card-head h2,.v12-overview-card-head h2,.v12-catalog-card-head h2{color:#ff0000!important}"});
+      await capture(page,"negative-product.png");await tag.evaluate(n=>n.remove());await capture(reference,"negative-reference.png");
+      report.negativeChecks.push({name:"product-only-card-title-color",product:"negative-product.png",reference:"negative-reference.png",goldenReference:expected});
     }
     if (id === "SL-126") {
       await page.bringToFront();
@@ -867,6 +863,13 @@ try {
     );
   }
   assert.equal(report.errors.length, 0);
+} catch(error) {
+  report.failure=String(error);
+  if(activePage && !activePage.isClosed()){
+    report.failurePage=await activePage.evaluate(()=>({url:location.href,headings:[...document.querySelectorAll('h1,h2')].map(n=>n.textContent),text:document.body.innerText.slice(-2500)}));
+    await activePage.screenshot({path:join(output,'failure-page.png'),animations:'disabled'});
+  }
+  throw error;
 } finally {
   report.referenceIntegrity.after = await hashes();
   await writeFile(
