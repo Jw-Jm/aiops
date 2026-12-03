@@ -1280,23 +1280,44 @@
 
 .v12-log-result-actions {display:flex;align-items:center;gap:10px;}
 
-/* SL-009: fixed prototype controls and graph surface; positions come from the real graph. */
-.v12-topology-toolbar { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--v12-line); }
-.v12-topology-toolbar label, .v12-topology-keyboard { display: flex; align-items: center; gap: 8px; font-size: 12px; }
-.v12-topology-toolbar select { max-width: 400px; }
-.v12-topology-modes { margin-left: auto; display: flex; padding: 3px; border-radius: 7px; background: #f0f1f7; }
-.v12-topology-modes button { border: 0; background: transparent; padding: 5px 12px; border-radius: 5px; color: var(--v12-muted); font-size: 12px; cursor: pointer; }
-.v12-topology-modes button.active { background: #fff; color: var(--v12-primary); box-shadow: 0 1px 4px #20263a14; }
-.v12-topology-result { padding: 18px; }
-.v12-topology-graph { position: relative; border: 1px solid var(--v12-line); border-radius: 8px; background: #fafbff; overflow: hidden; }
-.v12-topology-canvas { height: 350px; }
+/* SL-009/126/127: frozen V1.2 topology geometry (shared card/toolbar/segmented/
+   graph rules and live 1440x960 prototype measurements). Deterministic SVG. */
+.v12-scope-grow { flex: 1; }
+.v12-topology-page .v12-catalog-scope { display: flex; gap: 9px; align-items: center; color: #788196; font-size: 11px; margin-bottom: 20px; }
+.v12-topology-page .v12-catalog-scope > span:first-child { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 5px; background: #f1f3f8; color: #505a70; font-weight: 500; }
+.v12-topology-page .v12-catalog-scope i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.v12-topology-page .v12-catalog-scope code { color: #505a70; }
+.v12-topology-card { border: 1px solid #e8ebf2; background: #fff; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+.v12-topology-card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 20px; border-bottom: 1px solid #e8ebf2; min-height: 60px; }
+.v12-topology-card-head h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.65; }
+.v12-topology-toolbar { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid #e8ebf2; }
+.v12-topology-toolbar label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 19.8px; color: #505a70; }
+.v12-topology-toolbar select { max-width: 190px; height: 38px; font-size: 12px; color: #20263a; background: #fff; border: 1px solid #dfe3ed; border-radius: 6px; padding: 0 9px; }
+.v12-topology-modes { margin-left: auto; display: flex; padding: 3px; gap: 2px; border-radius: 6px; background: #f2f3f8; }
+.v12-topology-modes button { border: 0; background: none; color: #788196; padding: 5px 12px; font-size: 12px; line-height: 19.8px; border-radius: 4px; cursor: pointer; }
+.v12-topology-modes button.active { background: #fff; color: #5451d6; box-shadow: 0 1px 3px #24274010; }
+.v12-topology-body { padding: 20px; }
+.v12-topology-summary { margin: 0 0 10px; color: #788196; font-size: 12px; }
+.v12-topology-graph { position: relative; background: #fafbff; border: 1px solid #e8ebf2; border-radius: 8px; overflow: hidden; }
+.v12-topology-graph svg { display: block; width: 100%; height: 350px; }
 .v12-topology-zoom { position: absolute; right: 12px; top: 12px; display: flex; gap: 4px; z-index: 2; }
-.v12-topology-zoom button { border: 1px solid var(--v12-line); background: #fff; border-radius: 5px; padding: 4px 10px; cursor: pointer; }
-.v12-topology-keyboard { margin-top: 12px; }
-
-.v12-topology-page .v12-surface { padding: 0; }
-.v12-topology-page .v12-surface-head { margin: 0; padding: 18px 20px; border-bottom: 1px solid var(--v12-line); }
-.v12-topology-toolbar select, .v12-topology-keyboard select { min-height: 32px; border: 1px solid var(--v12-line); border-radius: 6px; padding: 4px 10px; background: #fff; color: var(--v12-ink); }
+.v12-topology-zoom button { display: inline-flex; align-items: center; justify-content: center; min-height: 29px; padding: 4px 9px; font-size: 12px; font-weight: 500; border: 1px solid #dfe3ed; border-radius: 6px; background: #fff; color: #20263a; cursor: pointer; }
+.graph-node { fill: #fff; stroke: #d9dced; stroke-width: 1.2; cursor: pointer; }
+.graph-node.selected { stroke: #5451d6; stroke-width: 2; }
+.graph-node-label { font-size: 12px; fill: #20263a; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; pointer-events: none; }
+.graph-node-sub { font-size: 10px; fill: #788196; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; pointer-events: none; }
+.v12-topology-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+.v12-topology-table th { padding: 12px 18px; font-size: 11px; font-weight: 500; color: #7b8499; background: #fafbfe; white-space: nowrap; border-bottom: 1px solid #e8ebf2; }
+.v12-topology-table td { padding: 15px 18px; border-bottom: 1px solid #eef0f5; vertical-align: middle; }
+.v12-topology-table tr:last-child td { border-bottom: 0; }
+.v12-topology-table .link { border: 0; background: none; padding: 0; color: #5451d6; font: inherit; cursor: pointer; }
+.v12-topology-pills { display: flex; align-items: center; gap: 8px; }
+.v12-topology-rule { height: 1px; background: #e8ebf2; margin: 16px 0; }
+.v12-topology-layer .v12-key-values { display: grid; gap: 13px; }
+.v12-topology-layer .v12-note { margin-top: 18px; }
+.v12-topology-layer .ant-drawer-body { padding: 24px 25px; }
+.v12-topology-layer .ant-drawer-header { padding: 22px 25px; }
+.v12-topology-layer .ant-drawer-footer { padding: 15px 25px; }
 
 /* Frozen SL-028 resource cards, labels and status strip. */
 .v12-resource-detail .v12-surface { padding: 0; overflow: hidden; }
