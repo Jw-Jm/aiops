@@ -1529,3 +1529,69 @@
   font-size: 11px;
   line-height: 1.7;
 }
+
+
+/* SL-006 family: frozen V1.2 overview geometry (ported prototype rules). */
+/* Overview family reference styles. Geometry ported from the frozen V1.2
+   prototype (shared/platform.css .metrics/.metric/.tab/.timeline/.code/
+   .v11-tools/table rules); no product stylesheet imports. */
+.v12-overview-page .v12-catalog-scope { display: flex; gap: 9px; align-items: center; color: #788196; font-size: 11px; margin-bottom: 20px; }
+.v12-overview-page .v12-catalog-scope > span:first-child { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 5px; background: #f1f3f8; color: #505a70; font-weight: 500; }
+.v12-overview-page .v12-catalog-scope i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.v12-overview-page .v12-catalog-scope code { color: #505a70; }
+.v12-overview-page .v12-scope-grow { flex: 1; }
+.v12-overview-tools { display: flex; justify-content: flex-end; gap: 10px; margin: -8px 0 18px; }
+.v12-overview-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #e8ebf2; border-radius: 10px; background: #fff; margin-bottom: 25px; }
+.v12-overview-metric { padding: 23px 26px; border-right: 1px solid #e8ebf2; position: relative; }
+.v12-overview-metric:last-child { border: 0; }
+.v12-overview-metric .v12-overview-number { font-size: 32px; line-height: 1.4; font-weight: 550; letter-spacing: -1px; margin: 8px 0; color: #20263a; }
+.v12-overview-metric .v12-overview-caption { color: #788196; font-size: 11px; }
+.v12-overview-metric .v12-overview-iconbox { position: absolute; top: 25px; right: 25px; background: #f3f2fe; color: #5451d6; padding: 7px; display: grid; place-items: center; border-radius: 7px; }
+.v12-overview-metric .v12-overview-iconbox svg { width: 24px; height: 24px; }
+.v12-overview-metric .v12-overview-label { font-size: 12px; color: #505a70; }
+.v12-overview-metric .link { font-size: 11px; }
+.v12-overview-more { margin-top: 13px; }
+.v12-overview-card { border: 1px solid #e8ebf2; background: #fff; border-radius: 10px; overflow: hidden; }
+.v12-overview-card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 20px; border-bottom: 1px solid #e8ebf2; min-height: 60px; }
+.v12-overview-card-head h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.65; }
+.v12-overview-card-foot { padding: 12px 20px; background: #fdfdff; border-top: 1px solid #e8ebf2; color: #788196; font-size: 11px; display: flex; justify-content: space-between; gap: 15px; align-items: center; }
+.v12-overview-space { margin-top: 20px; }
+.v12-overview-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+.v12-overview-table thead { background: #fafbfe; }
+.v12-overview-table th { font-weight: 500; color: #7b8499; white-space: nowrap; padding: 12px 18px; border-bottom: 1px solid #e8ebf2; font-size: 11px; }
+.v12-overview-table td { padding: 15px 18px; border-bottom: 1px solid #eff1f6; vertical-align: middle; }
+.v12-overview-table tbody tr:last-child td { border: 0; }
+.v12-overview-table td strong { font-weight: 550; }
+.v12-overview-meta { color: #788196; font-size: 10px; margin-top: 4px; }
+.v12-overview-page .link { border: 0; background: none; padding: 0; color: #5451d6; font: inherit; text-align: left; cursor: pointer; }
+.v12-overview-page .link:hover { text-decoration: underline; }
+.v12-overview-row-actions { display: flex; align-items: center; gap: 13px; }
+.v12-overview-quiet { background: transparent; border: 0; color: #505a70; min-height: 29px; padding: 4px 9px; font-size: 12px; cursor: pointer; }
+.v12-overview-tabbar { display: flex; gap: 25px; border-bottom: 1px solid #e8ebf2; margin-bottom: 22px; align-items: center; }
+.v12-overview-tabbar .tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 11px 1px; color: #788196; font-size: 13px; white-space: nowrap; cursor: pointer; font-family: inherit; }
+.v12-overview-tabbar .tab.active { color: #5451d6; border-color: #5451d6; font-weight: 600; }
+.v12-overview-timeline { display: grid; gap: 0; }
+.v12-overview-time-item { border-left: 1px solid #e8ebf2; position: relative; margin-left: 6px; padding: 0 0 22px 23px; font-size: 12px; }
+.v12-overview-time-item:before { content: ""; position: absolute; left: -4px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: #aaa5ec; border: 2px solid #fff; }
+.v12-overview-time-item:last-child { border-color: transparent; padding-bottom: 0; }
+.v12-overview-time-item h3 { margin: 0; font-size: 12px; font-weight: 550; }
+.v12-overview-time-item p { color: #788196; margin: 5px 0 0; font-size: 11px; }
+.v12-overview-time-item time { font-size: 10px; color: #788196; }
+.v12-overview-code { margin: 0; padding: 17px; background: #f6f7fc; color: #515b72; border: 1px solid #e8ebf2; border-radius: 7px; white-space: pre-wrap; word-break: break-word; line-height: 1.8; overflow: auto; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.v12-overview-field { display: grid; gap: 6px; align-content: start; margin-bottom: 14px; }
+.v12-overview-field label { font-size: 12px; color: #505a70; font-weight: 500; }
+.v12-overview-field input, .v12-overview-field select, .v12-overview-field textarea { width: 100%; min-width: 0; border: 1px solid #dfe3ed; border-radius: 6px; background: #fff; color: #20263a; font-size: 13px; min-height: 36px; padding: 6px 11px; }
+.v12-overview-field textarea { min-height: 76px; }
+.v12-overview-hint { font-size: 11px; color: #788196; line-height: 1.7; }
+.v12-overview-stack { display: grid; gap: 18px; }
+.v12-overview-form-error { color: #c94753; font-size: 12px; background: #fdf0f1; padding: 10px 13px; border-radius: 5px; }
+.v12-overview-check { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #505a70; }
+.v12-overview-check input { margin-top: 3px; flex: none; }
+.v12-overview-layer .v12-key-values { display: grid; gap: 13px; }
+.v12-overview-layer .ant-drawer-body { padding: 24px 25px; }
+.v12-overview-layer .ant-drawer-header { padding: 22px 25px; }
+.v12-overview-layer .ant-drawer-footer { padding: 15px 25px; }
+.v12-overview-layer .ant-modal-body { padding: 24px 25px; }
+.v12-overview-layer .ant-modal-header { padding: 22px 25px; }
+.v12-overview-layer .ant-modal-footer { padding: 15px 25px; }
+.v12-overview-note-gap { margin-top: 18px; }

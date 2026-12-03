@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "overview-security-visual-baseline/v1",
+  "version": "1.0.0",
+  "canvas": {
+    "width": 1440,
+    "height": 960,
+    "deviceScaleFactor": 1,
+    "locale": "zh-CN",
+    "timezone": "Asia/Shanghai"
+  },
+  "sourceHashes": {
+    "slices/SL-006/index.html": "8cd4aff8527e1d3963735d75de73485abc787671561ed91666ac442ec94fb7d7",
+    "slices/SL-097/index.html": "af2cf991820f87970e761c9e525db66e02cc749eceecc3b6d05684cac3c7fe4a",
+    "slices/SL-119/index.html": "a749cf56e15c322dd11b1ba11293a15a45e427536a98454d3922cfc5c98d6a3b",
+    "slices/SL-120/index.html": "b7133ea04d1edd395a5d8e84a1506d117d1f1619a66f4713296eab15b01355a6",
+    "slices/SL-337/index.html": "571fafaa9b1bb659c5af6b285fa1911d7e361192579ef65e6f675914cfbde61f",
+    "slices/SL-338/index.html": "4e204b0c7a65a955b4e54920ed37007febe27fd979ac42e7711f861b8d268457",
+    "slices/SL-339/index.html": "ce0a6e8d9b1d653e5023496c131c7b7cd4df4e1c4d6526139b08b66f55adf5f0",
+    "slices/SL-003/index.html": "4810bd21525a03e712b61f976978301513ee3d97f161e4b5bb2a5e7d57418c29",
+    "slices/SL-004/index.html": "5a6084ce9582ac7e2af29c2edf92cb381a41d7fa1b365b06c76f61f5d6017e73",
+    "slices/SL-118/index.html": "35aadf9f9894dc88fa7a20faeb34a706bad2e8635f7c00b6e27a4ff9cc7f0796",
+    "shared/platform.css": "f64e56478ef4b9077b740f7c912ae6da0df46410274ea32e8b44dee28982b5f5"
+  },
+  "scope": "原始演示参考和安全扩展逐像素结果分别记录，不能互相替代",
+  "authority": [
+    "ui-handoff SL-006/097/119/120/337/338/339/003/004/118",
+    "shared/platform.css metrics/card/table/timeline/tab rules",
+    "frozen shared shell 1.0.2（单页模块两段面包屑，修订依据 SL-006 原型）",
+    "model security visual SEC-V01..06"
+  ],
+  "necessaryExtensions": [
+    "真实角色壳、授权 Tag、正式页脚（壳语义替代演示丝带/演示页脚）",
+    "快照文本用真实观测时间；授权集群汇总表按授权集群逐行取各集群概要",
+    "编号呈现稳定资源身份与 incident UUID（原型演示编号 INC-xxxx 不复用为身份）",
+    "告警来源以来源登记语义呈现（sourceLabels 显式映射），数据来自显式夹具",
+    "账号弹层提示用真实会话语义（退出撤销会话、密码 12～256 策略），不复制演示免责文字",
+    "SL-118 校验横幅呈现真实密码策略文案",
+    "插值文案以单文本节点渲染（栅格一致性要求，见 topology 1.0.0 记录）"
+  ],
+  "fixtureInput": [
+    "data.json 两集群概要、优先故障、告警、关联故障候选；非真实后端读取"
+  ],
+  "revisionReason": "初版：总览页十态独立参考，先于任何产品截图提交。",
+  "states": [
+    "SL-006",
+    "SL-097",
+    "SL-119",
+    "SL-120",
+    "SL-337",
+    "SL-338",
+    "SL-339",
+    "SL-003",
+    "SL-004",
+    "SL-118"
+  ]
+}

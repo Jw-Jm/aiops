@@ -3,12 +3,13 @@ import ReactDOM from "react-dom/client";
 import { ConfigProvider, App, Button, Drawer, Modal, Space, Table, Tag } from "antd";
 import zhCN from "antd/locale/zh_CN";
 import { PageVisualReferenceShell, referenceTheme } from "../page-visual-reference/Shell";
-import data from "./data.json";
+import dataRaw from "./data.json";
+const data = dataRaw as Record<string, any>;
 import "./overview-design.css";
 
 const state = new URLSearchParams(location.search).get("state") || "SL-006";
 const clusterUid = state === "SL-097" ? "staging-north" : "prod-east";
-const cluster = data.clusters.find((c) => c.clusterUid === clusterUid);
+const cluster = data.clusters.find((c: any) => c.clusterUid === clusterUid);
 const overview = data.overview[clusterUid];
 const findings = data.findings[clusterUid];
 const noop = () => {};
@@ -95,7 +96,7 @@ function Metrics() {
   ];
   return (
     <section className="v12-overview-metrics">
-      {cards.map((card) => (
+      {cards.map((card: any) => (
         <div className="v12-overview-metric" key={card.label}>
           <span className="v12-overview-iconbox">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -163,7 +164,7 @@ function Page() {
             </tr>
           </thead>
           <tbody>
-            {overview.priorityIncidents.map((incident) => (
+            {overview.priorityIncidents.map((incident: any) => (
               <tr key={incident.incidentId}>
                 <td>
                   <strong>
@@ -225,7 +226,7 @@ function Page() {
               </tr>
             </thead>
             <tbody>
-              {findings.map((finding) => (
+              {findings.map((finding: any) => (
                 <tr key={finding.findingId}>
                   <td>
                     <strong>{finding.title}</strong>
@@ -284,7 +285,7 @@ function Page() {
                 </tr>
               </thead>
               <tbody>
-                {data.clusters.map((entry) => {
+                {data.clusters.map((entry: any) => {
                   const summary = data.overview[entry.clusterUid];
                   return (
                     <tr key={entry.clusterUid}>
@@ -327,7 +328,7 @@ function Page() {
         >
           <div>
             <div className="v12-overview-tabbar" role="tablist">
-              {["告警概况", "状态时间线", "原始数据"].map((tab) => (
+              {["告警概况", "状态时间线", "原始数据"].map((tab: any) => (
                 <button
                   key={tab}
                   className={tab === alertTab ? "active" : ""}
@@ -405,7 +406,7 @@ function Page() {
             <div className="v12-overview-field">
               <label>关联故障</label>
               <select aria-label="关联故障">
-                {data.linkIncidents.map((incident) => (
+                {data.linkIncidents.map((incident: any) => (
                   <option key={incident.incidentId} value={incident.incidentId}>
                     {incident.title}
                   </option>
@@ -464,7 +465,7 @@ function Page() {
                 <div><dt>平台管理员</dt><dd>已授权</dd></div>
                 <div>
                   <dt>可操作集群</dt>
-                  <dd>{data.clusters.map((entry) => entry.displayName).join("、")}</dd>
+                  <dd>{data.clusters.map((entry: any) => entry.displayName).join("、")}</dd>
                 </div>
               </dl>
               <div className="v12-note v12-overview-note-gap">

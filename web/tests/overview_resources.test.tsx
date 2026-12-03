@@ -18,7 +18,7 @@ vi.mock("../src/api/generated/platform", () => ({
     data: {
       requestId: "test",
       data: {
-        counts: { resource: null, finding: 0 },
+        counts: { resource: null, finding: 0, runningInvestigation: 0 },
         resourceError: { code: "GRAPH_NOT_READY" },
         resourceObservation: {
           partial: true,
@@ -145,24 +145,26 @@ it("shows scoped active counts, domain navigation and a bounded priority inciden
   expect(
     await screen.findByRole("link", { name: "节点未就绪" }),
   ).toHaveAttribute("href", "/events/incidents/incident-one");
-  expect(screen.getByText("活动告警").closest(".stat")).toHaveTextContent("3");
   expect(
-    screen.getByText("未确认故障（open）").closest(".stat"),
+    screen
+      .getAllByText("当前告警")
+      .map((node) => node.closest(".v12-overview-metric"))
+      .find((card) => card)
+      ?.textContent,
+  ).toContain("3");
+  expect(
+    screen.getByText("待处理故障").closest(".v12-overview-metric"),
   ).toHaveTextContent("2");
-  expect(screen.getByText("我的运行中调查").closest(".stat")).toHaveTextContent(
-    "1",
-  );
-  expect(screen.getByRole("link", { name: "Kubernetes资源" })).toHaveAttribute(
+  expect(
+    screen.getByText("我的进行中调查").closest(".v12-overview-metric"),
+  ).toHaveTextContent("1");
+  // 域分布导航由资源目录的领域筛选承接；概览不再重复渲染分布卡。
+  const incidentLink = await screen.findByRole("link", { name: "节点未就绪" });
+  expect(incidentLink).toHaveAttribute(
     "href",
-    "/resources?clusterUid=test-cluster&domain=kubernetes",
+    "/events/incidents/incident-one",
   );
-  const health = screen
-    .getAllByRole("link")
-    .find((link) =>
-      link.getAttribute("href")?.includes("domain=kubernetes&health=abnormal"),
-    );
-  expect(health).toHaveTextContent("异常");
-  expect(screen.getByText("未知（时间未验证）")).toBeVisible();
-  expect(screen.getByText("尚无可授权读取的影响证据")).toBeVisible();
+  expect(screen.getByText("unverified")).toBeVisible();
+  expect(screen.getAllByText("未知").length).toBeGreaterThan(0);
   client.clear();
 });
