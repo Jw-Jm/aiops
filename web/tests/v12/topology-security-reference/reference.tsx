@@ -1,6 +1,6 @@
 // Independent static topology reference: no production imports, APIs, DOM reads or CSS harvesting.
 import ReactDOM from "react-dom/client";
-import { ConfigProvider, App, Button, Drawer } from "antd";
+import { ConfigProvider, App, Button, Drawer, Space } from "antd";
 import zhCN from "antd/locale/zh_CN";
 import { PageVisualReferenceShell, referenceTheme } from "../page-visual-reference/Shell";
 import data from "./data.json";
@@ -178,6 +178,7 @@ function Page() {
               <option value="2">2 层</option>
             </select>
           </label>
+          <Button>刷新关系</Button>
           <div className="v12-topology-modes" aria-label="拓扑展示方式">
             <button className={listView ? "" : "active"} aria-pressed={!listView} onClick={noop}>
               关系图
@@ -188,6 +189,13 @@ function Page() {
           </div>
         </div>
         <div className="v12-topology-body">
+          <Space wrap className="status-note">
+            <span className="v12-status" data-tone="success">
+              <span aria-hidden="true">●</span>
+              最新观测
+            </span>
+            <span>观测：{when(data.observedAt)}</span>
+          </Space>
           <p className="v12-topology-summary">5 个节点 · 4 条关系 · 图版本 1/7</p>
           {listView ? <ListTable /> : <Graph />}
         </div>
@@ -243,7 +251,7 @@ function Page() {
               </div>
               <div>
                 <dt>数据来源</dt>
-                <dd>Kubernetes</dd>
+                <dd>{data.sourceRefs.join(" / ")}</dd>
               </div>
               <div>
                 <dt>最近观测</dt>

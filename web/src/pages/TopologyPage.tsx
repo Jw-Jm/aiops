@@ -289,10 +289,7 @@ function TopologyWorkspace({
                 <>
                   <EnvelopeMeta value={result} />
                   <p className="v12-topology-summary">
-                    {result.nodes.length} 个节点 · {result.edges.length} 条关系 ·
-                    图版本 {result.graphRevision.ownerEpoch}/
-                    {result.graphRevision.graphGeneration}
-                    {result.budgets.truncated ? " · 已达查询预算，结果截断" : ""}
+                    {`${result.nodes.length} 个节点 · ${result.edges.length} 条关系 · 图版本 ${result.graphRevision.ownerEpoch}/${result.graphRevision.graphGeneration}${result.budgets.truncated ? " · 已达查询预算，结果截断" : ""}`}
                   </p>
                   {result.edges.length === 0 ? (
                     <p className="v12-topology-summary">
