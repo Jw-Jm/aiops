@@ -1,7 +1,7 @@
 // Independently authored from frozen SL-124/341/342/343/434 and OWN-V01..06.
 // No product components, hooks, CSS, DOM inspection or API requests.
 import { Alert, Button, Checkbox, Drawer, Form, Input, Modal, Select, Space, Table } from 'antd';
-import { pageVisualFixture as fixture } from '../page-visual-data.mjs';
+import { fixture } from './fixture';
 import './layers.css';
 const noop=()=>{};
 const service=fixture.service;
@@ -25,7 +25,7 @@ function IncidentRows(){return <><Note>按当前服务归属读取已授权故�
 function Editor({state}:{state:string}){
  const editing=state!=='SL-343';
  const values=editing?{name:service.name,environment:service.environment,team:service.team,owners:[fixture.owner.userId],resources:service.resources.map(r=>r.canonicalId)}:{name:'',environment:'',team:'',owners:[],resources:[]};
- return <Modal open title={editing?'编辑服务归属':'登记业务服务'} width={660} centered keyboard={false} mask={{closable:false}} rootClassName="v12-layer-root v12-business-layer" onCancel={noop} footer={<><Button>取消</Button><Button type="primary">保存归属</Button></>}>
+ return <Modal open zIndex={1100} title={editing?'编辑服务归属':'登记业务服务'} width={660} centered keyboard={false} mask={{closable:false}} rootClassName="v12-layer-root v12-business-layer" onCancel={noop} footer={<><Button>取消</Button><Button type="primary">保存归属</Button></>}>
  <div><Form id="ownership-reference-form" layout="vertical" className="v12-business-form" onFinish={noop}>
  <Form.Item label="服务名称" htmlFor="ownership-reference-name"><Input id="ownership-reference-name" value={values.name} maxLength={128} onChange={noop}/></Form.Item>
  <Form.Item label="环境" htmlFor="ownership-reference-environment"><Input id="ownership-reference-environment" value={values.environment} maxLength={128} onChange={noop}/></Form.Item>

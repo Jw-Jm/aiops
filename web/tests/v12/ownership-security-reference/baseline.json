@@ -1,6 +1,6 @@
 {
   "schemaVersion": "ownership-security-visual-baseline/v1",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "asOf": "2026-12-02",
   "authority": [
     "ui-handoff/ops-platform-v1.2-20261020/shared/platform.css",
@@ -82,7 +82,10 @@
     "line": "#e8ebf2",
     "primary": "#5451d6",
     "mask": "#141a3540",
-    "backdropBlur": 2
+    "backdropBlur": 2,
+    "catalogHeaderMinHeight": 60,
+    "catalogHeaderPadding": "17px 20px",
+    "catalogToolbarPadding": "16px 20px"
   },
   "extensions": [
     {
@@ -125,6 +128,8 @@
     "将协议夹具视觉通过冒充live验收"
   ],
   "revisionNotes": [
-    "Before any page pixel capture: remove draft duplicate status CSS in favor of frozen shared primitive b0c883fc; use explicit IncidentV2 open=待处理 and Asia/Shanghai timestamp including zone; severity absent remains未提供."
+    "Before any page pixel capture: remove draft duplicate status CSS in favor of frozen shared primitive b0c883fc; use explicit IncidentV2 open=待处理 and Asia/Shanghai timestamp including zone; severity absent remains未提供.",
+    "Root review before product tuning rejected the old whole-card padding/h2 layout as a draft design error: restore original SL124 card-head minimum60/border and toolbar; retain extra supported filters under more-filters. Original attempt01 retained. Explicit modal1100 fixes independent same-frame Portal stacking contrary to already-frozen OWN-V06, not a pixel-tolerance change.",
+    "Root-approved implementation fix after attempt02: increase scoped catalog table selector specificity so frozen header12px18px/font500/#7b8499 and cells15px18px override AntD defaults; numerical expectations unchanged."
   ]
 }

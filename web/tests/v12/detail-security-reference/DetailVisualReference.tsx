@@ -4,7 +4,7 @@ import {Button,Space,Typography,Table} from 'antd';
 import {pageVisualFixture as f} from '../page-visual-data.mjs';
 import './design.css';
 const tabs=[['summary','资源概况'],['relations','关系与影响'],['observations','指标与证据'],['events','关联事件']];
-const time='2026-12-02 09:40:00';
+const time=new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Shanghai'}).format(new Date(f.identity.observedAt))+' UTC+08:00';
 const label:{[key:string]:string}={abnormal:'异常',normal:'正常',unknown:'未知',fresh:'最新观测',critical:'紧急',firing:'异常持续',open:'待处理'};
 function Status({value}:{value:string|undefined}) {const s=value??'';return <span><span className="v12-status" data-tone={['normal','fresh'].includes(s)?'success':s==='unknown'||!s?'neutral':'warning'}><span aria-hidden="true">●</span>{label[s]??(s||'未知')}</span></span>}
 function Surface({title,extra,children}:{title:string,extra?:React.ReactNode,children:React.ReactNode}) {return <section className="v12-surface"><div className="v12-surface-head"><h2>{title}</h2>{extra}</div>{children}</section>}
