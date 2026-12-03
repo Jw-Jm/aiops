@@ -6,7 +6,7 @@ import {PageVisualReferenceShell,referenceTheme} from '../page-visual-reference/
 import data from './data.json';
 import './design.css';
 const id=new URLSearchParams(location.search).get('state')||'SL-014',incident=['SL-015','SL-100'].includes(id),empty=['SL-099','SL-100'].includes(id),history=id==='SL-154',detail=['SL-155','SL-354','SL-355'].includes(id),associate=['SL-106','SL-330'].includes(id),noop=()=>{};
-const labels:Record<string,string>={firing:'触发中',resolved:'已恢复',critical:'严重',warning:'警告',info:'提示',open:'未确认',acknowledged:'已确认',investigating:'调查中',mitigating:'处置中',suppressed:'已抑制',closed:'已关闭',confirmed:'已确认根因',probable:'可能根因',unresolved:'尚无定论',inconclusive:'尚无定论'};
+const labels:Record<string,string>={firing:'触发中',resolved:'已恢复',critical:'严重',warning:'警告',info:'提示',open:'未确认',acknowledged:'已确认',investigating:'调查中',mitigating:'处置中',suppressed:'已抑制',closed:'已关闭',confirmed:'已确认根因',probable:'可能根因',unresolved:'尚无定论',inconclusive:'尚无定论',unknown:'未知'};
 const name=(canonical:unknown)=>data.resources.find(r=>r.canonicalId===canonical)?.name||String(canonical||'未知');
 const time=(value:unknown)=>value?new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Shanghai'}).format(new Date(String(value))):'未知';
 const date=(value:unknown)=>value?new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Shanghai'}).format(new Date(String(value))).replaceAll('/','-'):'未知';
