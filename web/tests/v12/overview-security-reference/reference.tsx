@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { ConfigProvider, App, Button, Drawer, Modal, Space, Table, Tag } from "antd";
 import zhCN from "antd/locale/zh_CN";
 import { PageVisualReferenceShell, referenceTheme } from "../page-visual-reference/Shell";
+import { NativeAccountReference } from "../page-visual-reference/Account";
 import dataRaw from "./data.json";
 const data = dataRaw as Record<string, any>;
 import "./overview-design.css";
@@ -263,7 +264,7 @@ function Page() {
                   <td>
                     <div className="v12-overview-row-actions">
                       <button className="v12-overview-quiet">详情</button>
-                      <button className="link">{finding.incidentCode}</button>
+                      
                     </div>
                   </td>
                 </tr>
@@ -321,7 +322,7 @@ function Page() {
       {["SL-120", "SL-337", "SL-338", "SL-339"].includes(state) ? (
         <Drawer
           open
-          title={alert.title}
+          title={[alert.resourceName,alert.symptom].filter(Boolean).join(" ")}
           width={540}
           rootClassName="v12-layer-root v12-overview-layer"
           onClose={noop}
@@ -351,14 +352,14 @@ function Page() {
                 <div><dt>编号</dt><dd>{alert.findingId}</dd></div>
                 <div><dt>严重度</dt><dd><Dot tone="red">严重</Dot></dd></div>
                 <div><dt>当前状态</dt><dd><Dot tone="red">触发中</Dot></dd></div>
-                <div><dt>主资源</dt><dd><button className="link">{alert.resourceName}</button></dd></div>
+                <div><dt>主资源</dt><dd>{alert.resourceName}</dd></div>
                 <div><dt>所属集群</dt><dd>{cluster?.displayName}</dd></div>
                 <div><dt>命名空间</dt><dd>{alert.namespace}</dd></div>
                 <div><dt>数据来源</dt><dd>{data.sourceLabels[alert.source]}</dd></div>
-                <div><dt>首次发现</dt><dd>{day(alert.startsAt)} {hhmmss(alert.startsAt)}</dd></div>
-                <div><dt>最近观测</dt><dd>{day(alert.observedAt)} {hhmmss(alert.observedAt)}</dd></div>
+                <div><dt>首次发现</dt><dd>{when(alert.startsAt)}</dd></div>
+                <div><dt>最近观测</dt><dd>{when(alert.observedAt)}</dd></div>
                 <div><dt>恢复时间</dt><dd>{alert.resolvedAt ? when(alert.resolvedAt) : "尚未恢复"}</dd></div>
-                <div><dt>关联故障</dt><dd><button className="link">{alert.incidentCode}</button></dd></div>
+                <div><dt>关联故障</dt><dd>{alert.incidentId}</dd></div>
               </dl>
             ) : null}
             {alertTab === "状态时间线" ? (
@@ -438,76 +439,7 @@ function Page() {
           </div>
         </Modal>
       ) : null}
-      {["SL-003", "SL-004", "SL-118"].includes(state) ? (
-        <Modal
-          open
-          centered
-          width={660}
-          title={state === "SL-003" ? "我的账号" : "修改我的密码"}
-          footer={
-            state === "SL-003" ? (
-              <div className="v12-layer-footer">
-                <Button>修改密码</Button>
-                <Button danger>退出登录</Button>
-              </div>
-            ) : (
-              <div className="v12-layer-footer">
-                <Button>取消</Button>
-                <Button type="primary">保存密码</Button>
-              </div>
-            )
-          }
-          keyboard={false}
-          mask={{ closable: false }}
-          rootClassName="v12-layer-root v12-overview-layer"
-          onCancel={noop}
-        >
-          {state === "SL-003" ? (
-            <div>
-              <dl className="v12-key-values">
-                <div><dt>用户名</dt><dd>{data.loginName}</dd></div>
-                <div><dt>姓名</dt><dd>{data.displayName}</dd></div>
-                <div><dt>账号类型</dt><dd>平台内置账号</dd></div>
-                <div><dt>运维操作员</dt><dd>已授权</dd></div>
-                <div><dt>平台管理员</dt><dd>已授权</dd></div>
-                <div>
-                  <dt>可操作集群</dt>
-                  <dd>{data.clusters.map((entry: any) => entry.displayName).join("、")}</dd>
-                </div>
-              </dl>
-              <div className="v12-note v12-overview-note-gap">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 11v6M12 7h.01" />
-                </svg>
-                <span>退出会撤销当前登录会话，不会取消后台任务。</span>
-              </div>
-            </div>
-          ) : (
-            <form className="v12-overview-stack">
-              <div className="v12-overview-field">
-                <label>当前密码</label>
-                <input type="password" autoComplete="current-password" />
-              </div>
-              <div className="v12-overview-field">
-                <label>密码</label>
-                <input type="password" autoComplete="new-password" />
-                <span className="v12-overview-hint">12～256 个字符。</span>
-              </div>
-              <div className="v12-overview-field">
-                <label>确认密码</label>
-                <input type="password" autoComplete="new-password" />
-                <span className="v12-overview-hint">仅修改当前账号密码，不扩大角色与数据权限。</span>
-              </div>
-              {state === "SL-118" ? (
-                <div className="v12-overview-form-error" role="alert">
-                  密码须为 12～256 个字符
-                </div>
-              ) : null}
-            </form>
-          )}
-        </Modal>
-      ) : null}
+      {["SL-003", "SL-004", "SL-118"].includes(state) ? <NativeAccountReference password={state!=="SL-003"} invalid={state==="SL-118"} loginName={data.loginName} displayName={data.displayName} clusters={data.clusters.map((c:any)=>c.displayName)}/> : null}
     </div>
   );
 }
@@ -515,7 +447,7 @@ function Page() {
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <ConfigProvider locale={zhCN} theme={{ token: referenceTheme }}>
     <App>
-      <PageVisualReferenceShell route="/overview">
+      <PageVisualReferenceShell route="/overview" clusterUid={clusterUid} clusterName={cluster?.displayName}>
         <Page />
       </PageVisualReferenceShell>
     </App>
