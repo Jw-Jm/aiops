@@ -1,0 +1,37 @@
+{
+  "clusterUid": "prod-east",
+  "clusterName": "华东生产集群",
+  "channels": [
+    {
+      "channelId": "019b0000-0000-7000-8000-000000000401",
+      "name": "运维通知入口",
+      "kind": "webhook",
+      "endpointDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "active",
+      "revision": 2
+    }
+  ],
+  "routes": [],
+  "silences": [],
+  "deliveries": [],
+  "suppressions": [],
+  "ruleLinks": [
+    {
+      "ruleLinkId": "019b0000-0000-7000-8000-000000000501",
+      "name": "容器持续重启",
+      "matchMode": "rule_id",
+      "ruleIdentity": "KubePodCrashLooping",
+      "clusterUid": "prod-east",
+      "namespace": "commerce",
+      "resourceCanonicalId": "",
+      "status": "active",
+      "revision": 2
+    }
+  ],
+  "services": [
+    {
+      "serviceId": "019b0000-0000-7000-8000-000000000601",
+      "name": "交易网关服务"
+    }
+  ]
+}

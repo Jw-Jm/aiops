@@ -1,0 +1,105 @@
+{
+  "states": {
+    "SL-151": "rules",
+    "SL-346": "rule-create",
+    "SL-347": "rule-detail",
+    "SL-348": "rule-toggle",
+    "SL-152": "silences",
+    "SL-349": "silence-create",
+    "SL-436": "silence-invalid",
+    "SL-153": "channels",
+    "SL-350": "channel-create",
+    "SL-351": "channel-edit",
+    "SL-352": "test",
+    "SL-353": "route-create",
+    "SL-435": "rule-invalid",
+    "SL-437": "channel-invalid",
+    "SL-438": "test-invalid",
+    "SL-439": "route-invalid"
+  },
+  "forms": {
+    "channel-create": {
+      "title": "添加通知通道",
+      "fields": [
+        "通道名称",
+        "通道端点 https://"
+      ],
+      "action": "保存通道",
+      "invalid": "请填写通道名称和 HTTPS 地址。"
+    },
+    "channel-edit": {
+      "title": "编辑通知通道",
+      "fields": [
+        "通道名称（只读）",
+        "新的通道端点 https://",
+        "通道状态"
+      ],
+      "action": "保存通道",
+      "note": "现有端点为密封机密，不回显；留空保留原端点。"
+    },
+    "test": {
+      "title": "测试通知投递",
+      "fields": [
+        "通道"
+      ],
+      "action": "发送受控测试",
+      "invalid": "请先验证本次操作。",
+      "note": "受控测试会真实发送平台生成的固定测试消息；请使用隔离接收端。超时或中断为未知，不能当作失败或送达。"
+    },
+    "route-create": {
+      "title": "新建通知路由",
+      "fields": [
+        "路由业务服务",
+        "路由通道",
+        "路由严重度"
+      ],
+      "action": "保存路由",
+      "invalid": "请选择业务服务、通道和严重度。"
+    },
+    "silence-create": {
+      "title": "新建静默窗口",
+      "fields": [
+        "静默名称",
+        "静默集群 UID",
+        "静默命名空间（可选）",
+        "静默资源标识（可选）",
+        "开始时间（UTC+08:00）",
+        "结束时间（UTC+08:00）",
+        "静默原因"
+      ],
+      "action": "保存静默",
+      "invalid": "请填写静默名称、集群、有效时间窗和原因。"
+    },
+    "rule-create": {
+      "title": "关联告警规则",
+      "fields": [
+        "关联名称",
+        "关联匹配方式",
+        "规则身份",
+        "关联集群 UID",
+        "关联命名空间（可选）",
+        "关联资源标识（可选）"
+      ],
+      "action": "保存关联",
+      "invalid": "请填写关联名称、规则身份与集群 UID。"
+    },
+    "rule-toggle": {
+      "title": "停用规则关联",
+      "action": "停用关联",
+      "note": "仅停止此规则在匹配范围内的新通知，不改变来源告警事实和已有回执。"
+    },
+    "rule-detail": {
+      "title": "规则关联详情",
+      "note": "规则身份与范围在此版本中不可修改；需要变更时新建关联并停用旧关联。"
+    }
+  },
+  "nativeVerification": {
+    "title": "验证本次具体操作",
+    "description": "验证与当前目标、修订号和提交内容绑定。修改内容后须重新验证。",
+    "fields": [
+      "验证密码",
+      "验证动态码"
+    ],
+    "action": "验证本次操作"
+  }
+}
