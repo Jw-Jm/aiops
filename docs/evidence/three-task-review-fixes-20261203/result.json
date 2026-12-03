@@ -1,0 +1,131 @@
+{
+  "asOf": "2026-12-03",
+  "status": "passed_in_scope_not_released",
+  "scope": [
+    "three-task-review-findings-only",
+    "L12 job templates",
+    "L14 silence/rule links",
+    "21 page states overview/resources/topology"
+  ],
+  "baseCommit": "de931854",
+  "fixCommit": "39401728c1ca2b82b9758bd49a4c92759f24b44e",
+  "migrations": {
+    "jobTemplates": 87,
+    "notificationSilences": 88,
+    "continuousBaseline": 88
+  },
+  "checks": {
+    "goFocused": "passed",
+    "standardGoUnit": "passed",
+    "contracts": "passed",
+    "generatedConsistency": "passed",
+    "databaseRegressions": "passed",
+    "nativeNotificationRace": {
+      "status": "passed",
+      "durationSeconds": 1151.317,
+      "log": "native-notification-race-attempt02.log",
+      "firstAttempt": "native-notification-race.log: suite default 10m timed out; no product verdict promoted"
+    },
+    "frontend": {
+      "typecheck": "passed",
+      "build": "passed",
+      "contractTests": 6,
+      "componentFiles": 82,
+      "componentTests": 449,
+      "status": "passed",
+      "log": "web-full-attempt03.log"
+    },
+    "templateProductionBrowserProtocol": "passed",
+    "independentReadOnlyReview": {
+      "status": "no_confirmed_remaining_blockers",
+      "reviewer": "/root/review_task_security_fix",
+      "artifact": "39401728 plus current TopologyPage detail guard",
+      "scope": "source + narrow Go tests; not independent DB/browser acceptance"
+    },
+    "visual": {
+      "asOf": "2026-12-03",
+      "status": "passed",
+      "baseCommit": "de931854",
+      "runtimeSourceCommit": "c587a58d66360300c71daca76b48180d4a4b18db",
+      "scope": "21 overview/resources/topology states; visual only; independent security extensions, not original demo full equivalence",
+      "states": [
+        "SL-009",
+        "SL-126",
+        "SL-127",
+        "SL-006",
+        "SL-097",
+        "SL-119",
+        "SL-120",
+        "SL-337",
+        "SL-338",
+        "SL-339",
+        "SL-003",
+        "SL-004",
+        "SL-118",
+        "SL-008",
+        "SL-043",
+        "SL-096",
+        "SL-098",
+        "SL-125",
+        "SL-298",
+        "SL-328",
+        "SL-433"
+      ],
+      "primaryFramesPassed": 21,
+      "bottomFramesPassed": 17,
+      "canvas": [
+        1440,
+        960
+      ],
+      "deviceScaleFactor": 1,
+      "tolerance": 0,
+      "masks": [],
+      "baselineVersions": {
+        "topology": "topology-security-visual-baseline/1.0.0",
+        "overview": "overview-security-visual-baseline/1.0.3",
+        "resources": "resources-security-visual-baseline/1.0.3"
+      },
+      "report": "software-raster-final-01/pixel-comparison.json",
+      "independentRepeat": "software-raster-repeat-01/pixel-comparison.json",
+      "independentRepeatProductFramesByteIdentical": 38,
+      "previousBatchRegression": {
+        "access": "../ui-access-pixels-20261202/software-raster-regression-01/pixel-comparison.json",
+        "ownership": "../ui-ownership-pixels-20261202/three-task-regression-01/pixel-comparison.json",
+        "detail": "../ui-detail-pixels-20261202/three-task-regression-02/pixel-comparison.json",
+        "passed": 20
+      },
+      "globalVisualLedger": {
+        "passed": 50,
+        "notVerified": 408,
+        "total": 458
+      },
+      "notPromoted": [
+        "interaction",
+        "api",
+        "persistence",
+        "authorization",
+        "live"
+      ],
+      "runtimeBoundaries": {
+        "deployed": false,
+        "releaseBundleRebuilt": false,
+        "mainEnvironmentChanged": false
+      }
+    },
+    "projectLedger": "passed"
+  },
+  "boundaries": {
+    "deployed": false,
+    "releaseBundleRebuilt": false,
+    "mainRuntimeChanged": false,
+    "visualProtocolDoesNotPromoteNativeBackend": true,
+    "deferred": [
+      "AMD64 native acceptance",
+      "KubeVirt/CDI",
+      "Trace",
+      "PyRCA runtime",
+      "production HA"
+    ]
+  },
+  "sourceCommit": "c587a58d66360300c71daca76b48180d4a4b18db"
+}

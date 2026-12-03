@@ -5,9 +5,18 @@
   "branch": "codex/ui-batch2-20261203",
   "worktree": "/Users/mssc/.local/share/ops-platform/ui-1to1-20261202/batch2",
   "pages": [
-    { "route": "/overview", "name": "运行总览" },
-    { "route": "/resources", "name": "资源目录" },
-    { "route": "/resources/topology", "name": "关系拓扑" }
+    {
+      "route": "/overview",
+      "name": "运行总览"
+    },
+    {
+      "route": "/resources",
+      "name": "资源目录"
+    },
+    {
+      "route": "/resources/topology",
+      "name": "关系拓扑"
+    }
   ],
   "scope": "page-only",
   "states": {
@@ -33,26 +42,52 @@
       "SL-328",
       "SL-433"
     ],
-    "topology": ["SL-009", "SL-126", "SL-127"]
+    "topology": [
+      "SL-009",
+      "SL-126",
+      "SL-127"
+    ]
   },
   "excluded": [
     {
-      "states": ["SL-001", "SL-002", "SL-005"],
+      "states": [
+        "SL-001",
+        "SL-002",
+        "SL-005"
+      ],
       "reason": "登录页族（内置账号登录/登录失败/首次登录改密），宿主为登录页而非本批三页。r30 已记录真实认证验收与既定安全扩展差异（不预填演示凭据、无演示口令提示），对演示原型整页 1:1 与该安全扩展冲突，visual 保持 not_verified，留给登录页族批次处理。"
     },
     {
-      "states": ["SL-344", "SL-345"],
+      "states": [
+        "SL-344",
+        "SL-345"
+      ],
       "reason": "新建会话对话框是智能助手的会话创建界面，原型恰好渲染在资源目录/关系拓扑页之上。产品按 ADR-0038 已实现的交互是携带集群/资源/模式/时间窗跳转到助手页的新会话表单（AskAssistantEntry 明确不在原地代填或建会话）；在资源/拓扑页内复刻该弹层需要复制助手建会话表单形成第二条创建路径，超出本批'页面及必要交互修正'边界。语义等价面（模式/范围/时间窗/模型确认）已在助手页实现，留待助手页面批次。"
     },
     {
-      "states": ["SL-124", "SL-341", "SL-342", "SL-343", "SL-434"],
+      "states": [
+        "SL-124",
+        "SL-341",
+        "SL-342",
+        "SL-343",
+        "SL-434"
+      ],
       "reason": "业务归属 5 态已在第一批通过（ui-ownership-pixels-20261202 integrated-01，baselineVersion ownership-security-visual-baseline/1.0.3），不重复开发。"
     }
   ],
   "stateCount": 21,
-  "alreadyPassedOnSameRoutes": ["SL-124", "SL-341", "SL-342", "SL-343", "SL-434"],
+  "alreadyPassedOnSameRoutes": [
+    "SL-124",
+    "SL-341",
+    "SL-342",
+    "SL-343",
+    "SL-434"
+  ],
   "acceptance": {
-    "canvas": [1440, 960],
+    "canvas": [
+      1440,
+      960
+    ],
     "deviceScaleFactor": 1,
     "locale": "zh-CN",
     "timezone": "Asia/Shanghai",
@@ -73,7 +108,7 @@
   "authority": [
     "ui-handoff/ops-platform-v1.2-20261020/slices/*/index.html + SPEC.md",
     "ui-handoff/ops-platform-v1.2-20261020/shared/platform.css",
-    "frozen V1.2 shell reference web/tests/v12/page-visual-reference (1.0.1)",
+    "frozen V1.2 shell reference web/tests/v12/page-visual-reference (1.0.4; original shell plus pre-task native account constraints)",
     "model security visual SEC-V01..06",
     "docs/plans/ui-v12-replication-20261021/acceptance.csv"
   ],
@@ -85,5 +120,8 @@
     "noRootFormalDocsModification": true,
     "noDeferredItemRestoration": true,
     "visualProtocolFixtureOnly": "explicit fail-closed fixture; no API/persistence/authorization/live promotion"
-  }
+  },
+  "integrationBranch": "codex/three-task-fixes-20261203",
+  "result": "result.json",
+  "status": "visual_passed_only"
 }

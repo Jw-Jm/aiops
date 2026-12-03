@@ -1,0 +1,15 @@
+python3 scripts/check-generated.py "go" gen web/src/api/generated internal/persistence/dbgen services/investigator/src/investigator/output.schema.json services/investigator/src/investigator/assistant-output.schema.json
+Traceback (most recent call last):
+  File "/Users/mssc/.local/share/ops-platform/three-task-fixes-20261203/scripts/check-generated.py", line 66, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/mssc/.local/share/ops-platform/three-task-fixes-20261203/scripts/check-generated.py", line 48, in main
+    shutil.copytree(dependencies, isolated / "web/node_modules", symlinks=True)
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/shutil.py", line 600, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/shutil.py", line 498, in _copytree
+    os.makedirs(dst, exist_ok=dirs_exist_ok)
+  File "<frozen os>", line 225, in makedirs
+FileExistsError: [Errno 17] File exists: '/var/folders/71/5876xm8s6d37d5873yq80dc80000gn/T/ops-generated-u13cymz1/web/node_modules'
+make: *** [check-generated] Error 1

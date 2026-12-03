@@ -1,7 +1,7 @@
 {
   "schemaVersion": "project-ledger/v1",
   "asOf": "2026-12-03",
-  "baselineCommit": "f29c0f92e3c86afec32b1269f18f26053756a1c8",
+  "baselineCommit": "c587a58d66360300c71daca76b48180d4a4b18db",
   "mode": "repository_inventory_no_runtime_reexecution",
   "rules": [
     "根目录00～10是最终方案依据；后续专项单独标明，不用页面计划替换正式需求。",
@@ -16,13 +16,13 @@
     "KubeVirt/CDI、网络Trace补全、PyRCA运行启用和生产HA/灾备沿用原延期或禁用裁决，不自动恢复。",
     "当前依赖OrbStack Kubernetes；无Kubernetes部署没有验收，也不是现有交付承诺。",
     "责任项指技术模块，不虚构人员、截止时间、质量分数或整体完成百分比。",
-    "179项页面合同的技术责任任务与当前源码入口见docs/plans/contract-owners.json；132项精确公共操作声明、47项缺失。入口存在不代表行为、发布或产品验收通过。"
+    "179项页面合同的技术责任任务与当前源码入口见docs/plans/contract-owners.json；142项精确公共操作声明、37项缺失。入口存在不代表行为、发布或产品验收通过。"
   ],
   "counts": {
     "additionalInternalContracts": 1,
     "contractTechnicalOwners": 23,
-    "contractPublicDeclarationsAtOwnerSnapshot": 132,
-    "contractMissingPublicOperationsAtOwnerSnapshot": 47,
+    "contractPublicDeclarationsAtOwnerSnapshot": 142,
+    "contractMissingPublicOperationsAtOwnerSnapshot": 37,
     "formalDocuments": 11,
     "formalImplementationTasks": 65,
     "requirements": 156,
@@ -34,8 +34,8 @@
     "licenseAcceptanceCases": 40,
     "taskReportedStates": {
       "complete": 5,
-      "in_progress": 22,
-      "not_started": 12
+      "in_progress": 24,
+      "not_started": 10
     },
     "historicalRequirementDevelopment": {
       "implemented": 145,
@@ -45,8 +45,8 @@
     },
     "sliceReportedDimensions": {
       "visual": {
-        "not_verified": 429,
-        "passed": 29
+        "not_verified": 408,
+        "passed": 50
       },
       "interaction": {
         "passed": 14,
@@ -191,7 +191,7 @@
         "P1-04",
         "P8-01"
       ],
-      "remaining": "12-03 已完成本批接入/集群11态、业务归属5态、资源详情4态安全扩展基准的整页及14张底部补帧0像素验收（docs/evidence/ui-1to1-20261202/result.json），仅提升20片visual维度。458片中其余切片与本批适用交互/后端维度继续逐态验收；保留原始原型诊断、安全扩展差异及历史失败，不将协议夹具当作真实后端通过。",
+      "remaining": "12-03两批累计41态页面（前批20+本批总览/资源/拓扑21）完成安全扩展整页/底部0像素验收；连同既有模型9态，累计50/458 visual passed、408未验证。协议夹具不提升真实后端或其余维度；继续逐态推进剩余页面及实际业务闭环。证据 docs/evidence/ui-1to1-20261203/result.json。",
       "acceptance": "同画布字体缩放逐片比较；批准偏差单列；不能以局部像素通过代替整项通过。"
     },
     {
@@ -358,12 +358,12 @@
       "id": "L12",
       "title": "受控作业模板",
       "order": 6,
-      "state": "not_started_in_task_ledger",
+      "state": "in_progress",
       "modules": [],
       "tasks": [
         "P6-02"
       ],
-      "remaining": "模板保存、版本、参数校验与预览。",
+      "remaining": "模板保存、不可变版本、结构参数、只读预览与双命名空间授权修复已通过真实SQL/HTTP生命周期及生产页面协议验收（three-task-review-fixes-20261203）。预览仅为建议，不自动填入或执行命令；后续完整页面视觉、实际运行环境与新发布包验收仍待完成。",
       "acceptance": "不自由拼接Shell；不自动填入/执行命令；目标、版本、权限和确认重新核对。"
     },
     {
@@ -383,12 +383,12 @@
       "id": "L14",
       "title": "告警静默与通知",
       "order": 6,
-      "state": "not_started_in_task_ledger",
+      "state": "in_progress",
       "modules": [],
       "tasks": [
         "P7-03"
       ],
-      "remaining": "静默规则、通知渠道/路由、受控测试、投递回执及重试。",
+      "remaining": "渠道/路由/测试/三分回执/重试及静默、规则关联已通过隔离真实接收端原生会话与竞争回归；旧静默不得阻断新规则。整页视觉、真实客户通知端点及新发布包运行验收仍待完成。",
       "acceptance": "静默不改告警事实；秘密不回显；未知投递诚实标识；隔离接收端验证。"
     },
     {
@@ -1554,7 +1554,7 @@
   ],
   "contractOwnerInventory": {
     "source": "docs/plans/contract-owners.json",
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-03",
     "meaning": "exact 179-operation UI contract inventory; public-contract declaration and validated source symbols; no behavioral or product acceptance promotion"
   },
   "requirements": [
@@ -9637,12 +9637,12 @@
       "work": "保存受控模板版本、字面量参数校验和预览",
       "deliverables": "模板合同及界面",
       "acceptance": "不自由拼接Shell，不自动填入或执行命令，目标和版本重新核对",
-      "status": "not_started",
+      "status": "in_progress",
       "estimate": "P0 核实后估算",
       "planStatus": "待实施",
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/task-progress.csv#P6-02",
-      "evidence": "",
-      "remaining": "不自由拼接Shell，不自动填入或执行命令，目标和版本重新核对",
+      "evidence": "../../evidence/three-task-review-fixes-20261203/README.md",
+      "remaining": "已完成范围内合同/持久化/授权/隔离原生回归，完整页面视觉及发布包运行验收未完成；不提升为全产品交付通过。",
       "workstreamIds": [
         "L12"
       ],
@@ -9844,12 +9844,12 @@
       "work": "规则关联、静默、渠道、路由、受控测试、投递回执与重试",
       "deliverables": "通知及维护功能",
       "acceptance": "静默不改事实；秘密不回显；未知回执诚实标识；隔离接收端验证",
-      "status": "not_started",
+      "status": "in_progress",
       "estimate": "P0 核实后估算",
       "planStatus": "待实施",
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/task-progress.csv#P7-03",
-      "evidence": "",
-      "remaining": "静默不改事实；秘密不回显；未知回执诚实标识；隔离接收端验证",
+      "evidence": "../../evidence/three-task-review-fixes-20261203/README.md",
+      "remaining": "已完成范围内合同/持久化/授权/隔离原生回归，完整页面视觉及发布包运行验收未完成；不提升为全产品交付通过。",
       "workstreamIds": [
         "L14"
       ],
@@ -10237,7 +10237,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-003/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=0;submit=0;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "passed",
         "api": "passed",
         "persistence": "passed",
@@ -10245,7 +10245,7 @@
         "live": "passed"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-003",
-      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json;evidence/gpt-auth-r30/runs/self-password-boundary.json;evidence/gpt-auth-r30/runs/visual.json;evidence/gpt-auth-r30/visual-comparisons.json;evidence/gpt-auth-r30/runs/web-runtime-r14.json;evidence/gpt-auth-r30/db-evidence.json;evidence/gpt-auth-r30/repair.md;evidence/gpt-auth-r30/containment.json;evidence/gpt-auth-r30/harness/screenshot-policy.md;evidence/gpt-auth-r30/runs/quarantine-reset.json;evidence/gpt-references-visual-r36/README.md (scoped product captures/interaction; no full visual promotion)",
+      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json;evidence/gpt-auth-r30/runs/self-password-boundary.json;evidence/gpt-auth-r30/runs/visual.json;evidence/gpt-auth-r30/visual-comparisons.json;evidence/gpt-auth-r30/runs/web-runtime-r14.json;evidence/gpt-auth-r30/db-evidence.json;evidence/gpt-auth-r30/repair.md;evidence/gpt-auth-r30/containment.json;evidence/gpt-auth-r30/harness/screenshot-policy.md;evidence/gpt-auth-r30/runs/quarantine-reset.json;evidence/gpt-references-visual-r36/README.md (scoped product captures/interaction; no full visual promotion);../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-003; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -10274,7 +10274,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-004/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=missing;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "passed",
         "api": "passed",
         "persistence": "passed",
@@ -10282,7 +10282,7 @@
         "live": "passed"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-004",
-      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json;evidence/gpt-auth-r30/runs/self-password-boundary.json;evidence/gpt-auth-r30/runs/login-first-password.json;evidence/gpt-auth-r30/visual-comparisons.json;evidence/gpt-auth-r30/db-evidence.json;evidence/gpt-auth-r30/repair.md;evidence/gpt-auth-r30/containment.json;evidence/gpt-auth-r30/harness/screenshot-policy.md;evidence/gpt-auth-r30/runs/quarantine-reset.json;evidence/gpt-references-visual-r36/README.md (scoped product captures/interaction; no full visual promotion)",
+      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json;evidence/gpt-auth-r30/runs/self-password-boundary.json;evidence/gpt-auth-r30/runs/login-first-password.json;evidence/gpt-auth-r30/visual-comparisons.json;evidence/gpt-auth-r30/db-evidence.json;evidence/gpt-auth-r30/repair.md;evidence/gpt-auth-r30/containment.json;evidence/gpt-auth-r30/harness/screenshot-policy.md;evidence/gpt-auth-r30/runs/quarantine-reset.json;evidence/gpt-references-visual-r36/README.md (scoped product captures/interaction; no full visual promotion);../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-004; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -10358,7 +10358,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-006/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=4;submit=0;confirm=0;local_stage=18;local=18;direct=4;adapt=0;missing=0;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -10366,7 +10366,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-006",
-      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade)",
+      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-006; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -10447,7 +10447,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-008/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=15;submit=1;confirm=0;local_stage=23;local=23;direct=4;adapt=11;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -10455,7 +10455,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-008",
-      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);evidence/gpt-authz-r33/README.md (mechanism/API increments only; controlled ConfigMap or historical fixture; no six-dimension promotion);evidence/gpt-resource-catalog-r44/README.md;evidence/gpt-resource-controls-r45/README.md;evidence/gpt-resource-filters-r47/README.md",
+      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);evidence/gpt-authz-r33/README.md (mechanism/API increments only; controlled ConfigMap or historical fixture; no six-dimension promotion);evidence/gpt-resource-catalog-r44/README.md;evidence/gpt-resource-controls-r45/README.md;evidence/gpt-resource-filters-r47/README.md;../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-008; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv;evidence/gpt-resource-catalog-r44/implementation-bindings.json;evidence/gpt-resource-controls-r45/implementation-bindings.json;evidence/gpt-resource-filters-r47/implementation-bindings.json",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -10487,7 +10487,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-009/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=8;submit=0;confirm=0;local_stage=6;local=6;direct=2;adapt=6;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -10495,7 +10495,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-009",
-      "evidenceReferences": "evidence/gpt-topology-r43/README.md;evidence/gpt-topology-r43/browser-topology.json;evidence/gpt-topology-r43/oracle-persistence.json",
+      "evidenceReferences": "evidence/gpt-topology-r43/README.md;evidence/gpt-topology-r43/browser-topology.json;evidence/gpt-topology-r43/oracle-persistence.json;../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-009; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv; evidence/gpt-topology-r43/implementation-bindings.json",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -11930,7 +11930,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-043/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=2;local=2;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -11938,7 +11938,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-043",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-043; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -14256,7 +14256,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-096/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=0;submit=0;confirm=0;local_stage=1;local=2;direct=0;adapt=0;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -14264,7 +14264,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-096",
-      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json",
+      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json;../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-096; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -14299,7 +14299,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-097/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=2;submit=0;confirm=0;local_stage=12;local=12;direct=2;adapt=0;missing=0;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -14307,7 +14307,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-097",
-      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade)",
+      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-097; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -14344,7 +14344,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-098/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=4;submit=1;confirm=0;local_stage=5;local=5;direct=3;adapt=1;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -14352,7 +14352,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-098",
-      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade)",
+      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-098; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -15164,7 +15164,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-118/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=missing;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -15172,7 +15172,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-118",
-      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json",
+      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json;../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-118; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -15202,7 +15202,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-119/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=0;confirm=0;local_stage=4;local=4;direct=0;adapt=0;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -15210,7 +15210,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-119",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-119; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -15242,7 +15242,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-120/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=6;local=7;direct=0;adapt=3;missing=0;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -15250,7 +15250,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-120",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-120; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -15444,7 +15444,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-125/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=0;submit=1;confirm=0;local_stage=3;local=4;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -15452,7 +15452,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-125",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-125; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -15485,7 +15485,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-126/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=2;submit=0;confirm=0;local_stage=3;local=4;direct=2;adapt=0;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -15493,7 +15493,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-126",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-126; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -15525,7 +15525,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-127/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=3;submit=0;confirm=0;local_stage=8;local=8;direct=2;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -15533,7 +15533,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-127",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-127; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -22555,7 +22555,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-298/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=8;submit=3;confirm=0;local_stage=10;local=10;direct=5;adapt=5;missing=1;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -22563,7 +22563,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-298",
-      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade)",
+      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-298; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -23801,7 +23801,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-328/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=0;submit=0;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -23809,7 +23809,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-328",
-      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json",
+      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json;../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-328; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24159,7 +24159,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-337/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=4;local=5;direct=0;adapt=3;missing=0;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24167,7 +24167,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-337",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-337; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24199,7 +24199,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-338/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=4;local=5;direct=0;adapt=3;missing=0;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24207,7 +24207,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-338",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-338; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24237,7 +24237,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-339/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24245,7 +24245,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-339",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-339; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28009,7 +28009,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-433/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=missing;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28017,7 +28017,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-433",
-      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json",
+      "evidenceReferences": "evidence/codex-p2-http-review-r1.json (changes_required; local checks only); evidence/codex-p2-http-review-r2.json (changes_required; local checks only); evidence/codex-p2-direct-r1.json (real PG/handler mechanisms verified; product six dimensions pending); evidence/preview-r1/result.json (isolated native preview, scoped mechanisms only); evidence/gpt-resume-r13/result.json (2026-10-23 task DB schema56/HTTP mechanism evidence only; no six-dimension promotion);evidence/gpt-native-visual-r24/state-review.json (local source/unit checks only; new browser/visual not verified);evidence/gpt-native-visual-r24/result.json (runtime scope only; no automatic six-dimension promotion);evidence/gpt-native-visual-r24/form-implementation-bindings.json;../../evidence/ui-1to1-20261203/result.json (21-state independent safety-extension full-frame visual only; no other dimension promoted)",
       "chainEvidence": "evidence/state-bindings.csv#SL-433; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -29016,7 +29016,7 @@
       "notes": "旧页面路由变化不改变这些API",
       "technicalOwnerTask": "P3-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29042,7 +29042,7 @@
       "notes": "旧页面路由变化不改变这些API; r44 optional q searches authorized name/kind/stable UID, case-insensitive substring <=256 Unicode codepoints; same scoped summary/cursor; attributes.health/resourceDomain normalized in shared graph projection; evidence/gpt-resource-catalog-r44/README.md; r47 includeFilterOptions=true returns sorted whole-authorized snapshot kinds/namespaces/clusterScoped in meta.summary.filterOptions before filters/pagination; namespace=__cluster__ selects authorized empty namespace; flag cursor-bound and default omitted; evidence/gpt-resource-filters-r47/README.md",
       "technicalOwnerTask": "P3-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29068,7 +29068,7 @@
       "notes": "旧页面路由变化不改变这些API; r46 current-cluster entry proof uses C002(clusterUid+canonicalIds); this endpoint derives scope from the canonical identity and has no separate clusterUid parameter",
       "technicalOwnerTask": "P3-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29094,7 +29094,7 @@
       "notes": "旧页面路由变化不改变这些API; r46 aligned current keys to generated/OpenAPI contract; canonical self-scope, no separate clusterUid; original-plan retained",
       "technicalOwnerTask": "P3-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29120,7 +29120,7 @@
       "notes": "旧页面路由变化不改变这些API",
       "technicalOwnerTask": "P3-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29146,7 +29146,7 @@
       "notes": "旧页面路由变化不改变这些API",
       "technicalOwnerTask": "P3-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29172,7 +29172,7 @@
       "notes": "保留业务字段，替换原认证来源",
       "technicalOwnerTask": "P2-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29198,7 +29198,7 @@
       "notes": "不得继续从旧提供方claims伪造等级",
       "technicalOwnerTask": "P2-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29224,7 +29224,7 @@
       "notes": "versioned by ui-v12-identity/v1#/$defs/loginRequest and sessionView",
       "technicalOwnerTask": "P2-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29250,7 +29250,7 @@
       "notes": "ui-v12-identity/v1 sessionRevocationRequest",
       "technicalOwnerTask": "P2-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29276,7 +29276,7 @@
       "notes": "ui-v12-identity/v1 passwordChangeRequest for both full and first-password-only sessions; 401 CURRENT_PASSWORD_INVALID preserves valid session; UNAUTHENTICATED still expires it; error-envelope-v1 mirror synchronized",
       "technicalOwnerTask": "P2-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29302,7 +29302,7 @@
       "notes": "ui-v12-stepup/v1 challengeCreateRequest; methods derived server-side",
       "technicalOwnerTask": "P2-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29328,7 +29328,7 @@
       "notes": "ui-v12-stepup/v1 challengeVerifyRequest; loa:2 only after password+TOTP",
       "technicalOwnerTask": "P2-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29354,7 +29354,7 @@
       "notes": "ui-v12-identity/v1 accountView; user_id is stable; GPT r8 source implemented; migration55 not executed; runtime not verified",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29380,7 +29380,7 @@
       "notes": "ui-v12-identity/v1 accountCreateRequest; tenant/subject/roles are not client fields; GPT r8 source implemented; migration55 not executed; runtime not verified",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29406,7 +29406,7 @@
       "notes": "ui-v12-identity/v1 accountUpdateRequest; last-admin decision inside transaction; GPT r8 source implemented; migration55 not executed; runtime not verified",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29432,7 +29432,7 @@
       "notes": "versioned by ui-v12-identity/v1#/$defs/adminPasswordResetRequest and adminPasswordResetResult; target from path; no password echo; GPT r8 source implemented; migration55 not executed; runtime not verified",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29458,7 +29458,7 @@
       "notes": "ui-v12-identity/v1 sessionRevocationRequest; GPT r8 source implemented; migration55 not executed; runtime not verified",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29484,7 +29484,7 @@
       "notes": "不按用户名自动继承历史角色",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29510,7 +29510,7 @@
       "notes": "ui-v12-identity/v1 roleGrantRequest; one role per grant; no subject text",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29536,7 +29536,7 @@
       "notes": "不按用户名自动继承历史角色; native revoke-only; regrant requires separately reviewed C-020; independent roles retained",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29562,7 +29562,7 @@
       "notes": "existing synchronous bounded evidence query; controlled browser path; not the new query lifecycle; do not map C-024 body onto this operation",
       "technicalOwnerTask": "P3-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29588,7 +29588,7 @@
       "notes": "",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29614,7 +29614,7 @@
       "notes": "proposed observability query lifecycle; resourceIdentity/sourceBinding/window/coverage/termination; distinct from existing C-022 synchronous query; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md",
       "technicalOwnerTask": "P3-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29647,7 +29647,7 @@
       "notes": "ui-v12-observability/v1 queryView; history reauthorizes on read; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; currently latest 50 readable records, no cursor implementation yet; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md",
       "technicalOwnerTask": "P3-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29680,7 +29680,7 @@
       "notes": "ui-v12-observability/v1 queryView; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md",
       "technicalOwnerTask": "P3-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29713,7 +29713,7 @@
       "notes": "ui-v12-observability/v1 cancelRequest and cancelResult; delivered is not stopped; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending",
       "technicalOwnerTask": "P3-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29746,7 +29746,7 @@
       "notes": "observability capability projection; ordinary operator must not read admin registration; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md",
       "technicalOwnerTask": "P3-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29779,7 +29779,7 @@
       "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
       "technicalOwnerTask": "P4-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29805,7 +29805,7 @@
       "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
       "technicalOwnerTask": "P4-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29831,7 +29831,7 @@
       "notes": "Finding是否等价原型告警，P0核对生命周期与投影; r46 resource event tab uses direct canonical filter; actual runtime409 CAPABILITY_DISABLED, no event-read acceptance",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29857,7 +29857,7 @@
       "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29883,7 +29883,7 @@
       "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29909,7 +29909,7 @@
       "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29935,7 +29935,7 @@
       "notes": "Finding是否等价原型告警，P0核对生命周期与投影",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -29961,7 +29961,7 @@
       "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -29979,7 +29979,7 @@
       "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30005,7 +30005,7 @@
       "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -30023,7 +30023,7 @@
       "notes": "认领使用赋值接口；写入时间线/审计，不修改原始来源",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30049,7 +30049,7 @@
       "notes": "顶部运维范围独立；登记不等于真实资格",
       "technicalOwnerTask": "P7-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30075,7 +30075,7 @@
       "notes": "顶部运维范围独立；登记不等于真实资格",
       "technicalOwnerTask": "P7-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30101,7 +30101,7 @@
       "notes": "顶部运维范围独立；登记不等于真实资格",
       "technicalOwnerTask": "P7-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30127,7 +30127,7 @@
       "notes": "顶部运维范围独立；登记不等于真实资格",
       "technicalOwnerTask": "P7-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30153,7 +30153,7 @@
       "notes": "顶部运维范围独立；登记不等于真实资格",
       "technicalOwnerTask": "P7-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30179,7 +30179,7 @@
       "notes": "顶部运维范围独立；登记不等于真实资格",
       "technicalOwnerTask": "P7-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30205,7 +30205,7 @@
       "notes": "检查只读；物料和目标适配验证先于真实部署",
       "technicalOwnerTask": "P7-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -30223,7 +30223,7 @@
       "notes": "检查只读；物料和目标适配验证先于真实部署",
       "technicalOwnerTask": "P7-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -30241,7 +30241,7 @@
       "notes": "检查只读；物料和目标适配验证先于真实部署",
       "technicalOwnerTask": "P7-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -30259,7 +30259,7 @@
       "notes": "检查只读；物料和目标适配验证先于真实部署",
       "technicalOwnerTask": "P7-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -30277,7 +30277,7 @@
       "notes": "ui-v12-model/v1 connectionView; secret never returned；2026-11-26 已实现：真实列表投影（含连接/准入/启停与最近测试回执），凭据仅引用回显；测试范围 test/contract + 隔离PG集成 test/integration TestModelConnectionAdminLifecycle",
       "technicalOwnerTask": "P5-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30303,7 +30303,7 @@
       "notes": "ui-v12-model/v1 connectionUpsertRequest; create requires credential.replace; keep on create is rejected; no provider fields；2026-11-26 已实现：创建前执行有界真实探测，失败不落库；通过即启用；apiKey 经 Transit 封存不入响应/审计/明文列",
       "technicalOwnerTask": "P5-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30329,7 +30329,7 @@
       "notes": "ui-v12-model/v1 connectionUpsertRequest; keep preserves stored secret and must not clear it; replace writes a new controlled version；2026-11-26 已实现：expectedRevision 乐观并发；keep 保密封存不清除；纯启停不改配置时不重复测试；停用不影响已冻结任务",
       "technicalOwnerTask": "P5-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30355,7 +30355,7 @@
       "notes": "ui-v12-model/v1 connectionTestRequest and connectionTestResult; no admission material；2026-11-26 已实现：对已存配置重跑真实探测，落不可变回执；只观察连通/协议，不改准入与启用",
       "technicalOwnerTask": "P5-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30381,7 +30381,7 @@
       "notes": "ui-v12-model/v1 connectionTestResult；2026-11-26 已实现：按 testId 读取不可变回执，operator 403",
       "technicalOwnerTask": "P5-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30407,7 +30407,7 @@
       "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30433,7 +30433,7 @@
       "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30459,7 +30459,7 @@
       "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30485,7 +30485,7 @@
       "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30511,7 +30511,7 @@
       "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30537,7 +30537,7 @@
       "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30563,7 +30563,7 @@
       "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30589,7 +30589,7 @@
       "notes": "参数名称依既有合同；不自动执行建议或篡改源状态",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30615,7 +30615,7 @@
       "notes": "现有GET post-check读取Worker自动验证；人工重新发起新尝试不覆盖旧报告、不重跑命令",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -30633,7 +30633,7 @@
       "notes": "现有GET post-check读取Worker自动验证；人工重新发起新尝试不覆盖旧报告、不重跑命令",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -30651,7 +30651,7 @@
       "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30677,7 +30677,7 @@
       "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30703,7 +30703,7 @@
       "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30729,7 +30729,7 @@
       "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30755,7 +30755,7 @@
       "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30781,7 +30781,7 @@
       "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开；r35显式legacy映射只读/当前operator事务复检，取消仍原主体；见evidence/gpt-history-recovery-r35/result.json",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30807,7 +30807,7 @@
       "notes": "允许用户收紧预算；不自动确认RCA；模型与机制质量分开",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30833,7 +30833,7 @@
       "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
       "technicalOwnerTask": "P5-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30859,7 +30859,7 @@
       "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
       "technicalOwnerTask": "P5-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30885,7 +30885,7 @@
       "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
       "technicalOwnerTask": "P5-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30911,7 +30911,7 @@
       "notes": "7c336fe实现owner+当前grant重验、revision围栏、幂等重放/冲突、标题脱敏；179ca6a现场回读，证据../../evidence/p502-live-20261109/",
       "technicalOwnerTask": "P5-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30937,7 +30937,7 @@
       "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
       "technicalOwnerTask": "P5-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30963,7 +30963,7 @@
       "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
       "technicalOwnerTask": "P5-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -30989,7 +30989,7 @@
       "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
       "technicalOwnerTask": "P5-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31015,7 +31015,7 @@
       "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
       "technicalOwnerTask": "P5-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31041,7 +31041,7 @@
       "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
       "technicalOwnerTask": "P5-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31067,7 +31067,7 @@
       "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
       "technicalOwnerTask": "P5-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31093,7 +31093,7 @@
       "notes": "具体方法和参数已在OpenAPI核对；删除沿用归档和保留",
       "technicalOwnerTask": "P5-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31119,7 +31119,7 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用；2026-12-01 四操作后端与12组隔离原生HTTP机制检查已实现，页面及发行未验收，见../../evidence/resource-service-closure-20261201/README.md",
       "technicalOwnerTask": "P4-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31145,7 +31145,7 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用；2026-12-01 四操作后端与12组隔离原生HTTP机制检查已实现，页面及发行未验收，见../../evidence/resource-service-closure-20261201/README.md",
       "technicalOwnerTask": "P4-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31171,7 +31171,7 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
       "technicalOwnerTask": "P6-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31189,7 +31189,7 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
       "technicalOwnerTask": "P6-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31207,7 +31207,7 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
       "technicalOwnerTask": "P6-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31225,7 +31225,7 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
       "technicalOwnerTask": "P6-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31243,9 +31243,17 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
       "technicalOwnerTask": "P6-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
-      "publicOperationDeclaredAtSnapshot": false,
-      "implementationReferenceSnapshot": [],
+      "ownerSnapshotAsOf": "2026-12-03",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/job_template_handlers.go",
+          "symbol": "JobTemplateHandlers.ServeHTTP",
+          "sha256": "sha256:78c1bf07668bc9b575baa8d25d09e302ae5669721ff8083900ffac12b37498d5",
+          "line": 25,
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
@@ -31261,9 +31269,17 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
       "technicalOwnerTask": "P6-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
-      "publicOperationDeclaredAtSnapshot": false,
-      "implementationReferenceSnapshot": [],
+      "ownerSnapshotAsOf": "2026-12-03",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/job_template_handlers.go",
+          "symbol": "JobTemplateHandlers.ServeHTTP",
+          "sha256": "sha256:78c1bf07668bc9b575baa8d25d09e302ae5669721ff8083900ffac12b37498d5",
+          "line": 25,
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
@@ -31279,7 +31295,7 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用；P4-05 接入当前授权故障案例草稿 v1 创建/按故障分页/固定版本读取；全库检索、编辑、发布与索引仍由 P7 接续",
       "technicalOwnerTask": "P7-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31305,7 +31321,7 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用；P4-05 接入当前授权故障案例草稿 v1 创建/按故障分页/固定版本读取；全库检索、编辑、发布与索引仍由 P7 接续",
       "technicalOwnerTask": "P7-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31331,7 +31347,7 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31349,7 +31365,7 @@
       "notes": "列表/创建代表接口族；其余操作在专用行明确，P0校准复用",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31367,7 +31383,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P6-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31385,7 +31401,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P6-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31403,7 +31419,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P6-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31421,7 +31437,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P6-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31439,7 +31455,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P6-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31457,9 +31473,17 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P6-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
-      "publicOperationDeclaredAtSnapshot": false,
-      "implementationReferenceSnapshot": [],
+      "ownerSnapshotAsOf": "2026-12-03",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/job_template_handlers.go",
+          "symbol": "JobTemplateHandlers.ServeHTTP",
+          "sha256": "sha256:78c1bf07668bc9b575baa8d25d09e302ae5669721ff8083900ffac12b37498d5",
+          "line": 25,
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
@@ -31475,7 +31499,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果；2026-12-01 四操作后端与12组隔离原生HTTP机制检查已实现，页面及发行未验收，见../../evidence/resource-service-closure-20261201/README.md",
       "technicalOwnerTask": "P4-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31501,7 +31525,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31519,7 +31543,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31537,7 +31561,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31555,7 +31579,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31573,7 +31597,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31591,7 +31615,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31609,7 +31633,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果；P4-05 接入当前授权故障案例草稿 v1 创建/按故障分页/固定版本读取；全库检索、编辑、发布与索引仍由 P7 接续",
       "technicalOwnerTask": "P7-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31635,7 +31659,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31653,7 +31677,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31671,7 +31695,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31689,7 +31713,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31707,7 +31731,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31725,7 +31749,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31743,9 +31767,17 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
-      "publicOperationDeclaredAtSnapshot": false,
-      "implementationReferenceSnapshot": [],
+      "ownerSnapshotAsOf": "2026-12-03",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64,
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
@@ -31761,9 +31793,17 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
-      "publicOperationDeclaredAtSnapshot": false,
-      "implementationReferenceSnapshot": [],
+      "ownerSnapshotAsOf": "2026-12-03",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64,
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
@@ -31779,9 +31819,17 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
-      "publicOperationDeclaredAtSnapshot": false,
-      "implementationReferenceSnapshot": [],
+      "ownerSnapshotAsOf": "2026-12-03",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64,
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
@@ -31797,9 +31845,17 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
-      "publicOperationDeclaredAtSnapshot": false,
-      "implementationReferenceSnapshot": [],
+      "ownerSnapshotAsOf": "2026-12-03",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64,
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
@@ -31815,9 +31871,17 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
-      "publicOperationDeclaredAtSnapshot": false,
-      "implementationReferenceSnapshot": [],
+      "ownerSnapshotAsOf": "2026-12-03",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64,
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
@@ -31833,9 +31897,17 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
-      "publicOperationDeclaredAtSnapshot": false,
-      "implementationReferenceSnapshot": [],
+      "ownerSnapshotAsOf": "2026-12-03",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/notification_handlers.go",
+          "symbol": "NotificationAdminHandlers.ServeHTTP",
+          "sha256": "sha256:30ca3aa632f8614c6bead4e3c1740410bae06f3a4b857b5b3e35d7239465c04a",
+          "line": 64,
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
@@ -31851,7 +31923,7 @@
       "notes": "拟定完整族之一；不得因一次HTTP成功伪造任务或外部结果",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31869,7 +31941,7 @@
       "notes": "后台状态真实可读取；版本及引用不覆盖",
       "technicalOwnerTask": "P7-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31887,7 +31959,7 @@
       "notes": "后台状态真实可读取；版本及引用不覆盖",
       "technicalOwnerTask": "P7-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31905,7 +31977,7 @@
       "notes": "后台状态真实可读取；版本及引用不覆盖",
       "technicalOwnerTask": "P7-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -31923,9 +31995,17 @@
       "notes": "后台状态真实可读取；版本及引用不覆盖",
       "technicalOwnerTask": "P6-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
-      "publicOperationDeclaredAtSnapshot": false,
-      "implementationReferenceSnapshot": [],
+      "ownerSnapshotAsOf": "2026-12-03",
+      "publicOperationDeclaredAtSnapshot": true,
+      "implementationReferenceSnapshot": [
+        {
+          "path": "internal/httpapi/job_template_handlers.go",
+          "symbol": "JobTemplateHandlers.ServeHTTP",
+          "sha256": "sha256:78c1bf07668bc9b575baa8d25d09e302ae5669721ff8083900ffac12b37498d5",
+          "line": 25,
+          "currentSourceMatchesSnapshot": true
+        }
+      ],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
     },
     {
@@ -31941,7 +32021,7 @@
       "notes": "后台状态真实可读取；版本及引用不覆盖；2026-12-01 四操作后端与12组隔离原生HTTP机制检查已实现，页面及发行未验收，见../../evidence/resource-service-closure-20261201/README.md",
       "technicalOwnerTask": "P4-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31967,7 +32047,7 @@
       "notes": "保留现有合同签名与任务固定版本",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -31993,7 +32073,7 @@
       "notes": "保留现有合同签名与任务固定版本",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32019,7 +32099,7 @@
       "notes": "保留现有合同签名与任务固定版本",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32045,7 +32125,7 @@
       "notes": "保留现有合同签名与任务固定版本",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32071,7 +32151,7 @@
       "notes": "保留现有合同签名与任务固定版本",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32097,7 +32177,7 @@
       "notes": "保留现有合同签名与任务固定版本",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32123,7 +32203,7 @@
       "notes": "保留现有合同签名与任务固定版本",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32149,7 +32229,7 @@
       "notes": "保留现有合同签名与任务固定版本; r10 fixes native list authority; r11 pagination/meta implemented after current authorization filtering; raw catalog still loaded; no runtime acceptance",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32175,7 +32255,7 @@
       "notes": "保留现有合同签名与任务固定版本",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32201,7 +32281,7 @@
       "notes": "公开readyz不是业务资格，审计不可用时不显示已验证",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32227,7 +32307,7 @@
       "notes": "公开readyz不是业务资格，审计不可用时不显示已验证",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32253,7 +32333,7 @@
       "notes": "公开readyz不是业务资格，审计不可用时不显示已验证",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32279,7 +32359,7 @@
       "notes": "P0核实补录；独立于C-133 registry version退役；ActionHandlers.Service.RetireProfile",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32305,7 +32385,7 @@
       "notes": "detail read used by session open and rebind; owner only",
       "technicalOwnerTask": "P5-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32331,7 +32411,7 @@
       "notes": "old messages keep their fixed binding",
       "technicalOwnerTask": "P5-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32357,7 +32437,7 @@
       "notes": "used for partial and failure states",
       "technicalOwnerTask": "P5-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32383,7 +32463,7 @@
       "notes": "fixed turn and step",
       "technicalOwnerTask": "P5-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32409,7 +32489,7 @@
       "notes": "read reauthorizes current scope",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32435,7 +32515,7 @@
       "notes": "does not create a second agent loop",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32461,7 +32541,7 @@
       "notes": "no model quality claim",
       "technicalOwnerTask": "P5-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32487,7 +32567,7 @@
       "notes": "ambiguous or denied returns explicit state",
       "technicalOwnerTask": "P5-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32513,7 +32593,7 @@
       "notes": "retention boundary; not a business fact edit",
       "technicalOwnerTask": "P5-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32539,7 +32619,7 @@
       "notes": "separate from assistant turn holds",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32565,7 +32645,7 @@
       "notes": "evidence retention only",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32591,7 +32671,7 @@
       "notes": "grants no execution authority",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32617,7 +32697,7 @@
       "notes": "revalidates resource scope",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32643,7 +32723,7 @@
       "notes": "does not execute the command",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32669,7 +32749,7 @@
       "notes": "does not execute the command",
       "technicalOwnerTask": "P6-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32695,7 +32775,7 @@
       "notes": "used by policy detail",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32721,7 +32801,7 @@
       "notes": "trust store required; no bypass",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32747,7 +32827,7 @@
       "notes": "does not grant data qualification",
       "technicalOwnerTask": "P7-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32773,7 +32853,7 @@
       "notes": "uses fixed revision",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32799,7 +32879,7 @@
       "notes": "old revisions remain readable under current authorization",
       "technicalOwnerTask": "P4-05",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32825,7 +32905,7 @@
       "notes": "source findings unchanged",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32851,7 +32931,7 @@
       "notes": "no source fact rewrite",
       "technicalOwnerTask": "P4-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32877,7 +32957,7 @@
       "notes": "historically disabled; v2 required",
       "technicalOwnerTask": "P4-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32903,7 +32983,7 @@
       "notes": "binding must match tenant and subject",
       "technicalOwnerTask": "P4-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32929,7 +33009,7 @@
       "notes": "not a tenant list; multi-tenant admin missing",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32955,7 +33035,7 @@
       "notes": "no client tenant selection at login",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -32981,7 +33061,7 @@
       "notes": "read-only tool catalog",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33007,7 +33087,7 @@
       "notes": "does not install third-party components",
       "technicalOwnerTask": "P7-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33033,7 +33113,7 @@
       "notes": "ui-v12-observability/v1 resultView; expired result returns result_expired; r37 implemented native-only independent query path; source snapshot/UID-qualified; full slice/live acceptance pending; bounded fixed result, no result pagination; r39 authorized expiry returns 410 RESULT_EXPIRED; no result body; r39c API/Worker + r39b Web: complete immutable request readback; cursor history; authorized expiry200 metadata/410 results and cancel; queued/running expiry fenced; evidence/gpt-log-history-r39/README.md; full slice acceptance pending; r48 registered Kubernetes current single-container native logs (opt-in pods/log), stable UID/container source binding, current permission reprobe; unknown population/partial without count, never infer zero from empty samples; schema72 preserves source/credential/scope lock; retired source history fails before unrelated source probes; evidence/gpt-native-logs-r48/README.md",
       "technicalOwnerTask": "P3-02",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33066,7 +33146,7 @@
       "notes": "ui-v12-model/v1 runOptionView; connection exists does not mean runnable",
       "technicalOwnerTask": "P5-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -33084,7 +33164,7 @@
       "notes": "ui-v12-identity/v1 subjectMappingRequest; no confirmExplicit/matchBy/loginName fields; r9 source only: reviewed inventory import prerequisite; exact native ID/subject; no role inheritance or history-read authorization; migration56 unexecuted",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33110,7 +33190,7 @@
       "notes": "ui-v12-identity/v1 subjectMappingView; r9 source only: reviewed inventory import prerequisite; exact native ID/subject; no role inheritance or history-read authorization; migration56 unexecuted",
       "technicalOwnerTask": "P2-04",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33136,7 +33216,7 @@
       "notes": "ui-v12-stepup/v1 mfaEnrollmentCreateRequest; provisioning secret returned once",
       "technicalOwnerTask": "P2-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33162,7 +33242,7 @@
       "notes": "ui-v12-stepup/v1 mfaEnrollmentVerifyRequest; stepUp binding is required; cookie+TOTP alone is insufficient",
       "technicalOwnerTask": "P2-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33188,7 +33268,7 @@
       "notes": "ui-v12-stepup/v1 mfaEnrollmentView",
       "technicalOwnerTask": "P2-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33214,7 +33294,7 @@
       "notes": "ui-v12-stepup/v1 recoveryCodeVerifyRequest; challengeId is required and cannot be inferred from cookie",
       "technicalOwnerTask": "P2-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33240,7 +33320,7 @@
       "notes": "ui-v12-stepup/v1; target login name comparison and audit in one transaction",
       "technicalOwnerTask": "P2-03",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33266,7 +33346,7 @@
       "notes": "validation-only; must not publish, sign a version, activate or write registry_versions; policy publish remains C-156",
       "technicalOwnerTask": "P7-06",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": false,
       "implementationReferenceSnapshot": [],
       "ownerInventoryMeaning": "technical_task_ownership_and_dated_source_snapshot_not_product_acceptance"
@@ -33284,7 +33364,7 @@
       "notes": "evidence/gpt-live-metrics-r51/README.md; stateless native query without AI Job/history; partial coverage",
       "technicalOwnerTask": "P4-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {
@@ -33310,7 +33390,7 @@
       "notes": "拒绝原始PromQL/来源覆盖; evidence/gpt-live-metrics-r51/README.md; no durable query/history contract",
       "technicalOwnerTask": "P4-01",
       "ownerInventorySource": "docs/plans/contract-owners.json",
-      "ownerSnapshotAsOf": "2026-12-01",
+      "ownerSnapshotAsOf": "2026-12-03",
       "publicOperationDeclaredAtSnapshot": true,
       "implementationReferenceSnapshot": [
         {

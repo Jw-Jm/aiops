@@ -5,8 +5,8 @@
   "counts": {
     "operations": 179,
     "ownedTechnicalTasks": 23,
-    "exactPublicDeclarations": 138,
-    "missingExactPublicOperations": 41
+    "exactPublicDeclarations": 142,
+    "missingExactPublicOperations": 37
   },
   "caveats": [
     "Legacy step-up and ingestion endpoints can have explicit runtime restrictions despite source references.",
@@ -2005,12 +2005,20 @@
       "workstreamIds": [
         "L12"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "listJobTemplates",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/job_template_handlers.go",
+          "symbol": "JobTemplateHandlers.ServeHTTP",
+          "sha256": "sha256:78c1bf07668bc9b575baa8d25d09e302ae5669721ff8083900ffac12b37498d5",
+          "line": 25
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-089",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-03"
     },
     {
       "contractId": "C-090",
@@ -2021,12 +2029,20 @@
       "workstreamIds": [
         "L12"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "createJobTemplate",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/job_template_handlers.go",
+          "symbol": "JobTemplateHandlers.ServeHTTP",
+          "sha256": "sha256:78c1bf07668bc9b575baa8d25d09e302ae5669721ff8083900ffac12b37498d5",
+          "line": 25
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-090",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-03"
     },
     {
       "contractId": "C-091",
@@ -2195,12 +2211,20 @@
       "workstreamIds": [
         "L12"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "previewJobTemplate",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/job_template_handlers.go",
+          "symbol": "JobTemplateHandlers.ServeHTTP",
+          "sha256": "sha256:78c1bf07668bc9b575baa8d25d09e302ae5669721ff8083900ffac12b37498d5",
+          "line": 25
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-100",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-03"
     },
     {
       "contractId": "C-101",
@@ -2659,12 +2683,20 @@
       "workstreamIds": [
         "L12"
       ],
-      "publicOperationDeclared": false,
-      "operationId": null,
-      "implementationReferences": [],
-      "assessment": "exact_public_operation_missing",
+      "publicOperationDeclared": true,
+      "operationId": "reviseJobTemplate",
+      "implementationReferences": [
+        {
+          "path": "internal/httpapi/job_template_handlers.go",
+          "symbol": "JobTemplateHandlers.ServeHTTP",
+          "sha256": "sha256:78c1bf07668bc9b575baa8d25d09e302ae5669721ff8083900ffac12b37498d5",
+          "line": 25
+        }
+      ],
+      "assessment": "source_reference_present_not_runtime_acceptance",
       "historicalAuditReference": "docs/plans/ui-v12-replication-20261021/evidence/contract-audit.csv#C-125",
-      "productAcceptance": "not_established_by_this_inventory"
+      "productAcceptance": "not_established_by_this_inventory",
+      "publicDeclarationUpdatedAt": "2026-12-03"
     },
     {
       "contractId": "C-126",

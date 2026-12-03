@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/mssc/.local/share/ops-platform/three-task-fixes-20261203/scripts/build-project-ledger.py", line 446, in <module>
+    main()
+  File "/Users/mssc/.local/share/ops-platform/three-task-fixes-20261203/scripts/build-project-ledger.py", line 429, in main
+    data = build()
+           ^^^^^^^
+  File "/Users/mssc/.local/share/ops-platform/three-task-fixes-20261203/scripts/build-project-ledger.py", line 242, in build
+    for n, line in enumerate((ROOT / handoff).read_text().splitlines(), 1):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mssc/.local/share/mise/installs/python/3.12.14/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/mssc/.local/share/ops-platform/three-task-fixes-20261203/../KuberOps-V2.4-完整实施与开发交接-20261106.md'
