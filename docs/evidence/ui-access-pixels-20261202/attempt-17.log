@@ -1,0 +1,31 @@
+capture:start SL-019-product.png
+capture:done SL-019-product.png
+capture:start SL-019-reference.png
+capture:done SL-019-reference.png
+capture:start SL-019-original.png
+capture:done SL-019-original.png
+capture:start SL-020-product.png
+capture:done SL-020-product.png
+capture:start SL-020-reference.png
+capture:done SL-020-reference.png
+capture:start SL-020-original.png
+capture:done SL-020-original.png
+negative:foreground
+negative:repeat
+capture:start negative-product.png
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: State did not settle before capture: negative-product.png
+    at capture (file:///Users/mssc/.local/share/ops-platform/ui-1to1-20261202/access/web/tests/v12/access-page-pixels.mjs:144:10)
+    at async file:///Users/mssc/.local/share/ops-platform/ui-1to1-20261202/access/web/tests/v12/access-page-pixels.mjs:347:7 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.21.0
