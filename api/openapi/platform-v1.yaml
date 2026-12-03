@@ -5091,6 +5091,234 @@ components:
           format: byte
     BusinessServiceCreateV1: {"type": "object", "additionalProperties": false, "required": ["clusterUid", "name", "environment", "team", "resourceCanonicalIds", "responsibleUserIds"], "properties": {"clusterUid": {"type": "string", "minLength": 1, "maxLength": 512}, "name": {"type": "string", "minLength": 1, "maxLength": 128}, "environment": {"type": "string", "minLength": 1, "maxLength": 128}, "team": {"type": "string", "minLength": 1, "maxLength": 128}, "resourceCanonicalIds": {"type": "array", "minItems": 1, "maxItems": 100, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 4096}}, "responsibleUserIds": {"type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "format": "uuid"}}}}
     BusinessServiceUpdateV1: {"type": "object", "additionalProperties": false, "required": ["clusterUid", "name", "environment", "team", "resourceCanonicalIds", "responsibleUserIds", "expectedRevision"], "properties": {"clusterUid": {"type": "string", "minLength": 1, "maxLength": 512}, "name": {"type": "string", "minLength": 1, "maxLength": 128}, "environment": {"type": "string", "minLength": 1, "maxLength": 128}, "team": {"type": "string", "minLength": 1, "maxLength": 128}, "resourceCanonicalIds": {"type": "array", "minItems": 0, "maxItems": 100, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 4096}}, "responsibleUserIds": {"type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "format": "uuid"}}, "expectedRevision": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807}}}
+    JobTemplateParameterSpecV1:
+      type: object
+      additionalProperties: false
+      required: [name, type, required]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 64
+        type:
+          enum: [string, integer]
+        required:
+          type: boolean
+        min:
+          type: integer
+        max:
+          type: integer
+        maxLength:
+          type: integer
+        pattern:
+          type: string
+    JobTemplateV1:
+      type: object
+      additionalProperties: false
+      required: [tenantId, templateId, clusterUid, name, kind, namespace, latestVersion, status, revision, parameters, createdBy, createdAt, updatedAt]
+      properties:
+        tenantId:
+          $ref: '#/components/schemas/Identifier'
+        templateId:
+          $ref: '#/components/schemas/Identifier'
+        clusterUid:
+          type: string
+          minLength: 1
+          maxLength: 512
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        kind:
+          enum: [logs, describe]
+        namespace:
+          type: string
+          minLength: 1
+          maxLength: 63
+        latestVersion:
+          type: integer
+          minimum: 1
+        status:
+          enum: [draft, published]
+        revision:
+          type: integer
+          minimum: 1
+        parameters:
+          type: array
+          items:
+            $ref: '#/components/schemas/JobTemplateParameterSpecV1'
+        createdBy:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    JobTemplateSuccessV1:
+      type: object
+      additionalProperties: false
+      required: [data, requestId]
+      properties:
+        data:
+          $ref: '#/components/schemas/JobTemplateV1'
+        requestId:
+          $ref: '#/components/schemas/Identifier'
+    JobTemplatesPageV1:
+      type: object
+      additionalProperties: false
+      required: [data, requestId, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/JobTemplateV1'
+        meta:
+          type: object
+          additionalProperties: true
+          properties:
+            nextCursor:
+              type: string
+        requestId:
+          $ref: '#/components/schemas/Identifier'
+    JobTemplateCreateRequestV1:
+      type: object
+      additionalProperties: false
+      required: [clusterUid, name, kind, namespace, status]
+      properties:
+        clusterUid:
+          type: string
+          minLength: 1
+          maxLength: 512
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        kind:
+          enum: [logs, describe]
+        namespace:
+          type: string
+          minLength: 1
+          maxLength: 63
+        status:
+          enum: [draft, published]
+    JobTemplateReviseRequestV1:
+      type: object
+      additionalProperties: false
+      required: [expectedRevision, name, kind, namespace, status]
+      properties:
+        expectedRevision:
+          type: integer
+          minimum: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        kind:
+          enum: [logs, describe]
+        namespace:
+          type: string
+          minLength: 1
+          maxLength: 63
+        status:
+          enum: [draft, published]
+    JobTemplatePreviewRequestV1:
+      type: object
+      additionalProperties: false
+      required: [target]
+      properties:
+        version:
+          type: integer
+          minimum: 1
+        target:
+          type: object
+          additionalProperties: false
+          required: [namespace, name]
+          properties:
+            namespace:
+              type: string
+              minLength: 1
+              maxLength: 63
+            name:
+              type: string
+              minLength: 1
+              maxLength: 253
+        params:
+          type: object
+          additionalProperties: true
+    JobTemplatePreviewV1:
+      type: object
+      additionalProperties: false
+      required: [schemaVersion, templateId, version, status, target, scope, params, command, risk, executesNothing]
+      properties:
+        schemaVersion:
+          enum: [job-template-preview/v1]
+        templateId:
+          $ref: '#/components/schemas/Identifier'
+        version:
+          type: integer
+          minimum: 1
+        status:
+          enum: [draft, published]
+        target:
+          type: object
+          additionalProperties: false
+          required: [canonicalId, name, namespace, clusterUid]
+          properties:
+            canonicalId:
+              type: string
+            name:
+              type: string
+            namespace:
+              type: string
+            clusterUid:
+              type: string
+        scope:
+          type: object
+          additionalProperties: false
+          required: [cluster, namespace]
+          properties:
+            cluster:
+              type: string
+            namespace:
+              type: string
+        params:
+          type: object
+          additionalProperties: true
+        command:
+          type: string
+        risk:
+          type: object
+          additionalProperties: false
+          required: [operationRisk, dataRisk, features, warnings, requiresStepUp, riskAssessmentVersion]
+          properties:
+            operationRisk:
+              enum: [medium, high]
+            dataRisk:
+              enum: [D1, D3]
+            features:
+              type: array
+              items:
+                type: string
+            warnings:
+              type: array
+              items:
+                type: string
+            requiresStepUp:
+              type: boolean
+            riskAssessmentVersion:
+              type: string
+        executesNothing:
+          type: boolean
+    JobTemplatePreviewSuccessV1:
+      type: object
+      additionalProperties: false
+      required: [data, requestId]
+      properties:
+        data:
+          $ref: '#/components/schemas/JobTemplatePreviewV1'
+        requestId:
+          $ref: '#/components/schemas/Identifier'
     BusinessServiceResourceV1: {"type": "object", "additionalProperties": false, "required": ["canonicalId", "namespace", "name", "kind", "state", "lastObservedAt"], "properties": {"canonicalId": {"type": "string", "minLength": 1, "maxLength": 4096}, "namespace": {"type": "string", "maxLength": 512}, "name": {"type": "string", "minLength": 1, "maxLength": 512}, "kind": {"type": "string", "minLength": 1, "maxLength": 512}, "state": {"type": "string", "enum": ["observed", "retired", "unavailable"]}, "lastObservedAt": {"type": ["string", "null"], "format": "date-time"}}}
     BusinessServiceMemberV1: {"type": "object", "additionalProperties": false, "required": ["userId", "displayName", "state"], "properties": {"userId": {"type": "string", "format": "uuid"}, "displayName": {"type": "string", "minLength": 1, "maxLength": 256}, "state": {"type": "string", "enum": ["eligible", "unavailable"]}}}
     BusinessServiceViewV1: {"type": "object", "additionalProperties": false, "required": ["tenantId", "serviceId", "clusterUid", "name", "environment", "team", "revision", "resources", "responsibleMembers", "createdAt", "updatedAt", "namespaceScope"], "properties": {"tenantId": {"type": "string", "format": "uuid"}, "serviceId": {"type": "string", "format": "uuid"}, "clusterUid": {"type": "string", "minLength": 1, "maxLength": 512}, "name": {"type": "string", "minLength": 1, "maxLength": 128}, "environment": {"type": "string", "minLength": 1, "maxLength": 128}, "team": {"type": "string", "minLength": 1, "maxLength": 128}, "revision": {"type": "integer", "minimum": 1}, "resources": {"type": "array", "minItems": 0, "maxItems": 100, "items": {"$ref": "#/components/schemas/BusinessServiceResourceV1"}}, "responsibleMembers": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"$ref": "#/components/schemas/BusinessServiceMemberV1"}}, "createdAt": {"type": "string", "format": "date-time"}, "updatedAt": {"type": "string", "format": "date-time"}, "namespaceScope": {"type": "array", "minItems": 1, "maxItems": 100, "uniqueItems": true, "items": {"type": "string", "maxLength": 512}, "description": "Explicit authorization boundary; retained when the last resource association is removed."}}}
@@ -5138,6 +5366,179 @@ paths:
   /api/v1/assistant/query-results/{queryResultId}: {"get": {"operationId": "getAssistantQueryResult", "tags": ["Assistant"], "summary": "getAssistantQueryResult", "responses": {"200": {"description": "Authorized owner response; never cached.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/AssistantQueryEnvelopeV1"}}}}, "default": {"description": "Unified error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorEnvelope"}}}}}, "parameters": [{"in": "path", "name": "queryResultId", "required": true, "schema": {"type": "string", "format": "uuid"}}]}}
   /api/v1/assistant/conversations/{conversationId}/events: {"get": {"operationId": "getAssistantConversationEvents", "tags": ["Assistant"], "summary": "getAssistantConversationEvents", "responses": {"200": {"description": "Authorized owner response; never cached.", "content": {"text/event-stream": {"schema": {"$ref": "#/components/schemas/AssistantEventV1"}}}}, "default": {"description": "Unified error", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorEnvelope"}}}}}, "parameters": [{"in": "header", "name": "Last-Event-ID", "schema": {"type": "string"}}, {"in": "path", "name": "conversationId", "required": true, "schema": {"type": "string", "format": "uuid"}}], "x-sse-event-envelope": "#/components/schemas/AssistantEventV1"}}
 # assistant-generated-paths-end
+  /api/v1/job-templates:
+    get:
+      operationId: listJobTemplates
+      security:
+      - NativeSessionCookie: []
+      - BearerAuth: []
+      description: Controlled job templates of one cluster; rows outside the caller's authorized namespaces are filtered on the server, never by the client.
+      parameters:
+      - in: query
+        name: clusterUid
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 512
+      - in: query
+        name: cursor
+        schema:
+          type: string
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Caller-authorized template page; never cached.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobTemplatesPageV1'
+        default:
+          description: Unified API error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+    post:
+      operationId: createJobTemplate
+      security:
+      - NativeSessionCookie: []
+      - BearerAuth: []
+      description: Saves a template identity with its first immutable version. The command family is a server-enumerated kind; no shell text is accepted or stored.
+      parameters:
+      - description: Stable key for replay-safe write handling.
+        in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          minLength: 1
+          type: string
+      - in: header
+        name: X-CSRF-Token
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobTemplateCreateRequestV1'
+        required: true
+      x-idempotency: required
+      responses:
+        '201':
+          description: Created template with version 1.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobTemplateSuccessV1'
+        default:
+          description: Unified API error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /api/v1/job-templates/{templateId}:
+    patch:
+      operationId: reviseJobTemplate
+      security:
+      - NativeSessionCookie: []
+      - BearerAuth: []
+      description: Appends a new immutable template version. Previous versions and historical bindings keep their original content; a stale expectedRevision is rejected.
+      parameters:
+      - description: Stable key for replay-safe write handling.
+        in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          minLength: 1
+          type: string
+      - in: header
+        name: X-CSRF-Token
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: path
+        name: templateId
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobTemplateReviseRequestV1'
+        required: true
+      x-idempotency: required
+      responses:
+        '200':
+          description: Template whose latest version is now the revision.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobTemplateSuccessV1'
+        default:
+          description: Unified API error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /api/v1/job-templates/{templateId}/previews:
+    post:
+      operationId: previewJobTemplate
+      security:
+      - NativeSessionCookie: []
+      - BearerAuth: []
+      description: Composes the advisory command of one published version against a caller-authorized target and reports target, scope, parameters and risk. The preview creates no execution; the operator still enters and confirms the actual command through the controlled execution flow.
+      parameters:
+      - description: Stable key for replay-safe write handling.
+        in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          minLength: 1
+          type: string
+      - in: header
+        name: X-CSRF-Token
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: path
+        name: templateId
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobTemplatePreviewRequestV1'
+        required: true
+      x-idempotency: required
+      responses:
+        '200':
+          description: Advisory preview; it never means anything was executed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobTemplatePreviewSuccessV1'
+        default:
+          description: Unified API error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
   /api/v1/business-services: {"get": {"operationId": "getBusinessServices", "tags": ["BusinessServices"], "security": [{"NativeSessionCookie": []}, {"BearerAuth": []}], "description": "Operator and complete current object scope required. Platform administrator alone has no business authority.", "parameters": [{"name": "clusterUid", "in": "query", "required": true, "schema": {"type": "string", "minLength": 1, "maxLength": 512}}, {"name": "canonicalId", "in": "query", "required": false, "schema": {"type": "string", "minLength": 1, "maxLength": 4096, "format": "canonical-id"}, "allowReserved": false}, {"name": "cursor", "in": "query", "required": false, "schema": {"type": "string", "format": "uuid"}}, {"name": "limit", "in": "query", "required": false, "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 50}}], "responses": {"200": {"description": "Actual scoped business ownership response.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BusinessServicesPageV1"}}}}, "default": {"description": "Unified error; missing and out-of-scope services are indistinguishable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorEnvelope"}}}}}}, "post": {"operationId": "createBusinessService", "tags": ["BusinessServices"], "security": [{"NativeSessionCookie": []}, {"BearerAuth": []}], "description": "Operator and complete current object scope required. Platform administrator alone has no business authority.", "parameters": [{"name": "Idempotency-Key", "in": "header", "required": true, "schema": {"type": "string", "minLength": 1, "maxLength": 128}}, {"name": "X-CSRF-Token", "in": "header", "required": false, "schema": {"type": "string", "minLength": 1, "maxLength": 128}}], "responses": {"201": {"description": "Actual scoped business ownership response.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BusinessServiceSuccessV1"}}}}, "default": {"description": "Unified error; missing and out-of-scope services are indistinguishable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorEnvelope"}}}}}, "x-idempotency": "required", "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BusinessServiceCreateV1"}}}}}}
   /api/v1/business-services/{serviceId}: {"get": {"operationId": "getBusinessService", "tags": ["BusinessServices"], "security": [{"NativeSessionCookie": []}, {"BearerAuth": []}], "description": "Operator and complete current object scope required. Platform administrator alone has no business authority.", "parameters": [{"name": "serviceId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}], "responses": {"200": {"description": "Actual scoped business ownership response.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BusinessServiceSuccessV1"}}}}, "default": {"description": "Unified error; missing and out-of-scope services are indistinguishable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorEnvelope"}}}}}}, "patch": {"operationId": "updateBusinessService", "tags": ["BusinessServices"], "security": [{"NativeSessionCookie": []}, {"BearerAuth": []}], "description": "Operator and complete current object scope required. Platform administrator alone has no business authority.", "parameters": [{"name": "serviceId", "in": "path", "required": true, "schema": {"type": "string", "format": "uuid"}}, {"name": "Idempotency-Key", "in": "header", "required": true, "schema": {"type": "string", "minLength": 1, "maxLength": 128}}, {"name": "X-CSRF-Token", "in": "header", "required": false, "schema": {"type": "string", "minLength": 1, "maxLength": 128}}], "responses": {"200": {"description": "Actual scoped business ownership response.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BusinessServiceSuccessV1"}}}}, "default": {"description": "Unified error; missing and out-of-scope services are indistinguishable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorEnvelope"}}}}}, "x-idempotency": "required", "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BusinessServiceUpdateV1"}}}}}}
   /api/v1/business-services/member-candidates: {"get": {"operationId": "getBusinessServiceMemberCandidates", "tags": ["BusinessServices"], "security": [{"NativeSessionCookie": []}, {"BearerAuth": []}], "description": "Operator and complete current object scope required. Platform administrator alone has no business authority.", "parameters": [{"name": "clusterUid", "in": "query", "required": true, "schema": {"type": "string", "minLength": 1, "maxLength": 512}}, {"name": "canonicalIds", "in": "query", "required": false, "schema": {"type": "array", "minItems": 0, "maxItems": 100, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 4096, "format": "canonical-id"}}, "description": "Select nonempty resources for creation; an existing serviceId permits an empty selection while preserving its namespace boundary.", "allowReserved": false, "style": "form", "explode": true}, {"name": "serviceId", "in": "query", "required": false, "schema": {"type": "string", "format": "uuid"}}, {"name": "cursor", "in": "query", "required": false, "schema": {"type": "string", "format": "uuid"}}, {"name": "limit", "in": "query", "required": false, "schema": {"type": "integer", "minimum": 1, "maximum": 100, "default": 50}}], "responses": {"200": {"description": "Actual scoped business ownership response.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BusinessServiceMembersPageV1"}}}}, "default": {"description": "Unified error; missing and out-of-scope services are indistinguishable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ErrorEnvelope"}}}}}}}

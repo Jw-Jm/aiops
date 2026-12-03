@@ -117,6 +117,12 @@ import type {
   InvestigationStepsSuccessV2,
   InvestigationSuccessV2,
   JSONRequest,
+  JobTemplateCreateRequestV1,
+  JobTemplatePreviewRequestV1,
+  JobTemplatePreviewSuccessV1,
+  JobTemplateReviseRequestV1,
+  JobTemplateSuccessV1,
+  JobTemplatesPageV1,
   LegalHoldPageV1,
   LegalHoldRequestV1,
   LegalHoldResultV1,
@@ -125,6 +131,7 @@ import type {
   ListCommandExecutionsParams,
   ListIncidentCaseDraftsParams,
   ListIncidentFollowUpsParams,
+  ListJobTemplatesParams,
   ListObservationQueriesParams,
   ModelConnectionTestRequestV1,
   ModelConnectionUpsertRequestV1,
@@ -1741,6 +1748,257 @@ export const getAssistantConversationEvents = async (conversationId: string, opt
 
   const data: getAssistantConversationEventsResponse['data'] = body ? (contentType.includes('json') ? JSON.parse(body) : body) : {}
   return { data, status: res.status, headers: res.headers } as getAssistantConversationEventsResponse
+}
+
+
+
+export type listJobTemplatesResponse200 = {
+  data: JobTemplatesPageV1
+  status: 200
+}
+
+export type listJobTemplatesResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type listJobTemplatesResponseSuccess = (listJobTemplatesResponse200) & {
+  headers: Headers;
+};
+export type listJobTemplatesResponseError = (listJobTemplatesResponseDefault) & {
+  headers: Headers;
+};
+
+export type listJobTemplatesResponse = (listJobTemplatesResponseSuccess | listJobTemplatesResponseError)
+
+export const getListJobTemplatesUrl = (params: ListJobTemplatesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/job-templates?${stringifiedParams}` : `/api/v1/job-templates`
+}
+
+/**
+ * Controlled job templates of one cluster; rows outside the caller's authorized namespaces are filtered on the server, never by the client.
+ */
+export const listJobTemplates = async (params: ListJobTemplatesParams, options?: RequestInit): Promise<listJobTemplatesResponse> => {
+
+  const res = await fetch(getListJobTemplatesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listJobTemplatesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as listJobTemplatesResponse
+}
+
+
+
+export type createJobTemplateResponse201 = {
+  data: JobTemplateSuccessV1
+  status: 201
+}
+
+export type createJobTemplateResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type createJobTemplateResponseSuccess = (createJobTemplateResponse201) & {
+  headers: Headers;
+};
+export type createJobTemplateResponseError = (createJobTemplateResponseDefault) & {
+  headers: Headers;
+};
+
+export type createJobTemplateResponse = (createJobTemplateResponseSuccess | createJobTemplateResponseError)
+
+export const getCreateJobTemplateUrl = () => {
+
+
+
+
+  return `/api/v1/job-templates`
+}
+
+/**
+ * Saves a template identity with its first immutable version. The command family is a server-enumerated kind; no shell text is accepted or stored.
+ */
+export const createJobTemplate = async (jobTemplateCreateRequestV1: JobTemplateCreateRequestV1, options?: RequestInit): Promise<createJobTemplateResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getCreateJobTemplateUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(jobTemplateCreateRequestV1)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createJobTemplateResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createJobTemplateResponse
+}
+
+
+
+export type reviseJobTemplateResponse200 = {
+  data: JobTemplateSuccessV1
+  status: 200
+}
+
+export type reviseJobTemplateResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type reviseJobTemplateResponseSuccess = (reviseJobTemplateResponse200) & {
+  headers: Headers;
+};
+export type reviseJobTemplateResponseError = (reviseJobTemplateResponseDefault) & {
+  headers: Headers;
+};
+
+export type reviseJobTemplateResponse = (reviseJobTemplateResponseSuccess | reviseJobTemplateResponseError)
+
+export const getReviseJobTemplateUrl = (templateId: string,) => {
+
+
+
+
+  return `/api/v1/job-templates/${templateId}`
+}
+
+/**
+ * Appends a new immutable template version. Previous versions and historical bindings keep their original content; a stale expectedRevision is rejected.
+ */
+export const reviseJobTemplate = async (templateId: string,
+    jobTemplateReviseRequestV1: JobTemplateReviseRequestV1, options?: RequestInit): Promise<reviseJobTemplateResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getReviseJobTemplateUrl(templateId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(jobTemplateReviseRequestV1)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: reviseJobTemplateResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as reviseJobTemplateResponse
+}
+
+
+
+export type previewJobTemplateResponse200 = {
+  data: JobTemplatePreviewSuccessV1
+  status: 200
+}
+
+export type previewJobTemplateResponseDefault = {
+  data: ErrorEnvelope
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type previewJobTemplateResponseSuccess = (previewJobTemplateResponse200) & {
+  headers: Headers;
+};
+export type previewJobTemplateResponseError = (previewJobTemplateResponseDefault) & {
+  headers: Headers;
+};
+
+export type previewJobTemplateResponse = (previewJobTemplateResponseSuccess | previewJobTemplateResponseError)
+
+export const getPreviewJobTemplateUrl = (templateId: string,) => {
+
+
+
+
+  return `/api/v1/job-templates/${templateId}/previews`
+}
+
+/**
+ * Composes the advisory command of one published version against a caller-authorized target and reports target, scope, parameters and risk. The preview creates no execution; the operator still enters and confirms the actual command through the controlled execution flow.
+ */
+export const previewJobTemplate = async (templateId: string,
+    jobTemplatePreviewRequestV1: JobTemplatePreviewRequestV1, options?: RequestInit): Promise<previewJobTemplateResponse> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+const res = await fetch(getPreviewJobTemplateUrl(templateId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(jobTemplatePreviewRequestV1)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: previewJobTemplateResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as previewJobTemplateResponse
 }
 
 

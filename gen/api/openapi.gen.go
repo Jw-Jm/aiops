@@ -4972,6 +4972,116 @@ type InvestigationUsageV1 struct {
 // JSONRequest JSON object body. Operation-specific fields are defined by the owning public contract.
 type JSONRequest map[string]interface{}
 
+// JobTemplateCreateRequestV1 defines model for JobTemplateCreateRequestV1.
+type JobTemplateCreateRequestV1 struct {
+	ClusterUid string      `json:"clusterUid"`
+	Kind       interface{} `json:"kind"`
+	Name       string      `json:"name"`
+	Namespace  string      `json:"namespace"`
+	Status     interface{} `json:"status"`
+}
+
+// JobTemplateParameterSpecV1 defines model for JobTemplateParameterSpecV1.
+type JobTemplateParameterSpecV1 struct {
+	Max       *int        `json:"max,omitempty"`
+	MaxLength *int        `json:"maxLength,omitempty"`
+	Min       *int        `json:"min,omitempty"`
+	Name      string      `json:"name"`
+	Pattern   *string     `json:"pattern,omitempty"`
+	Required  bool        `json:"required"`
+	Type      interface{} `json:"type"`
+}
+
+// JobTemplatePreviewRequestV1 defines model for JobTemplatePreviewRequestV1.
+type JobTemplatePreviewRequestV1 struct {
+	Params *map[string]interface{} `json:"params,omitempty"`
+	Target struct {
+		Name      string `json:"name"`
+		Namespace string `json:"namespace"`
+	} `json:"target"`
+	Version *int `json:"version,omitempty"`
+}
+
+// JobTemplatePreviewSuccessV1 defines model for JobTemplatePreviewSuccessV1.
+type JobTemplatePreviewSuccessV1 struct {
+	Data      JobTemplatePreviewV1 `json:"data"`
+	RequestId Identifier           `json:"requestId"`
+}
+
+// JobTemplatePreviewV1 defines model for JobTemplatePreviewV1.
+type JobTemplatePreviewV1 struct {
+	Command         string                 `json:"command"`
+	ExecutesNothing bool                   `json:"executesNothing"`
+	Params          map[string]interface{} `json:"params"`
+	Risk            struct {
+		DataRisk              interface{} `json:"dataRisk"`
+		Features              []string    `json:"features"`
+		OperationRisk         interface{} `json:"operationRisk"`
+		RequiresStepUp        bool        `json:"requiresStepUp"`
+		RiskAssessmentVersion string      `json:"riskAssessmentVersion"`
+		Warnings              []string    `json:"warnings"`
+	} `json:"risk"`
+	SchemaVersion interface{} `json:"schemaVersion"`
+	Scope         struct {
+		Cluster   string `json:"cluster"`
+		Namespace string `json:"namespace"`
+	} `json:"scope"`
+	Status interface{} `json:"status"`
+	Target struct {
+		CanonicalId string `json:"canonicalId"`
+		ClusterUid  string `json:"clusterUid"`
+		Name        string `json:"name"`
+		Namespace   string `json:"namespace"`
+	} `json:"target"`
+	TemplateId Identifier `json:"templateId"`
+	Version    int        `json:"version"`
+}
+
+// JobTemplateReviseRequestV1 defines model for JobTemplateReviseRequestV1.
+type JobTemplateReviseRequestV1 struct {
+	ExpectedRevision int         `json:"expectedRevision"`
+	Kind             interface{} `json:"kind"`
+	Name             string      `json:"name"`
+	Namespace        string      `json:"namespace"`
+	Status           interface{} `json:"status"`
+}
+
+// JobTemplateSuccessV1 defines model for JobTemplateSuccessV1.
+type JobTemplateSuccessV1 struct {
+	Data      JobTemplateV1 `json:"data"`
+	RequestId Identifier    `json:"requestId"`
+}
+
+// JobTemplateV1 defines model for JobTemplateV1.
+type JobTemplateV1 struct {
+	ClusterUid    string                       `json:"clusterUid"`
+	CreatedAt     time.Time                    `json:"createdAt"`
+	CreatedBy     string                       `json:"createdBy"`
+	Kind          interface{}                  `json:"kind"`
+	LatestVersion int                          `json:"latestVersion"`
+	Name          string                       `json:"name"`
+	Namespace     string                       `json:"namespace"`
+	Parameters    []JobTemplateParameterSpecV1 `json:"parameters"`
+	Revision      int                          `json:"revision"`
+	Status        interface{}                  `json:"status"`
+	TemplateId    Identifier                   `json:"templateId"`
+	TenantId      Identifier                   `json:"tenantId"`
+	UpdatedAt     time.Time                    `json:"updatedAt"`
+}
+
+// JobTemplatesPageV1 defines model for JobTemplatesPageV1.
+type JobTemplatesPageV1 struct {
+	Data      []JobTemplateV1         `json:"data"`
+	Meta      JobTemplatesPageV1_Meta `json:"meta"`
+	RequestId Identifier              `json:"requestId"`
+}
+
+// JobTemplatesPageV1_Meta defines model for JobTemplatesPageV1.Meta.
+type JobTemplatesPageV1_Meta struct {
+	NextCursor           *string                `json:"nextCursor,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
 // LegalHoldMetaV1 defines model for LegalHoldMetaV1.
 type LegalHoldMetaV1 struct {
 	DegradedSources []string                 `json:"degradedSources"`
@@ -7724,6 +7834,34 @@ type CancelInvestigationdefaultJSONResponseBody struct {
 	union json.RawMessage
 }
 
+// ListJobTemplatesParams defines parameters for ListJobTemplates.
+type ListJobTemplatesParams struct {
+	ClusterUid string  `form:"clusterUid" json:"clusterUid"`
+	Cursor     *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit      *int    `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// CreateJobTemplateParams defines parameters for CreateJobTemplate.
+type CreateJobTemplateParams struct {
+	// IdempotencyKey Stable key for replay-safe write handling.
+	IdempotencyKey string  `json:"Idempotency-Key"`
+	XCSRFToken     *string `json:"X-CSRF-Token,omitempty"`
+}
+
+// ReviseJobTemplateParams defines parameters for ReviseJobTemplate.
+type ReviseJobTemplateParams struct {
+	// IdempotencyKey Stable key for replay-safe write handling.
+	IdempotencyKey string  `json:"Idempotency-Key"`
+	XCSRFToken     *string `json:"X-CSRF-Token,omitempty"`
+}
+
+// PreviewJobTemplateParams defines parameters for PreviewJobTemplate.
+type PreviewJobTemplateParams struct {
+	// IdempotencyKey Stable key for replay-safe write handling.
+	IdempotencyKey string  `json:"Idempotency-Key"`
+	XCSRFToken     *string `json:"X-CSRF-Token,omitempty"`
+}
+
 // ListIncidentCaseDraftsParams defines parameters for ListIncidentCaseDrafts.
 type ListIncidentCaseDraftsParams struct {
 	IncidentId openapi_types.UUID `form:"incidentId" json:"incidentId"`
@@ -8141,6 +8279,15 @@ type MergeIncidentsJSONRequestBody = IncidentMergeV2
 // CancelInvestigationJSONRequestBody defines body for CancelInvestigation for application/json ContentType.
 type CancelInvestigationJSONRequestBody = CancelInvestigationJSONBody
 
+// CreateJobTemplateJSONRequestBody defines body for CreateJobTemplate for application/json ContentType.
+type CreateJobTemplateJSONRequestBody = JobTemplateCreateRequestV1
+
+// ReviseJobTemplateJSONRequestBody defines body for ReviseJobTemplate for application/json ContentType.
+type ReviseJobTemplateJSONRequestBody = JobTemplateReviseRequestV1
+
+// PreviewJobTemplateJSONRequestBody defines body for PreviewJobTemplate for application/json ContentType.
+type PreviewJobTemplateJSONRequestBody = JobTemplatePreviewRequestV1
+
 // CreateIncidentCaseDraftJSONRequestBody defines body for CreateIncidentCaseDraft for application/json ContentType.
 type CreateIncidentCaseDraftJSONRequestBody = IncidentCaseDraftCreateV1
 
@@ -8155,6 +8302,74 @@ type CancelObservationQueryJSONRequestBody = ObservationCancelRequestV1
 
 // IngestFindingV2JSONRequestBody defines body for IngestFindingV2 for application/json ContentType.
 type IngestFindingV2JSONRequestBody = FindingEnvelopeV2
+
+// Getter for additional properties for JobTemplatesPageV1_Meta. Returns the specified
+// element and whether it was found
+func (a JobTemplatesPageV1_Meta) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for JobTemplatesPageV1_Meta
+func (a *JobTemplatesPageV1_Meta) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for JobTemplatesPageV1_Meta to handle AdditionalProperties
+func (a *JobTemplatesPageV1_Meta) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["nextCursor"]; found {
+		err = json.Unmarshal(raw, &a.NextCursor)
+		if err != nil {
+			return fmt.Errorf("error reading 'nextCursor': %w", err)
+		}
+		delete(object, "nextCursor")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for JobTemplatesPageV1_Meta to handle AdditionalProperties
+func (a JobTemplatesPageV1_Meta) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.NextCursor != nil {
+		object["nextCursor"], err = json.Marshal(a.NextCursor)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'nextCursor': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
 
 // Getter for additional properties for NativeStepUpTargetV1. Returns the specified
 // element and whether it was found
@@ -12340,6 +12555,18 @@ type ServerInterface interface {
 	// CancelInvestigation cancelInvestigation
 	// (POST /api/v1/investigations/{jobId}:cancel)
 	CancelInvestigation(w http.ResponseWriter, r *http.Request, jobId string, params CancelInvestigationParams)
+
+	// (GET /api/v1/job-templates)
+	ListJobTemplates(w http.ResponseWriter, r *http.Request, params ListJobTemplatesParams)
+
+	// (POST /api/v1/job-templates)
+	CreateJobTemplate(w http.ResponseWriter, r *http.Request, params CreateJobTemplateParams)
+
+	// (PATCH /api/v1/job-templates/{templateId})
+	ReviseJobTemplate(w http.ResponseWriter, r *http.Request, templateId openapi_types.UUID, params ReviseJobTemplateParams)
+
+	// (POST /api/v1/job-templates/{templateId}/previews)
+	PreviewJobTemplate(w http.ResponseWriter, r *http.Request, templateId openapi_types.UUID, params PreviewJobTemplateParams)
 	// ListIncidentCaseDrafts Read case drafts for one currently authorized origin incident.
 	// (GET /api/v1/knowledge/documents)
 	ListIncidentCaseDrafts(w http.ResponseWriter, r *http.Request, params ListIncidentCaseDraftsParams)
@@ -13166,6 +13393,26 @@ func (_ Unimplemented) GetInvestigationSteps(w http.ResponseWriter, r *http.Requ
 // CancelInvestigation cancelInvestigation
 // (POST /api/v1/investigations/{jobId}:cancel)
 func (_ Unimplemented) CancelInvestigation(w http.ResponseWriter, r *http.Request, jobId string, params CancelInvestigationParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (GET /api/v1/job-templates)
+func (_ Unimplemented) ListJobTemplates(w http.ResponseWriter, r *http.Request, params ListJobTemplatesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/job-templates)
+func (_ Unimplemented) CreateJobTemplate(w http.ResponseWriter, r *http.Request, params CreateJobTemplateParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (PATCH /api/v1/job-templates/{templateId})
+func (_ Unimplemented) ReviseJobTemplate(w http.ResponseWriter, r *http.Request, templateId openapi_types.UUID, params ReviseJobTemplateParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// (POST /api/v1/job-templates/{templateId}/previews)
+func (_ Unimplemented) PreviewJobTemplate(w http.ResponseWriter, r *http.Request, templateId openapi_types.UUID, params PreviewJobTemplateParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -19780,6 +20027,275 @@ func (siw *ServerInterfaceWrapper) CancelInvestigation(w http.ResponseWriter, r 
 	handler.ServeHTTP(w, r)
 }
 
+// ListJobTemplates operation middleware
+func (siw *ServerInterfaceWrapper) ListJobTemplates(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListJobTemplatesParams
+
+	// ------------- Required query parameter "clusterUid" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "clusterUid", r.URL.Query(), &params.ClusterUid, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "clusterUid"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "clusterUid", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListJobTemplates(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateJobTemplate operation middleware
+func (siw *ServerInterfaceWrapper) CreateJobTemplate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateJobTemplateParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-CSRF-Token" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-CSRF-Token")]; found {
+		var XCSRFToken string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-CSRF-Token", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-CSRF-Token", valueList[0], &XCSRFToken, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-CSRF-Token", Err: err})
+			return
+		}
+
+		params.XCSRFToken = &XCSRFToken
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateJobTemplate(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ReviseJobTemplate operation middleware
+func (siw *ServerInterfaceWrapper) ReviseJobTemplate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "templateId" -------------
+	var templateId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "templateId", chi.URLParam(r, "templateId"), &templateId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "templateId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ReviseJobTemplateParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-CSRF-Token" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-CSRF-Token")]; found {
+		var XCSRFToken string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-CSRF-Token", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-CSRF-Token", valueList[0], &XCSRFToken, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-CSRF-Token", Err: err})
+			return
+		}
+
+		params.XCSRFToken = &XCSRFToken
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ReviseJobTemplate(w, r, templateId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PreviewJobTemplate operation middleware
+func (siw *ServerInterfaceWrapper) PreviewJobTemplate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "templateId" -------------
+	var templateId openapi_types.UUID
+
+	err = runtime.BindStyledParameterWithOptions("simple", "templateId", chi.URLParam(r, "templateId"), &templateId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "templateId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params PreviewJobTemplateParams
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = IdempotencyKey
+
+	} else {
+		err := fmt.Errorf("Header parameter Idempotency-Key is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Idempotency-Key", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "X-CSRF-Token" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("X-CSRF-Token")]; found {
+		var XCSRFToken string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "X-CSRF-Token", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "X-CSRF-Token", valueList[0], &XCSRFToken, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "X-CSRF-Token", Err: err})
+			return
+		}
+
+		params.XCSRFToken = &XCSRFToken
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PreviewJobTemplate(w, r, templateId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListIncidentCaseDrafts operation middleware
 func (siw *ServerInterfaceWrapper) ListIncidentCaseDrafts(w http.ResponseWriter, r *http.Request) {
 
@@ -20961,6 +21477,18 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v1/assistant/conversations/{conversationId}/events", wrapper.GetAssistantConversationEvents)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/api/v1/job-templates", wrapper.ListJobTemplates)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/job-templates", wrapper.CreateJobTemplate)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/api/v1/job-templates/{templateId}", wrapper.ReviseJobTemplate)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/api/v1/job-templates/{templateId}/previews", wrapper.PreviewJobTemplate)
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/api/v1/business-services", wrapper.GetBusinessServices)
@@ -26893,6 +27421,167 @@ func (response CancelInvestigationdefaultJSONResponse) VisitCancelInvestigationR
 	return err
 }
 
+type ListJobTemplatesRequestObject struct {
+	Params ListJobTemplatesParams
+}
+
+type ListJobTemplatesResponseObject interface {
+	VisitListJobTemplatesResponse(w http.ResponseWriter) error
+}
+
+type ListJobTemplates200JSONResponse JobTemplatesPageV1
+
+func (response ListJobTemplates200JSONResponse) VisitListJobTemplatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListJobTemplatesdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response ListJobTemplatesdefaultJSONResponse) VisitListJobTemplatesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateJobTemplateRequestObject struct {
+	Params CreateJobTemplateParams
+	Body   *CreateJobTemplateJSONRequestBody
+}
+
+type CreateJobTemplateResponseObject interface {
+	VisitCreateJobTemplateResponse(w http.ResponseWriter) error
+}
+
+type CreateJobTemplate201JSONResponse JobTemplateSuccessV1
+
+func (response CreateJobTemplate201JSONResponse) VisitCreateJobTemplateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateJobTemplatedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response CreateJobTemplatedefaultJSONResponse) VisitCreateJobTemplateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReviseJobTemplateRequestObject struct {
+	TemplateId openapi_types.UUID `json:"templateId"`
+	Params     ReviseJobTemplateParams
+	Body       *ReviseJobTemplateJSONRequestBody
+}
+
+type ReviseJobTemplateResponseObject interface {
+	VisitReviseJobTemplateResponse(w http.ResponseWriter) error
+}
+
+type ReviseJobTemplate200JSONResponse JobTemplateSuccessV1
+
+func (response ReviseJobTemplate200JSONResponse) VisitReviseJobTemplateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReviseJobTemplatedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response ReviseJobTemplatedefaultJSONResponse) VisitReviseJobTemplateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewJobTemplateRequestObject struct {
+	TemplateId openapi_types.UUID `json:"templateId"`
+	Params     PreviewJobTemplateParams
+	Body       *PreviewJobTemplateJSONRequestBody
+}
+
+type PreviewJobTemplateResponseObject interface {
+	VisitPreviewJobTemplateResponse(w http.ResponseWriter) error
+}
+
+type PreviewJobTemplate200JSONResponse JobTemplatePreviewSuccessV1
+
+func (response PreviewJobTemplate200JSONResponse) VisitPreviewJobTemplateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewJobTemplatedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response PreviewJobTemplatedefaultJSONResponse) VisitPreviewJobTemplateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListIncidentCaseDraftsRequestObject struct {
 	Params ListIncidentCaseDraftsParams
 }
@@ -28026,6 +28715,18 @@ type StrictServerInterface interface {
 	// CancelInvestigation cancelInvestigation
 	// (POST /api/v1/investigations/{jobId}:cancel)
 	CancelInvestigation(ctx context.Context, request CancelInvestigationRequestObject) (CancelInvestigationResponseObject, error)
+
+	// (GET /api/v1/job-templates)
+	ListJobTemplates(ctx context.Context, request ListJobTemplatesRequestObject) (ListJobTemplatesResponseObject, error)
+
+	// (POST /api/v1/job-templates)
+	CreateJobTemplate(ctx context.Context, request CreateJobTemplateRequestObject) (CreateJobTemplateResponseObject, error)
+
+	// (PATCH /api/v1/job-templates/{templateId})
+	ReviseJobTemplate(ctx context.Context, request ReviseJobTemplateRequestObject) (ReviseJobTemplateResponseObject, error)
+
+	// (POST /api/v1/job-templates/{templateId}/previews)
+	PreviewJobTemplate(ctx context.Context, request PreviewJobTemplateRequestObject) (PreviewJobTemplateResponseObject, error)
 	// ListIncidentCaseDrafts Read case drafts for one currently authorized origin incident.
 	// (GET /api/v1/knowledge/documents)
 	ListIncidentCaseDrafts(ctx context.Context, request ListIncidentCaseDraftsRequestObject) (ListIncidentCaseDraftsResponseObject, error)
@@ -32077,6 +32778,133 @@ func (sh *strictHandler) CancelInvestigation(w http.ResponseWriter, r *http.Requ
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(CancelInvestigationResponseObject); ok {
 		if err := validResponse.VisitCancelInvestigationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListJobTemplates operation middleware
+func (sh *strictHandler) ListJobTemplates(w http.ResponseWriter, r *http.Request, params ListJobTemplatesParams) {
+	var request ListJobTemplatesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListJobTemplates(ctx, request.(ListJobTemplatesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListJobTemplates")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListJobTemplatesResponseObject); ok {
+		if err := validResponse.VisitListJobTemplatesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateJobTemplate operation middleware
+func (sh *strictHandler) CreateJobTemplate(w http.ResponseWriter, r *http.Request, params CreateJobTemplateParams) {
+	var request CreateJobTemplateRequestObject
+
+	request.Params = params
+
+	var body CreateJobTemplateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateJobTemplate(ctx, request.(CreateJobTemplateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateJobTemplate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateJobTemplateResponseObject); ok {
+		if err := validResponse.VisitCreateJobTemplateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ReviseJobTemplate operation middleware
+func (sh *strictHandler) ReviseJobTemplate(w http.ResponseWriter, r *http.Request, templateId openapi_types.UUID, params ReviseJobTemplateParams) {
+	var request ReviseJobTemplateRequestObject
+
+	request.TemplateId = templateId
+	request.Params = params
+
+	var body ReviseJobTemplateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ReviseJobTemplate(ctx, request.(ReviseJobTemplateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ReviseJobTemplate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ReviseJobTemplateResponseObject); ok {
+		if err := validResponse.VisitReviseJobTemplateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PreviewJobTemplate operation middleware
+func (sh *strictHandler) PreviewJobTemplate(w http.ResponseWriter, r *http.Request, templateId openapi_types.UUID, params PreviewJobTemplateParams) {
+	var request PreviewJobTemplateRequestObject
+
+	request.TemplateId = templateId
+	request.Params = params
+
+	var body PreviewJobTemplateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PreviewJobTemplate(ctx, request.(PreviewJobTemplateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PreviewJobTemplate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PreviewJobTemplateResponseObject); ok {
+		if err := validResponse.VisitPreviewJobTemplateResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

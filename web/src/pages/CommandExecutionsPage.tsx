@@ -21,6 +21,7 @@ import { EnvelopeMeta } from "../components/EnvelopeMeta";
 import { displayTime, list, record, text } from "../components/data";
 import { ExecutionOutput } from "../features/action/ExecutionOutput";
 import { PostCheckPanel } from "../features/action/PostCheckPanel";
+import { JobTemplateDrawer } from "../features/action/JobTemplates";
 import { archivedPreview } from "../features/action/output";
 
 const STATES: ListCommandExecutionsState[] = [
@@ -223,6 +224,7 @@ function NewExecutionDialog({ close }: { close: () => void }) {
 
 export function CommandExecutionsPage() {
   const [newExecution, setNewExecution] = useState(false);
+  const [templates, setTemplates] = useState(false);
   const [url, setUrl] = useSearchParams();
   const state = (url.get("state") || "") as ListCommandExecutionsState | "";
   const cursor = url.get("cursor") || undefined;
@@ -266,17 +268,10 @@ export function CommandExecutionsPage() {
         <Button type="primary" onClick={() => setNewExecution(true)}>
           新建人工执行
         </Button>
-        <Button
-          onClick={() =>
-            Modal.info({
-              title: "受控作业模板尚未启用",
-              content:
-                "当前仅支持独立输入命令，经风险评估、本人确认和二次验证执行。模板库尚未开放，不能用未发布模板代替实际命令。",
-            })
-          }
-        >
-          受控作业模板
-        </Button>
+        <Button onClick={() => setTemplates(true)}>受控作业模板</Button>
+        {templates && (
+          <JobTemplateDrawer open={templates} onClose={() => setTemplates(false)} />
+        )}
         <div className="filters">
           <div className="filter">
             <label htmlFor="execution-search">搜索执行</label>
