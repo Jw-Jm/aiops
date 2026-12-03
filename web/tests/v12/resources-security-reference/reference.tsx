@@ -11,11 +11,11 @@ const state=new URLSearchParams(location.search).get("state")||"SL-008";
 const denied=["SL-096","SL-328","SL-433"].includes(state);
 const noop=()=>{};
 const when=(value:unknown)=>new Intl.DateTimeFormat("zh-CN",{dateStyle:"medium",timeStyle:"medium",timeZone:"Asia/Shanghai"}).format(new Date(String(value)))+" UTC+08:00";
-function Pill({value}:{value:string}){return <span><span className="v12-status" data-tone={value==="normal"?"success":"warning"}><span aria-hidden>●</span>{value==="normal"?"正常":value==="abnormal"?"异常":"未知"}</span></span>}
+function Pill({value}:{value:string}){return <span><span className="v12-status" data-tone={["normal","fresh"].includes(value)?"success":"warning"}><span aria-hidden>●</span>{value==="normal"?"正常":value==="abnormal"?"异常":value==="fresh"?"最新观测":"未知"}</span></span>}
 function Note({children}:{children:React.ReactNode}){return <div className="v12-note"><svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>{children}</span></div>}
 function Denial(){return <div className="v12-denied-page"><header className="v12-page-head"><div><h1>访问范围受限</h1><p>角色权限分别授予，平台管理员不自动获得运维数据权限。</p></div></header><section className="v12-surface"><div className="v12-surface-head"><h2>需要运维操作员权限</h2></div><div className="v12-denied-body"><svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><strong>当前身份没有此功能权限</strong><p>请使用账户菜单退出后，以拥有对应授权的平台账号登录。</p><Button type="primary">查看当前身份</Button></div></section></div>}
 function Layers(){const nodes=[f.root,f.neighbors[0]];return <>
-{state==="SL-043"&&<Modal open centered width={920} title="资源对比" footer={null} keyboard={false} mask={{closable:false}} onCancel={noop} rootClassName="v12-layer-root v12-resource-comparison-layer"><div><Table className="v12-table" size="middle" pagination={false} rowKey="field" dataSource={[
+{state==="SL-043"&&<Modal open centered width={920} title="资源对比" footer={null} keyboard={false} mask={{closable:false}} onCancel={noop} rootClassName="v12-layer-root v12-resource-comparison-layer"><div><Space wrap className="status-note"><Pill value="fresh"/><span>观测：{when(f.root.lastObservedAt)}</span></Space><Table className="v12-table" size="middle" pagination={false} rowKey="field" dataSource={[
 {field:"类型",values:nodes.map(n=>n.kind)},
 {field:"状态",values:nodes.map(n=>n.attributes.health)},
 {field:"命名空间",values:nodes.map(n=>n.namespace||"集群级资源")},

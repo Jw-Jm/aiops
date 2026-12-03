@@ -1,6 +1,6 @@
 // Independent static overview reference: no production imports, APIs, DOM reads or CSS harvesting.
 import ReactDOM from "react-dom/client";
-import { ConfigProvider, App, Button, Drawer, Modal, Space, Table, Tag } from "antd";
+import { ConfigProvider, App, Button, Drawer, Modal, Space, Table, Tag, Select, Input } from "antd";
 import zhCN from "antd/locale/zh_CN";
 import { PageVisualReferenceShell, referenceTheme } from "../page-visual-reference/Shell";
 import { NativeAccountReference } from "../page-visual-reference/Account";
@@ -390,6 +390,7 @@ function Page() {
           centered
           width={660}
           title="关联告警与故障"
+          zIndex={1100}
           footer={
             <div className="v12-layer-footer">
               <Button>取消</Button>
@@ -401,33 +402,12 @@ function Page() {
           rootClassName="v12-layer-root v12-overview-layer"
           onCancel={noop}
         >
-          <div>
-            <div className="v12-overview-field">
-              <label>关联故障</label>
-              <select aria-label="关联故障">
-                {data.linkIncidents.map((incident: any) => (
-                  <option key={incident.incidentId} value={incident.incidentId}>
-                    {incident.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="v12-overview-field">
-              <label>关联或纠正原因</label>
-              <textarea aria-label="关联或纠正原因" rows={3} />
-            </div>
-            <div className="v12-note">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 11v6M12 7h.01" />
-              </svg>
-              <span>保留来源原始告警；同一故障聚合相关告警，不删除来源记录。</span>
-            </div>
-            <label className="v12-overview-check">
-              <input type="checkbox" />
-              <span>已核对目标、范围和变更内容。</span>
-            </label>
-          </div>
+          <div><form style={{display:"grid",gap:14}}>
+            <div style={{display:"grid",gap:6}}><label style={{color:"#505a70",fontSize:12}}>关联故障</label><Select placeholder="选择要关联的故障" options={data.linkIncidents.map((i:any)=>({value:i.incidentId,label:`${i.incidentId} · ${i.resourceCanonicalId}`}))}/></div>
+            <div style={{display:"grid",gap:6}}><label style={{color:"#505a70",fontSize:12}}>关联或纠正原因</label><Input.TextArea rows={3} maxLength={1000} value="" onChange={noop}/></div>
+            <div className="v12-note"><svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>保留来源原始告警；同一故障聚合相关告警，不删除来源记录。{` 该告警当前已关联故障 ${alert.incidentId}，保存前需先在原故障的故障告警页中解除关联。`}</span></div>
+            <label style={{display:"flex",gap:8,alignItems:"flex-start",fontSize:12,color:"#505a70"}}><input type="checkbox"/><span>已核对目标、范围和变更内容。</span></label>
+          </form></div>
         </Modal>
       ) : null}
       {["SL-003", "SL-004", "SL-118"].includes(state) ? <NativeAccountReference password={state!=="SL-003"} invalid={state==="SL-118"} loginName={data.loginName} displayName={data.displayName} clusters={data.clusters.map((c:any)=>c.displayName)}/> : null}
