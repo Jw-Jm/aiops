@@ -188,9 +188,7 @@ export function OverviewPage() {
                 </div>
                 <div className="v12-overview-caption">{card.caption}</div>
                 <div className="v12-overview-more">
-                  <Link to={card.to + "?clusterUid=" + encodeURIComponent(cluster)}>
-                    <button className="link">查看明细 →</button>
-                  </Link>
+                  <Link className="link" to={card.to + "?clusterUid=" + encodeURIComponent(cluster)}>查看明细 →</Link>
                 </div>
               </div>
             );
@@ -200,9 +198,7 @@ export function OverviewPage() {
           <header className="v12-overview-card-head">
             <h2>优先处理的故障</h2>
             <div className="v12-overview-card-extra">
-              <Link to={"/events/incidents?clusterUid=" + encodeURIComponent(cluster)}>
-                <button className="link">全部故障 →</button>
-              </Link>
+              <Link className="link" to={"/events/incidents?clusterUid=" + encodeURIComponent(cluster)}>全部故障 →</Link>
             </div>
           </header>
           <table className="v12-overview-table">
@@ -224,9 +220,7 @@ export function OverviewPage() {
                   <tr key={id}>
                     <td>
                       <strong>
-                        <Link to={href}>
-                          <button className="link">{text(incident.title) || id}</button>
-                        </Link>
+                        <Link className="link" to={href}>{text(incident.title) || id}</Link>
                       </strong>
                       <div className="v12-overview-meta">
                         {[id, text(incident.resourceName)].filter(Boolean).join(" · ")}
@@ -252,9 +246,7 @@ export function OverviewPage() {
                       <div className="v12-overview-meta">{day(text(incident.startedAt))}</div>
                     </td>
                     <td>
-                      <Link to={href}>
-                        <button className="link">进入处理 →</button>
-                      </Link>
+                      <Link className="link" to={href}>进入处理 →</Link>
                     </td>
                   </tr>
                 );
@@ -271,9 +263,7 @@ export function OverviewPage() {
             <header className="v12-overview-card-head">
               <h2>当前告警</h2>
               <div className="v12-overview-card-extra">
-                <Link to={"/events/alerts?clusterUid=" + encodeURIComponent(cluster)}>
-                  <button className="link">进入告警列表 →</button>
-                </Link>
+                <Link className="link" to={"/events/alerts?clusterUid=" + encodeURIComponent(cluster)}>进入告警列表 →</Link>
               </div>
             </header>
             <QueryState
@@ -300,12 +290,10 @@ export function OverviewPage() {
                       <tr key={findingId}>
                         <td>
                           <strong>{title(row)}</strong>
-                          <div className="v12-overview-meta">{findingId.slice(0, 8)}</div>
+                          <div className="v12-overview-meta">{findingId}</div>
                         </td>
                         <td>
-                          <Link to={"/resources/detail?clusterUid=" + encodeURIComponent(cluster) + "&canonicalId=" + encodeURIComponent(text(row.resourceCanonicalId))}>
-                            <button className="link">{text(row.resourceName) || text(row.resourceCanonicalId)}</button>
-                          </Link>
+                          <Link className="link" to={"/resources/detail?clusterUid=" + encodeURIComponent(cluster) + "&canonicalId=" + encodeURIComponent(text(row.resourceCanonicalId))}>{text(row.resourceName) || text(row.resourceCanonicalId)}</Link>
                           <div className="v12-overview-meta">{text(row.namespace)}</div>
                         </td>
                         <td>
@@ -395,7 +383,6 @@ export function OverviewPage() {
                     findingId: text(alert.findingId),
                     incidentId: text(alert.incidentId),
                   });
-                  setAlert(undefined);
                 }}
               >
                 关联 / 纠正故障
@@ -427,7 +414,7 @@ export function OverviewPage() {
             </div>
             {tab === "summary" ? (
               <dl className="v12-key-values">
-                <div><dt>编号</dt><dd>{text(alert.findingId).slice(0, 8)}</dd></div>
+                <div><dt>编号</dt><dd>{text(alert.findingId)}</dd></div>
                 <div><dt>严重度</dt><dd><Tag tone={text(alert.severity) === "critical" ? "red" : "amber"}>{severityLabel[text(alert.severity)] ?? text(alert.severity)}</Tag></dd></div>
                 <div><dt>当前状态</dt><dd><Tag tone={text(alert.lifecycleState ?? alert.state) === "firing" ? "red" : "green"}>{findingStateLabel[text(alert.lifecycleState ?? alert.state)] ?? text(alert.lifecycleState ?? alert.state)}</Tag></dd></div>
                 <div><dt>主资源</dt><dd>{text(alert.resourceName) || text(alert.resourceCanonicalId)}</dd></div>

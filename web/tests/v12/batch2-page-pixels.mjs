@@ -22,6 +22,16 @@ const ALL = {
   SL009: ["SL-009", "topology"],
   SL126: ["SL-126", "topology"],
   SL127: ["SL-127", "topology"],
+  SL006: ["SL-006", "overview"],
+  SL097: ["SL-097", "overview"],
+  SL119: ["SL-119", "overview"],
+  SL120: ["SL-120", "overview"],
+  SL337: ["SL-337", "overview"],
+  SL338: ["SL-338", "overview"],
+  SL339: ["SL-339", "overview"],
+  SL003: ["SL-003", "overview"],
+  SL004: ["SL-004", "overview"],
+  SL118: ["SL-118", "overview"],
 };
 const order = statesArg
   ? statesArg.split(",")
@@ -69,6 +79,14 @@ const baseline = JSON.parse(
     "utf8",
   ),
 );
+const overviewDir = join(root, "web/tests/v12/overview-security-reference");
+const overviewLock = JSON.parse(await readFile(join(overviewDir, "reference-lock.json"), "utf8"));
+const overviewBaseline = JSON.parse(await readFile(join(overviewDir, "baseline.json"), "utf8"));
+for (const [file, hash] of Object.entries(overviewLock.sha256))
+  referenceFiles.push(join(overviewDir, file));
+for (const file of Object.keys(overviewBaseline.sourceHashes))
+  referenceFiles.push(join(original, file));
+const overviewData = JSON.parse(await readFile(join(overviewDir, "data.json"), "utf8"));
 for (const file of Object.keys(baseline.sourceHashes))
   referenceFiles.push(join(original, file));
 const before = await hashes();
@@ -86,6 +104,7 @@ for (const [file, hash] of Object.entries(shellLock.sourceSHA256))
 const productDist = join(root, "web/dist");
 const referenceDists = {
   topology: "/tmp/ops-topology-reference-dist",
+  overview: "/tmp/ops-overview-reference-dist",
 };
 const mime = {
   ".html": "text/html",
@@ -104,6 +123,9 @@ const server = createServer(async (req, res) => {
     if (path.startsWith("/__topology_reference/")) {
       base = referenceDists.topology;
       relative = path.slice("/__topology_reference/".length);
+    } else if (path.startsWith("/__overview_reference/")) {
+      base = referenceDists.overview;
+      relative = path.slice("/__overview_reference/".length);
     } else if (path.startsWith("/__original/")) {
       base = original;
       relative = path.slice("/__original/".length);
@@ -148,8 +170,12 @@ const context = await browser.newContext({
   colorScheme: "light",
 });
 context.setDefaultTimeout(8000);
+const FAMILY_BASELINE = {
+  topology: "topology-security-visual-baseline/1.0.0",
+  overview: "overview-security-visual-baseline/1.0.0",
+};
 const report = {
-  baselineVersion: "topology-security-visual-baseline/1.0.0",
+  baselineVersion: FAMILY_BASELINE,
   scope:
     "production router + declared visual protocol fixture; not actual login/API/live source acceptance",
   states: [],
@@ -370,6 +396,151 @@ async function topologyFixture(page) {
     },
   });
 }
+const tenantId = overviewData.tenantId;
+const clusterEnvelope = (c) => ({
+  clusterId: "019a0000-0000-7000-8000-0000000000" + (c.clusterUid === "prod-east" ? "c1" : "c2"),
+  clusterUid: c.clusterUid,
+  displayName: c.displayName,
+  status: "active",
+  revision: 3,
+});
+const findingRow = (f) => ({
+  eventId: "visual-" + f.findingId,
+  idempotencyKey: "visual-" + f.findingId,
+  tenantId,
+  sourceRegistrationId: f.source,
+  clusterUid: f.namespace === "staging" ? "staging-north" : "prod-east",
+  resourceCanonicalId:
+    "k8s+v1://" + tenantId + "/prod-east/core/Pod/demo-east-1",
+  namespace: f.namespace,
+  ruleId: "visual-rule/v1",
+  ruleFamily: "pod",
+  normalizedSymptom: f.symptom,
+  occurrenceId: "visual-occ-1",
+  severity: f.severity,
+  schemaVersion: "finding-envelope/v2",
+  startsAt: f.startsAt,
+  observedAt: f.observedAt,
+  sourceSequence: 1,
+  timeReliable: true,
+  lifecycleState: f.state,
+  payload: {},
+  evidenceRefs: [],
+  findingId: f.findingId,
+  sourceFingerprint: "sha256:" + "a".repeat(64),
+  aggregateRevision: 1,
+  receivedAt: f.observedAt,
+  firstReceivedAt: f.observedAt,
+  sourceRevision: 3,
+  digest: "sha256:" + "b".repeat(64),
+  resourceName: f.resourceName,
+  title: f.title,
+  incidentId: f.incidentId,
+});
+const overviewEnvelope = (clusterUid) => {
+  const entry = overviewData.overview[clusterUid];
+  return {
+    data: {
+      counts: entry.counts,
+      observedAt: entry.observedAt,
+      priorityIncidents: entry.priorityIncidents.map((incident) => ({
+        incidentId: incident.incidentId,
+        title: incident.title,
+        severity: incident.severity,
+        state: incident.state,
+        rcaStatus: incident.rcaStatus,
+        startedAt: incident.startedAt,
+        resourceName: incident.resourceName,
+      })),
+      resourceObservation: {
+        freshness: "fresh",
+        collectedAt: entry.observedAt,
+        partial: false,
+        warnings: [],
+        degradedSources: [],
+      },
+      resourceError: null,
+    },
+    requestId: "visual-protocol-fixture",
+  };
+};
+async function overviewFixture(page) {
+  return installPageVisualFixture(page, {
+    displayName: overviewData.displayName,
+    clusters: overviewData.clusters.map(clusterEnvelope),
+    handler: async ({ method, path, url }) => {
+      if (method !== "GET")
+        return {
+          status: 501,
+          json: {
+            error: {
+              code: "VISUAL_WRITE_FORBIDDEN",
+              message: "No writes accepted in pixel fixture",
+              retryable: false,
+            },
+            requestId: "visual-protocol-fixture",
+          },
+        };
+      if (path === "/api/v1/overview") {
+        const clusterUid = new URL(url).searchParams.get("clusterUid");
+        return { json: overviewEnvelope(clusterUid) };
+      }
+      if (path === "/api/v1/findings") {
+        const clusterUid = new URL(url).searchParams.get("clusterUid") || "prod-east";
+        return {
+          json: {
+            data: (overviewData.findings[clusterUid] || []).map(findingRow),
+            requestId: "visual-protocol-fixture",
+            meta: {
+              nextCursor: null,
+              freshness: "fresh",
+              collectedAt: overviewData.observedAt,
+              partial: false,
+              warnings: [],
+              degradedSources: [],
+            },
+          },
+        };
+      }
+      if (path === "/api/v1/incidents")
+        return {
+          json: {
+            data: overviewData.linkIncidents.map((incident) => ({
+              incidentId: incident.incidentId,
+              revision: incident.revision,
+              state: "open",
+            })),
+            requestId: "visual-protocol-fixture",
+            meta: { nextCursor: null },
+          },
+        };
+      const incidentMatch = /^\/api\/v1\/incidents\/([0-9a-f-]+)$/.exec(path);
+      if (incidentMatch) {
+        const incident =
+          overviewData.linkIncidents.find((row) => row.incidentId === incidentMatch[1]) ||
+          overviewData.overview["prod-east"].priorityIncidents.find(
+            (row) => row.incidentId === incidentMatch[1],
+          ) ||
+          overviewData.overview["staging-north"].priorityIncidents.find(
+            (row) => row.incidentId === incidentMatch[1],
+          );
+        return {
+          json: {
+            data: incident
+              ? {
+                  incidentId: incident.incidentId,
+                  revision: incident.revision ?? 1,
+                  state: "open",
+                }
+              : { incidentId: incidentMatch[1], revision: 1, state: "open" },
+            requestId: "visual-protocol-fixture",
+          },
+        };
+      }
+      return undefined;
+    },
+  });
+}
 const FAMILY = {
   topology: {
     fixture: topologyFixture,
@@ -378,8 +549,56 @@ const FAMILY = {
     ready: (page) =>
       page.getByRole("heading", { name: "关系拓扑", exact: true }).waitFor(),
   },
+  overview: {
+    fixture: overviewFixture,
+    referencePrefix: "/__overview_reference/",
+    route: "/overview?clusterUid=prod-east",
+    ready: (page) =>
+      page.getByRole("heading", { name: "运行总览", exact: true }).waitFor(),
+  },
 };
 async function reach(id, family, page) {
+  if (id === "SL-097") {
+    await page
+      .getByRole("button", { name: "切换运行集群", exact: true })
+      .click();
+    await page.getByLabel("运行集群", { exact: true }).click();
+    await page.getByText("华北预发布集群 · staging-north", { exact: true }).click();
+    await page.getByRole("button", { name: "应用范围", exact: true }).click();
+    await page
+      .getByRole("heading", { name: "运行总览", exact: true })
+      .waitFor();
+    await page
+      .getByText("华北预发布集群", { exact: true })
+      .first()
+      .waitFor();
+  }
+  if (id === "SL-119") {
+    await page.getByRole("button", { name: "授权集群汇总", exact: true }).click();
+    await page.getByText("汇总仅包含当前身份授权范围").waitFor();
+  }
+  if (id === "SL-120" || id === "SL-337" || id === "SL-338" || id === "SL-339") {
+    const row = page.getByRole("button", { name: "详情", exact: true }).first();
+    await row.click();
+    await page.getByText("状态时间线").waitFor();
+    if (id === "SL-337") await page.getByRole("tab", { name: "状态时间线" }).click();
+    if (id === "SL-338") await page.getByRole("tab", { name: "原始数据" }).click();
+    if (id === "SL-339")
+      await page.getByRole("button", { name: "关联 / 纠正故障", exact: true }).click();
+  }
+  if (id === "SL-003" || id === "SL-004" || id === "SL-118") {
+    await page.getByRole("button", { name: "我的账号", exact: true }).click();
+    await page.getByText(
+      id === "SL-003" ? "可操作集群" : "仅修改当前账号密码，不扩大角色与数据权限。",
+    ).waitFor();
+    if (id !== "SL-003") {
+      await page.getByRole("button", { name: "修改密码", exact: true }).click();
+      if (id === "SL-118") {
+        await page.getByLabel("密码", { exact: true }).fill("short");
+        await page.getByRole("button", { name: "保存密码", exact: true }).click();
+      }
+    }
+  }
   if (id === "SL-126") {
     await page.getByRole("button", { name: "查看根资源", exact: true }).click();
     await page.getByText("资源关系表示关联与依赖").waitFor();
@@ -465,7 +684,10 @@ try {
       origin + family.referencePrefix + "?state=" + id,
     );
     await reference
-      .getByRole("heading", { name: "关系拓扑", exact: true })
+      .getByRole("heading", {
+        name: familyName === "overview" ? "运行总览" : "关系拓扑",
+        exact: true,
+      })
       .waitFor();
     const product = id + "-product.png",
       expected = id + "-reference.png";
@@ -619,6 +841,7 @@ try {
     }
     report.states.push({
       id,
+      family: familyName,
       product,
       reference: expected,
       supplements,

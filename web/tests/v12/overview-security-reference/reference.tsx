@@ -144,6 +144,13 @@ function Page() {
         <span className="v12-scope-grow" />
         <span>快照 {when(overview.observedAt)}</span>
       </div>
+      <Space wrap className="status-note">
+        <span className="v12-status" data-tone="success">
+          <span aria-hidden="true">●</span>
+          最新观测
+        </span>
+        <span>观测：{when(overview.observedAt)}</span>
+      </Space>
       <Metrics />
       <section className="v12-overview-card">
         <header className="v12-overview-card-head">
@@ -230,7 +237,7 @@ function Page() {
                 <tr key={finding.findingId}>
                   <td>
                     <strong>{finding.title}</strong>
-                    <div className="v12-overview-meta">{finding.code}</div>
+                    <div className="v12-overview-meta">{finding.findingId}</div>
                   </td>
                   <td>
                     <button className="link">{finding.resourceName}</button>
@@ -341,7 +348,7 @@ function Page() {
             </div>
             {alertTab === "告警概况" ? (
               <dl className="v12-key-values">
-                <div><dt>编号</dt><dd>{alert.code}</dd></div>
+                <div><dt>编号</dt><dd>{alert.findingId}</dd></div>
                 <div><dt>严重度</dt><dd><Dot tone="red">严重</Dot></dd></div>
                 <div><dt>当前状态</dt><dd><Dot tone="red">触发中</Dot></dd></div>
                 <div><dt>主资源</dt><dd><button className="link">{alert.resourceName}</button></dd></div>
@@ -368,7 +375,7 @@ function Page() {
                 {JSON.stringify(
                   {
                     schemaVersion: "finding-envelope/v2",
-                    findingId: alert.code,
+                    findingId: alert.findingId,
                     clusterUid,
                     resourceCanonicalId: "k8s+v1://" + data.tenantId + "/" + clusterUid + "/core/Pod/demo-east-1",
                     severity: alert.severity,

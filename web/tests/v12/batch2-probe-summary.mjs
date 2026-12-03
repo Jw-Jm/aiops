@@ -5,7 +5,7 @@ import { join, extname } from "node:path";
 import { readFile } from "node:fs/promises";
 import { installPageVisualFixture } from "./page-visual-fixture.mjs";
 const dist = join(process.cwd(), "dist");
-const refDist = "/tmp/ops-topology-reference-dist";
+const refDist = "/tmp/ops-overview-reference-dist";
 const mime = {
   ".html": "text/html",
   ".js": "application/javascript",
@@ -110,13 +110,13 @@ await installPageVisualFixture(page, {
     return undefined;
   },
 });
-await page.goto(origin + "/resources/topology?clusterUid=prod-east");
-await page.getByRole("heading", { name: "关系拓扑" }).waitFor();
+await page.goto(origin + "/overview?clusterUid=prod-east");
+await page.getByRole("heading", { name: "运行总览" }).waitFor();
 await page.waitForTimeout(800);
 await probe(page, "PRODUCT");
 const ref = await ctx.newPage();
-await ref.goto(origin + "/__topology_reference/?state=SL-009");
-await ref.getByRole("heading", { name: "关系拓扑" }).waitFor();
+await ref.goto(origin + "/__overview_reference/?state=SL-006");
+await ref.getByRole("heading", { name: "运行总览" }).waitFor();
 await ref.waitForTimeout(800);
 await probe(ref, "REFERENCE");
 await browser.close();
