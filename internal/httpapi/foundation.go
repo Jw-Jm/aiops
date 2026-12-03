@@ -9,6 +9,7 @@ import (
 	"ops-platform/gen/api"
 	"ops-platform/internal/auth"
 	"ops-platform/internal/configregistry"
+	"ops-platform/internal/jobtemplate"
 	"ops-platform/internal/observability"
 	"ops-platform/internal/persistence"
 	"ops-platform/internal/policy"
@@ -64,6 +65,10 @@ func NewFoundationHandlerWithNativeMFA(pool persistence.TxBeginner, authenticato
 		return nil, err
 	}
 	notifications, err := NewNotificationAdminRouter(sp04.Notifications, pool)
+	if err != nil {
+		return nil, err
+	}
+	jobTemplateService, err := jobtemplate.NewService(pool)
 	if err != nil {
 		return nil, err
 	}
@@ -149,6 +154,8 @@ func NewFoundationHandlerWithNativeMFA(pool persistence.TxBeginner, authenticato
 			modelConnections.ServeHTTP(w, r)
 		case strings.HasPrefix(r.URL.Path, "/api/v1/admin/notification-channels"), strings.HasPrefix(r.URL.Path, "/api/v1/admin/notification-routes"), strings.HasPrefix(r.URL.Path, "/api/v1/admin/notification-deliveries"):
 			notifications.ServeHTTP(w, r)
+		case strings.HasPrefix(r.URL.Path, "/api/v1/job-templates"):
+			(&JobTemplateHandlers{Service: *jobTemplateService}).ServeHTTP(w, r)
 		case r.URL.Path == businessServicesPath || strings.HasPrefix(r.URL.Path, businessServicesPath+"/"):
 			BusinessServiceHandlers{Pool: pool}.ServeHTTP(w, r)
 		case strings.HasPrefix(r.URL.Path, "/api/v1/admin/"):

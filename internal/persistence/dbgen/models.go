@@ -1047,6 +1047,32 @@ type PlatformIdempotencyRequestLedger struct {
 	UpdatedAt            pgtype.Timestamptz `json:"updated_at"`
 }
 
+type PlatformJobTemplate struct {
+	TenantID      pgtype.UUID        `json:"tenant_id"`
+	TemplateID    pgtype.UUID        `json:"template_id"`
+	ClusterUid    string             `json:"cluster_uid"`
+	Name          string             `json:"name"`
+	Kind          string             `json:"kind"`
+	Namespace     string             `json:"namespace"`
+	LatestVersion int32              `json:"latest_version"`
+	Revision      int64              `json:"revision"`
+	CreatedBy     string             `json:"created_by"`
+	CreatedAt     pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt     pgtype.Timestamptz `json:"updated_at"`
+}
+
+type PlatformJobTemplateVersion struct {
+	TenantID   pgtype.UUID        `json:"tenant_id"`
+	TemplateID pgtype.UUID        `json:"template_id"`
+	Version    int32              `json:"version"`
+	Name       string             `json:"name"`
+	Kind       string             `json:"kind"`
+	Namespace  string             `json:"namespace"`
+	Status     string             `json:"status"`
+	CreatedBy  string             `json:"created_by"`
+	CreatedAt  pgtype.Timestamptz `json:"created_at"`
+}
+
 type PlatformModelConnection struct {
 	TenantID                  pgtype.UUID        `json:"tenant_id"`
 	ConnectionID              pgtype.UUID        `json:"connection_id"`
