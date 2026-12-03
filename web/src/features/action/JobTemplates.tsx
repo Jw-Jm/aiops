@@ -58,6 +58,35 @@ type FormValue = {
   publish: boolean;
 };
 
+// 预览结果的纯展示：目标、范围、参数、适用风险与"仅草稿"警示。
+export function PreviewResult({ result }: { result: JobTemplatePreviewV1 }) {
+  const risk = record(result.risk);
+  return (
+    <Space direction="vertical" style={{ width: "100%" }} size="small">
+      <p>
+        目标：{text(record(result.target).name)}（
+        {text(record(result.target).canonicalId)}）
+      </p>
+      <p>
+        范围：集群 {text(record(result.scope).cluster)} · 命名空间{" "}
+        {text(record(result.scope).namespace)}
+      </p>
+      <p>参数：{JSON.stringify(result.params)}</p>
+      <p>
+        适用风险：操作 {text(risk.operationRisk)} · 数据{" "}
+        {text(risk.dataRisk)}
+        {risk.requiresStepUp ? " · 执行需要二次验证" : ""}
+      </p>
+      <Alert
+        type="warning"
+        title="模板预览不会自动成为待执行命令。"
+        description="请在命令输入区人工填写实际命令，再评估和确认；服务端会按实际命令重新核对目标、版本、权限与确认。"
+      />
+      <pre style={{ whiteSpace: "pre-wrap" }}>{result.command}</pre>
+    </Space>
+  );
+}
+
 function TemplateForm({
   initial,
   submitting,
@@ -163,7 +192,6 @@ function UseTemplateDialog({
     | JobTemplatePreviewV1
     | undefined;
   if (result) {
-    const risk = record(result.risk);
     return (
       <Modal
         title={`命令预览 · ${template.name} v${result.version}`}
@@ -175,28 +203,7 @@ function UseTemplateDialog({
           </Button>
         }
       >
-        <Space direction="vertical" style={{ width: "100%" }} size="small">
-          <p>
-            目标：{text(record(result.target).name)}（
-            {text(record(result.target).canonicalId)}）
-          </p>
-          <p>
-            范围：集群 {text(record(result.scope).cluster)} · 命名空间{" "}
-            {text(record(result.scope).namespace)}
-          </p>
-          <p>参数：{JSON.stringify(result.params)}</p>
-          <p>
-            适用风险：操作 {text(risk.operationRisk)} · 数据{" "}
-            {text(risk.dataRisk)}
-            {risk.requiresStepUp ? " · 执行需要二次验证" : ""}
-          </p>
-          <Alert
-            type="warning"
-            title="模板预览不会自动成为待执行命令。"
-            description="请在命令输入区人工填写实际命令，再评估和确认；服务端会按实际命令重新核对目标、版本、权限与确认。"
-          />
-          <pre style={{ whiteSpace: "pre-wrap" }}>{result.command}</pre>
-        </Space>
+        <PreviewResult result={result} />
       </Modal>
     );
   }

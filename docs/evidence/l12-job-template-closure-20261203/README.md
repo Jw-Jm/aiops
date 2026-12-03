@@ -61,9 +61,14 @@ P6-02 四条冻结合同首次落地（此前代码零实现，`contract-owners.
 
 Web：
 - `pnpm exec tsc --noEmit` — ok
-- `pnpm test`（vitest 79 文件 436 用例）— ok（含新增 tests/job_templates.test.tsx：
-  409/403 文案映射）
+- `pnpm test`（vitest 80 文件 439 用例）— ok（含新增 tests/job_templates.test.tsx
+  与 tests/job_template_drawer.test.tsx：409/403 文案映射；draft 模板"使用模板"
+  禁用并提示"只能使用已发布模板。"；预览结果展示面（警示文案/命令文本/目标/
+  范围/风险）；修订 409 冲突文案与 expectedRevision 载荷）
 - `node --test ./test/*.test.mjs` 合同脚本 — ok
+- 预览结果展示抽为独立展示组件 `PreviewResult` 以便组件级验证。antd Select 的
+  选项提交（onChange）在 jsdom 下不可驱动（鼠标/键盘/userEvent 均不生效，
+  2026-12-03 实测），"选择 Pod→生成预览"的完整交互流只能在真实浏览器覆盖。
 
 生成物：
 - `make generate` + `make check-generated`（oapi-codegen、sqlc、orval 零漂移）— ok
@@ -71,9 +76,13 @@ Web：
 ## 验收边界声明
 
 - 单元/集成/合同：见上，均为真实运行。
-- 浏览器验收：未运行（`pnpm test:e2e` 需完整环境）。UI 三切片（SL-157/357/358
-  的抽屉与三个对话框）已实现并通过类型检查与单测，但未做 Playwright/真实浏览器
-  验收，不宣称浏览器验收通过。
+- 浏览器验收：未运行。e2e（`tests/e2e/`，Playwright）绑定 192.168.0.63:18643
+  独立开发环境 + 外部 QA 输入（OPS_WEB_QA_INPUT）+ CA 可信沙箱 Chromium CDP
+  （OPS_WEB_QA_CDP），该环境运行已发布构建且 2026-12-03 从开发机不可达；按
+  "不部署、不制包、不修改主环境"边界，未将本分支部署到任何共享环境。UI 组件
+  级验证以 vitest+testing-library 真实 antd 渲染替代（见上），完整交互流
+  （选择 Pod→生成预览→警示展示）待环境可达后由 Playwright fixture spec 覆盖
+  （仓库已有 fixture 类 e2e 先例：boundary_fixtures.spec.ts）。
 - 真实执行验收：不属于本切片新增面 —— 模板产物只是预览草稿，执行仍走既有受控
   执行链路（其真实执行验收沿用既有证据，本切片未改变该机制）。
 
