@@ -83,9 +83,7 @@ it("lists registered clusters", async () => {
 
 it("registers a cluster after step-up verification", async () => {
   renderPage();
-  fireEvent.click(
-    screen.getByRole("button", { name: "添加集群" }),
-  );
+  fireEvent.click(screen.getByRole("button", { name: "添加集群" }));
   fireEvent.change(await screen.findByLabelText("集群 UID"), {
     target: { value: "edge-01" },
   });
@@ -149,4 +147,16 @@ it("edits metadata with a frozen revision and preserves extra metadata and stabl
       expect.anything(),
     ),
   );
+});
+
+it("shows invalid registration feedback only after editing, while keeping submit disabled", async () => {
+  renderPage();
+  fireEvent.click(await screen.findByRole("button", { name: "添加集群" }));
+  const uid = screen.getByLabelText("集群 UID");
+  fireEvent.blur(uid);
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  fireEvent.change(uid, { target: { value: "bad value" } });
+  fireEvent.blur(uid);
+  expect(screen.getByRole("alert")).toHaveTextContent("请填写集群 UID");
+  expect(screen.getByRole("button", { name: "登记集群" })).toBeDisabled();
 });

@@ -28,6 +28,7 @@ export function SourceConnectionEditor({
 }) {
   const native = useAuth().authMode === "native";
   const kind = String(source.sourceType ?? "");
+  const [showValidation, setShowValidation] = useState(false);
   const [endpoint, setEndpoint] = useState(
     String(record(source.connection).endpoint ?? ""),
   );
@@ -121,13 +122,16 @@ export function SourceConnectionEditor({
       ) : (
         <>
           <p>
-            {text(source.instanceKey)} · 已读取修订 {text(source.revision)}
+            {text(source.instanceKey) +
+              " · 已读取修订 " +
+              text(source.revision)}
           </p>
           <Field label="来源 HTTPS 地址" htmlFor="connection-endpoint">
             <Input
               disabled={save.isPending}
               id="connection-endpoint"
               value={endpoint}
+              onBlur={() => setShowValidation(true)}
               onChange={(e) => setEndpoint(e.target.value)}
             />
           </Field>
@@ -246,6 +250,12 @@ export function SourceConnectionEditor({
                 来源核验，并在来源范围中声明一个组织和明确命名空间。
               </p>
             </>
+          )}
+          {showValidation && !valid && (
+            <div role="alert" className="v12-access-validation">
+              请填写 HTTPS 地址和当前认证材料；Kubernetes 还需提供 CA
+              证书及采集协调范围。
+            </div>
           )}
           {save.error && <QueryState loading={false} error={save.error} />}
           {proof.verification}

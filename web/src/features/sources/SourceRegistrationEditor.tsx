@@ -51,6 +51,7 @@ export function SourceRegistrationEditor({
   onBusy?: (value: boolean) => void;
 }) {
   const mapping = record(existing?.dataScopeMapping);
+  const [showValidation, setShowValidation] = useState(false);
   const [sourceType, setSourceType] =
     useState<SourceRegistrationRequestSourceType>(
       existing
@@ -208,6 +209,7 @@ export function SourceRegistrationEditor({
           id="source-instance"
           value={instanceKey}
           disabled={!!existing || save.isPending}
+          onBlur={() => setShowValidation(true)}
           onChange={(e) => setInstanceKey(e.target.value)}
         />
       </Field>
@@ -283,6 +285,11 @@ export function SourceRegistrationEditor({
           )}
         />
       </Field>
+      {showValidation && !valid && (
+        <div role="alert" className="v12-access-validation">
+          请填写来源标识、后端稳定标识、有效凭据引用与明确范围；范围不能包含通配符或重复项。
+        </div>
+      )}
       {save.error && <QueryState loading={false} error={save.error} />}
       {proof.verification}
       <Space>

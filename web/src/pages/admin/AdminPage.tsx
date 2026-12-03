@@ -5,6 +5,7 @@ import { SourceConnectionEditor } from "../../features/sources/SourceConnectionE
 import { SourceRegistrationEditor } from "../../features/sources/SourceRegistrationEditor";
 import { PermissionStatus } from "../../features/sources/PermissionStatus";
 import { CollectionStatus } from "../../features/sources/CollectionStatus";
+import { SourceStatusSummary } from "../../features/sources/SourceStatusSummary";
 import { CredentialStatus } from "../../features/sources/CredentialStatus";
 import {
   ExecutionProfilePreview,
@@ -22,7 +23,7 @@ import { RegistryEditor } from "./RegistryEditor";
 import { NotificationsPage } from "./NotificationsPage";
 import { FullText } from "../../components/Details";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Tabs,
   Table,
@@ -51,7 +52,7 @@ import { PageHeading } from "../../components/PageHeading";
 import { QueryState } from "../../components/QueryState";
 import { Details } from "../../components/Details";
 import { Status } from "../../components/Status";
-import { record, list, text } from "../../components/data";
+import { record, list, text, displayTime } from "../../components/data";
 import { useClusterScope, useConfigDraft } from "../../app/ClusterContext";
 import { Tag } from "antd";
 const sourceNames: Record<string, string> = {
@@ -98,10 +99,6 @@ export function AdminPage({
   const [rotateRecorded, setRotateRecorded] = useState<number>();
   const [stepExpires, setStepExpires] = useState("");
   const [now, setNow] = useState(Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
   const oidcReady = Date.parse(stepExpires) > now;
   const [rollbackRevision, setRollbackRevision] = useState(1);
   const [url, setUrl] = useSearchParams();
@@ -113,6 +110,21 @@ export function AdminPage({
   const [signature, setSignature] = useState("");
   const [publishReceipt, setPublishReceipt] = useState<ImpactReceipt>();
   const publishStamp = JSON.stringify([draft, revision, signer, signature]);
+  const clockExpiry = Math.max(
+    Date.parse(stepExpires) || 0,
+    publishReceipt?.expiresAt ?? 0,
+  );
+  useEffect(() => {
+    if (!clockExpiry) return;
+    setNow(Date.now());
+    if (clockExpiry <= Date.now()) return;
+    const timer = setInterval(() => {
+      const current = Date.now();
+      setNow(current);
+      if (current >= clockExpiry) clearInterval(timer);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [clockExpiry]);
   const sourceId = text(selected?.sourceRegistrationId ?? selected?.sourceId);
   const sourceIntent: NativeWriteIntent = {
     operation: "source_administration",
@@ -215,6 +227,17 @@ export function AdminPage({
     setRotateRecorded(undefined);
     setSourceEditor(undefined);
   }, [configClusterUid, configGeneration]);
+  const createSourceIntent = useRef(false);
+  useEffect(() => {
+    if (url.get("action") === "new") createSourceIntent.current = true;
+    if (section !== "sources" || !configCluster || !createSourceIntent.current)
+      return;
+    createSourceIntent.current = false;
+    setSourceEditor("create");
+    const next = new URLSearchParams(url);
+    next.delete("action");
+    setUrl(next, { replace: true });
+  }, [section, url, configCluster?.clusterId, configGeneration, setUrl]);
   const cursor = url.get("cursor") || undefined;
   const query = useQuery({
     queryKey: ["admin", section, cursor, configClusterUid, configGeneration],
@@ -374,7 +397,9 @@ export function AdminPage({
   });
   const selectedPanel =
     selected && !sourceEditor ? (
-      <section className="section">
+      <section
+        className={section === "sources" ? "v12-source-check-panel" : "section"}
+      >
         {section === "sources" ? (
           <>
             <h3>{text(selected.instanceKey)}</h3>
@@ -764,7 +789,11 @@ export function AdminPage({
             }
             pagination={false}
             scroll={{ x: 780 }}
-            expandable={{ expandedRowRender: (r) => <Details value={r} /> }}
+            expandable={
+              section === "sources"
+                ? undefined
+                : { expandedRowRender: (r) => <Details value={r} /> }
+            }
             columns={[
               ...(section === "sources"
                 ? [
@@ -807,17 +836,21 @@ export function AdminPage({
               },
               {
                 title: section === "sources" ? "登记状态" : "状态",
-                render: (_, r) => (
-                  <Status value={r.status ?? r.state ?? "unknown"} />
-                ),
+                render: (_, r) =>
+                  section === "sources" ? (
+                    <SourceStatusSummary source={r} />
+                  ) : (
+                    <Status value={r.status ?? r.state ?? "unknown"} />
+                  ),
               },
               ...(section === "sources"
                 ? [
                     {
                       title: "最近观测",
                       render: (_: unknown, r: Record<string, unknown>) =>
-                        text(record(r.collection).lastObservedAt) ||
-                        "尚无采集证明",
+                        record(r.collection).lastObservedAt
+                          ? displayTime(record(r.collection).lastObservedAt)
+                          : "尚无采集证明",
                     },
                     {
                       title: "操作",
@@ -868,21 +901,23 @@ export function AdminPage({
                   ]),
             ]}
           />
-          <Space className="status-note">
-            <Button disabled={!cursor} onClick={() => setUrl({})}>
-              回到第一页
-            </Button>
-            <Button
-              disabled={!nextCursor}
-              onClick={() =>
-                setUrl({
-                  cursor: nextCursor!,
-                })
-              }
-            >
-              下一页
-            </Button>
-          </Space>
+          {(section !== "sources" || cursor || nextCursor) && (
+            <Space className="status-note">
+              <Button disabled={!cursor} onClick={() => setUrl({})}>
+                回到第一页
+              </Button>
+              <Button
+                disabled={!nextCursor}
+                onClick={() =>
+                  setUrl({
+                    cursor: nextCursor!,
+                  })
+                }
+              >
+                下一页
+              </Button>
+            </Space>
+          )}
         </QueryState>
       </section>
       {section !== "deployment" && auth.authMode !== "native" && (

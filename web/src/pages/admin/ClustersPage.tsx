@@ -33,6 +33,8 @@ function RegisterCluster({
   existing?: Record<string, unknown>;
   busy: (value: boolean) => void;
 }) {
+  const [showValidation, setShowValidation] = useState(false);
+  const [hasChanged, setHasChanged] = useState(false);
   const [clusterUid, setClusterUid] = useState(
     existing ? text(existing.clusterUid) : "",
   );
@@ -100,11 +102,17 @@ function RegisterCluster({
     onSettled: () => busy(false),
   });
   return (
-    <div className="v12-access-form">
+    <div
+      className="v12-access-form"
+      onChangeCapture={() => setHasChanged(true)}
+      onBlur={() => {
+        if (hasChanged) setShowValidation(true);
+      }}
+    >
       <Field label="集群 UID" htmlFor="cluster-uid">
         <Input
           id="cluster-uid"
-          disabled={!!existing}
+          disabled={!!existing || submit.isPending}
           value={clusterUid}
           onChange={(e) => setClusterUid(e.target.value)}
         />
@@ -112,6 +120,7 @@ function RegisterCluster({
       <Field label="显示名称" htmlFor="cluster-name">
         <Input
           id="cluster-name"
+          disabled={submit.isPending}
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
         />
@@ -119,6 +128,7 @@ function RegisterCluster({
       <Field label="发行版" htmlFor="cluster-distribution">
         <Input
           id="cluster-distribution"
+          disabled={submit.isPending}
           placeholder="如 kubeadm / openshift"
           value={distribution}
           onChange={(e) => setDistribution(e.target.value)}
@@ -127,6 +137,7 @@ function RegisterCluster({
       <Field label="API 凭据引用" htmlFor="cluster-ref">
         <Input
           id="cluster-ref"
+          disabled={submit.isPending}
           placeholder="openbao://clusters/<name>/api"
           value={apiEndpointRef}
           onChange={(e) => setApiEndpointRef(e.target.value)}
@@ -135,6 +146,7 @@ function RegisterCluster({
       <Field label="Kubernetes 版本" htmlFor="cluster-k8s">
         <Input
           id="cluster-k8s"
+          disabled={submit.isPending}
           placeholder="如 v1.31.2"
           value={kubernetes}
           onChange={(e) => setKubernetes(e.target.value)}
@@ -143,11 +155,17 @@ function RegisterCluster({
       <Field label="能力键（逗号分隔）" htmlFor="cluster-caps">
         <Input
           id="cluster-caps"
-          disabled={!!existing}
+          disabled={!!existing || submit.isPending}
           value={capabilityKeys}
           onChange={(e) => setCapabilityKeys(e.target.value)}
         />
       </Field>
+      {showValidation && !valid && (
+        <div role="alert" className="v12-access-validation">
+          请填写集群 UID、显示名称、发行版、有效的 API 凭据引用和 Kubernetes
+          版本。
+        </div>
+      )}
       {submit.error && <QueryState loading={false} error={submit.error} />}
       {proof.verification}
       <Button
@@ -331,7 +349,14 @@ export function ClustersPage() {
               </Button>
             </div>
           )}
-          <EnvelopeMeta value={meta} />
+          {[
+            "partial",
+            "freshness",
+            "collectedAt",
+            "graphGeneration",
+            "warnings",
+            "degradedSources",
+          ].some((key) => key in meta) && <EnvelopeMeta value={meta} />}
         </QueryState>
       </Surface>
       <p className="v12-access-note">
