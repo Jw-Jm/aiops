@@ -1,0 +1,742 @@
+[
+  {
+    "completed": {
+      "schemaVersion": "investigation-job/v2",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "jobId": "019b0000-0000-7000-8000-000000000701",
+      "incidentId": "019b0000-0000-7000-8000-000000000101",
+      "subject": "native:019a0000-0000-7000-8000-0000000000a1",
+      "triggerRevision": 1,
+      "triggerKind": "manual",
+      "policyVersion": "visual-readonly-policy/v1",
+      "scope": {
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "clusterUid": "prod-east",
+        "namespaces": [
+          "commerce"
+        ],
+        "resources": [
+          "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1"
+        ],
+        "clusterScoped": false,
+        "authorizationRevision": "visual-native-grant/v1"
+      },
+      "effectiveScopeDigest": "sha256:f07bcc34d6f9c260130735ff300b2a900bd168b61d27df20ce8d12992c8c232d",
+      "toolCatalogDigest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "state": "partial",
+      "budget": {
+        "toolCalls": 4,
+        "rawQueries": 4,
+        "resultBytes": 65536,
+        "graphNodes": 20,
+        "evidenceItems": 20,
+        "modelRequests": 2,
+        "inputTokens": 4096,
+        "outputTokens": 2048,
+        "modelCostMicros": 10000,
+        "durationSeconds": 300,
+        "allowedDataClasses": [
+          "D0",
+          "D1"
+        ]
+      },
+      "budgetReserved": {
+        "toolCalls": 0,
+        "rawQueries": 0,
+        "resultBytes": 0,
+        "graphNodes": 0,
+        "evidenceItems": 0,
+        "modelRequests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "modelCostMicros": 0
+      },
+      "budgetConsumed": {
+        "toolCalls": 1,
+        "rawQueries": 1,
+        "resultBytes": 1024,
+        "graphNodes": 0,
+        "evidenceItems": 1,
+        "modelRequests": 1,
+        "inputTokens": 256,
+        "outputTokens": 128,
+        "modelCostMicros": 0
+      },
+      "expiresAt": "2026-12-02T01:45:00Z",
+      "eventSeq": 3,
+      "nextCallSeq": 3,
+      "result": {
+        "schemaVersion": "investigation-result/v1",
+        "status": "unresolved",
+        "summary": "已取得资源状态证据；日志和指标窗口未读取，保留观测缺口，不据此确认根因。",
+        "evidenceRefs": [
+          "019b0000-0000-7000-8000-000000000501"
+        ],
+        "candidateUpdates": [],
+        "actionPlans": [],
+        "partial": true,
+        "degradedSources": []
+      }
+    },
+    "running": {
+      "schemaVersion": "investigation-job/v2",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "jobId": "019b0000-0000-7000-8000-000000000701",
+      "incidentId": "019b0000-0000-7000-8000-000000000101",
+      "subject": "native:019a0000-0000-7000-8000-0000000000a1",
+      "triggerRevision": 1,
+      "triggerKind": "manual",
+      "policyVersion": "visual-readonly-policy/v1",
+      "scope": {
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "clusterUid": "prod-east",
+        "namespaces": [
+          "commerce"
+        ],
+        "resources": [
+          "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1"
+        ],
+        "clusterScoped": false,
+        "authorizationRevision": "visual-native-grant/v1"
+      },
+      "effectiveScopeDigest": "sha256:f07bcc34d6f9c260130735ff300b2a900bd168b61d27df20ce8d12992c8c232d",
+      "toolCatalogDigest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "state": "running",
+      "budget": {
+        "toolCalls": 4,
+        "rawQueries": 4,
+        "resultBytes": 65536,
+        "graphNodes": 20,
+        "evidenceItems": 20,
+        "modelRequests": 2,
+        "inputTokens": 4096,
+        "outputTokens": 2048,
+        "modelCostMicros": 10000,
+        "durationSeconds": 300,
+        "allowedDataClasses": [
+          "D0",
+          "D1"
+        ]
+      },
+      "budgetReserved": {
+        "toolCalls": 0,
+        "rawQueries": 0,
+        "resultBytes": 0,
+        "graphNodes": 0,
+        "evidenceItems": 0,
+        "modelRequests": 1,
+        "inputTokens": 256,
+        "outputTokens": 128,
+        "modelCostMicros": 0
+      },
+      "budgetConsumed": {
+        "toolCalls": 1,
+        "rawQueries": 1,
+        "resultBytes": 512,
+        "graphNodes": 0,
+        "evidenceItems": 1,
+        "modelRequests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "modelCostMicros": 0
+      },
+      "expiresAt": "2026-12-02T01:45:00Z",
+      "eventSeq": 3,
+      "nextCallSeq": 3
+    },
+    "completedSteps": [
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000801",
+        "toolName": "query_kubernetes",
+        "argsDigest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "argsSummary": {
+          "clusterUid": "prod-east",
+          "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+          "limit": 1,
+          "rawQueryOmitted": true,
+          "rawPromptOmitted": true
+        },
+        "state": "succeeded",
+        "result": {
+          "summary": "读取授权资源的状态观测",
+          "evidenceRefs": [
+            "019b0000-0000-7000-8000-000000000501"
+          ],
+          "factSlice": {
+            "message": "容器重启计数在观测窗口内增加"
+          }
+        }
+      },
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000901",
+        "toolName": "model",
+        "argsDigest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "argsSummary": {
+          "rawPromptOmitted": true,
+          "evidenceItems": 1
+        },
+        "state": "succeeded",
+        "result": {
+          "summary": "已取得资源状态证据；日志和指标窗口未读取，保留观测缺口，不据此确认根因。"
+        }
+      }
+    ],
+    "runningSteps": [
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000801",
+        "toolName": "query_kubernetes",
+        "argsDigest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "argsSummary": {
+          "clusterUid": "prod-east",
+          "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+          "limit": 1,
+          "rawQueryOmitted": true,
+          "rawPromptOmitted": true
+        },
+        "state": "succeeded",
+        "result": {
+          "summary": "读取授权资源的状态观测",
+          "evidenceRefs": [
+            "019b0000-0000-7000-8000-000000000501"
+          ],
+          "factSlice": {
+            "message": "容器重启计数在观测窗口内增加"
+          }
+        }
+      },
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000901",
+        "toolName": "model",
+        "argsDigest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "argsSummary": {
+          "rawPromptOmitted": true,
+          "evidenceItems": 1
+        },
+        "state": "running"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "1",
+        "eventType": "job.state",
+        "jobId": "019b0000-0000-7000-8000-000000000701",
+        "occurredAt": "2026-12-02T01:40:00Z",
+        "payload": {
+          "state": "running"
+        }
+      },
+      {
+        "eventId": "2",
+        "eventType": "step.completed",
+        "jobId": "019b0000-0000-7000-8000-000000000701",
+        "occurredAt": "2026-12-02T01:40:00Z",
+        "payload": {
+          "stepId": "019b0000-0000-7000-8000-000000000801",
+          "state": "succeeded"
+        }
+      },
+      {
+        "eventId": "3",
+        "eventType": "step.started",
+        "jobId": "019b0000-0000-7000-8000-000000000701",
+        "occurredAt": "2026-12-02T01:40:00Z",
+        "payload": {
+          "stepId": "019b0000-0000-7000-8000-000000000901",
+          "state": "running"
+        }
+      }
+    ]
+  },
+  {
+    "completed": {
+      "schemaVersion": "investigation-job/v2",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "jobId": "019b0000-0000-7000-8000-000000000702",
+      "incidentId": "019b0000-0000-7000-8000-000000000102",
+      "subject": "native:019a0000-0000-7000-8000-0000000000a1",
+      "triggerRevision": 1,
+      "triggerKind": "manual",
+      "policyVersion": "visual-readonly-policy/v1",
+      "scope": {
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "clusterUid": "prod-east",
+        "namespaces": [
+          "commerce"
+        ],
+        "resources": [
+          "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1"
+        ],
+        "clusterScoped": false,
+        "authorizationRevision": "visual-native-grant/v1"
+      },
+      "effectiveScopeDigest": "sha256:1ca7b6676f88f1ba2299fa1f0ee6b80c0a6e0a4c45e3755be98dd5ed157b122d",
+      "toolCatalogDigest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "state": "partial",
+      "budget": {
+        "toolCalls": 4,
+        "rawQueries": 4,
+        "resultBytes": 65536,
+        "graphNodes": 20,
+        "evidenceItems": 20,
+        "modelRequests": 2,
+        "inputTokens": 4096,
+        "outputTokens": 2048,
+        "modelCostMicros": 10000,
+        "durationSeconds": 300,
+        "allowedDataClasses": [
+          "D0",
+          "D1"
+        ]
+      },
+      "budgetReserved": {
+        "toolCalls": 0,
+        "rawQueries": 0,
+        "resultBytes": 0,
+        "graphNodes": 0,
+        "evidenceItems": 0,
+        "modelRequests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "modelCostMicros": 0
+      },
+      "budgetConsumed": {
+        "toolCalls": 1,
+        "rawQueries": 1,
+        "resultBytes": 1024,
+        "graphNodes": 0,
+        "evidenceItems": 1,
+        "modelRequests": 1,
+        "inputTokens": 256,
+        "outputTokens": 128,
+        "modelCostMicros": 0
+      },
+      "expiresAt": "2026-12-02T01:45:00Z",
+      "eventSeq": 3,
+      "nextCallSeq": 3,
+      "result": {
+        "schemaVersion": "investigation-result/v1",
+        "status": "unresolved",
+        "summary": "已取得资源状态证据；日志和指标窗口未读取，保留观测缺口，不据此确认根因。",
+        "evidenceRefs": [
+          "019b0000-0000-7000-8000-000000000502"
+        ],
+        "candidateUpdates": [],
+        "actionPlans": [],
+        "partial": true,
+        "degradedSources": []
+      }
+    },
+    "running": {
+      "schemaVersion": "investigation-job/v2",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "jobId": "019b0000-0000-7000-8000-000000000702",
+      "incidentId": "019b0000-0000-7000-8000-000000000102",
+      "subject": "native:019a0000-0000-7000-8000-0000000000a1",
+      "triggerRevision": 1,
+      "triggerKind": "manual",
+      "policyVersion": "visual-readonly-policy/v1",
+      "scope": {
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "clusterUid": "prod-east",
+        "namespaces": [
+          "commerce"
+        ],
+        "resources": [
+          "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1"
+        ],
+        "clusterScoped": false,
+        "authorizationRevision": "visual-native-grant/v1"
+      },
+      "effectiveScopeDigest": "sha256:1ca7b6676f88f1ba2299fa1f0ee6b80c0a6e0a4c45e3755be98dd5ed157b122d",
+      "toolCatalogDigest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "state": "running",
+      "budget": {
+        "toolCalls": 4,
+        "rawQueries": 4,
+        "resultBytes": 65536,
+        "graphNodes": 20,
+        "evidenceItems": 20,
+        "modelRequests": 2,
+        "inputTokens": 4096,
+        "outputTokens": 2048,
+        "modelCostMicros": 10000,
+        "durationSeconds": 300,
+        "allowedDataClasses": [
+          "D0",
+          "D1"
+        ]
+      },
+      "budgetReserved": {
+        "toolCalls": 0,
+        "rawQueries": 0,
+        "resultBytes": 0,
+        "graphNodes": 0,
+        "evidenceItems": 0,
+        "modelRequests": 1,
+        "inputTokens": 256,
+        "outputTokens": 128,
+        "modelCostMicros": 0
+      },
+      "budgetConsumed": {
+        "toolCalls": 1,
+        "rawQueries": 1,
+        "resultBytes": 512,
+        "graphNodes": 0,
+        "evidenceItems": 1,
+        "modelRequests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "modelCostMicros": 0
+      },
+      "expiresAt": "2026-12-02T01:45:00Z",
+      "eventSeq": 3,
+      "nextCallSeq": 3
+    },
+    "completedSteps": [
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000802",
+        "toolName": "query_kubernetes",
+        "argsDigest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "argsSummary": {
+          "clusterUid": "prod-east",
+          "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+          "limit": 1,
+          "rawQueryOmitted": true,
+          "rawPromptOmitted": true
+        },
+        "state": "succeeded",
+        "result": {
+          "summary": "读取授权资源的状态观测",
+          "evidenceRefs": [
+            "019b0000-0000-7000-8000-000000000502"
+          ],
+          "factSlice": {
+            "message": "卷状态在观测窗口内仍为等待绑定"
+          }
+        }
+      },
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000902",
+        "toolName": "model",
+        "argsDigest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "argsSummary": {
+          "rawPromptOmitted": true,
+          "evidenceItems": 1
+        },
+        "state": "succeeded",
+        "result": {
+          "summary": "已取得资源状态证据；日志和指标窗口未读取，保留观测缺口，不据此确认根因。"
+        }
+      }
+    ],
+    "runningSteps": [
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000802",
+        "toolName": "query_kubernetes",
+        "argsDigest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "argsSummary": {
+          "clusterUid": "prod-east",
+          "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+          "limit": 1,
+          "rawQueryOmitted": true,
+          "rawPromptOmitted": true
+        },
+        "state": "succeeded",
+        "result": {
+          "summary": "读取授权资源的状态观测",
+          "evidenceRefs": [
+            "019b0000-0000-7000-8000-000000000502"
+          ],
+          "factSlice": {
+            "message": "卷状态在观测窗口内仍为等待绑定"
+          }
+        }
+      },
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000902",
+        "toolName": "model",
+        "argsDigest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "argsSummary": {
+          "rawPromptOmitted": true,
+          "evidenceItems": 1
+        },
+        "state": "running"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "1",
+        "eventType": "job.state",
+        "jobId": "019b0000-0000-7000-8000-000000000702",
+        "occurredAt": "2026-12-02T01:40:00Z",
+        "payload": {
+          "state": "running"
+        }
+      },
+      {
+        "eventId": "2",
+        "eventType": "step.completed",
+        "jobId": "019b0000-0000-7000-8000-000000000702",
+        "occurredAt": "2026-12-02T01:40:00Z",
+        "payload": {
+          "stepId": "019b0000-0000-7000-8000-000000000802",
+          "state": "succeeded"
+        }
+      },
+      {
+        "eventId": "3",
+        "eventType": "step.started",
+        "jobId": "019b0000-0000-7000-8000-000000000702",
+        "occurredAt": "2026-12-02T01:40:00Z",
+        "payload": {
+          "stepId": "019b0000-0000-7000-8000-000000000902",
+          "state": "running"
+        }
+      }
+    ]
+  },
+  {
+    "completed": {
+      "schemaVersion": "investigation-job/v2",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "jobId": "019b0000-0000-7000-8000-000000000703",
+      "incidentId": "019b0000-0000-7000-8000-000000000104",
+      "subject": "native:019a0000-0000-7000-8000-0000000000a1",
+      "triggerRevision": 1,
+      "triggerKind": "manual",
+      "policyVersion": "visual-readonly-policy/v1",
+      "scope": {
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "clusterUid": "prod-east",
+        "namespaces": [],
+        "resources": [
+          "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1"
+        ],
+        "clusterScoped": true,
+        "authorizationRevision": "visual-native-grant/v1"
+      },
+      "effectiveScopeDigest": "sha256:6eede4cbfb724f236fd2d1e6926304e193b2c60efbe7cb5d95e6568cd1ad62d4",
+      "toolCatalogDigest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "state": "partial",
+      "budget": {
+        "toolCalls": 4,
+        "rawQueries": 4,
+        "resultBytes": 65536,
+        "graphNodes": 20,
+        "evidenceItems": 20,
+        "modelRequests": 2,
+        "inputTokens": 4096,
+        "outputTokens": 2048,
+        "modelCostMicros": 10000,
+        "durationSeconds": 300,
+        "allowedDataClasses": [
+          "D0",
+          "D1"
+        ]
+      },
+      "budgetReserved": {
+        "toolCalls": 0,
+        "rawQueries": 0,
+        "resultBytes": 0,
+        "graphNodes": 0,
+        "evidenceItems": 0,
+        "modelRequests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "modelCostMicros": 0
+      },
+      "budgetConsumed": {
+        "toolCalls": 1,
+        "rawQueries": 1,
+        "resultBytes": 1024,
+        "graphNodes": 0,
+        "evidenceItems": 1,
+        "modelRequests": 1,
+        "inputTokens": 256,
+        "outputTokens": 128,
+        "modelCostMicros": 0
+      },
+      "expiresAt": "2026-12-02T01:45:00Z",
+      "eventSeq": 3,
+      "nextCallSeq": 3,
+      "result": {
+        "schemaVersion": "investigation-result/v1",
+        "status": "unresolved",
+        "summary": "已取得资源状态证据；日志和指标窗口未读取，保留观测缺口，不据此确认根因。",
+        "evidenceRefs": [
+          "019b0000-0000-7000-8000-000000000503"
+        ],
+        "candidateUpdates": [],
+        "actionPlans": [],
+        "partial": true,
+        "degradedSources": []
+      }
+    },
+    "running": {
+      "schemaVersion": "investigation-job/v2",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "jobId": "019b0000-0000-7000-8000-000000000703",
+      "incidentId": "019b0000-0000-7000-8000-000000000104",
+      "subject": "native:019a0000-0000-7000-8000-0000000000a1",
+      "triggerRevision": 1,
+      "triggerKind": "manual",
+      "policyVersion": "visual-readonly-policy/v1",
+      "scope": {
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "clusterUid": "prod-east",
+        "namespaces": [],
+        "resources": [
+          "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1"
+        ],
+        "clusterScoped": true,
+        "authorizationRevision": "visual-native-grant/v1"
+      },
+      "effectiveScopeDigest": "sha256:6eede4cbfb724f236fd2d1e6926304e193b2c60efbe7cb5d95e6568cd1ad62d4",
+      "toolCatalogDigest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "state": "running",
+      "budget": {
+        "toolCalls": 4,
+        "rawQueries": 4,
+        "resultBytes": 65536,
+        "graphNodes": 20,
+        "evidenceItems": 20,
+        "modelRequests": 2,
+        "inputTokens": 4096,
+        "outputTokens": 2048,
+        "modelCostMicros": 10000,
+        "durationSeconds": 300,
+        "allowedDataClasses": [
+          "D0",
+          "D1"
+        ]
+      },
+      "budgetReserved": {
+        "toolCalls": 0,
+        "rawQueries": 0,
+        "resultBytes": 0,
+        "graphNodes": 0,
+        "evidenceItems": 0,
+        "modelRequests": 1,
+        "inputTokens": 256,
+        "outputTokens": 128,
+        "modelCostMicros": 0
+      },
+      "budgetConsumed": {
+        "toolCalls": 1,
+        "rawQueries": 1,
+        "resultBytes": 512,
+        "graphNodes": 0,
+        "evidenceItems": 1,
+        "modelRequests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "modelCostMicros": 0
+      },
+      "expiresAt": "2026-12-02T01:45:00Z",
+      "eventSeq": 3,
+      "nextCallSeq": 3
+    },
+    "completedSteps": [
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000803",
+        "toolName": "query_kubernetes",
+        "argsDigest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "argsSummary": {
+          "clusterUid": "prod-east",
+          "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+          "limit": 1,
+          "rawQueryOmitted": true,
+          "rawPromptOmitted": true
+        },
+        "state": "succeeded",
+        "result": {
+          "summary": "读取授权资源的状态观测",
+          "evidenceRefs": [
+            "019b0000-0000-7000-8000-000000000503"
+          ],
+          "factSlice": {
+            "message": "节点 Ready 标记在本次观测中已恢复"
+          }
+        }
+      },
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000903",
+        "toolName": "model",
+        "argsDigest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "argsSummary": {
+          "rawPromptOmitted": true,
+          "evidenceItems": 1
+        },
+        "state": "succeeded",
+        "result": {
+          "summary": "已取得资源状态证据；日志和指标窗口未读取，保留观测缺口，不据此确认根因。"
+        }
+      }
+    ],
+    "runningSteps": [
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000803",
+        "toolName": "query_kubernetes",
+        "argsDigest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "argsSummary": {
+          "clusterUid": "prod-east",
+          "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+          "limit": 1,
+          "rawQueryOmitted": true,
+          "rawPromptOmitted": true
+        },
+        "state": "succeeded",
+        "result": {
+          "summary": "读取授权资源的状态观测",
+          "evidenceRefs": [
+            "019b0000-0000-7000-8000-000000000503"
+          ],
+          "factSlice": {
+            "message": "节点 Ready 标记在本次观测中已恢复"
+          }
+        }
+      },
+      {
+        "stepId": "019b0000-0000-7000-8000-000000000903",
+        "toolName": "model",
+        "argsDigest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "argsSummary": {
+          "rawPromptOmitted": true,
+          "evidenceItems": 1
+        },
+        "state": "running"
+      }
+    ],
+    "events": [
+      {
+        "eventId": "1",
+        "eventType": "job.state",
+        "jobId": "019b0000-0000-7000-8000-000000000703",
+        "occurredAt": "2026-12-02T01:40:00Z",
+        "payload": {
+          "state": "running"
+        }
+      },
+      {
+        "eventId": "2",
+        "eventType": "step.completed",
+        "jobId": "019b0000-0000-7000-8000-000000000703",
+        "occurredAt": "2026-12-02T01:40:00Z",
+        "payload": {
+          "stepId": "019b0000-0000-7000-8000-000000000803",
+          "state": "succeeded"
+        }
+      },
+      {
+        "eventId": "3",
+        "eventType": "step.started",
+        "jobId": "019b0000-0000-7000-8000-000000000703",
+        "occurredAt": "2026-12-02T01:40:00Z",
+        "payload": {
+          "stepId": "019b0000-0000-7000-8000-000000000903",
+          "state": "running"
+        }
+      }
+    ]
+  }
+]
