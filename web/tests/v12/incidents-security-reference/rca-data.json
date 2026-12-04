@@ -1,0 +1,980 @@
+[
+  {
+    "schemaVersion": "current-rca/v2",
+    "revision": {
+      "schemaVersion": "rca-revision/v2",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "incidentId": "019b0000-0000-7000-8000-000000000101",
+      "revision": 1,
+      "baseIncidentRevision": 1,
+      "inputDigest": "sha256:b717be61feef5827251a41bacc776d260603f75890ac95113e4a03c1cd23e464",
+      "actor": "deterministic-worker",
+      "source": "deterministic",
+      "superseded": false,
+      "inputManifest": {
+        "schemaVersion": "rca-input/v2",
+        "findingRevisions": [
+          {
+            "findingId": "019b0000-0000-7000-8000-000000000201",
+            "aggregateRevision": 1,
+            "occurrenceId": "visual-occ-0",
+            "sourceFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+            "sourceRevision": 3,
+            "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+            "namespace": "commerce",
+            "lifecycleState": "firing",
+            "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "observedAt": "2026-12-02T01:39:54Z"
+          },
+          {
+            "findingId": "019b0000-0000-7000-8000-000000000202",
+            "aggregateRevision": 1,
+            "occurrenceId": "visual-occ-1",
+            "sourceFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b2",
+            "sourceRevision": 3,
+            "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Deployment/demo-deploy-1",
+            "namespace": "commerce",
+            "lifecycleState": "firing",
+            "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "observedAt": "2026-12-02T01:39:54Z"
+          }
+        ],
+        "graphSources": [
+          {
+            "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+            "revision": 3,
+            "scopeDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+        "evidence": [
+          {
+            "schemaVersion": "evidence/v2",
+            "evidenceId": "019b0000-0000-7000-8000-000000000501",
+            "tenantId": "11111111-1111-4111-8111-111111111111",
+            "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+            "type": "resource_state",
+            "dataClass": "D0",
+            "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+            "sourceSystem": "kubernetes",
+            "backendLogicalId": "visual-read-only-fixture",
+            "queryTemplateVersion": "sp05-signal/v1",
+            "queryHash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "replayState": "archived_verified",
+            "contentDigest": "sha256:9b12476bc57f4293d026a953ae292f7ba735ebc1600cfb75a74b8335ff47eb86",
+            "independenceGroup": "019a0000-0000-7000-8000-0000000000b1",
+            "sourceRevision": 3,
+            "effectiveScope": {
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "clusterUid": "prod-east",
+              "namespaces": [
+                "commerce"
+              ],
+              "resources": [
+                "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1"
+              ],
+              "clusterScoped": false,
+              "authorizationRevision": "visual-fixture/v1"
+            },
+            "evaluatedAt": "2026-12-02T01:39:54Z",
+            "observedFrom": "2026-12-02T01:12:08Z",
+            "observedTo": "2026-12-02T01:39:54Z",
+            "sourceRetentionUntil": "2026-12-30T00:00:00Z",
+            "timeReliable": true,
+            "derivationEvidenceRefs": [],
+            "factSlice": {
+              "message": "容器重启计数在观测窗口内增加"
+            }
+          }
+        ],
+        "graph": {
+          "schemaVersion": "resource-graph/v2",
+          "ownerInstance": "visual-fixture",
+          "graphRevision": {
+            "ownerEpoch": 1,
+            "graphGeneration": 7
+          },
+          "collectedAt": "2026-12-02T01:39:54Z",
+          "freshness": "fresh",
+          "partial": false,
+          "warnings": [],
+          "degradedSources": [],
+          "nodes": [
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "Pod",
+              "stableId": "demo-east-1",
+              "name": "gateway-api-7f9c",
+              "namespace": "commerce",
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b1"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            },
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "Node",
+              "stableId": "demo-east-1",
+              "name": "worker-east-01",
+              "namespace": null,
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b1"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            }
+          ],
+          "edges": [
+            {
+              "from": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "to": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+              "kind": "scheduled_on",
+              "confidence": 1,
+              "observedAt": "2026-12-02T01:39:54Z",
+              "validFrom": "2026-12-02T01:12:08Z",
+              "ttl": 0,
+              "provenance": {
+                "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+                "ruleVersion": "native-read-fixture/v1",
+                "observedAt": "2026-12-02T01:39:54Z",
+                "sourceValues": {
+                  "relationshipClass": "explicit"
+                }
+              }
+            }
+          ],
+          "budgets": {
+            "maxDepth": 2,
+            "storageMaxDepth": 2,
+            "maxNodes": 200,
+            "maxEdges": 400,
+            "nodeCount": 2,
+            "edgeCount": 1,
+            "truncated": false
+          },
+          "rankedEvidence": null,
+          "conflicts": null,
+          "observationSources": [
+            {
+              "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+              "revision": 3,
+              "scopeDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        "from": "2026-12-02T01:12:08Z",
+        "to": "2026-12-02T01:39:54Z",
+        "evaluatedAt": "2026-12-02T01:39:54Z"
+      },
+      "result": {
+        "schemaVersion": "rca-evaluation/v2",
+        "status": "unresolved",
+        "partial": true,
+        "candidates": [
+          {
+            "candidateKey": "sha256:f792c03b4ef5dc0d7e67532c8e25886a187d0024e8c6c64dd42ede7d853669f3",
+            "candidateType": "pod_crash_loop",
+            "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+            "source": "deterministic",
+            "evidenceRefs": [
+              "019b0000-0000-7000-8000-000000000501"
+            ],
+            "score": 0.8,
+            "provenance": [
+              "pod-crashloop-failure/v1"
+            ]
+          }
+        ],
+        "evidenceBundle": {
+          "supporting": [
+            "019b0000-0000-7000-8000-000000000501"
+          ],
+          "contradicting": [],
+          "missing": [
+            "container-backoff-error"
+          ],
+          "degradedSources": [],
+          "ranked": [],
+          "conflicts": []
+        },
+        "recipeVersion": "v1",
+        "recipeDigest": "sha256:7bc39cf038393302f0e72ad627b4a7fb5455978efed4a63630424ebdc28c56e0",
+        "impact": {
+          "schemaVersion": "resource-graph/v2",
+          "ownerInstance": "visual-fixture",
+          "graphRevision": {
+            "ownerEpoch": 1,
+            "graphGeneration": 7
+          },
+          "collectedAt": "2026-12-02T01:39:54Z",
+          "freshness": "fresh",
+          "partial": false,
+          "warnings": [],
+          "degradedSources": [],
+          "nodes": [
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "Pod",
+              "stableId": "demo-east-1",
+              "name": "gateway-api-7f9c",
+              "namespace": "commerce",
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b1"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            },
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "Node",
+              "stableId": "demo-east-1",
+              "name": "worker-east-01",
+              "namespace": null,
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b1"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            }
+          ],
+          "edges": [
+            {
+              "from": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "to": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+              "kind": "scheduled_on",
+              "confidence": 1,
+              "observedAt": "2026-12-02T01:39:54Z",
+              "validFrom": "2026-12-02T01:12:08Z",
+              "ttl": 0,
+              "provenance": {
+                "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+                "ruleVersion": "native-read-fixture/v1",
+                "observedAt": "2026-12-02T01:39:54Z",
+                "sourceValues": {
+                  "relationshipClass": "explicit"
+                }
+              }
+            }
+          ],
+          "budgets": {
+            "maxDepth": 2,
+            "storageMaxDepth": 2,
+            "maxNodes": 200,
+            "maxEdges": 400,
+            "nodeCount": 2,
+            "edgeCount": 1,
+            "truncated": false
+          },
+          "rankedEvidence": null,
+          "conflicts": null,
+          "observationSources": [
+            {
+              "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+              "revision": 3,
+              "scopeDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        "graphPlan": "single-query/v1"
+      },
+      "createdAt": "2026-12-02T01:39:54Z"
+    },
+    "currentEligible": true,
+    "currentDegradedSources": [],
+    "semantics": "frozen-revision-with-current-reference-authorization",
+    "currentGraphRevision": {
+      "ownerEpoch": 1,
+      "graphGeneration": 7
+    }
+  },
+  {
+    "schemaVersion": "current-rca/v2",
+    "revision": {
+      "schemaVersion": "rca-revision/v2",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "incidentId": "019b0000-0000-7000-8000-000000000102",
+      "revision": 1,
+      "baseIncidentRevision": 1,
+      "inputDigest": "sha256:1b744f1859d8d17c7bda5bd20f70c1ddf3bba05050106ee9a14b571b41c2ddc6",
+      "actor": "deterministic-worker",
+      "source": "deterministic",
+      "superseded": false,
+      "inputManifest": {
+        "schemaVersion": "rca-input/v2",
+        "findingRevisions": [
+          {
+            "findingId": "019b0000-0000-7000-8000-000000000203",
+            "aggregateRevision": 1,
+            "occurrenceId": "visual-occ-2",
+            "sourceFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b3",
+            "sourceRevision": 3,
+            "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+            "namespace": "commerce",
+            "lifecycleState": "firing",
+            "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "observedAt": "2026-12-02T01:39:54Z"
+          }
+        ],
+        "graphSources": [
+          {
+            "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b3",
+            "revision": 3,
+            "scopeDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+        "evidence": [
+          {
+            "schemaVersion": "evidence/v2",
+            "evidenceId": "019b0000-0000-7000-8000-000000000502",
+            "tenantId": "11111111-1111-4111-8111-111111111111",
+            "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+            "type": "resource_state",
+            "dataClass": "D0",
+            "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b3",
+            "sourceSystem": "kubernetes",
+            "backendLogicalId": "visual-read-only-fixture",
+            "queryTemplateVersion": "sp05-signal/v1",
+            "queryHash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "replayState": "archived_verified",
+            "contentDigest": "sha256:0f75e261773972fb383f2faf22648752c47b1af220760289cbcc6b82d814a71d",
+            "independenceGroup": "019a0000-0000-7000-8000-0000000000b3",
+            "sourceRevision": 3,
+            "effectiveScope": {
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "clusterUid": "prod-east",
+              "namespaces": [
+                "commerce"
+              ],
+              "resources": [
+                "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1"
+              ],
+              "clusterScoped": false,
+              "authorizationRevision": "visual-fixture/v1"
+            },
+            "evaluatedAt": "2026-12-02T01:39:54Z",
+            "observedFrom": "2026-12-02T01:26:10Z",
+            "observedTo": "2026-12-02T01:39:54Z",
+            "sourceRetentionUntil": "2026-12-30T00:00:00Z",
+            "timeReliable": true,
+            "derivationEvidenceRefs": [],
+            "factSlice": {
+              "message": "卷状态在观测窗口内仍为等待绑定"
+            }
+          }
+        ],
+        "graph": {
+          "schemaVersion": "resource-graph/v2",
+          "ownerInstance": "visual-fixture",
+          "graphRevision": {
+            "ownerEpoch": 1,
+            "graphGeneration": 7
+          },
+          "collectedAt": "2026-12-02T01:39:54Z",
+          "freshness": "fresh",
+          "partial": false,
+          "warnings": [],
+          "degradedSources": [],
+          "nodes": [
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "PersistentVolumeClaim",
+              "stableId": "demo-east-1",
+              "name": "order-volume",
+              "namespace": "commerce",
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b3"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            },
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "Pod",
+              "stableId": "demo-east-1",
+              "name": "gateway-api-7f9c",
+              "namespace": "commerce",
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b3"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            }
+          ],
+          "edges": [
+            {
+              "from": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "to": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+              "kind": "mounts_pvc",
+              "confidence": 1,
+              "observedAt": "2026-12-02T01:39:54Z",
+              "validFrom": "2026-12-02T01:26:10Z",
+              "ttl": 0,
+              "provenance": {
+                "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b3",
+                "ruleVersion": "native-read-fixture/v1",
+                "observedAt": "2026-12-02T01:39:54Z",
+                "sourceValues": {
+                  "relationshipClass": "explicit"
+                }
+              }
+            }
+          ],
+          "budgets": {
+            "maxDepth": 2,
+            "storageMaxDepth": 2,
+            "maxNodes": 200,
+            "maxEdges": 400,
+            "nodeCount": 2,
+            "edgeCount": 1,
+            "truncated": false
+          },
+          "rankedEvidence": null,
+          "conflicts": null,
+          "observationSources": [
+            {
+              "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b3",
+              "revision": 3,
+              "scopeDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        "from": "2026-12-02T01:26:10Z",
+        "to": "2026-12-02T01:39:54Z",
+        "evaluatedAt": "2026-12-02T01:39:54Z"
+      },
+      "result": {
+        "schemaVersion": "rca-evaluation/v2",
+        "status": "unresolved",
+        "partial": true,
+        "candidates": [
+          {
+            "candidateKey": "sha256:77485334f54ba3273842c7520827bb90324935f373ac7dd4761dfb72ba0ae08e",
+            "candidateType": "csi_provisioner_failure",
+            "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+            "source": "deterministic",
+            "evidenceRefs": [
+              "019b0000-0000-7000-8000-000000000502"
+            ],
+            "score": 0.8,
+            "provenance": [
+              "pvc-csi-failure/v2"
+            ]
+          }
+        ],
+        "evidenceBundle": {
+          "supporting": [
+            "019b0000-0000-7000-8000-000000000502"
+          ],
+          "contradicting": [],
+          "missing": [
+            "csi-error",
+            "storage-path"
+          ],
+          "degradedSources": [],
+          "ranked": [],
+          "conflicts": []
+        },
+        "recipeVersion": "v2",
+        "recipeDigest": "sha256:049f52fad6d056af5d13de2f2e72e8f684df0ea00a71402efe097be5ff176c36",
+        "impact": {
+          "schemaVersion": "resource-graph/v2",
+          "ownerInstance": "visual-fixture",
+          "graphRevision": {
+            "ownerEpoch": 1,
+            "graphGeneration": 7
+          },
+          "collectedAt": "2026-12-02T01:39:54Z",
+          "freshness": "fresh",
+          "partial": false,
+          "warnings": [],
+          "degradedSources": [],
+          "nodes": [
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "PersistentVolumeClaim",
+              "stableId": "demo-east-1",
+              "name": "order-volume",
+              "namespace": "commerce",
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b3"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            },
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "Pod",
+              "stableId": "demo-east-1",
+              "name": "gateway-api-7f9c",
+              "namespace": "commerce",
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b3"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            }
+          ],
+          "edges": [
+            {
+              "from": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "to": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+              "kind": "mounts_pvc",
+              "confidence": 1,
+              "observedAt": "2026-12-02T01:39:54Z",
+              "validFrom": "2026-12-02T01:26:10Z",
+              "ttl": 0,
+              "provenance": {
+                "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b3",
+                "ruleVersion": "native-read-fixture/v1",
+                "observedAt": "2026-12-02T01:39:54Z",
+                "sourceValues": {
+                  "relationshipClass": "explicit"
+                }
+              }
+            }
+          ],
+          "budgets": {
+            "maxDepth": 2,
+            "storageMaxDepth": 2,
+            "maxNodes": 200,
+            "maxEdges": 400,
+            "nodeCount": 2,
+            "edgeCount": 1,
+            "truncated": false
+          },
+          "rankedEvidence": null,
+          "conflicts": null,
+          "observationSources": [
+            {
+              "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b3",
+              "revision": 3,
+              "scopeDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        "graphPlan": "single-query/v1"
+      },
+      "createdAt": "2026-12-02T01:39:54Z"
+    },
+    "currentEligible": true,
+    "currentDegradedSources": [],
+    "semantics": "frozen-revision-with-current-reference-authorization",
+    "currentGraphRevision": {
+      "ownerEpoch": 1,
+      "graphGeneration": 7
+    }
+  },
+  {
+    "schemaVersion": "current-rca/v2",
+    "revision": {
+      "schemaVersion": "rca-revision/v2",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "incidentId": "019b0000-0000-7000-8000-000000000104",
+      "revision": 1,
+      "baseIncidentRevision": 1,
+      "inputDigest": "sha256:fe2758796f03ccde6a4934e47752b55be6888137ca07c51e932650c1c3d902f8",
+      "actor": "deterministic-worker",
+      "source": "deterministic",
+      "superseded": true,
+      "inputManifest": {
+        "schemaVersion": "rca-input/v2",
+        "findingRevisions": [
+          {
+            "findingId": "019b0000-0000-7000-8000-000000000204",
+            "aggregateRevision": 1,
+            "occurrenceId": "visual-occ-0",
+            "sourceFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+            "sourceRevision": 3,
+            "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+            "namespace": "",
+            "lifecycleState": "resolved",
+            "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "observedAt": "2026-12-02T00:36:19Z"
+          }
+        ],
+        "graphSources": [
+          {
+            "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+            "revision": 3,
+            "scopeDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+        "evidence": [
+          {
+            "schemaVersion": "evidence/v2",
+            "evidenceId": "019b0000-0000-7000-8000-000000000503",
+            "tenantId": "11111111-1111-4111-8111-111111111111",
+            "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+            "type": "resource_state",
+            "dataClass": "D0",
+            "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+            "sourceSystem": "kubernetes",
+            "backendLogicalId": "visual-read-only-fixture",
+            "queryTemplateVersion": "sp05-signal/v1",
+            "queryHash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "replayState": "archived_verified",
+            "contentDigest": "sha256:14512297be2154e7f1a711e90e1347b29dd98bb8a737b73777f58995ea9eb552",
+            "independenceGroup": "019a0000-0000-7000-8000-0000000000b1",
+            "sourceRevision": 3,
+            "effectiveScope": {
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "clusterUid": "prod-east",
+              "namespaces": [],
+              "resources": [
+                "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1"
+              ],
+              "clusterScoped": true,
+              "authorizationRevision": "visual-fixture/v1"
+            },
+            "evaluatedAt": "2026-12-02T00:36:19Z",
+            "observedFrom": "2026-12-02T00:31:02Z",
+            "observedTo": "2026-12-02T00:36:19Z",
+            "sourceRetentionUntil": "2026-12-30T00:00:00Z",
+            "timeReliable": true,
+            "derivationEvidenceRefs": [],
+            "factSlice": {
+              "message": "节点 Ready 标记在本次观测中已恢复"
+            }
+          }
+        ],
+        "graph": {
+          "schemaVersion": "resource-graph/v2",
+          "ownerInstance": "visual-fixture",
+          "graphRevision": {
+            "ownerEpoch": 1,
+            "graphGeneration": 7
+          },
+          "collectedAt": "2026-12-02T00:36:19Z",
+          "freshness": "fresh",
+          "partial": false,
+          "warnings": [],
+          "degradedSources": [],
+          "nodes": [
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "Node",
+              "stableId": "demo-east-1",
+              "name": "worker-east-01",
+              "namespace": null,
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b1"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            },
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "Pod",
+              "stableId": "demo-east-1",
+              "name": "gateway-api-7f9c",
+              "namespace": "commerce",
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b1"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            }
+          ],
+          "edges": [
+            {
+              "from": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "to": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+              "kind": "scheduled_on",
+              "confidence": 1,
+              "observedAt": "2026-12-02T00:36:19Z",
+              "validFrom": "2026-12-02T00:31:02Z",
+              "ttl": 0,
+              "provenance": {
+                "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+                "ruleVersion": "native-read-fixture/v1",
+                "observedAt": "2026-12-02T00:36:19Z",
+                "sourceValues": {
+                  "relationshipClass": "explicit"
+                }
+              }
+            }
+          ],
+          "budgets": {
+            "maxDepth": 2,
+            "storageMaxDepth": 2,
+            "maxNodes": 200,
+            "maxEdges": 400,
+            "nodeCount": 2,
+            "edgeCount": 1,
+            "truncated": false
+          },
+          "rankedEvidence": null,
+          "conflicts": null,
+          "observationSources": [
+            {
+              "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+              "revision": 3,
+              "scopeDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        "from": "2026-12-02T00:31:02Z",
+        "to": "2026-12-02T00:36:19Z",
+        "evaluatedAt": "2026-12-02T00:36:19Z"
+      },
+      "result": {
+        "schemaVersion": "rca-evaluation/v2",
+        "status": "unresolved",
+        "partial": true,
+        "candidates": [
+          {
+            "candidateKey": "sha256:b546b6dcd8f50575c98ca8641657db153a855de33c6300c9d297bf19b14e66d0",
+            "candidateType": "node_runtime_failure",
+            "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+            "source": "deterministic",
+            "evidenceRefs": [
+              "019b0000-0000-7000-8000-000000000503"
+            ],
+            "score": 0.8,
+            "provenance": [
+              "node-failure/v1"
+            ]
+          }
+        ],
+        "evidenceBundle": {
+          "supporting": [
+            "019b0000-0000-7000-8000-000000000503"
+          ],
+          "contradicting": [],
+          "missing": [
+            "kernel-fault"
+          ],
+          "degradedSources": [],
+          "ranked": [],
+          "conflicts": []
+        },
+        "recipeVersion": "v1",
+        "recipeDigest": "sha256:34e328857fd1d61c209077e46da4b3062f2bbac610c0fa1879d5fd45f297f9ba",
+        "impact": {
+          "schemaVersion": "resource-graph/v2",
+          "ownerInstance": "visual-fixture",
+          "graphRevision": {
+            "ownerEpoch": 1,
+            "graphGeneration": 7
+          },
+          "collectedAt": "2026-12-02T00:36:19Z",
+          "freshness": "fresh",
+          "partial": false,
+          "warnings": [],
+          "degradedSources": [],
+          "nodes": [
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "Node",
+              "stableId": "demo-east-1",
+              "name": "worker-east-01",
+              "namespace": null,
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b1"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            },
+            {
+              "canonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "tenantId": "11111111-1111-4111-8111-111111111111",
+              "domain": "k8s",
+              "scope": "prod-east",
+              "apiGroup": "core",
+              "kind": "Pod",
+              "stableId": "demo-east-1",
+              "name": "gateway-api-7f9c",
+              "namespace": "commerce",
+              "labels": {
+                "app": "gateway",
+                "environment": "production"
+              },
+              "attributes": {
+                "health": "abnormal"
+              },
+              "sourceRefs": [
+                "019a0000-0000-7000-8000-0000000000b1"
+              ],
+              "firstObservedAt": "2026-12-02T01:00:00Z",
+              "lastObservedAt": "2026-12-02T01:40:00Z"
+            }
+          ],
+          "edges": [
+            {
+              "from": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+              "to": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+              "kind": "scheduled_on",
+              "confidence": 1,
+              "observedAt": "2026-12-02T00:36:19Z",
+              "validFrom": "2026-12-02T00:31:02Z",
+              "ttl": 0,
+              "provenance": {
+                "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+                "ruleVersion": "native-read-fixture/v1",
+                "observedAt": "2026-12-02T00:36:19Z",
+                "sourceValues": {
+                  "relationshipClass": "explicit"
+                }
+              }
+            }
+          ],
+          "budgets": {
+            "maxDepth": 2,
+            "storageMaxDepth": 2,
+            "maxNodes": 200,
+            "maxEdges": 400,
+            "nodeCount": 2,
+            "edgeCount": 1,
+            "truncated": false
+          },
+          "rankedEvidence": null,
+          "conflicts": null,
+          "observationSources": [
+            {
+              "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+              "revision": 3,
+              "scopeDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        "graphPlan": "single-query/v1"
+      },
+      "createdAt": "2026-12-02T00:36:19Z"
+    },
+    "currentEligible": false,
+    "currentDegradedSources": [],
+    "semantics": "frozen-revision-with-current-reference-authorization",
+    "currentGraphRevision": {
+      "ownerEpoch": 1,
+      "graphGeneration": 7
+    }
+  }
+]
