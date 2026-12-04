@@ -1,11 +1,31 @@
 {
-  "version": "1.0.2",
+  "version": "1.1.0",
   "states": [
     "SL-044",
     "SL-045",
-    "SL-046"
+    "SL-046",
+    "SL-251",
+    "SL-252",
+    "SL-256",
+    "SL-257",
+    "SL-258",
+    "SL-259",
+    "SL-262",
+    "SL-263",
+    "SL-267",
+    "SL-268",
+    "SL-269",
+    "SL-270",
+    "SL-273",
+    "SL-274",
+    "SL-278",
+    "SL-279",
+    "SL-280",
+    "SL-281",
+    "SL-394",
+    "SL-396"
   ],
-  "scope": "three base overview states only; remaining 68 workspace states pending",
+  "scope": "three overview states and twenty native operation states; remaining 48 workspace states pending",
   "originalSourceSHA256": {
     "shared/platform.css": "f64e56478ef4b9077b740f7c912ae6da0df46410274ea32e8b44dee28982b5f5",
     "slices/SL-044/index.html": "697a895cd404a2c8207394f1b47f2dec3ae4ca26aa90043c411a6a735dc02695",
@@ -154,5 +174,10 @@
   "authoringCorrections": [
     "FindingV2 has neither incidentId nor resolvedAt. Link mapping is fixture setup metadata, not returned in native responses. Recovery uses observedAt explicitly labelled recovery observation.",
     "Original muted color #788196 was missing from standalone reference scope; scope it explicitly in the frozen design and product, preserving the diagnostic first capture."
+  ],
+  "extensions": [
+    "Claimed and transfer states are seeded by read-only native incident response, no write simulation; transfer requires an existing assignee",
+    "Comment and state validation rejects empty inputs before any request",
+    "Case draft uses actual title/summary/content fields; no fictional category contract"
   ]
 }
