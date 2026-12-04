@@ -49,7 +49,9 @@
       "timeReliable": true,
       "lifecycleState": "firing",
       "payload": {},
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "019b0000-0000-7000-8000-000000000501"
+      ],
       "findingId": "019b0000-0000-7000-8000-000000000201",
       "sourceFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "aggregateRevision": 1,
@@ -107,7 +109,9 @@
       "timeReliable": true,
       "lifecycleState": "firing",
       "payload": {},
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "019b0000-0000-7000-8000-000000000502"
+      ],
       "findingId": "019b0000-0000-7000-8000-000000000203",
       "sourceFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "aggregateRevision": 1,
@@ -136,7 +140,9 @@
       "timeReliable": true,
       "lifecycleState": "resolved",
       "payload": {},
-      "evidenceRefs": [],
+      "evidenceRefs": [
+        "019b0000-0000-7000-8000-000000000503"
+      ],
       "findingId": "019b0000-0000-7000-8000-000000000204",
       "sourceFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "aggregateRevision": 1,
@@ -219,5 +225,160 @@
     "019b0000-0000-7000-8000-000000000202": "019b0000-0000-7000-8000-000000000101",
     "019b0000-0000-7000-8000-000000000203": "019b0000-0000-7000-8000-000000000102",
     "019b0000-0000-7000-8000-000000000204": "019b0000-0000-7000-8000-000000000104"
+  },
+  "evidence": [
+    {
+      "schemaVersion": "evidence/v2",
+      "evidenceId": "019b0000-0000-7000-8000-000000000501",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1",
+      "type": "resource_state",
+      "dataClass": "D0",
+      "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+      "sourceSystem": "kubernetes",
+      "backendLogicalId": "visual-read-only-fixture",
+      "queryTemplateVersion": "sp05-signal/v1",
+      "queryHash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "replayState": "source_available",
+      "contentDigest": "sha256:9b12476bc57f4293d026a953ae292f7ba735ebc1600cfb75a74b8335ff47eb86",
+      "independenceGroup": "019a0000-0000-7000-8000-0000000000b1",
+      "sourceRevision": 3,
+      "effectiveScope": {
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "clusterUid": "prod-east",
+        "namespaces": [
+          "commerce"
+        ],
+        "resources": [
+          "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Pod/demo-east-1"
+        ],
+        "clusterScoped": false,
+        "authorizationRevision": "visual-fixture/v1"
+      },
+      "evaluatedAt": "2026-12-02T01:39:54Z",
+      "observedFrom": "2026-12-02T01:12:08Z",
+      "observedTo": "2026-12-02T01:39:54Z",
+      "sourceRetentionUntil": "2026-12-30T00:00:00Z",
+      "timeReliable": true,
+      "derivationEvidenceRefs": [],
+      "factSlice": {
+        "message": "容器重启计数在观测窗口内增加"
+      }
+    },
+    {
+      "schemaVersion": "evidence/v2",
+      "evidenceId": "019b0000-0000-7000-8000-000000000502",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1",
+      "type": "resource_state",
+      "dataClass": "D0",
+      "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b3",
+      "sourceSystem": "kubernetes",
+      "backendLogicalId": "visual-read-only-fixture",
+      "queryTemplateVersion": "sp05-signal/v1",
+      "queryHash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "replayState": "source_available",
+      "contentDigest": "sha256:0f75e261773972fb383f2faf22648752c47b1af220760289cbcc6b82d814a71d",
+      "independenceGroup": "019a0000-0000-7000-8000-0000000000b3",
+      "sourceRevision": 3,
+      "effectiveScope": {
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "clusterUid": "prod-east",
+        "namespaces": [
+          "commerce"
+        ],
+        "resources": [
+          "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/PersistentVolumeClaim/demo-volume-1"
+        ],
+        "clusterScoped": false,
+        "authorizationRevision": "visual-fixture/v1"
+      },
+      "evaluatedAt": "2026-12-02T01:39:54Z",
+      "observedFrom": "2026-12-02T01:26:10Z",
+      "observedTo": "2026-12-02T01:39:54Z",
+      "sourceRetentionUntil": "2026-12-30T00:00:00Z",
+      "timeReliable": true,
+      "derivationEvidenceRefs": [],
+      "factSlice": {
+        "message": "卷状态在观测窗口内仍为等待绑定"
+      }
+    },
+    {
+      "schemaVersion": "evidence/v2",
+      "evidenceId": "019b0000-0000-7000-8000-000000000503",
+      "tenantId": "11111111-1111-4111-8111-111111111111",
+      "resourceCanonicalId": "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1",
+      "type": "resource_state",
+      "dataClass": "D0",
+      "sourceRegistrationId": "019a0000-0000-7000-8000-0000000000b1",
+      "sourceSystem": "kubernetes",
+      "backendLogicalId": "visual-read-only-fixture",
+      "queryTemplateVersion": "sp05-signal/v1",
+      "queryHash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "replayState": "source_available",
+      "contentDigest": "sha256:14512297be2154e7f1a711e90e1347b29dd98bb8a737b73777f58995ea9eb552",
+      "independenceGroup": "019a0000-0000-7000-8000-0000000000b1",
+      "sourceRevision": 3,
+      "effectiveScope": {
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "clusterUid": "prod-east",
+        "namespaces": [],
+        "resources": [
+          "k8s+v1://11111111-1111-4111-8111-111111111111/prod-east/core/Node/demo-node-1"
+        ],
+        "clusterScoped": true,
+        "authorizationRevision": "visual-fixture/v1"
+      },
+      "evaluatedAt": "2026-12-02T00:36:19Z",
+      "observedFrom": "2026-12-02T00:31:02Z",
+      "observedTo": "2026-12-02T00:36:19Z",
+      "sourceRetentionUntil": "2026-12-30T00:00:00Z",
+      "timeReliable": true,
+      "derivationEvidenceRefs": [],
+      "factSlice": {
+        "message": "节点 Ready 标记在本次观测中已恢复"
+      }
+    }
+  ],
+  "timelines": {
+    "019b0000-0000-7000-8000-000000000101": [
+      {
+        "timelineId": "019b0000-0000-7000-8000-000000000601",
+        "kind": "finding",
+        "actor": "correlation/v1",
+        "policyVersion": "sp05/v1",
+        "reason": "关联来源观测并保留原始告警",
+        "payload": {
+          "findingId": "019b0000-0000-7000-8000-000000000201"
+        },
+        "createdAt": "2026-12-02T01:12:08Z"
+      }
+    ],
+    "019b0000-0000-7000-8000-000000000102": [
+      {
+        "timelineId": "019b0000-0000-7000-8000-000000000602",
+        "kind": "finding",
+        "actor": "correlation/v1",
+        "policyVersion": "sp05/v1",
+        "reason": "关联来源观测并保留原始告警",
+        "payload": {
+          "findingId": "019b0000-0000-7000-8000-000000000203"
+        },
+        "createdAt": "2026-12-02T01:26:10Z"
+      }
+    ],
+    "019b0000-0000-7000-8000-000000000104": [
+      {
+        "timelineId": "019b0000-0000-7000-8000-000000000603",
+        "kind": "finding",
+        "actor": "correlation/v1",
+        "policyVersion": "sp05/v1",
+        "reason": "关联来源观测并保留原始告警",
+        "payload": {
+          "findingId": "019b0000-0000-7000-8000-000000000204"
+        },
+        "createdAt": "2026-12-02T00:31:02Z"
+      }
+    ]
   }
 }
