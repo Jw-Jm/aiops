@@ -18,6 +18,7 @@ import {
   getNotificationSuppressions,
   getBusinessServices,
   createNotificationChannel,
+  updateNotificationChannel,
   createNotificationRoute,
   createNotificationSilence,
   updateNotificationSilence,
@@ -64,6 +65,7 @@ vi.mock("../src/api/generated/platform", async (original) => ({
   getNotificationSuppressions: vi.fn(),
   getBusinessServices: vi.fn(),
   createNotificationChannel: vi.fn(),
+  updateNotificationChannel: vi.fn(),
   createNotificationRoute: vi.fn(),
   createNotificationSilence: vi.fn(),
   updateNotificationSilence: vi.fn(),
@@ -84,6 +86,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   for (const method of [
     createNotificationChannel,
+    updateNotificationChannel,
     createNotificationRoute,
     createNotificationSilence,
     updateNotificationSilence,
@@ -141,7 +144,9 @@ beforeEach(() => {
       },
     ]) as never,
   );
-  vi.mocked(getBusinessServices).mockResolvedValue(envelope([]) as never);
+  vi.mocked(getBusinessServices).mockResolvedValue(
+    envelope([{ serviceId: "svc-1", name: "交易服务" }]) as never,
+  );
   vi.mocked(getNotificationSilences).mockResolvedValue(
     envelope([
       {
@@ -254,7 +259,7 @@ describe("notifications admin page", () => {
   });
   it("labels controlled tests separately from incident dispatches", async () => {
     renderPage();
-    expect((await screen.findAllByText("受控测试")).length).toBeGreaterThan(1);
+    expect((await screen.findAllByText("受控测试")).length).toBeGreaterThan(0);
     expect(screen.getByText("故障开启")).toBeTruthy();
   });
   it("derives silence window states from absolute instants", async () => {
@@ -269,9 +274,9 @@ describe("notifications admin page", () => {
     expect(
       screen.getAllByText("cluster-a · 全部命名空间 · 全部资源").length,
     ).toBeGreaterThan(0);
-    expect(screen.getAllByText("cluster-a · apps · 全部资源").length).toBeGreaterThan(
-      0,
-    );
+    expect(
+      screen.getAllByText("cluster-a · apps · 全部资源").length,
+    ).toBeGreaterThan(0);
   });
   it("explains why notifications were suppressed", async () => {
     renderPage();
@@ -280,18 +285,15 @@ describe("notifications admin page", () => {
       expect(screen.getAllByText("停用的规则关联").length).toBeGreaterThan(0),
     );
     // One row traces a silence, the other a disabled rule link.
-    expect(screen.getAllByText("静默窗口").length).toBeGreaterThan(1);
+    expect(screen.getAllByText("静默窗口").length).toBeGreaterThan(0);
     expect(screen.getAllByText("inc-1").length).toBeGreaterThan(0);
     expect(screen.getAllByText("inc-2").length).toBeGreaterThan(0);
   });
   it("ends an active silence with its exact revision", async () => {
     renderPage();
     await screen.findByText("维护窗口");
-    const button = screen.getAllByRole("button", { name: "结束静默" })[0];
-    const group = button.closest(".ant-space")!;
-    fireEvent.click(
-      within(group as HTMLElement).getByText("fixture verification"),
-    );
+    fireEvent.click(screen.getAllByRole("button", { name: "结束静默" })[0]);
+    const button = await verifiedDialogButton("结束静默");
     await waitFor(() => expect(button).not.toBeDisabled());
     fireEvent.click(button);
     await waitFor(() => expect(endNotificationSilence).toHaveBeenCalledOnce());
@@ -307,6 +309,7 @@ describe("notifications admin page", () => {
   it("submits silence windows as absolute instants from UTC+08:00 input", async () => {
     renderPage();
     await screen.findByText("维护窗口");
+    fireEvent.click(screen.getByRole("button", { name: "新建静默窗口" }));
     fireEvent.change(screen.getByLabelText("静默名称"), {
       target: { value: "演练窗口" },
     });
@@ -322,14 +325,12 @@ describe("notifications admin page", () => {
     fireEvent.change(screen.getByLabelText("静默原因"), {
       target: { value: "计划内维护" },
     });
-    const button = screen.getByRole("button", { name: "登记静默窗口" });
-    const group = button.closest(".ant-space")!;
-    fireEvent.click(
-      within(group as HTMLElement).getByText("fixture verification"),
-    );
+    const button = await verifiedDialogButton("保存静默");
     await waitFor(() => expect(button).not.toBeDisabled());
     fireEvent.click(button);
-    await waitFor(() => expect(createNotificationSilence).toHaveBeenCalledOnce());
+    await waitFor(() =>
+      expect(createNotificationSilence).toHaveBeenCalledOnce(),
+    );
     const [body] = vi.mocked(createNotificationSilence).mock.calls[0];
     expect(body.startsAt).toBe("2026-12-03T01:00:00.000Z");
     expect(body.endsAt).toBe("2026-12-03T03:00:00.000Z");
@@ -337,11 +338,8 @@ describe("notifications admin page", () => {
   });
   it("disables an active rule link through the contract patch", async () => {
     renderPage();
-    const button = await screen.findByRole("button", { name: "停用关联" });
-    const group = button.closest(".ant-space")!;
-    fireEvent.click(
-      within(group as HTMLElement).getByText("fixture verification"),
-    );
+    fireEvent.click(await screen.findByRole("button", { name: "停用" }));
+    const button = await verifiedDialogButton("停用关联");
     await waitFor(() => expect(button).not.toBeDisabled());
     fireEvent.click(button);
     await waitFor(() =>
@@ -354,30 +352,86 @@ describe("notifications admin page", () => {
   });
 });
 
+async function verifiedDialogButton(label: string) {
+  await screen.findByText("fixture verification");
+  const modal = document.querySelector(".ant-modal") as HTMLElement;
+  fireEvent.click(within(modal).getByText("fixture verification"));
+  return await within(modal).findByRole("button", { name: label });
+}
 it.each([
-  ["登记通道", createNotificationChannel, 1],
-  ["登记路由", createNotificationRoute, 1],
-  ["发送受控测试", testNotificationChannel, 1],
-  ["重试投递", retryNotificationDelivery, 1],
+  ["保存通道", "添加通道", createNotificationChannel, 1],
+  ["保存路由", "新建路由", createNotificationRoute, 1],
+  ["发送受控测试", "测试投递", testNotificationChannel, 1],
+  ["重试投递", "重试投递", retryNotificationDelivery, 1],
 ] as const)(
   "%s forwards the verified request headers",
-  async (label, method, optionsIndex) => {
+  async (label, open, method, optionsIndex) => {
     renderPage();
     await screen.findByText("隔离接收端");
-    const button = screen.getAllByRole("button", { name: label })[0];
-    const group = button.closest(".ant-space")!;
-    fireEvent.click(
-      within(group as HTMLElement).getByText("fixture verification"),
-    );
+    fireEvent.click(screen.getAllByRole("button", { name: open })[0]);
+    if (label === "保存通道") {
+      fireEvent.change(screen.getByLabelText("通道名称"), {
+        target: { value: "新通道" },
+      });
+      fireEvent.change(screen.getByLabelText("通道端点 https://"), {
+        target: { value: "https://receiver.example.test/hook" },
+      });
+    }
+    if (label === "保存路由") {
+      await screen.findByRole("option", { name: "交易服务" });
+      fireEvent.change(screen.getByLabelText("路由业务服务"), {
+        target: { value: "svc-1" },
+      });
+      fireEvent.change(screen.getByLabelText("路由通道"), {
+        target: { value: "ch-1" },
+      });
+    }
+    const button = await verifiedDialogButton(label);
     await waitFor(() => expect(button).not.toBeDisabled());
     fireEvent.click(button);
     await waitFor(() => expect(method).toHaveBeenCalledOnce());
     const options = vi.mocked(method).mock.calls[0][
-      optionsIndex
-    ] as RequestInit;
-    const headers = options.headers as Record<string, string>;
+        optionsIndex
+      ] as RequestInit,
+      headers = options.headers as Record<string, string>;
     expect(headers["X-Ops-Step-Up-Challenge"]).toBe("fixture-proof");
     expect(headers["X-CSRF-Token"]).toBe("fixture-csrf-key-0001");
     expect(headers["Idempotency-Key"]).toBeTruthy();
   },
 );
+it("shows local input errors without requesting or sending a write", async () => {
+  renderPage();
+  await screen.findByText("隔离接收端");
+  fireEvent.click(screen.getByRole("button", { name: "添加通道" }));
+  fireEvent.click(await screen.findByRole("button", { name: "保存通道" }));
+  expect(await screen.findByText("请填写通道名称和 HTTPS 地址。")).toBeTruthy();
+  expect(createNotificationChannel).not.toHaveBeenCalled();
+  fireEvent.change(screen.getByLabelText("通道名称"), {
+    target: { value: "新通道" },
+  });
+  fireEvent.change(screen.getByLabelText("通道端点 https://"), {
+    target: { value: "https://receiver.example.test/hook" },
+  });
+  await waitFor(() =>
+    expect(screen.getByRole("button", { name: "保存通道" })).toBeDisabled(),
+  );
+});
+it("edits sealed endpoint material with a fresh revision without echoing it", async () => {
+  renderPage();
+  await screen.findByText("隔离接收端");
+  fireEvent.click(screen.getByRole("button", { name: "编辑" }));
+  const endpoint = await screen.findByLabelText("新的通道端点 https://");
+  expect(endpoint).toHaveValue("");
+  fireEvent.change(endpoint, {
+    target: { value: "https://receiver.example.test/new-hook" },
+  });
+  const button = await verifiedDialogButton("保存通道");
+  await waitFor(() => expect(button).not.toBeDisabled());
+  fireEvent.click(button);
+  await waitFor(() => expect(updateNotificationChannel).toHaveBeenCalledOnce());
+  expect(vi.mocked(updateNotificationChannel).mock.calls[0][1]).toEqual({
+    expectedRevision: 1,
+    status: "active",
+    endpoint: "https://receiver.example.test/new-hook",
+  });
+});

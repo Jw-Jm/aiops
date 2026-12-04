@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { vi, it, expect } from "vitest";
+import { vi, it, expect, beforeEach } from "vitest";
+import { ConfigProvider } from "antd";
 import { IncidentStateActions } from "../src/components/IncidentStateActions";
 import { transitionIncident } from "../src/api/generated/platform";
 vi.mock("../src/api/generated/platform", () => ({
@@ -10,35 +11,44 @@ vi.mock("../src/api/client", () => ({
   checked: async (p: Promise<unknown>) => p,
   requestOptions: (signal: AbortSignal) => ({ signal }),
 }));
-function view(state = "open", revision = 7) {
-  const onChanged = vi.fn();
+beforeEach(() => vi.clearAllMocks());
+function view(
+  state = "open",
+  revision = 7,
+  onChanged = vi.fn<() => void | Promise<void>>(),
+) {
   const node = render(
-    <QueryClientProvider
-      client={
-        new QueryClient({ defaultOptions: { mutations: { retry: false } } })
-      }
-    >
-      <IncidentStateActions
-        incidentId="incident"
-        state={state}
-        revision={revision}
-        onChanged={onChanged}
-      />
-    </QueryClientProvider>,
+    <ConfigProvider theme={{ token: { motion: false } }}>
+      <QueryClientProvider
+        client={
+          new QueryClient({ defaultOptions: { mutations: { retry: false } } })
+        }
+      >
+        <IncidentStateActions
+          incidentId="incident"
+          state={state}
+          revision={revision}
+          onChanged={onChanged}
+        />
+      </QueryClientProvider>
+    </ConfigProvider>,
   );
+  fireEvent.click(screen.getByRole("button", { name: "更新处理状态" }));
   return { ...node, onChanged };
 }
-it("requires a reason and sends the read revision before refreshing", async () => {
+it("validates reason locally and binds the selected transition to the read revision", async () => {
   vi.mocked(transitionIncident).mockResolvedValue({
     status: 200,
     data: {},
   } as never);
   const { onChanged } = view();
-  expect(screen.getByRole("button", { name: "确认受理" })).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: /保存状态/ }));
+  expect(screen.getByRole("alert")).toHaveTextContent("填写处理说明");
+  expect(transitionIncident).not.toHaveBeenCalled();
   fireEvent.change(screen.getByLabelText("处理说明"), {
     target: { value: "  确认真实 PVC 异常  " },
   });
-  fireEvent.click(screen.getByRole("button", { name: "确认受理" }));
+  fireEvent.click(screen.getByRole("button", { name: /保存状态/ }));
   await waitFor(() => expect(onChanged).toHaveBeenCalledOnce());
   expect(transitionIncident).toHaveBeenLastCalledWith(
     "incident",
@@ -52,31 +62,30 @@ it("requires a reason and sends the read revision before refreshing", async () =
 });
 it("only offers closure after recovery", () => {
   view("resolved", 9);
-  expect(
-    screen.queryByRole("button", { name: "确认受理" }),
-  ).not.toBeInTheDocument();
-  expect(
-    screen.queryByRole("button", { name: "开始处置" }),
-  ).not.toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "关闭故障" })).toBeDisabled();
+  expect(screen.getByLabelText("目标状态")).toHaveValue("closed");
+  expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual([
+    "关闭故障",
+  ]);
 });
 it("aborts pending work on leaving the incident", async () => {
   vi.mocked(transitionIncident).mockImplementation(() => new Promise(() => {}));
   const { unmount } = view();
-  fireEvent.change(screen.getByLabelText("处理说明"), {
-    target: { value: "开始调查" },
+  fireEvent.change(screen.getByLabelText("目标状态"), {
+    target: { value: "mitigating" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "开始处置" }));
-  await waitFor(() =>
-    expect(vi.mocked(transitionIncident).mock.calls.at(-1)?.[1]).toMatchObject({
-      targetState: "mitigating",
-    }),
-  );
-  const signal = vi.mocked(transitionIncident).mock.calls.at(-1)?.[2]?.signal;
+  fireEvent.change(screen.getByLabelText("处理说明"), {
+    target: { value: "开始处置" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: /保存状态/ }));
+  await waitFor(() => expect(transitionIncident).toHaveBeenCalledOnce());
+  expect(vi.mocked(transitionIncident).mock.calls[0][1]).toMatchObject({
+    targetState: "mitigating",
+  });
+  const signal = vi.mocked(transitionIncident).mock.calls[0][2]?.signal;
   unmount();
   expect(signal?.aborted).toBe(true);
 });
-it("keeps actions blocked until the new revision has been read", async () => {
+it("blocks repeated transitions until the current revision is refreshed", async () => {
   vi.mocked(transitionIncident).mockResolvedValue({
     status: 200,
     data: {},
@@ -86,27 +95,14 @@ it("keeps actions blocked until the new revision has been read", async () => {
     release = resolve;
   });
   const onChanged = vi.fn(() => refreshed);
-  render(
-    <QueryClientProvider client={new QueryClient()}>
-      <IncidentStateActions
-        incidentId="next"
-        state="open"
-        revision={4}
-        onChanged={onChanged}
-      />
-    </QueryClientProvider>,
-  );
+  view("open", 4, onChanged);
   fireEvent.change(screen.getByLabelText("处理说明"), {
     target: { value: "确认受理" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "确认受理" }));
+  fireEvent.click(screen.getByRole("button", { name: /保存状态/ }));
   await waitFor(() => expect(onChanged).toHaveBeenCalledOnce());
-  fireEvent.change(screen.getByLabelText("处理说明"), {
-    target: { value: "立即开始处置" },
-  });
-  expect(screen.getByRole("button", { name: "开始处置" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: /保存状态/ })).toBeDisabled();
+  expect(screen.getByLabelText("处理说明")).toBeDisabled();
   release();
-  await waitFor(() =>
-    expect(screen.getByRole("button", { name: "开始处置" })).toBeEnabled(),
-  );
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });

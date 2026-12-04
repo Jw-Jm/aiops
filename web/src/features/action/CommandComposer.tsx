@@ -496,7 +496,8 @@ export function CommandComposer({ incident }: { incident: IncidentV2 }) {
     };
   }, [executionId]);
   const needsStep =
-    auth.authMode === "native" || record(assessment?.risk).requiresStepUp === true;
+    auth.authMode === "native" ||
+    record(assessment?.risk).requiresStepUp === true;
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
@@ -516,7 +517,13 @@ export function CommandComposer({ incident }: { incident: IncidentV2 }) {
   );
   return (
     <>
-      <SuggestionCard value={record(plan.data).data} />
+      <p className="status-note">
+        先核对当前资源配置、事件和观测。建议仅供参考，实际命令必须由本人独立输入并确认，不会自动填入命令框。
+      </p>
+      <details className="technical-details">
+        <summary>查看处置建议与操作边界</summary>
+        <SuggestionCard value={record(plan.data).data} />
+      </details>
       <details className="technical-details">
         <summary>通过编号查找其他处置建议</summary>
         <Space wrap className="status-note">
@@ -590,7 +597,7 @@ export function CommandComposer({ incident }: { incident: IncidentV2 }) {
           title="执行关联参数或回退目标摘要不完整，请核对后重新评估"
         />
       )}
-      <h3>1 · 输入实际命令</h3>
+      <h3>1 · 选择目标与执行配置</h3>
       <div className="action-grid">
         <div className="field">
           <label>执行目标</label>

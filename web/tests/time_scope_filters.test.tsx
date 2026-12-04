@@ -73,7 +73,7 @@ for (const incidents of [false, true])
     );
     expect(
       screen.getByLabelText(
-        (incidents ? "故障开始时间" : "告警观测时间") + " · 起（UTC+08:00）",
+        incidents ? "登记时间从" : "观测时间从",
       ),
     ).toHaveValue("2026-10-12T08:00");
     fireEvent.click(await screen.findByRole("button", { name: "下一页" }));

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import cytoscape from "cytoscape";
+import "./graph-view.css";
 import { Alert, Button, Select, Space, Table } from "antd";
 import { Link } from "react-router-dom";
 import type {
@@ -13,12 +14,14 @@ import { AskAssistantEntry } from "../assistant/AskAssistantEntry";
 import { Details, FullText } from "../../components/Details";
 import { EnvelopeMeta } from "../../components/EnvelopeMeta";
 import { Status } from "../../components/Status";
+import { TopologySvg } from "./TopologySvg";
 import { GraphLegend, relationClass } from "./legend";
-import { edgeExpired, graphWithinBudget, graphLayout } from "./layout";
+import { edgeExpired, graphWithinBudget } from "./layout";
 export function GraphView({
   value,
   scopeKey,
   incidentId,
+  rootCanonicalId = "",
   onExpand,
   canExpand,
   expanding = false,
@@ -27,14 +30,13 @@ export function GraphView({
   value: unknown;
   scopeKey: string;
   incidentId?: string;
+  rootCanonicalId?: string;
   onExpand?: (id: string) => void;
   canExpand?: (id: string) => boolean;
   expanding?: boolean;
   expandLabel?: string;
 }) {
   const graph = value as DiagnosticGraphSnapshotV2 | undefined;
-  const container = useRef<HTMLDivElement>(null);
-  const instance = useRef<cytoscape.Core | null>(null);
   const [selection, setSelection] = useState<{
     item: unknown;
     scopeKey: string;
@@ -55,17 +57,6 @@ export function GraphView({
       : "";
   const selectedCluster =
     typeof selectedNode.scope === "string" ? selectedNode.scope : "";
-  const zoom = (factor: number) => {
-    const cy = instance.current;
-    if (cy)
-      cy.zoom({
-        level: Math.max(
-          cy.minZoom(),
-          Math.min(cy.maxZoom(), cy.zoom() * factor),
-        ),
-        renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 },
-      });
-  };
   const [pathStart, setPathStart] = useState<string>();
   const [pathEnd, setPathEnd] = useState<string>();
   const [pathNote, setPathNote] = useState("");
@@ -110,172 +101,51 @@ export function GraphView({
     const id = setInterval(() => setNow(Date.now()), 15000);
     return () => clearInterval(id);
   }, []);
-  useEffect(() => {
-    if (!container.current || mode !== "graph" || !allowed || stale || !graph)
-      return;
-    const ids = new Set(nodes.map((n) => n.canonicalId));
-    const cy = cytoscape({
-      container: container.current,
+  const critical = useMemo(() => {
+    const selectedNodes = new Set<string>(),
+      selectedEdges = new Set<number>();
+    if (!pathStart || !pathEnd || !allowed || stale)
+      return { nodes: selectedNodes, edges: selectedEdges, reachable: false };
+    const ids = new Set(nodes.map((node) => node.canonicalId));
+    if (!ids.has(pathStart) || !ids.has(pathEnd))
+      return { nodes: selectedNodes, edges: selectedEdges, reachable: false };
+    const engine = cytoscape({
+      headless: true,
       elements: [
-        ...nodes.map((n) => ({
-          data: { id: n.canonicalId, label: n.name, kind: n.kind },
-        })),
+        ...nodes.map((node) => ({ data: { id: node.canonicalId } })),
         ...edges
-          .filter((e) => ids.has(e.from) && ids.has(e.to))
-          .map((e, i) => ({
-            data: {
-              id: "edge-" + i,
-              source: e.from,
-              target: e.to,
-              label: e.kind,
-              expired: edgeExpired(e, now) ? 1 : 0,
-              relationClass: relationClass(e),
-            },
-          })),
+          .map((edge, index) => ({
+            data: { id: `edge-${index}`, source: edge.from, target: edge.to },
+          }))
+          .filter(
+            (edge) => ids.has(edge.data.source) && ids.has(edge.data.target),
+          ),
       ],
-      layout: graphLayout(nodes.length),
-      style: [
-        {
-          selector: "node",
-          style: {
-            "background-color": "#3d7d7a",
-            label: "data(label)",
-            color: "#243445",
-            "font-size": 11,
-            "text-wrap": "ellipsis",
-            "text-max-width": "140px",
-            "text-valign": "bottom",
-            "text-margin-y": 8,
-            "border-width": 2,
-            "border-color": "#d5e8e3",
-            width: 34,
-            height: 34,
-          },
-        },
-        {
-          selector: "edge",
-          style: {
-            width: 1.5,
-            "line-color": "#9daeba",
-            "target-arrow-color": "#9daeba",
-            "target-arrow-shape": "triangle",
-            "curve-style": "bezier",
-            label: "data(label)",
-            "font-size": 9,
-            "text-background-color": "#fff",
-            "text-background-opacity": 0.8,
-          },
-        },
-        {
-          selector: 'edge[relationClass = "dynamic"]',
-          style: { "line-style": "dashed", width: 2 },
-        },
-        {
-          selector: 'edge[relationClass = "inferred"]',
-          style: { "line-style": "dotted", width: 2 },
-        },
-        { selector: 'edge[relationClass = "explicit"]', style: { width: 2.5 } },
-        {
-          selector: "edge.critical-path",
-          style: {
-            "line-color": "#a56518",
-            "target-arrow-color": "#a56518",
-            width: 4,
-          },
-        },
-        {
-          selector: "node.critical-path",
-          style: {
-            "background-color": "#a56518",
-            "border-color": "#a56518",
-            "border-width": 4,
-          },
-        },
-        {
-          selector: "edge[expired = 1]",
-          style: { "line-style": "dashed", opacity: 0.45 },
-        },
-        {
-          selector: ":selected",
-          style: {
-            "border-width": 4,
-            "border-color": "#a56518",
-            "line-color": "#a56518",
-            "target-arrow-color": "#a56518",
-          },
-        },
-      ],
-      minZoom: 0.15,
-      maxZoom: 2.5,
     });
-    instance.current = cy;
-    cy.on("tap", "node", (e) =>
-      setSelected(nodes.find((n) => n.canonicalId === e.target.id())),
-    );
-    cy.on("tap", "edge", (e) => {
-      const index = Number(e.target.id().slice(5));
-      setSelected(edges.filter((e) => ids.has(e.from) && ids.has(e.to))[index]);
-    });
-    if (
-      pathStart &&
-      pathEnd &&
-      cy.getElementById(pathStart).length &&
-      cy.getElementById(pathEnd).length
-    ) {
-      const result = cy
+    try {
+      const result = engine
         .elements()
-        .dijkstra({ root: cy.getElementById(pathStart), directed: false });
-      const end = cy.getElementById(pathEnd);
-      if (end.length && Number.isFinite(result.distanceTo(end)))
-        result.pathTo(end).addClass("critical-path");
-    }
-    const observer = new ResizeObserver(() => {
-      cy.resize();
-      cy.fit(undefined, 30);
-      if (cy.zoom() > 1.2)
-        cy.zoom({
-          level: 1.2,
-          renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 },
+        .dijkstra({ root: engine.getElementById(pathStart), directed: false });
+      const finish = engine.getElementById(pathEnd);
+      const reachable = Number.isFinite(result.distanceTo(finish));
+      if (reachable)
+        result.pathTo(finish).forEach((item) => {
+          const id = item.id();
+          if (item.isNode()) selectedNodes.add(id);
+          else selectedEdges.add(Number(id.slice(5)));
         });
-    });
-    observer.observe(container.current);
-    return () => {
-      observer.disconnect();
-      cy.destroy();
-      instance.current = null;
-    };
-  }, [value, mode, allowed, stale, pathStart, pathEnd]);
-  useEffect(() => {
-    const cy = instance.current;
-    if (!cy) return;
-    const ids = new Set(nodes.map((n) => n.canonicalId));
-    const visible = edges.filter((e) => ids.has(e.from) && ids.has(e.to));
-    cy.edges().forEach((edge) => {
-      const index = Number(edge.id().slice(5));
-      const item = visible[index];
-      if (item) edge.data("expired", edgeExpired(item, now) ? 1 : 0);
-    });
-  }, [now, value]);
+      return { nodes: selectedNodes, edges: selectedEdges, reachable };
+    } finally {
+      engine.destroy();
+    }
+  }, [value, pathStart, pathEnd, allowed, stale]);
   function highlight() {
-    const cy = instance.current;
-    if (!cy || !pathStart || !pathEnd || stale) return;
-    const start = cy.getElementById(pathStart);
-    const finish = cy.getElementById(pathEnd);
-    if (!start.length || !finish.length) {
-      setPathNote("所选节点已不存在，请重新选择。");
-      return;
-    }
-    cy.elements().removeClass("critical-path");
-    const result = cy
-      .elements()
-      .dijkstra({ root: cy.getElementById(pathStart), directed: false });
-    const end = cy.getElementById(pathEnd);
-    if (!Number.isFinite(result.distanceTo(end))) {
-      setPathNote("两节点之间没有可达关系；孤立节点或断开图不会虚构路径。");
-      return;
-    }
-    result.pathTo(end).addClass("critical-path");
-    setPathNote("已高亮选定节点间的最短关系路径；请结合证据核对诊断意义。");
+    if (!pathStart || !pathEnd || stale) return;
+    setPathNote(
+      critical.reachable
+        ? "已高亮选定节点间的最短关系路径；请结合证据核对诊断意义。"
+        : "两节点之间没有可达关系；孤立节点或断开图不会虚构路径。",
+    );
   }
   if (!graph) return <Alert showIcon type="info" title="没有可用图谱数据" />;
   if (stale)
@@ -311,57 +181,48 @@ export function GraphView({
             { value: "list", label: "列表（键盘可达）" },
           ]}
         />
-        <Button
-          disabled={mode !== "graph" || !allowed || !!stale}
-          onClick={() => zoom(1.25)}
-        >
-          放大
-        </Button>
-        <Button
-          disabled={mode !== "graph" || !allowed || !!stale}
-          onClick={() => zoom(0.8)}
-        >
-          缩小
-        </Button>
-        <Button
-          disabled={mode !== "graph" || !allowed || !!stale}
-          aria-label="重置图谱视图"
-          onClick={() => instance.current?.fit(undefined, 30)}
-        >
-          适配窗口
-        </Button>
         <span>虚线=动态关系（含未过期）；过期边额外淡化并标注已过期</span>
       </Space>
       {mode === "graph" && allowed && !stale && (
-        <div
-          ref={container}
-          className="graph-canvas"
-          role="img"
-          aria-label="资源关系图。下方节点列表和关系列表可使用键盘访问。"
+        <TopologySvg
+          nodes={nodes}
+          edges={edges}
+          rootId={rootCanonicalId}
+          select={setSelected}
+          selectEdge={setSelected}
+          highlightedNodes={critical.nodes}
+          highlightedEdges={critical.edges}
+          edgeNow={now}
         />
       )}
       <GraphLegend />
       <Space wrap className="status-note">
-        <Select
+        <select
           aria-label="路径起点"
-          placeholder="选择路径起点"
-          style={{ width: 220 }}
-          options={nodes
-            .slice(0, 200)
-            .map((n) => ({ label: n.name, value: n.canonicalId }))}
-          value={pathStart}
-          onChange={setPathStart}
-        />
-        <Select
+          className="v12-graph-picker"
+          value={pathStart || ""}
+          onChange={(event) => setPathStart(event.target.value || undefined)}
+        >
+          <option value="">选择路径起点</option>
+          {nodes.slice(0, 200).map((node) => (
+            <option key={node.canonicalId} value={node.canonicalId}>
+              {node.name}
+            </option>
+          ))}
+        </select>
+        <select
           aria-label="路径终点"
-          placeholder="选择路径终点"
-          style={{ width: 220 }}
-          options={nodes
-            .slice(0, 200)
-            .map((n) => ({ label: n.name, value: n.canonicalId }))}
-          value={pathEnd}
-          onChange={setPathEnd}
-        />
+          className="v12-graph-picker"
+          value={pathEnd || ""}
+          onChange={(event) => setPathEnd(event.target.value || undefined)}
+        >
+          <option value="">选择路径终点</option>
+          {nodes.slice(0, 200).map((node) => (
+            <option key={node.canonicalId} value={node.canonicalId}>
+              {node.name}
+            </option>
+          ))}
+        </select>
         <Button
           disabled={
             !pathStart || !pathEnd || mode !== "graph" || !allowed || !!stale
@@ -384,8 +245,6 @@ export function GraphView({
         }))}
         onChange={(id) => {
           setSelected(nodes.find((n) => n.canonicalId === id));
-          instance.current?.nodes().unselect();
-          instance.current?.getElementById(id).select();
         }}
       />
       <Table<ResourceEntityV2>
@@ -524,10 +383,17 @@ export function GraphView({
       {selected && (
         <V12Drawer
           open
-          title={selectedId ? "节点详情" : "关系详情"}
+          title={
+            selectedId
+              ? typeof selectedNode.name === "string" && selectedNode.name
+                ? selectedNode.name
+                : "节点详情"
+              : "关系详情"
+          }
+          rootClassName="v12-graph-layer"
           onClose={() => setSelected(undefined)}
         >
-          <Details value={selected} />
+          <Details value={selected} columns={1} />
           {selectedId && selectedCluster && (
             <Space wrap>
               <Link

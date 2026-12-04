@@ -18,11 +18,17 @@ export function FullText({ value }: { value: unknown }) {
     content
   );
 }
-export function Details({ value }: { value: unknown }) {
+export function Details({
+  value,
+  columns,
+}: {
+  value: unknown;
+  columns?: 1 | 2;
+}) {
   const entries = Object.entries(record(publicValue(value)));
   const render = (fields: typeof entries) => (
     <Descriptions
-      column={{ xs: 1, sm: 1, md: 1, xl: 2 }}
+      column={columns ?? { xs: 1, sm: 1, md: 1, xl: 2 }}
       bordered
       size="small"
       items={fields.map(([key, v]) => ({

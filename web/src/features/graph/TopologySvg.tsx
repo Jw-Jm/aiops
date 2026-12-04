@@ -1,5 +1,10 @@
+import { edgeExpired } from "./layout";
+import { relationClass } from "./legend";
 import { useState } from "react";
-import type { ResourceEntityV2, ResourceGraphV2 } from "../../api/generated/models";
+import type {
+  ResourceEntityV2,
+  ResourceGraphV2,
+} from "../../api/generated/models";
 
 // Deterministic SVG rendering of the authorized graph. Base geometry is frozen
 // V1.2 prototype geometry (176x58 node boxes, root centre (400,170), fixed
@@ -24,11 +29,19 @@ export function TopologySvg({
   rootId,
   edges,
   select,
+  selectEdge,
+  highlightedNodes,
+  highlightedEdges,
+  edgeNow,
 }: {
   nodes: ResourceEntityV2[];
   rootId: string;
   edges: ResourceGraphV2["edges"];
   select: (node: ResourceEntityV2) => void;
+  selectEdge?: (edge: ResourceGraphV2["edges"][number]) => void;
+  highlightedNodes?: ReadonlySet<string>;
+  highlightedEdges?: ReadonlySet<number>;
+  edgeNow?: number;
 }) {
   const [transform, setTransform] = useState("translate(0,0) scale(1)");
   const root = nodes.find((node) => node.canonicalId === rootId);
@@ -40,13 +53,18 @@ export function TopologySvg({
     const [x, y] = SLOTS[SLOT_OF_ROW[neighborIndex % SLOTS.length]];
     return [x, y + Math.floor(neighborIndex / SLOTS.length) * 390];
   });
-  const positions = new Map(rows.map((node, index) => [node.canonicalId, points[index]]));
+  const positions = new Map(
+    rows.map((node, index) => [node.canonicalId, points[index]]),
+  );
   const height = Math.max(HEIGHT, ...points.map(([, y]) => y + 85));
   const label = (health: unknown) =>
     health === "normal" ? "正常" : health === "abnormal" ? "异常" : "未知";
   const zoom = (factor: number) => {
     const match = /scale\(([\d.]+)\)/.exec(transform);
-    const next = Math.min(2.5, Math.max(0.15, Number(match?.[1] ?? 1) * factor));
+    const next = Math.min(
+      2.5,
+      Math.max(0.15, Number(match?.[1] ?? 1) * factor),
+    );
     setTransform(`translate(0,0) scale(${next})`);
   };
   return (
@@ -70,9 +88,50 @@ export function TopologySvg({
       >
         <g transform={transform}>
           {edges.map((edge, index) => {
-            const from = positions.get(edge.from), to = positions.get(edge.to);
+            const from = positions.get(edge.from),
+              to = positions.get(edge.to);
             if (!from || !to) return null;
-            return <path key={index} d={`M${from[0]} ${from[1]} L${to[0]} ${to[1]}`} stroke="#d6d7e8" strokeWidth={1.5} />;
+            const tone =
+                edgeNow === undefined ? undefined : relationClass(edge),
+              critical = highlightedEdges?.has(index);
+            const expired = edgeNow !== undefined && edgeExpired(edge, edgeNow);
+            return (
+              <path
+                key={index}
+                d={`M${from[0]} ${from[1]} L${to[0]} ${to[1]}`}
+                stroke={critical ? "#a56518" : "#d6d7e8"}
+                strokeWidth={
+                  critical
+                    ? 4
+                    : tone === "explicit"
+                      ? 2.5
+                      : ["dynamic", "inferred"].includes(tone || "")
+                        ? 2
+                        : 1.5
+                }
+                strokeDasharray={
+                  expired || tone === "dynamic"
+                    ? "6 4"
+                    : tone === "inferred"
+                      ? "2 4"
+                      : undefined
+                }
+                opacity={expired ? 0.45 : 1}
+                role={selectEdge ? "button" : undefined}
+                tabIndex={selectEdge ? 0 : undefined}
+                aria-label={selectEdge ? `查看关系 ${edge.kind}` : undefined}
+                onClick={() => selectEdge?.(edge)}
+                onKeyDown={(event) => {
+                  if (
+                    selectEdge &&
+                    (event.key === "Enter" || event.key === " ")
+                  ) {
+                    event.preventDefault();
+                    selectEdge(edge);
+                  }
+                }}
+              />
+            );
           })}
           {rows.map((node, index) => {
             const [x, y] = points[index];
@@ -98,11 +157,26 @@ export function TopologySvg({
                   width={NODE.width}
                   height={NODE.height}
                   rx={NODE.radius}
+                  style={
+                    highlightedNodes?.has(node.canonicalId)
+                      ? { stroke: "#a56518", strokeWidth: 4 }
+                      : undefined
+                  }
                 />
-                <text className="graph-node-label" x={x} y={y - 2} textAnchor="middle">
+                <text
+                  className="graph-node-label"
+                  x={x}
+                  y={y - 2}
+                  textAnchor="middle"
+                >
                   {node.name}
                 </text>
-                <text className="graph-node-sub" x={x} y={y + 16} textAnchor="middle">
+                <text
+                  className="graph-node-sub"
+                  x={x}
+                  y={y + 16}
+                  textAnchor="middle"
+                >
                   {node.kind} · {label(node.attributes?.health)}
                 </text>
               </g>

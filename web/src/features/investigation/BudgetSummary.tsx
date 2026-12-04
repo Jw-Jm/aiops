@@ -23,14 +23,8 @@ export function BudgetSummary({ job }: { job: InvestigationJobV2 }) {
     <section aria-label="调查额度">
       <h3>调查额度</h3>
       <Space wrap className="status-note">
-        <span>
-          工具调用：{format(job.budgetConsumed.toolCalls, "次")} / 上限{" "}
-          {format(job.budget.toolCalls, "次")}
-        </span>
-        <span>
-          模型请求：{format(job.budgetConsumed.modelRequests, "次")} / 上限{" "}
-          {format(job.budget.modelRequests, "次")}
-        </span>
+        <span>{`工具调用：${format(job.budgetConsumed.toolCalls, "次")} / 上限 ${format(job.budget.toolCalls, "次")}`}</span>
+        <span>{`模型请求：${format(job.budgetConsumed.modelRequests, "次")} / 上限 ${format(job.budget.modelRequests, "次")}`}</span>
         <span>调查截止时间：{displayTime(job.expiresAt)}</span>
       </Space>
       <details>

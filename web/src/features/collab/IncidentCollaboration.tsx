@@ -30,7 +30,9 @@ export function IncidentCollaboration({
   currentSubject,
   isAdmin,
   onChanged,
+  showRecords = true,
 }: {
+  showRecords?: boolean;
   incidentId: string;
   state: string;
   revision: number;
@@ -182,222 +184,237 @@ export function IncidentCollaboration({
     transfer.isPending || comment.isPending || createTask.isPending;
 
   return (
-    <section className="section" aria-label="故障协作">
-      <h2>故障协作</h2>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          flexWrap: "wrap",
-        }}
-      >
-        <span className="muted small">当前处理人</span>
-        <strong>{assigneeSubject || "尚未分派"}</strong>
-        <span style={{ flex: 1 }} />
-        <Button
-          size="small"
-          disabled={closed || !!assigneeSubject}
-          loading={claim.isPending}
-          onClick={() => claim.mutate()}
+    <section className="section v12-incident-collab" aria-label="故障协作">
+      <header className="v12-incident-collab-head">
+        <h2>故障协作</h2>
+        <div>
+          <Button
+            size="small"
+            type="text"
+            disabled={closed}
+            onClick={() => setDialog("comment")}
+          >
+            记录意见 / 影响
+          </Button>
+          <Button
+            size="small"
+            type="text"
+            disabled={closed}
+            onClick={() => setDialog("task")}
+          >
+            添加复盘待办
+          </Button>
+        </div>
+      </header>
+      <div className="v12-incident-collab-body">
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            flexWrap: "wrap",
+          }}
         >
-          认领
-        </Button>
-        <Button
-          size="small"
-          disabled={!mayTransfer}
-          onClick={() => setDialog("assign")}
-        >
-          分派 / 转交
-        </Button>
-      </div>
-      <p className="small sub space">
-        业务影响（本页最近记录）：{latestImpact || "待评估"}
-      </p>
-      <QueryState
-        loading={comments.isPending}
-        error={comments.error}
-        retry={() => void comments.refetch()}
-      />
-      <QueryState
-        loading={followUps.isPending}
-        error={followUps.error}
-        retry={() => void followUps.refetch()}
-      />
-      {commentRows.length > 0 && (
-        <Table
-          rowKey={(r) => text(record(r).timelineId)}
-          dataSource={commentRows}
-          pagination={false}
-          size="small"
-          columns={[
-            {
-              title: "时间 / 记录人",
-              width: 220,
-              render: (_, r) =>
-                `${displayTime(record(r).createdAt)} · ${text(record(r).actor)}`,
-            },
-            {
-              title: "处理意见",
-              render: (_, r) => text(record(record(r).payload).text),
-            },
-          ]}
-        />
-      )}
-      <div>
-        <Button
-          disabled={!commentCursor}
-          onClick={() => setCommentCursor(undefined)}
-        >
-          意见第一页
-        </Button>
-        <Button
-          disabled={!record(record(comments.data).meta).nextCursor}
-          onClick={() =>
-            setCommentCursor(
-              String(record(record(comments.data).meta).nextCursor),
-            )
-          }
-        >
-          下一页意见
-        </Button>
-      </div>
-      {taskRows.length > 0 && (
-        <Table
-          rowKey={(r) => text(record(r).followUpId)}
-          dataSource={taskRows}
-          pagination={false}
-          size="small"
-          columns={[
-            {
-              title: "复盘待办",
-              render: (_, r) => <strong>{text(record(r).title)}</strong>,
-            },
-            {
-              title: "责任人",
-              width: 160,
-              render: (_, r) =>
-                text(record(r).ownerSubject) || text(record(r).creatorSubject),
-            },
-            {
-              title: "状态",
-              width: 110,
-              render: (_, r) =>
-                text(record(r).state) === "done"
-                  ? "已完成"
-                  : text(record(r).state) === "cancelled"
-                    ? "已取消"
-                    : "进行中",
-            },
-            {
-              title: "操作",
-              width: 260,
-              render: (_, r) => {
-                const followUpId = text(record(r).followUpId);
-                const done = text(record(r).state) === "done";
-                const mayAct =
-                  text(record(r).creatorSubject) === currentSubject ||
-                  text(record(r).ownerSubject) === currentSubject ||
-                  assigneeSubject === currentSubject ||
-                  isAdmin;
-                if (!mayAct || closed) return "-";
-                return done ? (
-                  <Button
-                    size="small"
-                    disabled={reopenTask.isPending}
-                    loading={
-                      reopenTask.isPending &&
-                      reopenTask.variables === followUpId
-                    }
-                    onClick={() => reopenTask.mutate(followUpId)}
-                  >
-                    重新打开
-                  </Button>
-                ) : (
-                  <CompleteTaskForm
-                    disabled={completeTask.isPending}
-                    busy={
-                      completeTask.isPending &&
-                      completeTask.variables?.followUpId === followUpId
-                    }
-                    onComplete={(note) =>
-                      completeTask.mutate({ followUpId, note })
-                    }
-                  />
-                );
-              },
-            },
-          ]}
-        />
-      )}
-      <div>
-        <Button disabled={!taskCursor} onClick={() => setTaskCursor(undefined)}>
-          待办第一页
-        </Button>
-        <Button
-          disabled={!record(record(followUps.data).meta).nextCursor}
-          onClick={() =>
-            setTaskCursor(
-              String(record(record(followUps.data).meta).nextCursor),
-            )
-          }
-        >
-          下一页待办
-        </Button>
-      </div>
-      <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-        <Button
-          size="small"
-          type="text"
-          disabled={closed}
-          onClick={() => setDialog("comment")}
-        >
-          记录意见 / 影响
-        </Button>
-        <Button
-          size="small"
-          type="text"
-          disabled={closed}
-          onClick={() => setDialog("task")}
-        >
-          添加复盘待办
-        </Button>
-      </div>
-      {claim.error && (
-        <QueryState loading={false} error={claim.error} retry={onChanged} />
-      )}
-      {transfer.error && (
-        <QueryState loading={false} error={transfer.error} retry={onChanged} />
-      )}
-      {comment.error && (
+          <span className="muted small">当前处理人</span>
+          <strong>{assigneeSubject || "尚未分派"}</strong>
+          <span style={{ flex: 1 }} />
+          <Button
+            size="small"
+            disabled={closed || !!assigneeSubject}
+            loading={claim.isPending}
+            onClick={() => claim.mutate()}
+          >
+            认领
+          </Button>
+          <Button
+            size="small"
+            disabled={!mayTransfer}
+            onClick={() => setDialog("assign")}
+          >
+            分派 / 转交
+          </Button>
+        </div>
+        <p className="small sub space">
+          业务影响（本页最近记录）：{latestImpact || "待评估"}
+        </p>
         <QueryState
-          loading={false}
-          error={comment.error}
-          retry={() => void 0}
+          loading={comments.isPending}
+          error={comments.error}
+          retry={() => void comments.refetch()}
         />
-      )}
-      {createTask.error && (
         <QueryState
-          loading={false}
-          error={createTask.error}
-          retry={() => void 0}
+          loading={followUps.isPending}
+          error={followUps.error}
+          retry={() => void followUps.refetch()}
         />
-      )}
-      {completeTask.error && (
-        <QueryState
-          loading={false}
-          error={completeTask.error}
-          retry={() => void 0}
-        />
-      )}
-      {reopenTask.error && (
-        <QueryState
-          loading={false}
-          error={reopenTask.error}
-          retry={() => void 0}
-        />
-      )}
-
+        {showRecords && (
+          <>
+            {commentRows.length > 0 && (
+              <Table
+                rowKey={(r) => text(record(r).timelineId)}
+                dataSource={commentRows}
+                pagination={false}
+                size="small"
+                columns={[
+                  {
+                    title: "时间 / 记录人",
+                    width: 220,
+                    render: (_, r) =>
+                      `${displayTime(record(r).createdAt)} · ${text(record(r).actor)}`,
+                  },
+                  {
+                    title: "处理意见",
+                    render: (_, r) => text(record(record(r).payload).text),
+                  },
+                ]}
+              />
+            )}
+            <div>
+              <Button
+                disabled={!commentCursor}
+                onClick={() => setCommentCursor(undefined)}
+              >
+                意见第一页
+              </Button>
+              <Button
+                disabled={!record(record(comments.data).meta).nextCursor}
+                onClick={() =>
+                  setCommentCursor(
+                    String(record(record(comments.data).meta).nextCursor),
+                  )
+                }
+              >
+                下一页意见
+              </Button>
+            </div>
+            {taskRows.length > 0 && (
+              <Table
+                rowKey={(r) => text(record(r).followUpId)}
+                dataSource={taskRows}
+                pagination={false}
+                size="small"
+                columns={[
+                  {
+                    title: "复盘待办",
+                    render: (_, r) => <strong>{text(record(r).title)}</strong>,
+                  },
+                  {
+                    title: "责任人",
+                    width: 160,
+                    render: (_, r) =>
+                      text(record(r).ownerSubject) ||
+                      text(record(r).creatorSubject),
+                  },
+                  {
+                    title: "状态",
+                    width: 110,
+                    render: (_, r) =>
+                      text(record(r).state) === "done"
+                        ? "已完成"
+                        : text(record(r).state) === "cancelled"
+                          ? "已取消"
+                          : "进行中",
+                  },
+                  {
+                    title: "操作",
+                    width: 260,
+                    render: (_, r) => {
+                      const followUpId = text(record(r).followUpId);
+                      const done = text(record(r).state) === "done";
+                      const mayAct =
+                        text(record(r).creatorSubject) === currentSubject ||
+                        text(record(r).ownerSubject) === currentSubject ||
+                        assigneeSubject === currentSubject ||
+                        isAdmin;
+                      if (!mayAct || closed) return "-";
+                      return done ? (
+                        <Button
+                          size="small"
+                          disabled={reopenTask.isPending}
+                          loading={
+                            reopenTask.isPending &&
+                            reopenTask.variables === followUpId
+                          }
+                          onClick={() => reopenTask.mutate(followUpId)}
+                        >
+                          重新打开
+                        </Button>
+                      ) : (
+                        <CompleteTaskForm
+                          disabled={completeTask.isPending}
+                          busy={
+                            completeTask.isPending &&
+                            completeTask.variables?.followUpId === followUpId
+                          }
+                          onComplete={(note) =>
+                            completeTask.mutate({ followUpId, note })
+                          }
+                        />
+                      );
+                    },
+                  },
+                ]}
+              />
+            )}
+            <div>
+              <Button
+                disabled={!taskCursor}
+                onClick={() => setTaskCursor(undefined)}
+              >
+                待办第一页
+              </Button>
+              <Button
+                disabled={!record(record(followUps.data).meta).nextCursor}
+                onClick={() =>
+                  setTaskCursor(
+                    String(record(record(followUps.data).meta).nextCursor),
+                  )
+                }
+              >
+                下一页待办
+              </Button>
+            </div>
+          </>
+        )}
+        {claim.error && (
+          <QueryState loading={false} error={claim.error} retry={onChanged} />
+        )}
+        {transfer.error && (
+          <QueryState
+            loading={false}
+            error={transfer.error}
+            retry={onChanged}
+          />
+        )}
+        {comment.error && (
+          <QueryState
+            loading={false}
+            error={comment.error}
+            retry={() => void 0}
+          />
+        )}
+        {createTask.error && (
+          <QueryState
+            loading={false}
+            error={createTask.error}
+            retry={() => void 0}
+          />
+        )}
+        {completeTask.error && (
+          <QueryState
+            loading={false}
+            error={completeTask.error}
+            retry={() => void 0}
+          />
+        )}
+        {reopenTask.error && (
+          <QueryState
+            loading={false}
+            error={reopenTask.error}
+            retry={() => void 0}
+          />
+        )}
+      </div>
       <V12Modal
         open={dialog === "assign"}
         title="分派 / 转交故障"
@@ -497,11 +514,17 @@ function CommentForm({
 }) {
   const [body, setBody] = useState("");
   const [impact, setImpact] = useState(initialImpact);
+  const [invalid, setInvalid] = useState(false);
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (body.trim()) onSubmit({ body: body.trim(), impact: impact.trim() });
+        if (!body.trim()) {
+          setInvalid(true);
+          return;
+        }
+        setInvalid(false);
+        onSubmit({ body: body.trim(), impact: impact.trim() });
       }}
       style={{ display: "grid", gap: 14 }}
     >
@@ -530,12 +553,12 @@ function CommentForm({
           onChange={(e) => setImpact(e.target.value)}
         />
       </Field>
-      <Button
-        type="primary"
-        htmlType="submit"
-        disabled={busy || !body.trim()}
-        loading={busy}
-      >
+      {invalid && (
+        <p role="alert" className="v12-error">
+          请填写处理意见后保存。
+        </p>
+      )}
+      <Button type="primary" htmlType="submit" disabled={busy} loading={busy}>
         保存记录
       </Button>
     </form>

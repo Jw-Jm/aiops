@@ -478,6 +478,34 @@ func (h *SP05Handlers) read(ctx context.Context, actor auth.RequestContext, r *h
 	if err != nil {
 		return nil, "", err
 	}
+	if path[0] == "incidents" {
+		for index := 0; index < len(items) && index < limit; index++ {
+			var item map[string]json.RawMessage
+			if err := json.Unmarshal(items[index], &item); err != nil {
+				return nil, "", err
+			}
+			var revision int64
+			if err := json.Unmarshal(item["currentRcaRevision"], &revision); err != nil {
+				return nil, "", err
+			}
+			if revision < 1 {
+				continue
+			}
+			// Match overview disclosure: frozen inputs must still be authorized.
+			rev, err := (rca.Repository{Pool: h.Pool}).Read(ctx, actor.TenantID, ids[index], revision)
+			if err != nil || h.authorizeRCARead(ctx, actor, scope, rev) != nil {
+				continue
+			}
+			item["rcaStatus"], err = json.Marshal(rev.Result.Status)
+			if err != nil {
+				return nil, "", err
+			}
+			items[index], err = json.Marshal(item)
+			if err != nil {
+				return nil, "", err
+			}
+		}
+	}
 	current, err := (graph.Authorization{Pool: h.Pool}).Effective(ctx, scope.Tenant, actor.Subject, scope.Cluster)
 	if err != nil || graph.ScopeDigest(current) != digest {
 		return nil, "", rca.ErrStale

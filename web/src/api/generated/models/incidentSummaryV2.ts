@@ -4,6 +4,7 @@
  * Smart Operations Platform API
  * OpenAPI spec version: 1.4.0
  */
+import type { IncidentSummaryV2RcaStatus } from './incidentSummaryV2RcaStatus.ts';
 import type { IncidentSummaryV2SchemaVersion } from './incidentSummaryV2SchemaVersion.ts';
 import type { IncidentSummaryV2Severity } from './incidentSummaryV2Severity.ts';
 import type { IncidentSummaryV2State } from './incidentSummaryV2State.ts';
@@ -26,4 +27,10 @@ export interface IncidentSummaryV2 {
   createdAt: string;
   updatedAt: string;
   severity: IncidentSummaryV2Severity;
+  /** First linked finding symptom, ordered by finding ID; canonical resource ID when none exists. */
+  title?: string;
+  /** Unverified when the frozen RCA inputs cannot be authorized in the current scope. */
+  rcaStatus?: IncidentSummaryV2RcaStatus;
+  assigneeSubject: string;
+  assignedAt: string | null;
 }

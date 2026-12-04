@@ -73,6 +73,7 @@ it("retains the mapped investigation result and evidence while refusing cancella
   api.job.mockImplementation(() =>
     reply({
       jobId: "old-job",
+      incidentId: "incident",
       subject: "legacy-owner",
       state: "running",
       triggerRevision: 1,
@@ -114,6 +115,7 @@ it("sends the focus and budget tightening with the manual trigger and projects t
   api.job.mockImplementation(() =>
     reply({
       jobId: "focus-job",
+      incidentId: "incident",
       subject: "user:reader",
       state: "succeeded",
       triggerRevision: 1,
@@ -322,6 +324,7 @@ it("confirms cancellation of the frozen legacy job and sends nothing when dismis
   api.job.mockImplementation(() =>
     reply({
       jobId: "legacy-job",
+      incidentId: "incident",
       subject: "user:reader",
       state: "running",
       triggerRevision: 1,
@@ -357,4 +360,42 @@ it("confirms cancellation of the frozen legacy job and sends nothing when dismis
   await waitFor(() => expect(api.cancel).toHaveBeenCalledTimes(1));
   expect(api.cancel.mock.calls[0][0]).toBe("legacy-job");
   expect(api.cancel.mock.calls[0][2].headers["Idempotency-Key"]).toBeTruthy();
+});
+
+it("rejects a job returned for another incident before loading steps or enabling cancellation", async () => {
+  setNativeCredentials("tenant", "csrf");
+  const reply = (data: unknown) =>
+    Promise.resolve({ status: 200, data: { data, requestId: "test" } });
+  api.history.mockImplementation(() => reply([]));
+  api.job.mockImplementation(() =>
+    reply({
+      jobId: "wrong-job",
+      incidentId: "other",
+      subject: "user:reader",
+      state: "running",
+      result: { summary: "other incident evidence" },
+    }),
+  );
+  api.steps.mockClear();
+  api.cancel.mockClear();
+  render(
+    <QueryClientProvider
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
+    >
+      <MemoryRouter initialEntries={["/incident?jobId=wrong-job"]}>
+        <InvestigationPanel
+          incident={{ incidentId: "incident", revision: 1 } as IncidentV2}
+        />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+  await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
+  expect(screen.queryByText("other incident evidence")).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: "取消调查" }),
+  ).not.toBeInTheDocument();
+  expect(api.steps).not.toHaveBeenCalled();
+  expect(api.cancel).not.toHaveBeenCalled();
 });

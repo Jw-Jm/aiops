@@ -256,24 +256,34 @@ export function CommandExecutionsPage() {
   const rows = list(record(q.data).data).map(record);
   const meta = record(q.data).meta;
   return (
-    <>
+    <div className="v12-command-page">
       <PageHeading
         title="命令执行"
-        description="查看当前授权范围内的命令执行与回执；命令完成与故障恢复分别核对。"
+        description="明确目标、实际命令、风险确认与执行结果，独立核对恢复效果。"
+        extra={
+          <>
+            <Button type="primary" onClick={() => setNewExecution(true)}>
+              新建人工执行
+            </Button>
+            <Button onClick={() => setTemplates(true)}>受控作业模板</Button>
+          </>
+        }
       />
       {newExecution && (
         <NewExecutionDialog close={() => setNewExecution(false)} />
       )}
-      <section className="section">
-        <Button type="primary" onClick={() => setNewExecution(true)}>
-          新建人工执行
-        </Button>
-        <Button onClick={() => setTemplates(true)}>受控作业模板</Button>
+      <section className="v12-command-card">
+        <div className="v12-command-card-head">
+          <h2>授权范围内执行记录</h2>
+        </div>
         {templates && (
-          <JobTemplateDrawer open={templates} onClose={() => setTemplates(false)} />
+          <JobTemplateDrawer
+            open={templates}
+            onClose={() => setTemplates(false)}
+          />
         )}
-        <div className="filters">
-          <div className="filter">
+        <div className="v12-command-filters">
+          <div className="v12-command-filter">
             <label htmlFor="execution-search">搜索执行</label>
             <Input.Search
               id="execution-search"
@@ -284,17 +294,7 @@ export function CommandExecutionsPage() {
               onSearch={(v) => update("q", v.trim())}
             />
           </div>
-          <Button
-            onClick={() => {
-              setDraft("");
-              const n = new URLSearchParams(url);
-              ["q", "state", "cursor"].forEach((k) => n.delete(k));
-              setUrl(n);
-            }}
-          >
-            清空筛选
-          </Button>
-          <div className="filter">
+          <div className="v12-command-filter">
             <label htmlFor="execution-state">状态</label>
             <Select
               id="execution-state"
@@ -308,14 +308,26 @@ export function CommandExecutionsPage() {
               onChange={(v) => update("state", v ?? "")}
             />
           </div>
+          <Button
+            onClick={() => {
+              setDraft("");
+              const n = new URLSearchParams(url);
+              ["q", "state", "cursor"].forEach((k) => n.delete(k));
+              setUrl(n);
+            }}
+          >
+            清空筛选
+          </Button>
         </div>
         <QueryState
           loading={q.isPending}
           error={q.error}
-          empty={rows.length === 0}
+          empty={false}
           retry={() => void q.refetch()}
         >
-          <EnvelopeMeta value={meta} />
+          {Object.keys(record(meta)).length > 0 && (
+            <EnvelopeMeta value={meta} />
+          )}
           {url.get("executionId") &&
             !rows.some((r) => r.executionId === url.get("executionId")) && (
               <ExecutionDetail
@@ -323,91 +335,113 @@ export function CommandExecutionsPage() {
                 executionId={url.get("executionId")!}
               />
             )}
-          <Table
-            rowKey={(r) => text(r.executionId)}
-            dataSource={rows}
-            pagination={false}
-            scroll={{ x: 900 }}
-            expandable={{
-              expandedRowKeys: url.get("executionId")
-                ? [url.get("executionId")!]
-                : undefined,
-              onExpand: (expanded, r) =>
-                update("executionId", expanded ? text(r.executionId) : ""),
-              expandedRowRender: (r) => (
-                <ExecutionDetail executionId={text(r.executionId)} />
-              ),
-            }}
-            columns={[
-              {
-                title: "执行 ID",
-                width: 260,
-                render: (_, r) => (
-                  <Button
-                    type="link"
-                    onClick={() => update("executionId", text(r.executionId))}
-                  >
-                    {text(r.executionId)}
-                  </Button>
+          {rows.length === 0 && !url.get("executionId") ? (
+            <div className="v12-command-empty">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.55"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="6" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <h3>暂无匹配的执行记录</h3>
+              <p>可从故障或资源发起人工操作；命令由操作人员独立输入。</p>
+              <div className="v12-command-empty-actions">
+                <Button type="primary" onClick={() => setNewExecution(true)}>
+                  新建人工执行
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <Table
+              rowKey={(r) => text(r.executionId)}
+              dataSource={rows}
+              pagination={false}
+              scroll={{ x: 900 }}
+              expandable={{
+                expandedRowKeys: url.get("executionId")
+                  ? [url.get("executionId")!]
+                  : undefined,
+                onExpand: (expanded, r) =>
+                  update("executionId", expanded ? text(r.executionId) : ""),
+                expandedRowRender: (r) => (
+                  <ExecutionDetail executionId={text(r.executionId)} />
                 ),
-              },
-              {
-                title: "目标",
-                width: 280,
-                render: (_, r) => {
-                  const target = text(
-                    record(record(r.extensions).binding).targetCanonicalId,
-                  );
-                  return (
-                    <Link
-                      to={
-                        "/resources/detail?" +
-                        new URLSearchParams({
-                          canonicalId: target,
-                          clusterUid: String(
-                            record(record(r.extensions).binding).clusterUid ||
-                              "",
-                          ),
-                        })
-                      }
+              }}
+              columns={[
+                {
+                  title: "执行 ID",
+                  width: 260,
+                  render: (_, r) => (
+                    <Button
+                      type="link"
+                      onClick={() => update("executionId", text(r.executionId))}
                     >
-                      <span title={target}>{resourceIdentifier(target)}</span>
-                    </Link>
-                  );
+                      {text(r.executionId)}
+                    </Button>
+                  ),
                 },
-              },
-              {
-                title: "状态",
-                width: 150,
-                render: (_, r) => <Status value={r.state} />,
-              },
-              {
-                title: "退出码",
-                width: 90,
-                render: (_, r) =>
-                  r.exitCode === null || r.exitCode === undefined
-                    ? "—"
-                    : text(r.exitCode),
-              },
-              {
-                title: "提交者",
-                width: 180,
-                render: (_, r) => text(r.subject),
-              },
-              {
-                title: "创建时间",
-                width: 200,
-                render: (_, r) => displayTime(record(r.extensions).createdAt),
-              },
-              {
-                title: "完成时间",
-                width: 200,
-                render: (_, r) => displayTime(r.completedAt),
-              },
-            ]}
-          />
+                {
+                  title: "目标",
+                  width: 280,
+                  render: (_, r) => {
+                    const target = text(
+                      record(record(r.extensions).binding).targetCanonicalId,
+                    );
+                    return (
+                      <Link
+                        to={
+                          "/resources/detail?" +
+                          new URLSearchParams({
+                            canonicalId: target,
+                            clusterUid: String(
+                              record(record(r.extensions).binding).clusterUid ||
+                                "",
+                            ),
+                          })
+                        }
+                      >
+                        <span title={target}>{resourceIdentifier(target)}</span>
+                      </Link>
+                    );
+                  },
+                },
+                {
+                  title: "状态",
+                  width: 150,
+                  render: (_, r) => <Status value={r.state} />,
+                },
+                {
+                  title: "退出码",
+                  width: 90,
+                  render: (_, r) =>
+                    r.exitCode === null || r.exitCode === undefined
+                      ? "—"
+                      : text(r.exitCode),
+                },
+                {
+                  title: "提交者",
+                  width: 180,
+                  render: (_, r) => text(r.subject),
+                },
+                {
+                  title: "创建时间",
+                  width: 200,
+                  render: (_, r) => displayTime(record(r.extensions).createdAt),
+                },
+                {
+                  title: "完成时间",
+                  width: 200,
+                  render: (_, r) => displayTime(r.completedAt),
+                },
+              ]}
+            />
+          )}
           <div className="pagination">
-            <span>本页 {rows.length} 条 · 每页最多 50 条</span>
+            <span>{`本页 ${rows.length} 条 · 每页最多 50 条`}</span>
             <div>
               <Button
                 disabled={!url.has("cursor")}
@@ -429,6 +463,6 @@ export function CommandExecutionsPage() {
           </div>
         </QueryState>
       </section>
-    </>
+    </div>
   );
 }

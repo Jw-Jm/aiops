@@ -3122,6 +3122,24 @@ components:
           - warning
           - info
           - unknown
+        title:
+          type: string
+          description: First linked finding symptom, ordered by finding ID; canonical resource ID when none exists.
+        rcaStatus:
+          type: string
+          description: Unverified when the frozen RCA inputs cannot be authorized in the current scope.
+          enum:
+          - unresolved
+          - probable
+          - confirmed
+          - unverified
+        assigneeSubject:
+          type: string
+        assignedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
       required:
       - schemaVersion
       - tenantId
@@ -3137,6 +3155,8 @@ components:
       - createdAt
       - updatedAt
       - severity
+      - assigneeSubject
+      - assignedAt
     IncidentV2:
       type: object
       additionalProperties: false

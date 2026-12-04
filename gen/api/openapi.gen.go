@@ -750,6 +750,30 @@ func (e IncidentCaseDraftV1Version) Valid() bool {
 	}
 }
 
+// Defines values for IncidentSummaryV2RcaStatus.
+const (
+	IncidentSummaryV2RcaStatusConfirmed  IncidentSummaryV2RcaStatus = "confirmed"
+	IncidentSummaryV2RcaStatusProbable   IncidentSummaryV2RcaStatus = "probable"
+	IncidentSummaryV2RcaStatusUnresolved IncidentSummaryV2RcaStatus = "unresolved"
+	IncidentSummaryV2RcaStatusUnverified IncidentSummaryV2RcaStatus = "unverified"
+)
+
+// Valid indicates whether the value is a known member of the IncidentSummaryV2RcaStatus enum.
+func (e IncidentSummaryV2RcaStatus) Valid() bool {
+	switch e {
+	case IncidentSummaryV2RcaStatusConfirmed:
+		return true
+	case IncidentSummaryV2RcaStatusProbable:
+		return true
+	case IncidentSummaryV2RcaStatusUnresolved:
+		return true
+	case IncidentSummaryV2RcaStatusUnverified:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for IncidentSummaryV2SchemaVersion.
 const (
 	IncidentSummaryV2SchemaVersionIncidentv2 IncidentSummaryV2SchemaVersion = "incident/v2"
@@ -4732,21 +4756,32 @@ type IncidentSuccessV2 struct {
 
 // IncidentSummaryV2 defines model for IncidentSummaryV2.
 type IncidentSummaryV2 struct {
-	ClusterUid          string                         `json:"clusterUid"`
-	CreatedAt           time.Time                      `json:"createdAt"`
-	CurrentRcaRevision  int                            `json:"currentRcaRevision"`
-	Fingerprint         string                         `json:"fingerprint"`
-	IncidentId          openapi_types.UUID             `json:"incidentId"`
-	Namespace           string                         `json:"namespace"`
-	PolicyVersion       string                         `json:"policyVersion"`
+	AssignedAt         *time.Time         `json:"assignedAt"`
+	AssigneeSubject    string             `json:"assigneeSubject"`
+	ClusterUid         string             `json:"clusterUid"`
+	CreatedAt          time.Time          `json:"createdAt"`
+	CurrentRcaRevision int                `json:"currentRcaRevision"`
+	Fingerprint        string             `json:"fingerprint"`
+	IncidentId         openapi_types.UUID `json:"incidentId"`
+	Namespace          string             `json:"namespace"`
+	PolicyVersion      string             `json:"policyVersion"`
+
+	// RcaStatus Unverified when the frozen RCA inputs cannot be authorized in the current scope.
+	RcaStatus           *IncidentSummaryV2RcaStatus    `json:"rcaStatus,omitempty"`
 	ResourceCanonicalId string                         `json:"resourceCanonicalId"`
 	Revision            int                            `json:"revision"`
 	SchemaVersion       IncidentSummaryV2SchemaVersion `json:"schemaVersion"`
 	Severity            IncidentSummaryV2Severity      `json:"severity"`
 	State               IncidentSummaryV2State         `json:"state"`
 	TenantId            openapi_types.UUID             `json:"tenantId"`
-	UpdatedAt           time.Time                      `json:"updatedAt"`
+
+	// Title First linked finding symptom, ordered by finding ID; canonical resource ID when none exists.
+	Title     *string   `json:"title,omitempty"`
+	UpdatedAt time.Time `json:"updatedAt"`
 }
+
+// IncidentSummaryV2RcaStatus Unverified when the frozen RCA inputs cannot be authorized in the current scope.
+type IncidentSummaryV2RcaStatus string
 
 // IncidentSummaryV2SchemaVersion defines model for IncidentSummaryV2.SchemaVersion.
 type IncidentSummaryV2SchemaVersion string

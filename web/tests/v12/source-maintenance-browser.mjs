@@ -100,6 +100,12 @@ const choose = async (label, title) => {
 const sourceRow = () =>
   page.getByRole("row").filter({ hasText: "browser-new-k8s" });
 const selectSource = async () => {
+  // Saving now opens the real source-details drawer; close it before choosing a row.
+  const close = page.locator(".ant-drawer-close:visible").last();
+  if (await close.count()) {
+    await close.click();
+    await page.locator(".ant-drawer-mask:visible").waitFor({state:"hidden"});
+  }
   await sourceRow()
     .getByRole("button", { name: "browser-new-k8s", exact: true })
     .click();

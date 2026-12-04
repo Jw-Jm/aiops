@@ -2,7 +2,7 @@
 """Owned local qualification. Tokens/keys stay in --private-dir, never in evidence."""
 import argparse,json,os,ssl,subprocess,sys,time,urllib.request,urllib.error,uuid,shutil
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--private-dir',required=True);p.add_argument('--evidence-dir',required=True);p.add_argument('--context',default='orbstack');p.add_argument('--runtime',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--private-dir',required=True);p.add_argument('--evidence-dir',required=True);p.add_argument('--context',default='orbstack');p.add_argument('--runtime',action='store_true');p.add_argument('--victoria-live',action='store_true');a=p.parse_args()
 private=Path(a.private_dir).expanduser().resolve();evidence=Path(a.evidence_dir).resolve();private.mkdir(mode=0o700,parents=True,exist_ok=True);evidence.mkdir(parents=True,exist_ok=True)
 run_id='source-live-'+uuid.uuid4().hex[:10];work=private/run_id;work.mkdir(mode=0o700);ns='ops-'+run_id
 root=Path(__file__).resolve().parents[2];owner={'run':run_id,'namespace':ns,'mainModified':False,'protectedSQLCleanup':'retained by existing test guard'}
@@ -63,6 +63,7 @@ try:
  env['SP03_TEST_DATABASE_URL']=(private/'postgres-test-url').read_text().strip()
  phases=[('./internal/integrations/openbao','TestSourceProjectedTransitLive','source-transit-live.log'),('./internal/app','TestSourceSealersActualProjectedIdentities','source-sealer-live.log')]
  if a.runtime:phases.append(('./test/integration','TestManagedSourceNativeRuntimeLive','source-managed-runtime-live.log'))
+ if a.victoria_live:phases.append(('./test/integration','TestManagedVictoriaBackendAdmissionLive','source-managed-victoria-live.log'))
  results=[]
  for package,test,filename in phases:
   with (evidence/filename).open('w') as log:r=subprocess.run(['go','test','-race',package,'-run','^'+test+'$','-count=1','-v','-timeout=10m'],cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT)

@@ -112,3 +112,13 @@ it("preserves status and API error category for collaboration permission failure
     checked(listIncidentFollowUps("incident"), false),
   ).rejects.toMatchObject({ status: 403, code: "FORBIDDEN" });
 });
+it("shows local comment validation without writing an empty record", async () => {
+  setCredentials("TEST-FIXTURE");
+  const fetcher=vi.fn(async()=>new Response(JSON.stringify({data:[],meta:{}}),{status:200}));
+  vi.stubGlobal("fetch",fetcher);
+  render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><IncidentCollaboration incidentId="incident" state="open" revision={1} assigneeSubject="" currentSubject="operator" isAdmin={false} onChanged={()=>{}} showRecords={false}/></QueryClientProvider>);
+  fireEvent.click(screen.getByRole("button",{name:"记录意见 / 影响"}));
+  fireEvent.click(await screen.findByRole("button",{name:"保存记录"}));
+  expect(await screen.findByRole("alert")).toHaveTextContent("请填写处理意见后保存");
+  expect(fetcher.mock.calls.every(call=>!((call as unknown[])[1] as RequestInit|undefined)?.method || ((call as unknown[])[1] as RequestInit).method === "GET")).toBe(true);
+});

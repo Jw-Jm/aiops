@@ -99,6 +99,51 @@ func TestSP05APIListFiltersAndAllLinkedNamespaceAuthorization(t *testing.T) {
 	if err = db.QueryRowContext(ctx, `SELECT incident_id FROM incident.finding_links WHERE finding_id=$1`, f.FindingID).Scan(&incidentID); err != nil {
 		t.Fatal(err)
 	}
+	checkSummary := func(want string) {
+		t.Helper()
+		items, status := request("/api/v1/incidents?clusterUid=" + b.ClusterUID)
+		if status != 200 {
+			t.Fatalf("summary status %d", status)
+		}
+		for _, raw := range items {
+			var item struct {
+				IncidentID string `json:"incidentId"`
+				Title      string `json:"title"`
+				RCAStatus  string `json:"rcaStatus"`
+				CreatedAt  string `json:"createdAt"`
+			}
+			if err := json.Unmarshal(raw, &item); err != nil {
+				t.Fatal(err)
+			}
+			if item.IncidentID != incidentID {
+				continue
+			}
+			if item.Title != e.NormalizedSymptom || item.CreatedAt == "" || item.RCAStatus != want {
+				t.Fatalf("summary projection: %+v, expected RCA %s", item, want)
+			}
+			return
+		}
+		t.Fatal("summary incident missing")
+	}
+	checkSummary("unresolved")
+	// Seed frozen revisions to verify disclosure, not to simulate engine quality.
+	for index, namespace := range []string{"apps", "restricted"} {
+		revision := index + 1
+		manifest := map[string]any{"graph": map[string]any{"nodes": []any{map[string]any{"canonicalId": e.ResourceCanonicalID, "namespace": namespace}}}}
+		input, _ := json.Marshal(manifest)
+		result, _ := json.Marshal(map[string]any{"inputManifest": manifest, "result": map[string]any{"status": "probable"}})
+		if _, err = db.ExecContext(ctx, `INSERT INTO incident.rca_revisions(tenant_id,incident_id,revision,evaluation_key,input_digest,base_incident_revision,recipe_digest,actor,source,provenance,input_manifest,result,superseded) VALUES($1,$2,$3,$4,'test',1,'test','test','manual','{}',$5,$6,false)`, b.TenantID, incidentID, revision, uuid.NewString(), input, result); err != nil {
+			t.Fatal(err)
+		}
+		if _, err = db.ExecContext(ctx, `UPDATE incident.records SET current_rca_revision=$1 WHERE tenant_id=$2 AND incident_id=$3`, revision, b.TenantID, incidentID); err != nil {
+			t.Fatal(err)
+		}
+		if index == 0 {
+			checkSummary("probable")
+		} else {
+			checkSummary("unverified")
+		}
+	}
 	// Validate the successful detail as an object before exercising denial.
 	if _, status = request("/api/v1/findings/" + f.FindingID); status != 200 {
 		t.Fatalf("finding detail status %d", status)

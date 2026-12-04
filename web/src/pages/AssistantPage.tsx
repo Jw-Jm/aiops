@@ -1332,9 +1332,12 @@ export function AssistantPage({
                   </QueryState>
                 )}
                 <Select
-                  disabled={!!logQuery}
+                  disabled={!!logQuery || !capabilities.data?.data.enabled}
                   aria-label="会话模式"
                   value={mode}
+                  labelRender={() =>
+                    mode === "troubleshoot" ? "故障排查" : "问数"
+                  }
                   onChange={(value) => {
                     setMode(value);
                     if (value === "troubleshoot") setDomain("operational");
@@ -1489,7 +1492,9 @@ export function AssistantPage({
                       )}
                     <Input.TextArea
                       placeholder="描述现象"
-                      aria-label={url.get("incidentId") ? "描述现象" : "描述现象（必填）"}
+                      aria-label={
+                        url.get("incidentId") ? "描述现象" : "描述现象（必填）"
+                      }
                       aria-required={!url.get("incidentId")}
                       value={symptom}
                       onChange={(e) => setSymptom(e.target.value)}
@@ -1879,7 +1884,8 @@ export function AssistantPage({
                     <Tag>{active.state}</Tag>
                     {active.errorCode && (
                       <Typography.Text type="danger">
-                        {investigationFailure(active.errorCode) ?? active.errorCode}
+                        {investigationFailure(active.errorCode) ??
+                          active.errorCode}
                       </Typography.Text>
                     )}
                     {!active.answer &&

@@ -25,8 +25,7 @@ try{
  await page.goto('http://127.0.0.1:'+server.address().port+'/jobs/commands?clusterUid='+f.identity.clusterUid);
  await page.getByRole('button',{name:'受控作业模板',exact:true}).click();
  await page.getByRole('button',{name:'使用模板',exact:true}).click();
- await page.locator('.ant-modal [role="combobox"]').click();
- await page.getByText(f.root.name,{exact:true}).last().click();
+ await page.locator('.ant-modal select').selectOption(f.root.name);
  await page.getByRole('spinbutton').fill('120');
  await page.getByRole('checkbox',{name:'已核对目标、范围和变更内容，确认仅生成命令预览',exact:true}).check();
  await page.getByRole('button',{name:'生成命令预览',exact:true}).click();

@@ -1,5 +1,12 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import {
+  cloneElement,
+  useEffect,
+  useId,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { Alert, Button, Input, Select, Space } from "antd";
 import {
   getBusinessServices,
@@ -10,6 +17,7 @@ import {
   getNotificationRuleLinks,
   getNotificationSuppressions,
   createNotificationChannel,
+  updateNotificationChannel,
   createNotificationRoute,
   createNotificationSilence,
   updateNotificationSilence,
@@ -31,9 +39,12 @@ import { PageHeading } from "../../components/PageHeading";
 import { QueryState } from "../../components/QueryState";
 import { Details } from "../../components/Details";
 import { Status } from "../../components/Status";
-import { DataTable, Surface } from "../../components/v12/primitives";
+import { DataTable } from "../../components/v12/primitives";
 import { record, text, displayTime } from "../../components/data";
 import { useOperationalCluster } from "../../app/ClusterContext";
+import { V12Modal } from "../../components/v12/Layer";
+import { Note } from "../../components/v12/primitives";
+import "./notifications.css";
 
 const stateLabels: Record<string, string> = {
   delivered: "已确认送达",
@@ -55,47 +66,167 @@ function silenceState(row: Record<string, unknown>, now: number): string {
 }
 
 function silenceStateValue(state: string): string {
-  return state === "生效中" ? "healthy" : state === "未知" ? "unknown" : "default";
+  return state === "生效中"
+    ? "healthy"
+    : state === "未知"
+      ? "unknown"
+      : "default";
 }
 
 // The page edits windows in UTC+08:00 like the event pages and submits
 // absolute instants; the server stores and evaluates timestamptz.
 function localInputToInstant(raw: string): string {
-  return raw ? new Date(raw + "+08:00").toISOString() : "";
+  const at = Date.parse(raw + "+08:00");
+  return raw && Number.isFinite(at) ? new Date(at).toISOString() : "";
 }
 
-// Each write re-verifies the exact body through the native step-up bound to
-// the notification administration operation.
-function StepUpAction({
+type NotificationView = "channels" | "silences" | "rules";
+type Dialog = {
+  kind:
+    | "channel-create"
+    | "channel-edit"
+    | "test"
+    | "retry"
+    | "route-create"
+    | "silence-create"
+    | "silence-adjust"
+    | "silence-end"
+    | "rule-create"
+    | "rule-detail"
+    | "rule-toggle";
+  row?: Record<string, unknown>;
+};
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactElement<{ id?: string }>;
+}) {
+  const id = useId();
+  return (
+    <div className="v12-notification-field">
+      <label htmlFor={id}>{label}</label>
+      {cloneElement(children, { id })}
+    </div>
+  );
+}
+function EmptyNotice({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="v12-notification-empty">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.55"
+        aria-hidden="true"
+      >
+        <circle cx="10" cy="10" r="6" />
+        <path d="m15 15 6 6" />
+      </svg>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </div>
+  );
+}
+function NotificationWrite({
+  title,
   intent,
   oidcReady,
   label,
   loading,
   onReady,
+  onClose,
+  validate,
+  children,
 }: {
+  title: string;
   intent: NativeWriteIntent;
   oidcReady: boolean;
   label: string;
   loading: boolean;
   onReady: (options: RequestInit) => void;
+  onClose: () => void;
+  validate?: () => string | undefined;
+  children: ReactNode;
 }) {
-  const proof = useNativeWriteProof(intent, oidcReady);
+  const proof = useNativeWriteProof(intent, oidcReady),
+    [error, setError] = useState("");
+  const stamp = JSON.stringify(intent);
+  useEffect(() => setError(""), [stamp]);
   return (
-    <Space wrap className="status-note">
-      {proof.verification}
-      <Button
-        disabled={!proof.ready}
-        loading={loading}
-        onClick={() => void onReady(proof.options())}
-      >
-        {label}
-      </Button>
-    </Space>
+    <V12Modal
+      open
+      title={title}
+      onClose={onClose}
+      rootClassName="v12-notification-layer"
+      closeDisabled={loading}
+      footer={
+        <div className="v12-layer-footer">
+          <Button disabled={loading} onClick={onClose}>
+            取消
+          </Button>
+          <Button
+            type="primary"
+            loading={loading}
+            disabled={!validate?.() && !proof.ready}
+            onClick={() => {
+              const invalid = validate?.();
+              if (invalid) {
+                setError(invalid);
+                return;
+              }
+              if (!proof.ready) {
+                setError("请先验证本次操作。");
+                return;
+              }
+              setError("");
+              onReady(proof.options());
+            }}
+          >
+            {label}
+          </Button>
+        </div>
+      }
+    >
+      <div className="v12-notification-form">
+        {children}
+        {error && (
+          <div className="v12-notification-validation" role="alert">
+            {error}
+          </div>
+        )}
+        {proof.verification}
+      </div>
+    </V12Modal>
   );
 }
+const scopeLabel = (row: Record<string, unknown>) =>
+  [
+    text(row.clusterUid),
+    row.namespace ? text(row.namespace) : "全部命名空间",
+    row.resourceCanonicalId ? text(row.resourceCanonicalId) : "全部资源",
+  ].join(" · ");
 
-export function NotificationsPage() {
+export function NotificationsPage({
+  embedded = false,
+  view,
+}: { embedded?: boolean; view?: NotificationView } = {}) {
   const auth = useAuth();
+  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const [channelStatus, setChannelStatus] = useState<"active" | "disabled">(
+    "active",
+  );
+  const closeDialog = () => {
+    setDialog(null);
+    setChannelEndpoint("");
+  };
   const { clusterUid } = useOperationalCluster();
   const [stepExpires, setStepExpires] = useState("");
   const [now, setNow] = useState(Date.now());
@@ -180,6 +311,25 @@ export function NotificationsPage() {
     },
   });
 
+  const editChannelBody = {
+    expectedRevision: Number(dialog?.row?.revision),
+    status: channelStatus,
+    ...(channelEndpoint ? { endpoint: channelEndpoint } : {}),
+  };
+  const editChannel = useMutation({
+    mutationFn: (options: RequestInit) =>
+      checked(
+        updateNotificationChannel(
+          String(dialog?.row?.channelId),
+          editChannelBody,
+          options,
+        ),
+      ),
+    onSuccess: () => {
+      closeDialog();
+      void channels.refetch();
+    },
+  });
   const channelBody = { name: channelName, endpoint: channelEndpoint };
   const createChannel = useMutation({
     mutationFn: (options: RequestInit | undefined) =>
@@ -190,6 +340,7 @@ export function NotificationsPage() {
         ),
       ),
     onSuccess: () => {
+      closeDialog();
       setChannelName("");
       setChannelEndpoint("");
       void channels.refetch();
@@ -214,6 +365,7 @@ export function NotificationsPage() {
         ),
       ),
     onSuccess: () => {
+      closeDialog();
       setRouteService("");
       setRouteChannel("");
       void routes.refetch();
@@ -222,12 +374,18 @@ export function NotificationsPage() {
   const testChannel = useMutation({
     mutationFn: (input: { channelId: string; options?: RequestInit }) =>
       checked(testNotificationChannel(input.channelId, input.options)),
-    onSuccess: () => void deliveries.refetch(),
+    onSuccess: () => {
+      closeDialog();
+      void deliveries.refetch();
+    },
   });
   const retry = useMutation({
     mutationFn: (input: { deliveryId: string; options?: RequestInit }) =>
       checked(retryNotificationDelivery(input.deliveryId, input.options)),
-    onSuccess: () => void deliveries.refetch(),
+    onSuccess: () => {
+      closeDialog();
+      void deliveries.refetch();
+    },
   });
   const silenceBody = {
     name: silenceName,
@@ -242,6 +400,7 @@ export function NotificationsPage() {
     mutationFn: (options: RequestInit | undefined) =>
       checked(createNotificationSilence(silenceBody, options)),
     onSuccess: () => {
+      closeDialog();
       setSilenceName("");
       setSilenceNamespace("");
       setSilenceResource("");
@@ -265,7 +424,10 @@ export function NotificationsPage() {
           input.options,
         ),
       ),
-    onSuccess: () => void silences.refetch(),
+    onSuccess: () => {
+      closeDialog();
+      void silences.refetch();
+    },
   });
   const endSilence = useMutation({
     mutationFn: (input: {
@@ -280,7 +442,10 @@ export function NotificationsPage() {
           input.options,
         ),
       ),
-    onSuccess: () => void silences.refetch(),
+    onSuccess: () => {
+      closeDialog();
+      void silences.refetch();
+    },
   });
   const linkBody = {
     name: linkName,
@@ -294,6 +459,7 @@ export function NotificationsPage() {
     mutationFn: (options: RequestInit | undefined) =>
       checked(createNotificationRuleLink(linkBody, options)),
     onSuccess: () => {
+      closeDialog();
       setLinkName("");
       setLinkIdentity("");
       setLinkNamespace("");
@@ -318,7 +484,10 @@ export function NotificationsPage() {
           input.options,
         ),
       ),
-    onSuccess: () => void ruleLinks.refetch(),
+    onSuccess: () => {
+      closeDialog();
+      void ruleLinks.refetch();
+    },
   });
   const channelRows = ((channels.data?.data ?? []) as unknown[]).map(record);
   const routeRows = ((routes.data?.data ?? []) as unknown[]).map(record);
@@ -337,640 +506,904 @@ export function NotificationsPage() {
     suppressions.error,
   ].filter(Boolean);
 
+  const openDialog = (kind: Dialog["kind"], row?: Record<string, unknown>) => {
+    setChannelEndpoint("");
+    setChannelName(kind === "channel-edit" ? text(row?.name) : "");
+    setChannelStatus(row?.status === "disabled" ? "disabled" : "active");
+    if (kind === "route-create") {
+      setRouteService("");
+      setRouteChannel("");
+      setRouteSeverity(["warning"]);
+    }
+    if (kind === "silence-create") {
+      setSilenceName("");
+      setSilenceCluster(clusterUid || "");
+      setSilenceNamespace("");
+      setSilenceResource("");
+      setSilenceStart("");
+      setSilenceEnd("");
+      setSilenceReason("");
+    }
+    if (kind === "rule-create") {
+      setLinkName("");
+      setLinkMode("rule_id");
+      setLinkIdentity("");
+      setLinkCluster(clusterUid || "");
+      setLinkNamespace("");
+      setLinkResource("");
+    }
+    setDialog({ kind, row });
+  };
+  const intent = (method: string, path: string, body: unknown) =>
+    administrativeWrite("notification_administration", method, path, body);
+  const operationError =
+    createChannel.error ??
+    editChannel.error ??
+    createRoute.error ??
+    testChannel.error ??
+    retry.error ??
+    createSilence.error ??
+    adjustSilence.error ??
+    endSilence.error ??
+    createLink.error ??
+    toggleLink.error;
+  const show = (key: NotificationView) => !view || view === key;
+  const row = dialog?.row || {},
+    nextStatus = row.status === "active" ? "disabled" : "active";
+  const title = dialog
+    ? {
+        "channel-create": "添加通知通道",
+        "channel-edit": "编辑通知通道",
+        test: "测试通知投递",
+        retry: "重试通知投递",
+        "route-create": "新建通知路由",
+        "silence-create": "新建静默窗口",
+        "silence-adjust": "调整静默结束时间",
+        "silence-end": "结束静默窗口",
+        "rule-create": "关联告警规则",
+        "rule-detail": "规则关联详情",
+        "rule-toggle":
+          nextStatus === "disabled" ? "停用规则关联" : "启用规则关联",
+      }[dialog.kind]
+    : "";
+  const panel = (heading: string, action: ReactNode, children: ReactNode) => (
+    <section className="v12-notification-card">
+      <header className="v12-notification-card-head">
+        <h2>{heading}</h2>
+        {action}
+      </header>
+      {children}
+    </section>
+  );
+  const proofProps = { oidcReady, onClose: closeDialog, title };
   return (
-    <>
-      <PageHeading
-        title="通知路由与投递"
-        description="通道端点是密封保存的机密，只回显摘要。回执如实区分送达、失败与未知；未知不代表失败，需重试确认。"
-      />
+    <div className="v12-notifications">
+      {!embedded && (
+        <PageHeading
+          title="通知路由与投递"
+          description="端点密封保存，仅回显摘要。未知结果需先核对接收端，必要时显式重试。"
+        />
+      )}
       {errors.length > 0 && (
         <QueryState
           loading={false}
           error={errors[0]}
-          retry={() => void deliveries.refetch()}
+          retry={() => {
+            void channels.refetch();
+            void routes.refetch();
+            void deliveries.refetch();
+            void silences.refetch();
+            void ruleLinks.refetch();
+            void suppressions.refetch();
+          }}
         />
       )}
-      <section className="section">
-        <h3>通知通道</h3>
-        <p className="muted">
-          受控测试会真实发送一条测试通知；验证必须使用隔离接收端，不得指向真实人员。
-        </p>
-        <QueryState loading={channels.isPending} error={channels.error}>
-          <DataTable
-            rowKey={(row) => text(row.channelId)}
-            dataSource={channelRows}
-            pagination={false}
-            columns={[
-              { title: "名称", render: (_, row) => text(row.name) },
-              { title: "类型", render: (_, row) => text(row.kind) },
-              {
-                title: "端点摘要",
-                render: (_, row) => text(row.endpointDigest),
-              },
-              {
-                title: "状态",
-                render: (_, row) => (
-                  <Status value={text(row.status) || "unknown"} />
-                ),
-              },
-              {
-                title: "受控测试",
-                render: (_, row) => {
-                  const channel = row;
-                  const body = undefined;
-                  return (
-                    <StepUpAction
-                      intent={administrativeWrite(
-                        "notification_administration",
-                        "POST",
-                        `/api/v1/admin/notification-channels/${text(channel.channelId)}:test`,
-                        body,
-                      )}
-                      oidcReady={oidcReady}
-                      label="发送受控测试"
-                      loading={testChannel.isPending}
-                      onReady={(options) =>
-                        testChannel.mutate({
-                          channelId: text(channel.channelId),
-                          options,
-                        })
-                      }
-                    />
-                  );
-                },
-              },
-            ]}
-          />
-        </QueryState>
-        <div className="action-grid">
-          <Input
-            aria-label="通道名称"
-            placeholder="通道名称"
-            value={channelName}
-            onChange={(e) => setChannelName(e.target.value)}
-          />
-          <Input
-            aria-label="通道端点 https://"
-            placeholder="https://隔离接收端/hook"
-            value={channelEndpoint}
-            onChange={(e) => setChannelEndpoint(e.target.value)}
-          />
-        </div>
-        <StepUpAction
-          intent={administrativeWrite(
-            "notification_administration",
+      {show("channels") && (
+        <>
+          {panel(
+            "通知通道",
+            <Button type="primary" onClick={() => openDialog("channel-create")}>
+              添加通道
+            </Button>,
+            <QueryState loading={channels.isPending} error={channels.error}>
+              {channelRows.length === 0 ? (
+                <EmptyNotice
+                  title="尚无通知通道"
+                  description="添加明确的 HTTPS 接收端；凭据密封保存，不能从页面取回。"
+                />
+              ) : (
+                <DataTable
+                  rowKey={(r) => text(r.channelId)}
+                  dataSource={channelRows}
+                  pagination={false}
+                  columns={[
+                    {
+                      title: "通道",
+                      render: (_, r) => <strong>{text(r.name)}</strong>,
+                    },
+                    {
+                      title: "凭据",
+                      render: (_, r) => (
+                        <div>
+                          密封保存 · 不回显
+                          <div className="v12-event-meta">
+                            {text(r.endpointDigest)}
+                          </div>
+                        </div>
+                      ),
+                    },
+                    {
+                      title: "状态",
+                      render: (_, r) => <Status value={r.status} />,
+                    },
+                    {
+                      title: "操作",
+                      render: (_, r) => (
+                        <Space>
+                          <Button
+                            type="link"
+                            onClick={() => openDialog("channel-edit", r)}
+                          >
+                            编辑
+                          </Button>
+                          <Button
+                            type="link"
+                            onClick={() => openDialog("test", r)}
+                          >
+                            测试投递
+                          </Button>
+                        </Space>
+                      ),
+                    },
+                  ]}
+                />
+              )}
+            </QueryState>,
+          )}
+          {panel(
+            "通知路由",
+            <Button type="primary" onClick={() => openDialog("route-create")}>
+              新建路由
+            </Button>,
+            <QueryState loading={routes.isPending} error={routes.error}>
+              {routeRows.length === 0 ? (
+                <EmptyNotice
+                  title="尚无通知路由"
+                  description="派发时按业务服务的当前归属与权限解析资源范围。"
+                />
+              ) : (
+                <DataTable
+                  rowKey={(r) => text(r.routeId)}
+                  dataSource={routeRows}
+                  pagination={false}
+                  expandable={{
+                    expandedRowRender: (r) => <Details value={r} />,
+                  }}
+                  columns={[
+                    { title: "业务服务", render: (_, r) => text(r.serviceId) },
+                    { title: "通道", render: (_, r) => text(r.channelId) },
+                    {
+                      title: "严重度",
+                      render: (_, r) =>
+                        ((r.severity as string[]) ?? []).join("、"),
+                    },
+                    {
+                      title: "状态",
+                      render: (_, r) => <Status value={r.status} />,
+                    },
+                  ]}
+                />
+              )}
+            </QueryState>,
+          )}
+          {panel(
+            "投递回执",
+            null,
+            <QueryState loading={deliveries.isPending} error={deliveries.error}>
+              {deliveryRows.length === 0 ? (
+                <EmptyNotice
+                  title="没有投递记录"
+                  description="受控测试和实际故障通知分开记录；未知不等于失败或送达。"
+                />
+              ) : (
+                <DataTable
+                  rowKey={(r) => text(r.deliveryId)}
+                  dataSource={deliveryRows}
+                  pagination={false}
+                  expandable={{
+                    expandedRowRender: (r) => <Details value={r} />,
+                  }}
+                  columns={[
+                    {
+                      title: "类型",
+                      render: (_, r) =>
+                        r.kind === "controlled_test" ? "受控测试" : "故障开启",
+                    },
+                    {
+                      title: "结果",
+                      render: (_, r) => (
+                        <Status
+                          value={
+                            r.state === "delivered"
+                              ? "healthy"
+                              : r.state === "unknown"
+                                ? "unknown"
+                                : "unhealthy"
+                          }
+                        />
+                      ),
+                    },
+                    {
+                      title: "结果说明",
+                      render: (_, r) =>
+                        stateLabels[text(r.state)] ?? "未读取回执",
+                    },
+                    { title: "尝试", render: (_, r) => text(r.attempt) },
+                    {
+                      title: "响应摘要",
+                      render: (_, r) => text(r.responseSummary),
+                    },
+                    {
+                      title: "派发时间",
+                      render: (_, r) => displayTime(r.dispatchedAt),
+                    },
+                    {
+                      title: "操作",
+                      render: (_, r) => (
+                        <Button onClick={() => openDialog("retry", r)}>
+                          重试投递
+                        </Button>
+                      ),
+                    },
+                  ]}
+                />
+              )}
+            </QueryState>,
+          )}
+        </>
+      )}
+      {show("silences") &&
+        panel(
+          "静默与维护窗口",
+          <Button type="primary" onClick={() => openDialog("silence-create")}>
+            新建静默窗口
+          </Button>,
+          <QueryState loading={silences.isPending} error={silences.error}>
+            {silenceRows.length === 0 ? (
+              <EmptyNotice
+                title="尚无静默窗口"
+                description="限定目标、时间与原因；静默影响选定通知链路，不改变来源告警。"
+              />
+            ) : (
+              <DataTable
+                rowKey={(r) => text(r.silenceId)}
+                dataSource={silenceRows}
+                pagination={false}
+                columns={[
+                  { title: "名称", render: (_, r) => text(r.name) },
+                  { title: "范围", render: (_, r) => scopeLabel(r) },
+                  {
+                    title: "开始（UTC+08:00）",
+                    render: (_, r) => displayTime(r.startsAt),
+                  },
+                  {
+                    title: "结束（UTC+08:00）",
+                    render: (_, r) => displayTime(r.endsAt),
+                  },
+                  {
+                    title: "状态",
+                    render: (_, r) => (
+                      <Status
+                        value={silenceStateValue(silenceState(r, now))}
+                        label={silenceState(r, now)}
+                      />
+                    ),
+                  },
+                  {
+                    title: "操作",
+                    render: (_, r) => (
+                      <Space>
+                        <Button
+                          disabled={r.status === "ended"}
+                          onClick={() => openDialog("silence-adjust", r)}
+                        >
+                          调整结束时间
+                        </Button>
+                        <Button
+                          disabled={r.status === "ended"}
+                          onClick={() => openDialog("silence-end", r)}
+                        >
+                          结束静默
+                        </Button>
+                      </Space>
+                    ),
+                  },
+                ]}
+              />
+            )}
+          </QueryState>,
+        )}
+      {show("rules") &&
+        panel(
+          "告警规则",
+          <Button type="primary" onClick={() => openDialog("rule-create")}>
+            关联告警规则
+          </Button>,
+          <>
+            <QueryState loading={ruleLinks.isPending} error={ruleLinks.error}>
+              {linkRows.length === 0 ? (
+                <EmptyNotice
+                  title="尚无规则关联"
+                  description="登记来源规则身份与明确范围；不在此处伪造来源触发或恢复条件。"
+                />
+              ) : (
+                <DataTable
+                  rowKey={(r) => text(r.ruleLinkId)}
+                  dataSource={linkRows}
+                  pagination={false}
+                  columns={[
+                    {
+                      title: "规则 / 来源",
+                      render: (_, r) => (
+                        <div>
+                          <strong>{text(r.name)}</strong>
+                          <div className="v12-event-meta">
+                            {text(r.ruleIdentity)}
+                          </div>
+                        </div>
+                      ),
+                    },
+                    { title: "目标", render: (_, r) => scopeLabel(r) },
+                    {
+                      title: "匹配方式",
+                      render: (_, r) =>
+                        r.matchMode === "rule_family"
+                          ? "规则族"
+                          : "规则 ID（精确）",
+                    },
+                    {
+                      title: "状态",
+                      render: (_, r) => <Status value={r.status} />,
+                    },
+                    {
+                      title: "操作",
+                      render: (_, r) => (
+                        <Space>
+                          <Button
+                            type="link"
+                            onClick={() => openDialog("rule-detail", r)}
+                          >
+                            详情 / 编辑
+                          </Button>
+                          <Button
+                            type="link"
+                            onClick={() => openDialog("rule-toggle", r)}
+                          >
+                            {r.status === "active" ? "停用" : "启用"}
+                          </Button>
+                        </Space>
+                      ),
+                    },
+                  ]}
+                />
+              )}
+            </QueryState>
+            <p className="v12-notification-note">
+              触发与恢复条件由来源告警引擎管理；关联不改变来源告警事实。
+            </p>
+          </>,
+        )}
+      {(!embedded || suppressionRows.length > 0) &&
+        panel(
+          "抑制记录",
+          null,
+          <QueryState
+            loading={suppressions.isPending}
+            error={suppressions.error}
+          >
+            {suppressionRows.length === 0 ? (
+              <EmptyNotice
+                title="没有抑制记录"
+                description="抑制不等于投递回执；窗口结束或关联恢复后，未投递故障按扫描补发。"
+              />
+            ) : (
+              <DataTable
+                rowKey={(r) => text(r.suppressionId)}
+                dataSource={suppressionRows}
+                pagination={false}
+                expandable={{ expandedRowRender: (r) => <Details value={r} /> }}
+                columns={[
+                  {
+                    title: "原因",
+                    render: (_, r) =>
+                      r.silenceId == null ? "停用的规则关联" : "静默窗口",
+                  },
+                  {
+                    title: "依据",
+                    render: (_, r) => text(r.ruleLinkId || r.silenceId),
+                  },
+                  { title: "故障", render: (_, r) => text(r.incidentId) },
+                  { title: "路由", render: (_, r) => text(r.routeId) },
+                  {
+                    title: "判定时间",
+                    render: (_, r) => displayTime(r.decidedAt),
+                  },
+                ]}
+              />
+            )}
+          </QueryState>,
+        )}
+      {auth.authMode !== "native" && (
+        <section className="v12-notification-pad">
+          <StepUpControl onReady={setStepExpires} />
+        </section>
+      )}
+      {operationError && <QueryState loading={false} error={operationError} />}
+      {dialog?.kind === "channel-create" && (
+        <NotificationWrite
+          {...proofProps}
+          intent={intent(
             "POST",
             "/api/v1/admin/notification-channels",
             channelBody,
           )}
-          oidcReady={oidcReady}
-          label="登记通道"
+          label="保存通道"
           loading={createChannel.isPending}
-          onReady={(options) => void createChannel.mutate(options)}
-        />
-      </section>
-      <section className="section">
-        <h3>业务服务路由</h3>
-        <p className="muted">
-          派发时按当时的业务归属与权限解析路由；停用服务或来源不会代发。
-        </p>
-        <QueryState loading={routes.isPending} error={routes.error}>
-          <DataTable
-            rowKey={(row) => text(row.routeId)}
-            dataSource={routeRows}
-            pagination={false}
-            expandable={{
-              expandedRowRender: (row) => <Details value={row} />,
-            }}
-            columns={[
-              {
-                title: "业务服务",
-                render: (_, row) => text(row.serviceId),
-              },
-              {
-                title: "通道",
-                render: (_, row) => text(row.channelId),
-              },
-              {
-                title: "严重度",
-                render: (_, row) =>
-                  ((row.severity as string[]) ?? []).join("、"),
-              },
-              {
-                title: "状态",
-                render: (_, row) => (
-                  <Status value={text(row.status) || "unknown"} />
-                ),
-              },
-            ]}
-          />
-        </QueryState>
-        <Space wrap className="status-note">
-          <Select
-            aria-label="路由业务服务"
-            placeholder="选择业务服务"
-            style={{ minWidth: 220 }}
-            value={routeService || undefined}
-            onChange={setRouteService}
-            options={(services.data ?? []).map((service) => ({
-              value: text(service.serviceId),
-              label: text(service.name),
-            }))}
-          />
-          <Select
-            aria-label="路由通道"
-            placeholder="选择通道"
-            style={{ minWidth: 180 }}
-            value={routeChannel || undefined}
-            onChange={setRouteChannel}
-            options={channelRows.map((row) => ({
-              value: text(row.channelId),
-              label: text(row.name),
-            }))}
-          />
-          <Select
-            aria-label="路由严重度"
-            mode="multiple"
-            style={{ minWidth: 200 }}
-            value={routeSeverity}
-            onChange={setRouteSeverity}
-            options={[
-              { value: "critical", label: "critical" },
-              { value: "warning", label: "warning" },
-              { value: "info", label: "info" },
-            ]}
-          />
-        </Space>
-        <StepUpAction
-          intent={administrativeWrite(
-            "notification_administration",
+          validate={() =>
+            !channelName.trim() || !/^https:\/\//.test(channelEndpoint)
+              ? "请填写通道名称和 HTTPS 地址。"
+              : undefined
+          }
+          onReady={(options) => createChannel.mutate(options)}
+        >
+          <Field label="通道名称">
+            <Input
+              aria-label="通道名称"
+              value={channelName}
+              onChange={(e) => setChannelName(e.target.value)}
+            />
+          </Field>
+          <Field label="通道端点 https://">
+            <Input.Password
+              aria-label="通道端点 https://"
+              placeholder="https://隔离接收端/hook"
+              autoComplete="off"
+              visibilityToggle={false}
+              value={channelEndpoint}
+              onChange={(e) => setChannelEndpoint(e.target.value)}
+            />
+          </Field>
+        </NotificationWrite>
+      )}
+      {dialog?.kind === "channel-edit" && (
+        <NotificationWrite
+          {...proofProps}
+          intent={intent(
+            "PATCH",
+            `/api/v1/admin/notification-channels/${text(row.channelId)}`,
+            editChannelBody,
+          )}
+          label="保存通道"
+          loading={editChannel.isPending}
+          validate={() =>
+            channelEndpoint && !/^https:\/\//.test(channelEndpoint)
+              ? "请填写有效的 HTTPS 地址。"
+              : undefined
+          }
+          onReady={(options) => editChannel.mutate(options)}
+        >
+          <Field label="通道名称（只读）">
+            <Input
+              aria-label="通道名称（只读）"
+              readOnly
+              value={text(row.name)}
+            />
+          </Field>
+          <Field label="新的通道端点 https://">
+            <Input.Password
+              aria-label="新的通道端点 https://"
+              autoComplete="off"
+              visibilityToggle={false}
+              value={channelEndpoint}
+              onChange={(e) => setChannelEndpoint(e.target.value)}
+            />
+          </Field>
+          <Field label="通道状态">
+            <select
+              aria-label="通道状态"
+              value={channelStatus}
+              onChange={(e) =>
+                setChannelStatus(e.target.value as "active" | "disabled")
+              }
+            >
+              <option value="active">启用</option>
+              <option value="disabled">停用</option>
+            </select>
+          </Field>
+          <Note>现有端点为密封机密，不回显；留空保留原端点。</Note>
+        </NotificationWrite>
+      )}
+      {dialog?.kind === "test" && (
+        <NotificationWrite
+          {...proofProps}
+          intent={intent(
+            "POST",
+            `/api/v1/admin/notification-channels/${text(row.channelId)}:test`,
+            undefined,
+          )}
+          label="发送受控测试"
+          loading={testChannel.isPending}
+          onReady={(options) =>
+            testChannel.mutate({ channelId: text(row.channelId), options })
+          }
+        >
+          <Field label="通道">
+            <Input aria-label="通道" readOnly value={text(row.name)} />
+          </Field>
+          <Note>
+            受控测试会真实发送平台生成的固定测试消息；请使用隔离接收端。超时或中断为未知，不能当作失败或送达。
+          </Note>
+        </NotificationWrite>
+      )}
+      {dialog?.kind === "retry" && (
+        <NotificationWrite
+          {...proofProps}
+          intent={intent(
+            "POST",
+            `/api/v1/admin/notification-deliveries/${text(row.deliveryId)}:retry`,
+            undefined,
+          )}
+          label="重试投递"
+          loading={retry.isPending}
+          onReady={(options) =>
+            retry.mutate({ deliveryId: text(row.deliveryId), options })
+          }
+        >
+          <Note>
+            重试会再次真实发送。先核对接收端；旧的未知回执保持未知，可能出现重复接收。
+          </Note>
+          <Details value={row} />
+        </NotificationWrite>
+      )}
+      {dialog?.kind === "route-create" && (
+        <NotificationWrite
+          {...proofProps}
+          intent={intent(
             "POST",
             "/api/v1/admin/notification-routes",
             routeBody,
           )}
-          oidcReady={oidcReady}
-          label="登记路由"
+          label="保存路由"
           loading={createRoute.isPending}
-          onReady={(options) => void createRoute.mutate(options)}
-        />
-      </section>
-      <section className="section">
-        <h3>静默窗口</h3>
-        <p className="muted">
-          静默只推迟通知发送：告警、故障与证据保持原样。窗口按绝对时间生效与到期，到期自动失效；窗口结束后，尚未投递的故障会按扫描补发，每次抑制都留有可查记录。
-        </p>
-        <QueryState
-          loading={silences.isPending}
-          error={silences.error}
-          retry={() => void silences.refetch()}
-          empty={silences.isSuccess && silenceRows.length === 0}
+          validate={() =>
+            !routeService || !routeChannel || !routeSeverity.length
+              ? "请选择业务服务、通道和严重度。"
+              : undefined
+          }
+          onReady={(options) => createRoute.mutate(options)}
         >
-          <DataTable
-            rowKey={(row) => text(row.silenceId)}
-            dataSource={silenceRows}
-            pagination={false}
-            scroll={{ x: 1100 }}
-            columns={[
-              { title: "名称", render: (_, row) => text(row.name) },
-              {
-                title: "范围",
-                render: (_, row) =>
-                  [
-                    text(row.clusterUid),
-                    row.namespace ? text(row.namespace) : "全部命名空间",
-                    row.resourceCanonicalId
-                      ? text(row.resourceCanonicalId)
-                      : "全部资源",
-                  ].join(" · "),
-              },
-              {
-                title: "开始（UTC+08:00）",
-                render: (_, row) => displayTime(row.startsAt),
-              },
-              {
-                title: "结束（UTC+08:00）",
-                render: (_, row) => displayTime(row.endsAt),
-              },
-              {
-                title: "状态",
-                render: (_, row) => {
-                  const state = silenceState(row, now);
-                  return (
-                    <>
-                      <Status value={silenceStateValue(state)} />
-                      <span> {state}</span>
-                    </>
-                  );
-                },
-              },
-              {
-                title: "原因",
-                render: (_, row) => text(row.reason),
-              },
-              {
-                title: "操作",
-                render: (_, row) => {
-                  if (text(row.status) !== "active") {
-                    return <span className="muted">已结束</span>;
-                  }
-                  const silenceId = text(row.silenceId);
-                  const revision = Number(row.revision);
-                  const nextEnd = localInputToInstant(
-                    adjustEnds[silenceId] ?? "",
-                  );
-                  return (
-                    <Space wrap className="status-note">
-                      <Input
-                        aria-label={"调整结束时间-" + silenceId}
-                        type="datetime-local"
-                        step="1"
-                        style={{ width: 190 }}
-                        value={adjustEnds[silenceId] ?? ""}
-                        onChange={(e) =>
-                          setAdjustEnds((prev) => ({
-                            ...prev,
-                            [silenceId]: e.target.value,
-                          }))
-                        }
-                      />
-                      <StepUpAction
-                        intent={administrativeWrite(
-                          "notification_administration",
-                          "PATCH",
-                          `/api/v1/admin/silences/${silenceId}`,
-                          { expectedRevision: revision, endsAt: nextEnd },
-                        )}
-                        oidcReady={oidcReady}
-                        label="调整结束时间"
-                        loading={adjustSilence.isPending}
-                        onReady={(options) =>
-                          adjustSilence.mutate({
-                            silenceId,
-                            revision,
-                            endsAt: nextEnd,
-                            options,
-                          })
-                        }
-                      />
-                      <StepUpAction
-                        intent={administrativeWrite(
-                          "notification_administration",
-                          "POST",
-                          `/api/v1/admin/silences/${silenceId}:end`,
-                          { expectedRevision: revision },
-                        )}
-                        oidcReady={oidcReady}
-                        label="结束静默"
-                        loading={endSilence.isPending}
-                        onReady={(options) =>
-                          endSilence.mutate({ silenceId, revision, options })
-                        }
-                      />
-                    </Space>
-                  );
-                },
-              },
-            ]}
-          />
-        </QueryState>
-        <div className="action-grid">
-          <Input
-            aria-label="静默名称"
-            placeholder="静默名称"
-            value={silenceName}
-            onChange={(e) => setSilenceName(e.target.value)}
-          />
-          <Input
-            aria-label="静默集群 UID"
-            placeholder="集群 UID（已注册）"
-            value={silenceCluster}
-            onChange={(e) => setSilenceCluster(e.target.value)}
-          />
-          <Input
-            aria-label="静默命名空间（可选）"
-            placeholder="命名空间（可选，留空为整个集群）"
-            value={silenceNamespace}
-            onChange={(e) => setSilenceNamespace(e.target.value)}
-          />
-          <Input
-            aria-label="静默资源标识（可选）"
-            placeholder="规范资源标识（可选）"
-            value={silenceResource}
-            onChange={(e) => setSilenceResource(e.target.value)}
-          />
-          <Input
-            aria-label="静默开始时间"
-            type="datetime-local"
-            step="1"
-            title="开始时间（UTC+08:00）"
-            value={silenceStart}
-            onChange={(e) => setSilenceStart(e.target.value)}
-          />
-          <Input
-            aria-label="静默结束时间"
-            type="datetime-local"
-            step="1"
-            title="结束时间（UTC+08:00）"
-            value={silenceEnd}
-            onChange={(e) => setSilenceEnd(e.target.value)}
-          />
-          <Input
-            aria-label="静默原因"
-            placeholder="原因"
-            value={silenceReason}
-            onChange={(e) => setSilenceReason(e.target.value)}
-          />
-        </div>
-        <StepUpAction
-          intent={administrativeWrite(
-            "notification_administration",
-            "POST",
-            "/api/v1/admin/silences",
-            silenceBody,
-          )}
-          oidcReady={oidcReady}
-          label="登记静默窗口"
+          <Field label="路由业务服务">
+            <select
+              aria-label="路由业务服务"
+              value={routeService}
+              onChange={(e) => setRouteService(e.target.value)}
+            >
+              <option value="">选择业务服务</option>
+              {(services.data ?? []).map((r) => (
+                <option key={text(r.serviceId)} value={text(r.serviceId)}>
+                  {text(r.name)}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="路由通道">
+            <select
+              aria-label="路由通道"
+              value={routeChannel}
+              onChange={(e) => setRouteChannel(e.target.value)}
+            >
+              <option value="">选择通道</option>
+              {channelRows.map((r) => (
+                <option key={text(r.channelId)} value={text(r.channelId)}>
+                  {text(r.name)}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="路由严重度">
+            <Select
+              aria-label="路由严重度"
+              mode="multiple"
+              value={routeSeverity}
+              onChange={setRouteSeverity}
+              options={[
+                { value: "critical", label: "严重" },
+                { value: "warning", label: "警告" },
+                { value: "info", label: "提示" },
+              ]}
+            />
+          </Field>
+        </NotificationWrite>
+      )}
+      {dialog?.kind === "silence-create" && (
+        <NotificationWrite
+          {...proofProps}
+          intent={intent("POST", "/api/v1/admin/silences", silenceBody)}
+          label="保存静默"
           loading={createSilence.isPending}
-          onReady={(options) => void createSilence.mutate(options)}
-        />
-      </section>
-      <section className="section">
-        <h3>告警规则关联</h3>
-        <p className="muted">
-          关联把来源告警规则身份登记到指定范围，便于追溯；创建或启用关联不改变任何通知行为，停用关联后该规则在范围内的新故障不再触发通知，恢复启用即继续。
-        </p>
-        <QueryState
-          loading={ruleLinks.isPending}
-          error={ruleLinks.error}
-          retry={() => void ruleLinks.refetch()}
-          empty={ruleLinks.isSuccess && linkRows.length === 0}
+          validate={() =>
+            !silenceName.trim() ||
+            !silenceCluster.trim() ||
+            !silenceBody.startsAt ||
+            !silenceBody.endsAt ||
+            Date.parse(silenceBody.endsAt) <=
+              Date.parse(silenceBody.startsAt) ||
+            !silenceReason.trim()
+              ? "请填写静默名称、集群、有效时间窗和原因。"
+              : undefined
+          }
+          onReady={(options) => createSilence.mutate(options)}
         >
-          <DataTable
-            rowKey={(row) => text(row.ruleLinkId)}
-            dataSource={linkRows}
-            pagination={false}
-            columns={[
-              { title: "名称", render: (_, row) => text(row.name) },
-              {
-                title: "匹配方式",
-                render: (_, row) =>
-                  text(row.matchMode) === "rule_family" ? "规则族" : "规则 ID",
-              },
-              {
-                title: "规则身份",
-                render: (_, row) => text(row.ruleIdentity),
-              },
-              {
-                title: "范围",
-                render: (_, row) =>
-                  [
-                    text(row.clusterUid),
-                    row.namespace ? text(row.namespace) : "全部命名空间",
-                    row.resourceCanonicalId
-                      ? text(row.resourceCanonicalId)
-                      : "全部资源",
-                  ].join(" · "),
-              },
-              {
-                title: "状态",
-                render: (_, row) => <Status value={text(row.status)} />,
-              },
-              {
-                title: "启停",
-                render: (_, row) => {
-                  const link = row;
-                  const next = text(link.status) === "active" ? "disabled" : "active";
-                  return (
-                    <StepUpAction
-                      intent={administrativeWrite(
-                        "notification_administration",
-                        "PATCH",
-                        `/api/v1/admin/alert-rule-links/${text(link.ruleLinkId)}`,
-                        {
-                          expectedRevision: Number(link.revision),
-                          status: next,
-                        },
-                      )}
-                      oidcReady={oidcReady}
-                      label={next === "disabled" ? "停用关联" : "启用关联"}
-                      loading={toggleLink.isPending}
-                      onReady={(options) =>
-                        toggleLink.mutate({
-                          ruleLinkId: text(link.ruleLinkId),
-                          revision: Number(link.revision),
-                          status: next as "active" | "disabled",
-                          options,
-                        })
-                      }
-                    />
-                  );
-                },
-              },
-            ]}
-          />
-        </QueryState>
-        <div className="action-grid">
-          <Input
-            aria-label="关联名称"
-            placeholder="关联名称"
-            value={linkName}
-            onChange={(e) => setLinkName(e.target.value)}
-          />
-          <Select
-            aria-label="关联匹配方式"
-            style={{ minWidth: 140 }}
-            value={linkMode}
-            onChange={setLinkMode}
-            options={[
-              { value: "rule_id", label: "规则 ID（精确）" },
-              { value: "rule_family", label: "规则族" },
-            ]}
-          />
-          <Input
-            aria-label="规则身份"
-            placeholder="来源规则身份（如 KubePodCrashLooping）"
-            value={linkIdentity}
-            onChange={(e) => setLinkIdentity(e.target.value)}
-          />
-          <Input
-            aria-label="关联集群 UID"
-            placeholder="集群 UID（已注册）"
-            value={linkCluster}
-            onChange={(e) => setLinkCluster(e.target.value)}
-          />
-          <Input
-            aria-label="关联命名空间（可选）"
-            placeholder="命名空间（可选，留空为整个集群）"
-            value={linkNamespace}
-            onChange={(e) => setLinkNamespace(e.target.value)}
-          />
-          <Input
-            aria-label="关联资源标识（可选）"
-            placeholder="规范资源标识（可选）"
-            value={linkResource}
-            onChange={(e) => setLinkResource(e.target.value)}
-          />
-        </div>
-        <StepUpAction
-          intent={administrativeWrite(
-            "notification_administration",
-            "POST",
-            "/api/v1/admin/alert-rule-links",
-            linkBody,
+          <Field label="静默名称">
+            <Input
+              aria-label="静默名称"
+              value={silenceName}
+              onChange={(e) => setSilenceName(e.target.value)}
+            />
+          </Field>
+          <Field label="静默集群 UID">
+            <Input
+              aria-label="静默集群 UID"
+              value={silenceCluster}
+              onChange={(e) => setSilenceCluster(e.target.value)}
+            />
+          </Field>
+          <Field label="静默命名空间（可选）">
+            <Input
+              aria-label="静默命名空间（可选）"
+              value={silenceNamespace}
+              onChange={(e) => setSilenceNamespace(e.target.value)}
+            />
+          </Field>
+          <Field label="静默资源标识（可选）">
+            <Input
+              aria-label="静默资源标识（可选）"
+              value={silenceResource}
+              onChange={(e) => setSilenceResource(e.target.value)}
+            />
+          </Field>
+          <Field label="开始时间（UTC+08:00）">
+            <input
+              type="datetime-local"
+              step={1}
+              aria-label="静默开始时间"
+              value={silenceStart}
+              onChange={(e) => setSilenceStart(e.target.value)}
+            />
+          </Field>
+          <Field label="结束时间（UTC+08:00）">
+            <input
+              type="datetime-local"
+              step={1}
+              aria-label="静默结束时间"
+              value={silenceEnd}
+              onChange={(e) => setSilenceEnd(e.target.value)}
+            />
+          </Field>
+          <Field label="静默原因">
+            <Input.TextArea
+              aria-label="静默原因"
+              rows={3}
+              value={silenceReason}
+              onChange={(e) => setSilenceReason(e.target.value)}
+            />
+          </Field>
+        </NotificationWrite>
+      )}
+      {dialog?.kind === "silence-adjust" && (
+        <NotificationWrite
+          {...proofProps}
+          intent={intent(
+            "PATCH",
+            `/api/v1/admin/silences/${text(row.silenceId)}`,
+            {
+              expectedRevision: Number(row.revision),
+              endsAt: localInputToInstant(
+                adjustEnds[text(row.silenceId)] || "",
+              ),
+            },
           )}
-          oidcReady={oidcReady}
-          label="登记规则关联"
+          label="调整结束时间"
+          loading={adjustSilence.isPending}
+          validate={() =>
+            !localInputToInstant(adjustEnds[text(row.silenceId)] || "")
+              ? "请选择有效的结束时间。"
+              : undefined
+          }
+          onReady={(options) =>
+            adjustSilence.mutate({
+              silenceId: text(row.silenceId),
+              revision: Number(row.revision),
+              endsAt: localInputToInstant(
+                adjustEnds[text(row.silenceId)] || "",
+              ),
+              options,
+            })
+          }
+        >
+          <Field label="结束时间（UTC+08:00）">
+            <input
+              type="datetime-local"
+              step={1}
+              value={adjustEnds[text(row.silenceId)] || ""}
+              onChange={(e) =>
+                setAdjustEnds({
+                  ...adjustEnds,
+                  [text(row.silenceId)]: e.target.value,
+                })
+              }
+            />
+          </Field>
+        </NotificationWrite>
+      )}
+      {dialog?.kind === "silence-end" && (
+        <NotificationWrite
+          {...proofProps}
+          intent={intent(
+            "POST",
+            `/api/v1/admin/silences/${text(row.silenceId)}:end`,
+            { expectedRevision: Number(row.revision) },
+          )}
+          label="结束静默"
+          loading={endSilence.isPending}
+          onReady={(options) =>
+            endSilence.mutate({
+              silenceId: text(row.silenceId),
+              revision: Number(row.revision),
+              options,
+            })
+          }
+        >
+          <Note>仅结束此静默窗口；来源告警状态和已有投递记录保持原样。</Note>
+          <Details value={row} />
+        </NotificationWrite>
+      )}
+      {dialog?.kind === "rule-create" && (
+        <NotificationWrite
+          {...proofProps}
+          intent={intent("POST", "/api/v1/admin/alert-rule-links", linkBody)}
+          label="保存关联"
           loading={createLink.isPending}
-          onReady={(options) => void createLink.mutate(options)}
-        />
-      </section>
-      <section className="section">
-        <h3>投递回执</h3>
-        <p className="muted">
-          回执按尝试次数记录；重试会再次真实发送，未知结果在确认前保持未知。
-        </p>
-        <QueryState
-          loading={deliveries.isPending}
-          error={deliveries.error}
-          retry={() => void deliveries.refetch()}
-          empty={deliveries.isSuccess && deliveryRows.length === 0}
+          validate={() =>
+            !linkName.trim() || !linkIdentity.trim() || !linkCluster.trim()
+              ? "请填写关联名称、规则身份与集群 UID。"
+              : undefined
+          }
+          onReady={(options) => createLink.mutate(options)}
         >
-          <DataTable
-            rowKey={(row) => text(row.deliveryId)}
-            dataSource={deliveryRows}
-            pagination={false}
-            scroll={{ x: 900 }}
-            expandable={{
-              expandedRowRender: (row) => <Details value={row} />,
-            }}
-            columns={[
-              {
-                title: "类型",
-                render: (_, row) =>
-                  text(row.kind) === "controlled_test"
-                    ? "受控测试"
-                    : "故障开启",
-              },
-              {
-                title: "结果",
-                render: (_, row) => (
-                  <Status
-                    value={
-                      text(row.state) === "delivered"
-                        ? "healthy"
-                        : text(row.state) === "unknown"
-                          ? "unknown"
-                          : "unhealthy"
-                    }
-                  />
-                ),
-              },
-              {
-                title: "结果说明",
-                render: (_, row) =>
-                  stateLabels[text(row.state)] ?? "未读取回执",
-              },
-              { title: "尝试", render: (_, row) => text(row.attempt) },
-              {
-                title: "响应摘要",
-                render: (_, row) => text(row.responseSummary),
-              },
-              {
-                title: "派发时间",
-                render: (_, row) => displayTime(row.dispatchedAt),
-              },
-              {
-                title: "重试",
-                render: (_, row) => {
-                  const delivery = row;
-                  return (
-                    <StepUpAction
-                      intent={administrativeWrite(
-                        "notification_administration",
-                        "POST",
-                        `/api/v1/admin/notification-deliveries/${text(delivery.deliveryId)}:retry`,
-                        undefined,
-                      )}
-                      oidcReady={oidcReady}
-                      label="重试投递"
-                      loading={retry.isPending}
-                      onReady={(options) =>
-                        retry.mutate({
-                          deliveryId: text(delivery.deliveryId),
-                          options,
-                        })
-                      }
-                    />
-                  );
-                },
-              },
-            ]}
-          />
-        </QueryState>
-      </section>
-      <section className="section">
-        <h3>抑制记录</h3>
-        <p className="muted">
-          这里回答“某条通知为什么没有发出”：每行记录首个决定抑制该（故障，路由）通知的静默或停用关联。抑制不是回执，窗口结束或关联恢复后，未投递的故障会按扫描补发。
-        </p>
-        <QueryState
-          loading={suppressions.isPending}
-          error={suppressions.error}
-          retry={() => void suppressions.refetch()}
-          empty={suppressions.isSuccess && suppressionRows.length === 0}
+          <Field label="关联名称">
+            <Input
+              aria-label="关联名称"
+              value={linkName}
+              onChange={(e) => setLinkName(e.target.value)}
+            />
+          </Field>
+          <Field label="关联匹配方式">
+            <select
+              aria-label="关联匹配方式"
+              value={linkMode}
+              onChange={(e) =>
+                setLinkMode(e.target.value as "rule_id" | "rule_family")
+              }
+            >
+              <option value="rule_id">规则 ID（精确）</option>
+              <option value="rule_family">规则族</option>
+            </select>
+          </Field>
+          <Field label="规则身份">
+            <Input
+              aria-label="规则身份"
+              value={linkIdentity}
+              onChange={(e) => setLinkIdentity(e.target.value)}
+            />
+          </Field>
+          <Field label="关联集群 UID">
+            <Input
+              aria-label="关联集群 UID"
+              value={linkCluster}
+              onChange={(e) => setLinkCluster(e.target.value)}
+            />
+          </Field>
+          <Field label="关联命名空间（可选）">
+            <Input
+              aria-label="关联命名空间（可选）"
+              value={linkNamespace}
+              onChange={(e) => setLinkNamespace(e.target.value)}
+            />
+          </Field>
+          <Field label="关联资源标识（可选）">
+            <Input
+              aria-label="关联资源标识（可选）"
+              value={linkResource}
+              onChange={(e) => setLinkResource(e.target.value)}
+            />
+          </Field>
+        </NotificationWrite>
+      )}
+      {dialog?.kind === "rule-detail" && (
+        <V12Modal
+          open
+          title={title}
+          onClose={closeDialog}
+          rootClassName="v12-notification-layer"
+          footer={<Button onClick={closeDialog}>关闭</Button>}
         >
-          <DataTable
-            rowKey={(row) => text(row.suppressionId)}
-            dataSource={suppressionRows}
-            pagination={false}
-            expandable={{
-              expandedRowRender: (row) => <Details value={row} />,
-            }}
-            columns={[
-              {
-                title: "抑制来源",
-                render: (_, row) =>
-                  row.silenceId == null ? "停用的规则关联" : "静默窗口",
-              },
-              {
-                title: "规则标识",
-                render: (_, row) =>
-                  row.silenceId == null
-                    ? text(row.ruleLinkId)
-                    : text(row.silenceId),
-              },
-              { title: "故障", render: (_, row) => text(row.incidentId) },
-              { title: "路由", render: (_, row) => text(row.routeId) },
-              {
-                title: "判定时间",
-                render: (_, row) => displayTime(row.decidedAt),
-              },
-            ]}
-          />
-        </QueryState>
-      </section>
-      {auth.authMode !== "native" && (
-        <section className="section">
-          <StepUpControl onReady={setStepExpires} />
-        </section>
+          <div className="v12-notification-form">
+            <dl className="v12-key-values">
+              {Object.entries({
+                关联名称: text(row.name),
+                规则身份: text(row.ruleIdentity),
+                匹配方式:
+                  row.matchMode === "rule_family"
+                    ? "规则族"
+                    : "规则 ID（精确）",
+                范围: scopeLabel(row),
+                修订号: text(row.revision),
+                状态: <Status value={row.status} />,
+              }).map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <Note>
+              规则身份与范围在此版本中不可修改；需要变更时新建关联并停用旧关联。
+            </Note>
+            <Button onClick={() => openDialog("rule-toggle", row)}>
+              调整启停
+            </Button>
+          </div>
+        </V12Modal>
       )}
-      {(createChannel.error ??
-        createRoute.error ??
-        testChannel.error ??
-        retry.error ??
-        createSilence.error ??
-        adjustSilence.error ??
-        endSilence.error ??
-        createLink.error ??
-        toggleLink.error) && (
-        <section className="section">
-          <Alert
-            type="error"
-            title="通知操作失败"
-            description="核对通道、路由与接收端配置后重试；未知结果需以重试确认，不自动视为成功。"
-          />
-        </section>
+      {dialog?.kind === "rule-toggle" && (
+        <NotificationWrite
+          {...proofProps}
+          intent={intent(
+            "PATCH",
+            `/api/v1/admin/alert-rule-links/${text(row.ruleLinkId)}`,
+            { expectedRevision: Number(row.revision), status: nextStatus },
+          )}
+          label={nextStatus === "disabled" ? "停用关联" : "启用关联"}
+          loading={toggleLink.isPending}
+          onReady={(options) =>
+            toggleLink.mutate({
+              ruleLinkId: text(row.ruleLinkId),
+              revision: Number(row.revision),
+              status: nextStatus,
+              options,
+            })
+          }
+        >
+          <Note>
+            仅停止此规则在匹配范围内的新通知，不改变来源告警事实和已有回执。
+          </Note>
+          <dl className="v12-key-values">
+            <div>
+              <dt>规则身份</dt>
+              <dd>{text(row.ruleIdentity)}</dd>
+            </div>
+            <div>
+              <dt>范围</dt>
+              <dd>{scopeLabel(row)}</dd>
+            </div>
+            <div>
+              <dt>修订号</dt>
+              <dd>{text(row.revision)}</dd>
+            </div>
+          </dl>
+        </NotificationWrite>
       )}
-    </>
+    </div>
   );
 }

@@ -366,6 +366,7 @@ export function ResourceGraphExplorer({
         retry={() => void query.refetch()}
       >
         <GraphView
+          rootCanonicalId={canonicalId}
           value={graph}
           incidentId={incidentId}
           scopeKey={"progressive:" + scope}

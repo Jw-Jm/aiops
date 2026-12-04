@@ -4,12 +4,13 @@ import { useState } from "react";
 import { Status } from "../../components/Status";
 import { verifyAuditPage, type AuditProofResult } from "./auditProof";
 import { useQuery } from "@tanstack/react-query";
-import { Table, Input, Button, Space, Alert, Drawer } from "antd";
+import { Table, Input, Button, Space, Alert } from "antd";
 import { Link, useSearchParams } from "react-router-dom";
 import { getAuditRecords, getAuditRecord } from "../../api/generated/platform";
 import { checked, requestOptions } from "../../api/client";
 import { QueryState } from "../../components/QueryState";
 import { PageHeading } from "../../components/PageHeading";
+import { V12Drawer } from "../../components/v12/Layer";
 import { Details, FullText } from "../../components/Details";
 import {
   record,
@@ -55,9 +56,11 @@ const entityLabels: Record<string, string> = {
 export function AuditPage({
   incidentId,
   embedded = false,
+  scopeKey = "",
 }: {
   incidentId?: string;
   embedded?: boolean;
+  scopeKey?: string;
 }) {
   const auth = useAuth();
   const [url, setUrl] = useSearchParams();
@@ -85,16 +88,32 @@ export function AuditPage({
     cursor: url.get("auditCursor") || undefined,
   };
   const q = useQuery({
-    queryKey: ["audit", params],
+    queryKey: ["audit", params, scopeKey, auth.session?.subject],
     queryFn: ({ signal }) =>
       checked(getAuditRecords(params, requestOptions(signal))),
   });
   const auditId = url.get("auditId");
   const detail = useQuery({
-    queryKey: ["audit-detail", auditId],
+    queryKey: [
+      "audit-detail",
+      auditId,
+      incidentId,
+      scopeKey,
+      auth.session?.subject,
+    ],
     enabled: !!auditId,
-    queryFn: ({ signal }) =>
-      checked(getAuditRecord(auditId!, requestOptions(signal))),
+    queryFn: async ({ signal }) => {
+      const response = await checked(
+        getAuditRecord(auditId!, requestOptions(signal)),
+      );
+      const row = record(response.data);
+      if (
+        row.auditId !== auditId ||
+        (incidentId && row.incidentId !== incidentId)
+      )
+        throw new Error("审计记录与当前故障不匹配");
+      return response;
+    },
   });
   const rows = list(record(q.data).data).map(record);
   const update = (k: string, v: string) => {
@@ -304,10 +323,11 @@ export function AuditPage({
           {proofError && <Alert type="error" showIcon title={proofError} />}
         </QueryState>
         {auditId && (
-          <Drawer
+          <V12Drawer
             title="审计事件详情"
             open={!!auditId}
-            size={760}
+            width={embedded ? 540 : 760}
+            rootClassName="v12-audit-layer"
             onClose={() => update("auditId", "")}
           >
             <QueryState
@@ -321,13 +341,16 @@ export function AuditPage({
                 ] ?? text(record(record(detail.data).data).eventType)}
               </h3>
               <p>{displayTime(record(record(detail.data).data).createdAt)}</p>
-              <Details value={record(record(detail.data).data).record} />
+              <Details
+                columns={embedded ? 1 : undefined}
+                value={record(record(detail.data).data).record}
+              />
               <details className="technical-details">
                 <summary>完整审计记录与校验标识</summary>
                 <Details value={record(detail.data).data} />
               </details>
             </QueryState>
-          </Drawer>
+          </V12Drawer>
         )}
       </section>
     </>

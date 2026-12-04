@@ -322,6 +322,7 @@ export * from './incidentSplitV2.ts';
 export * from './incidentSuccessV2.ts';
 export * from './incidentSuccessV2Meta.ts';
 export * from './incidentSummaryV2.ts';
+export * from './incidentSummaryV2RcaStatus.ts';
 export * from './incidentSummaryV2SchemaVersion.ts';
 export * from './incidentSummaryV2Severity.ts';
 export * from './incidentSummaryV2State.ts';
