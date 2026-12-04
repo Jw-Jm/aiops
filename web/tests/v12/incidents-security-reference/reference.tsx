@@ -8,7 +8,7 @@ import './design.css';
 import data from './data.json';
 const id=new URLSearchParams(location.search).get('state')||'SL-044';
 const index=({'SL-044':0,'SL-045':1,'SL-046':2} as Record<string,number>)[id];if(index===undefined)throw Error('undeclared reference state');
-const incident=data.incidents[index],findings=data.findings.filter(f=>f.incidentId===incident.incidentId),resource=data.resources.find(r=>r.canonicalId===incident.resourceCanonicalId)!;
+const incident=data.incidents[index],findings=data.findings.filter(f=>(data.findingIncidentLinks as Record<string,string>)[f.findingId]===incident.incidentId),resource=data.resources.find(r=>r.canonicalId===incident.resourceCanonicalId)!;
 const title=findings[0].normalizedSymptom,severity=['critical','warning','info'].find(v=>findings.some(f=>f.severity===v))||'unknown';
 const labels:Record<string,string>={critical:'严重',warning:'警告',info:'提示',unknown:'未知',open:'未确认',acknowledged:'已确认',resolved:'已恢复',firing:'触发中',unresolved:'尚无定论'};
 function Pill({value}:{value:string}){const tone=['critical','firing'].includes(value)?'red':value==='warning'?'amber':value==='resolved'?'green':value==='info'?'blue':undefined;return <span className="v12-event-tag" data-tone={tone}><i aria-hidden/>{labels[value]}</span>}
