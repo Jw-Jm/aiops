@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /Users/mssc/Documents/Code/ops/platform/web
+
+stderr | tests/diagnostic_graph_path.test.tsx > highlights only actual shortest-path edges and rejects disconnected nodes in the SVG
+Warning: [antd: Table] `index` parameter of `rowKey` function is deprecated. There is no guarantee that it will work as expected.
+Warning: [antd: Table] `index` parameter of `rowKey` function is deprecated. There is no guarantee that it will work as expected.
+Warning: [antd: Table] `index` parameter of `rowKey` function is deprecated. There is no guarantee that it will work as expected.
+Warning: [antd: Table] `index` parameter of `rowKey` function is deprecated. There is no guarantee that it will work as expected.
+
+ ❯ tests/diagnostic_graph_path.test.tsx (1 test | 1 failed) 496ms
+   × highlights only actual shortest-path edges and rejects disconnected nodes in the SVG 495ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/diagnostic_graph_path.test.tsx > highlights only actual shortest-path edges and rejects disconnected nodes in the SVG
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  没有可达关系
+Received:
+
+ ❯ tests/diagnostic_graph_path.test.tsx:57:38
+     55|   select("路径终点", "Gamma");
+     56|   fireEvent.click(screen.getByRole("button", { name: "高亮关系路径" }));
+     57|   expect(screen.getByRole("status")).toHaveTextContent("没有可达关系");
+       |                                      ^
+     58|   expect(document.querySelector('svg path[stroke="#a56518"]')).toBeNul…
+     59|   select("路径终点", "Beta");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:45:55
+   Duration  1.79s (import 35%, tests 30%, environment 23%, transform 8%, setup 4%)
+

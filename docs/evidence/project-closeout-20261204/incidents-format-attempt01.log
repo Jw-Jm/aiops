@@ -1,0 +1,14 @@
+[error] src/pages/IncidentWorkspace.tsx: SyntaxError: '}' expected. (485:330)
+[error]   483 |             </section>
+[error]   484 |             {selectedFinding && <FindingDrawer key={identity+selectedFinding} findingId={selectedFinding} clusterName={clusterName} resourceName={name} scopeKey={identity} onClose={()=>setSelectedFinding(undefined)} onAssociate={(findingId,incidentId)=>setAssociation({findingId,incidentId})}/>}
+[error] > 485 |             {association && <AlertLinkDialog {...association} clusterUid={incident.clusterUid} onCancel={()=>setAssociation(undefined)} onChanged={async()=>{setAssociation(undefined);await client.invalidateQueries({queryKey:["incident-summary-findings",incidentId]});await client.invalidateQueries({queryKey:["finding-detail"]})}/>}
+[error]       |                                                                                                                                                                                                                                                                                                                                          ^
+[error]   486 |           </>
+[error]   487 |         )}
+[error]   488 |       </QueryState>
+[error] src/components/IncidentStateActions.tsx: SyntaxError: ')' expected. (53:1)
+[error]   51 |   );
+[error]   52 | }
+[error] > 53 |
+[error]      | ^
+src/features/collab/IncidentCollaboration.tsx 42ms

@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-04",
+  "status": "prepared_sources_not_release_acceptance",
+  "migrationBaseline": 88,
+  "passed": {
+    "ARM64RestrictedFreshAndForwardSQL": "forward-migration-arm64.json",
+    "ARM64EmptyCacheOfflineCLIBuild": "migration-offline-rebuild.json",
+    "AMD64EmptyCacheOfflineCrossBuild": "migration-offline-rebuild-amd64.json",
+    "ARM64MigrationSourceClosure": "migration-source-arm64-final-check02.log",
+    "AMD64MigrationSourceClosure": "migration-source-amd64-final-check.log",
+    "ARM64RuntimeDependencySourceClosure": "runtime-source-arm64-check.log",
+    "AMD64RuntimeDependencySourceClosure": "runtime-source-amd64-check.log",
+    "DeliveryPreparationContract": "delivery-preparation-final01.log"
+  },
+  "nextReleaseRequiredGates": [
+    "Build the one candidate payload from the final committed source, renewing application images, web assets, digest inventories, SBOM/license records and signed manifests for their actual contents.",
+    "Recheck model/source secret transit keys, migration 88, native auth, notification/silence/template capabilities and dynamic Worker configuration in the packaged deployment.",
+    "On ARM64, demonstrate independent offline installation with blocked public egress and empty runtime cache, and residual-environment detection/authorized cleanup followed by fresh installation.",
+    "Verify cluster-bound license, automatic OpenBao unseal and full restart without manual intervention; rerun real available source and native workflow acceptance against that exact payload.",
+    "Only after candidate acceptance, switch the main environment once using the agreed fresh-environment policy and report the exact deployed digest."
+  ],
+  "externalUnavailable": [
+    "Redfish hardware: user confirmed unavailable; live not_verified",
+    "DeepFlow backend: user confirmed unavailable; live not_verified"
+  ],
+  "deferred": ["AMD64 native installation/runtime acceptance", "KubeVirt/CDI", "Trace", "PyRCA", "production HA"],
+  "releaseBundleBuilt": false,
+  "mainRuntimeChanged": false,
+  "newServicesAdded": false,
+  "meaning": "Source and migration preparation only. Cross-builds and protocol visuals do not qualify installation, real model quality, missing external backends or full product completion."
+}

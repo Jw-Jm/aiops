@@ -1,0 +1,620 @@
+
+ RUN  v5.0.3 /Users/mssc/Documents/Code/ops/platform/web
+
+ ❯ tests/time_scope_filters.test.tsx (3 tests | 2 failed) 140ms
+   × restores Finding observed time filters from URL and preserves them on cursor pagination 99ms
+   × restores Incident opened time filters from URL and preserves them on cursor pagination 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/time_scope_filters.test.tsx > restores Finding observed time filters from URL and preserves them on cursor pagination
+TestingLibraryElementError: Unable to find a label with the text of: 告警观测时间 · 起（UTC+08:00）
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v12-event-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"v12-page-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h1>[39m
+            [0m故障告警[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0m区分当前触发与历史恢复记录，保留来源和关联故障。[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v12-actions"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m导出本页[0m
+            [36m</span>[39m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m刷 新[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v12-event-navigation"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"active"[39m
+        [36m>[39m
+          [0m告警记录[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m""[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"需要平台管理员权限"[39m
+        [36m>[39m
+          [0m规则关联[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m""[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"需要平台管理员权限"[39m
+        [36m>[39m
+          [0m静默与维护[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m""[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"需要平台管理员权限"[39m
+        [36m>[39m
+          [0m通知管理[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v12-event-scope"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0mfixture-cluster[0m
+        [36m</span>[39m
+        [36m<code>[39m
+          [0mfixture-cluster[0m
+        [36m</code>[39m
+        [36m<span>[39m
+          [0m/[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mAsia/Shanghai · UTC+08:00[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"v12-event-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v12-event-card-head"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0m当前告警[0m
+              [36m</span>[39m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0m历史告警[0m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v12-event-filters"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filter"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mfor[39m=[32m"event-filter-state"[39m
+            [36m>[39m
+              [0m状态[0m
+            [36m</label>[39m
+            [36m<select[39m
+              [33mid[39m=[32m"event-filter-state"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m全部[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"firing"[39m
+              [36m>[39m
+                [0m触发中[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"resolved"[39m
+              [36m>[39m
+                [0m已恢复[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filter"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mfor[39m=[32m"event-filter-severity"[39m
+            [36m>[39m
+              [0m严重度[0m
+            [36m</label>[39m
+            [36m<select[39m
+              [33mid[39m=[32m"event-filter-severity"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m全部[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"critical"[39m
+              [36m>[39m
+                [0m严重[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"warning"[39m
+              [36m>[39m
+                [0m警告[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"info"[39m
+              [36m>[39m
+                [0m提示[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"unknown"[39m
+              [36m>[39m
+                [0m未知[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filter"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mfor[39m=[32m"event-filter-sourceSystem"[39m
+            [36m>[39m
+              [0m来源[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mid[39m=[32m"event-filter-sourceSystem"[39m
+              [33mplaceholder[39m=[32m"可选：来源名称"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filter"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mfor[39m=[32m"event-filter-observedFrom"[39m
+            [36m>[39m
+              [0m观测时间从[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mid[39m=[32m"event-filter-observedFrom"[39m
+              [33mstep[39m=[32m"1"[39m
+              [33mtype[39m=[32m"datetime-local"[39m
+              [33mvalue[39m=[32m"2026-10-12T08:00:00"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filter"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mfor[39m=[32m"event-filter-observedTo"[39m
+            [36m>[39m
+              [0m至[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mid[39m=[32m"event-filter-observedTo"[39m
+              [33mstep[39m=[32m"1"[39m
+              [33mtype[39m=[32m"datetime-local"[39m
+              [33mvalue[39m=[32m"2026-10-12T09:00:00"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m重 置[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"v12-event-more"[39m
+        [36m>[39m
+          [36m<summary>[39m
+            [0m资源范围筛选[0m
+          [36m</summary>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filters"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"v12-event-filter"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"event-filter-resourceCanonicalId"[39m
+              [36m>[39m
+                [0m规范资源标识[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"event-filter-resourceCanonicalId"[39m
+                [33mplaceholder[39m=[32m"可选：完整资源标识"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</details>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ant-skeleton ant-skeleton-active css-dev-only-do-not-override-oc1rc0 css-var-root"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-skeleton-section"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"ant-skeleton-title"[39m
+              [33mstyle[39m=[32m"width: 38%;"[39m
+            [36m/>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"ant-skeleton-paragraph"[39m
+            [36m>[39m
+              [36m<li />[39m
+              [36m<li />[39m
+              [36m<li />[39m
+              [36m<li[39m
+                [33mstyle[39m=[32m"width: 61%;"[39m
+              [36m/>[39m
+            [36m</ul>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v12-event-note"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m告警恢复由来源观测决定，不通过本页手动改写。[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0m告警恢复不等于故障已关闭[0m
+        [36m</span>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/time_scope_filters.test.tsx:75:14
+     73|     );
+     74|     expect(
+     75|       screen.getByLabelText(
+       |              ^
+     76|         (incidents ? "故障开始时间" : "告警观测时间") + " · 起（UTC+08:00）",
+     77|       ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/time_scope_filters.test.tsx > restores Incident opened time filters from URL and preserves them on cursor pagination
+TestingLibraryElementError: Unable to find a label with the text of: 故障开始时间 · 起（UTC+08:00）
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v12-event-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"v12-page-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h1>[39m
+            [0m故障处理[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0m故障聚合相关告警，在同一工作区完成调查、处置和验证。[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v12-actions"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m刷 新[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v12-event-scope"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0mfixture-cluster[0m
+        [36m</span>[39m
+        [36m<code>[39m
+          [0mfixture-cluster[0m
+        [36m</code>[39m
+        [36m<span>[39m
+          [0m/[0m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0mAsia/Shanghai · UTC+08:00[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"v12-event-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v12-event-card-head"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m故障列表[0m
+          [36m</h2>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v12-event-filters"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filter"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mfor[39m=[32m"event-filter-state"[39m
+            [36m>[39m
+              [0m状态[0m
+            [36m</label>[39m
+            [36m<select[39m
+              [33mid[39m=[32m"event-filter-state"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m全部[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"open"[39m
+              [36m>[39m
+                [0m未确认[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"acknowledged"[39m
+              [36m>[39m
+                [0m已确认[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"investigating"[39m
+              [36m>[39m
+                [0m调查中[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"mitigating"[39m
+              [36m>[39m
+                [0m处置中[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"suppressed"[39m
+              [36m>[39m
+                [0m已抑制[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"resolved"[39m
+              [36m>[39m
+                [0m已恢复[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"closed"[39m
+              [36m>[39m
+                [0m已关闭[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filter"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mfor[39m=[32m"event-filter-severity"[39m
+            [36m>[39m
+              [0m严重度[0m
+            [36m</label>[39m
+            [36m<select[39m
+              [33mid[39m=[32m"event-filter-severity"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m全部[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"critical"[39m
+              [36m>[39m
+                [0m严重[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"warning"[39m
+              [36m>[39m
+                [0m警告[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"info"[39m
+              [36m>[39m
+                [0m提示[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"unknown"[39m
+              [36m>[39m
+                [0m未知[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filter"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mfor[39m=[32m"event-filter-rcaStatus"[39m
+            [36m>[39m
+              [0m分析状态[0m
+            [36m</label>[39m
+            [36m<select[39m
+              [33mid[39m=[32m"event-filter-rcaStatus"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m全部[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"confirmed"[39m
+              [36m>[39m
+                [0m已确认根因[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"probable"[39m
+              [36m>[39m
+                [0m可能根因[0m
+              [36m</option>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"unresolved"[39m
+              [36m>[39m
+                [0m尚无定论[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filter"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mfor[39m=[32m"event-filter-openedFrom"[39m
+            [36m>[39m
+              [0m登记时间从[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mid[39m=[32m"event-filter-openedFrom"[39m
+              [33mstep[39m=[32m"1"[39m
+              [33mtype[39m=[32m"datetime-local"[39m
+              [33mvalue[39m=[32m"2026-10-12T08:00:00"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filter"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mfor[39m=[32m"event-filter-openedTo"[39m
+            [36m>[39m
+              [0m至[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mid[39m=[32m"event-filter-openedTo"[39m
+              [33mstep[39m=[32m"1"[39m
+              [33mtype[39m=[32m"datetime-local"[39m
+              [33mvalue[39m=[32m"2026-10-12T09:00:00"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-default ant-btn-color-default ant-btn-variant-outlined"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m重 置[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<details[39m
+          [33mclass[39m=[32m"v12-event-more"[39m
+        [36m>[39m
+          [36m<summary>[39m
+            [0m资源范围筛选[0m
+          [36m</summary>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v12-event-filters"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"v12-event-filter"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"event-filter-resourceCanonicalId"[39m
+              [36m>[39m
+                [0m规范资源标识[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mid[39m=[32m"event-filter-resourceCanonicalId"[39m
+                [33mplaceholder[39m=[32m"可选：完整资源标识"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</details>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ant-skeleton ant-skeleton-active css-dev-only-do-not-override-oc1rc0 css-var-root"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ant-skeleton-section"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"ant-skeleton-title"[39m
+              [33mstyle[39m=[32m"width: 38%;"[39m
+            [36m/>[39m
+            [36m<ul[39m
+              [33mclass[39m=[32m"ant-skeleton-paragraph"[39m
+            [36m>[39m
+              [36m<li />[39m
+              [36m<li />[39m
+              [36m<li />[39m
+              [36m<li[39m
+                [33mstyle[39m=[32m"width: 61%;"[39m
+              [36m/>[39m
+            [36m</ul>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/time_scope_filters.test.tsx:75:14
+     73|     );
+     74|     expect(
+     75|       screen.getByLabelText(
+       |              ^
+     76|         (incidents ? "故障开始时间" : "告警观测时间") + " · 起（UTC+08:00）",
+     77|       ),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  08:17:40
+   Duration  1.04s (import 43%, environment 24%, tests 14%, transform 14%, setup 5%)
+

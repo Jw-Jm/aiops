@@ -1,0 +1,656 @@
+
+ RUN  v5.0.3 /Users/mssc/Documents/Code/ops/platform/web
+
+ ❯ tests/notifications_page.test.tsx (14 tests | 3 failed) 5498ms
+   ❯ notifications admin page (8)
+     × labels controlled tests separately from incident dispatches 86ms
+     × explains why notifications were suppressed 1035ms
+   × 保存路由 forwards the verified request headers 1248ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/notifications_page.test.tsx > notifications admin page > labels controlled tests separately from incident dispatches
+AssertionError: expected 1 to be greater than 1
+ ❯ tests/notifications_page.test.tsx:260:57
+    258|   it("labels controlled tests separately from incident dispatches", as…
+    259|     renderPage();
+    260|     expect((await screen.findAllByText("受控测试")).length).toBeGreaterTha…
+       |                                                         ^
+    261|     expect(screen.getByText("故障开启")).toBeTruthy();
+    262|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/notifications_page.test.tsx > notifications admin page > explains why notifications were suppressed
+TestingLibraryElementError: Unable to find an element with the text: 停用的规则关联. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v12-notifications"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"v12-page-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h1>[39m
+            [0m通知路由与投递[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0m端点密封保存，仅回显摘要。未知结果需先核对接收端，必要时显式重试。[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"v12-notification-card"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"v12-notification-card-head"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m通知通道[0m
+          [36m</h2>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m添加通道[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"css-var-root ant-table-css-var ant-table-wrapper v12-table css-dev-only-do-not-override-oc1rc0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33maria-live[39m=[32m"polite"[39m
+            [33mclass[39m=[32m"ant-spin css-dev-only-do-not-override-oc1rc0 css-var-root"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-spin-container"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-table ant-table-medium css-var-root ant-table-css-var css-dev-only-do-not-override-oc1rc0"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-table-container"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"ant-table-content"[39m
+                  [36m>[39m
+                    [36m<table[39m
+                      [33mstyle[39m=[32m"table-layout: auto;"[39m
+                    [36m>[39m
+                      [36m<thead[39m
+                        [33mclass[39m=[32m"ant-table-thead"[39m
+                      [36m>[39m
+                        [36m<tr>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m通道[0m
+                          [36m</th>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m凭据[0m
+                          [36m</th>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m状态[0m
+                          [36m</th>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m操作[0m
+                          [36m</th>[39m
+                        [36m</tr>[39m
+                      [36m</thead>[39m
+                      [36m<tbody[39m
+                        [33mclass[39m=[32m"ant-table-tbody"[39m
+                      [36m>[39m
+                        [36m<tr[39m
+                          [33mclass[39m=[32m"ant-table-row ant-table-row-level-0"[39m
+                          [33mdata-row-key[39m=[32m"ch-1"[39m
+                        [36m>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<strong>[39m
+                              [0m隔离接收端[0m
+                            [36m</strong>[39m
+                          [36m</td>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<div>[39m
+                              [0m密封保存 · 不回显[0m
+                              [36m<div[39m
+                                [33mclass[39m=[32m"v12-event-meta"[39m
+                              [36m>[39m
+                                [0msha256:abcd[0m
+                              [36m</div>[39m
+                            [36m</div>[39m
+                          [36m</td>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<span>[39m
+                              [36m<span[39m
+                                [33mclass[39m=[32m"v12-status"[39m
+                                [33mdata-tone[39m=[32m"success"[39m
+                              [36m>[39m
+                                [36m<span[39m
+                                  [33maria-hidden[39m=[32m"true"[39m
+                                [36m>[39m
+                                  [0m●[0m
+                                [36m</span>[39m
+                                [0m生效中[0m
+                              [36m</span>[39m
+                            [36m</span>[39m
+                          [36m</td>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<div[39m
+                              [33mclass[39m=[32m"ant-space css-dev-only-do-not-override-oc1rc0 ant-space-horizontal ant-space-align-center ant-space-gap-row-small ant-space-gap-col-small css-var-root"[39m
+                            [36m>[39m
+                              [36m<div[39m
+                                [33mclass[39m=[32m"ant-space-item"[39m
+                              [36m>[39m
+                                [36m<button[39m
+                                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-link ant-btn-color-link ant-btn-variant-link"[39m
+                                  [33mtype[39m=[32m"button"[39m
+                                [36m>[39m
+                                  [36m<span>[39m
+                                    [0m编辑[0m
+                                  [36m</span>[39m
+                                [36m</button>[39m
+         ...
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v12-notifications"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"v12-page-head"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<h1>[39m
+              [0m通知路由与投递[0m
+            [36m</h1>[39m
+            [36m<p>[39m
+              [0m端点密封保存，仅回显摘要。未知结果需先核对接收端，必要时显式重试。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</header>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"v12-notification-card"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"v12-notification-card-head"[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0m通知通道[0m
+            [36m</h2>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0m添加通道[0m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"css-var-root ant-table-css-var ant-table-wrapper v12-table css-dev-only-do-not-override-oc1rc0"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-busy[39m=[32m"false"[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"ant-spin css-dev-only-do-not-override-oc1rc0 css-var-root"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-spin-container"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-table ant-table-medium css-var-root ant-table-css-var css-dev-only-do-not-override-oc1rc0"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"ant-table-container"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"ant-table-content"[39m
+                    [36m>[39m
+                      [36m<table[39m
+                        [33mstyle[39m=[32m"table-layout: auto;"[39m
+                      [36m>[39m
+                        [36m<thead[39m
+                          [33mclass[39m=[32m"ant-table-thead"[39m
+                        [36m>[39m
+                          [36m<tr>[39m
+                            [36m<th[39m
+                              [33mclass[39m=[32m"ant-table-cell"[39m
+                              [33mscope[39m=[32m"col"[39m
+                            [36m>[39m
+                              [0m通道[0m
+                            [36m</th>[39m
+                            [36m<th[39m
+                              [33mclass[39m=[32m"ant-table-cell"[39m
+                              [33mscope[39m=[32m"col"[39m
+                            [36m>[39m
+                              [0m凭据[0m
+                            [36m</th>[39m
+                            [36m<th[39m
+                              [33mclass[39m=[32m"ant-table-cell"[39m
+                              [33mscope[39m=[32m"col"[39m
+                            [36m>[39m
+                              [0m状态[0m
+                            [36m</th>[39m
+                            [36m<th[39m
+                              [33mclass[39m=[32m"ant-table-cell"[39m
+                              [33mscope[39m=[32m"col"[39m
+                            [36m>[39m
+                              [0m操作[0m
+                            [36m</th>[39m
+                          [36m</tr>[39m
+                        [36m</thead>[39m
+                        [36m<tbody[39m
+                          [33mclass[39m=[32m"ant-table-tbody"[39m
+                        [36m>[39m
+                          [36m<tr[39m
+                            [33mclass[39m=[32m"ant-table-row ant-table-row-level-0"[39m
+                            [33mdata-row-key[39m=[32m"ch-1"[39m
+                          [36m>[39m
+                            [36m<td[39m
+                              [33mclass[39m=[32m"ant-table-cell"[39m
+                            [36m>[39m
+                              [36m<strong>[39m
+                                [0m隔离接收端[0m
+                              [36m</strong>[39m
+                            [36m</td>[39m
+                            [36m<td[39m
+                              [33mclass[39m=[32m"ant-table-cell"[39m
+                            [36m>[39m
+                              [36m<div>[39m
+                                [0m密封保存 · 不回显[0m
+                                [36m<div[39m
+                                  [33mclass[39m=[32m"v12-event-meta"[39m
+                                [36m>[39m
+                                  [0msha256:abcd[0m
+                                [36m</div>[39m
+                              [36m</div>[39m
+                            [36m</td>[39m
+                            [36m<td[39m
+                              [33mclass[39m=[32m"ant-table-cell"[39m
+                            [36m>[39m
+                              [36m<span>[39m
+                                [36m<span[39m
+                                  [33mclass[39m=[32m"v12-status"[39m
+                                  [33mdata-tone[39m=[32m"success"[39m
+                                [36m>[39m
+                                  [36m<span[39m
+                                    [33maria-hidden[39m=[32m"true"[39m
+                                  [36m>[39m
+                                    [0m●[0m
+                                  [36m</span>[39m
+                                  [0m生效中[0m
+                                [36m</span>[39m
+                              [36m</span>[39m
+                            [36m</td>[39m
+                            [36m<td[39m
+                              [33mclass[39m=[32m"ant-table-cell"[39m
+                            [36m>[39m
+                              [36m<div[39m
+                                [33mclass[39m=[32m"ant-space css-dev-only-do-not-override-oc1rc0 ant-space-horizontal ant-space-align-center ant-space-gap-row-small ant-space-gap-col-small css-var-root"[39m
+                              [36m>[39m
+                                [36m<div[39m
+                                  [33mclass[39m=[32m"ant-space-item"[39m
+                                [36m>[39m
+                                  [36m<button[39m
+                                    [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-link ant-btn-color-link ant-btn-variant-link"[39m
+ ...
+ ❯ Proxy.waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ tests/notifications_page.test.tsx:282:11
+    280|     renderPage();
+    281|     await screen.findByText("抑制记录");
+    282|     await waitFor(() =>
+       |           ^
+    283|       expect(screen.getAllByText("停用的规则关联").length).toBeGreaterThan(0),
+    284|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/notifications_page.test.tsx > 保存路由 forwards the verified request headers
+TestingLibraryElementError: Unable to find role="option" and name "交易服务"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v12-notifications"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"v12-page-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h1>[39m
+            [0m通知路由与投递[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0m端点密封保存，仅回显摘要。未知结果需先核对接收端，必要时显式重试。[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"v12-notification-card"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"v12-notification-card-head"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m通知通道[0m
+          [36m</h2>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m添加通道[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"css-var-root ant-table-css-var ant-table-wrapper v12-table css-dev-only-do-not-override-oc1rc0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33maria-live[39m=[32m"polite"[39m
+            [33mclass[39m=[32m"ant-spin css-dev-only-do-not-override-oc1rc0 css-var-root"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-spin-container"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-table ant-table-medium css-var-root ant-table-css-var css-dev-only-do-not-override-oc1rc0"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-table-container"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"ant-table-content"[39m
+                  [36m>[39m
+                    [36m<table[39m
+                      [33mstyle[39m=[32m"table-layout: auto;"[39m
+                    [36m>[39m
+                      [36m<thead[39m
+                        [33mclass[39m=[32m"ant-table-thead"[39m
+                      [36m>[39m
+                        [36m<tr>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m通道[0m
+                          [36m</th>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m凭据[0m
+                          [36m</th>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m状态[0m
+                          [36m</th>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m操作[0m
+                          [36m</th>[39m
+                        [36m</tr>[39m
+                      [36m</thead>[39m
+                      [36m<tbody[39m
+                        [33mclass[39m=[32m"ant-table-tbody"[39m
+                      [36m>[39m
+                        [36m<tr[39m
+                          [33mclass[39m=[32m"ant-table-row ant-table-row-level-0"[39m
+                          [33mdata-row-key[39m=[32m"ch-1"[39m
+                        [36m>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<strong>[39m
+                              [0m隔离接收端[0m
+                            [36m</strong>[39m
+                          [36m</td>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<div>[39m
+                              [0m密封保存 · 不回显[0m
+                              [36m<div[39m
+                                [33mclass[39m=[32m"v12-event-meta"[39m
+                              [36m>[39m
+                                [0msha256:abcd[0m
+                              [36m</div>[39m
+                            [36m</div>[39m
+                          [36m</td>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<span>[39m
+                              [36m<span[39m
+                                [33mclass[39m=[32m"v12-status"[39m
+                                [33mdata-tone[39m=[32m"success"[39m
+                              [36m>[39m
+                                [36m<span[39m
+                                  [33maria-hidden[39m=[32m"true"[39m
+                                [36m>[39m
+                                  [0m●[0m
+                                [36m</span>[39m
+                                [0m生效中[0m
+                              [36m</span>[39m
+                            [36m</span>[39m
+                          [36m</td>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<div[39m
+                              [33mclass[39m=[32m"ant-space css-dev-only-do-not-override-oc1rc0 ant-space-horizontal ant-space-align-center ant-space-gap-row-small ant-space-gap-col-small css-var-root"[39m
+                            [36m>[39m
+                              [36m<div[39m
+                                [33mclass[39m=[32m"ant-space-item"[39m
+                              [36m>[39m
+                                [36m<button[39m
+                                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-link ant-btn-color-link ant-btn-variant-link"[39m
+                                  [33mtype[39m=[32m"button"[39m
+                                [36m>[39m
+                                  [36m<span>[39m
+                                    [0m编辑[0m
+                                  [36m</span>[39m
+                                [36m</button>[39m
+         ...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v12-notifications"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"v12-page-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h1>[39m
+            [0m通知路由与投递[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0m端点密封保存，仅回显摘要。未知结果需先核对接收端，必要时显式重试。[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"v12-notification-card"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"v12-notification-card-head"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m通知通道[0m
+          [36m</h2>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m添加通道[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"css-var-root ant-table-css-var ant-table-wrapper v12-table css-dev-only-do-not-override-oc1rc0"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33maria-live[39m=[32m"polite"[39m
+            [33mclass[39m=[32m"ant-spin css-dev-only-do-not-override-oc1rc0 css-var-root"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ant-spin-container"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ant-table ant-table-medium css-var-root ant-table-css-var css-dev-only-do-not-override-oc1rc0"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ant-table-container"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"ant-table-content"[39m
+                  [36m>[39m
+                    [36m<table[39m
+                      [33mstyle[39m=[32m"table-layout: auto;"[39m
+                    [36m>[39m
+                      [36m<thead[39m
+                        [33mclass[39m=[32m"ant-table-thead"[39m
+                      [36m>[39m
+                        [36m<tr>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m通道[0m
+                          [36m</th>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m凭据[0m
+                          [36m</th>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m状态[0m
+                          [36m</th>[39m
+                          [36m<th[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                            [33mscope[39m=[32m"col"[39m
+                          [36m>[39m
+                            [0m操作[0m
+                          [36m</th>[39m
+                        [36m</tr>[39m
+                      [36m</thead>[39m
+                      [36m<tbody[39m
+                        [33mclass[39m=[32m"ant-table-tbody"[39m
+                      [36m>[39m
+                        [36m<tr[39m
+                          [33mclass[39m=[32m"ant-table-row ant-table-row-level-0"[39m
+                          [33mdata-row-key[39m=[32m"ch-1"[39m
+                        [36m>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<strong>[39m
+                              [0m隔离接收端[0m
+                            [36m</strong>[39m
+                          [36m</td>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<div>[39m
+                              [0m密封保存 · 不回显[0m
+                              [36m<div[39m
+                                [33mclass[39m=[32m"v12-event-meta"[39m
+                              [36m>[39m
+                                [0msha256:abcd[0m
+                              [36m</div>[39m
+                            [36m</div>[39m
+                          [36m</td>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<span>[39m
+                              [36m<span[39m
+                                [33mclass[39m=[32m"v12-status"[39m
+                                [33mdata-tone[39m=[32m"success"[39m
+                              [36m>[39m
+                                [36m<span[39m
+                                  [33maria-hidden[39m=[32m"true"[39m
+                                [36m>[39m
+                                  [0m●[0m
+                                [36m</span>[39m
+                                [0m生效中[0m
+                              [36m</span>[39m
+                            [36m</span>[39m
+                          [36m</td>[39m
+                          [36m<td[39m
+                            [33mclass[39m=[32m"ant-table-cell"[39m
+                          [36m>[39m
+                            [36m<div[39m
+                              [33mclass[39m=[32m"ant-space css-dev-only-do-not-override-oc1rc0 ant-space-horizontal ant-space-align-center ant-space-gap-row-small ant-space-gap-col-small css-var-root"[39m
+                            [36m>[39m
+                              [36m<div[39m
+                                [33mclass[39m=[32m"ant-space-item"[39m
+                              [36m>[39m
+                                [36m<button[39m
+                                  [33mclass[39m=[32m"ant-btn css-dev-only-do-not-override-oc1rc0 css-var-root ant-btn-link ant-btn-color-link ant-btn-variant-link"[39m
+                                  [33mtype[39m=[32m"button"[39m
+                                [36m>[39m
+                                  [36m<span>[39m
+                                    [0m编辑[0m
+                                  [36m</span>[39m
+                                [36m</button>[39m
+         ...
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/notifications_page.test.tsx:370:18
+    368|   }
+    369|   if(label==='保存路由'){
+    370|     await screen.findByRole('option',{name:'交易服务'});
+       |                  ^
+    371|     fireEvent.change(screen.getByLabelText('路由业务服务'),{target:{value:'s…
+    372|     fireEvent.change(screen.getByLabelText('路由通道'),{target:{value:'ch-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 14 passed (17)
+   Start at  07:51:17
+   Duration  6.96s (tests 67%, import 17%, environment 10%, setup 3%, transform 2%)
+

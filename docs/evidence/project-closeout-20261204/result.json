@@ -1,0 +1,81 @@
+{
+  "asOf": "2026-12-05",
+  "status": "passed_bounded_batch_with_external_live_gaps",
+  "sourceCommit": "ff3aaf7b",
+  "scope": "103 scoped visual states, available source live gates, migration/release preparation; not whole product acceptance",
+  "visual": {
+    "passed": 103,
+    "totalInBatch": 103,
+    "groups": {
+      "templates": {
+        "report": "templates-pixels-warmed-final01/pixel-comparison.json",
+        "states": 6,
+        "baseline": "templates-security-visual-baseline/1.0.0"
+      },
+      "events": {
+        "report": "events-pixels-warmed-final01/pixel-comparison.json",
+        "states": 10,
+        "baseline": "events-security-visual-baseline/1.0.3"
+      },
+      "notifications": {
+        "report": "notifications-pixels-warmed-final01/pixel-comparison.json",
+        "states": 16,
+        "baseline": "notifications-security-visual-baseline/1.0.1"
+      },
+      "incidents": {
+        "report": "incidents-pixels-warmed-final01/pixel-comparison.json",
+        "states": 71,
+        "baseline": "incidents-security-visual-baseline/1.9.2"
+      }
+    },
+    "masks": [],
+    "tolerance": 0,
+    "DPR": 1,
+    "viewport": [
+      1440,
+      960
+    ]
+  },
+  "validation": {
+    "web": {
+      "vitest": 460,
+      "typedSSE": 6,
+      "status": "passed",
+      "evidence": "web-tests-final02.log"
+    },
+    "GoInternalAndContracts": {
+      "successfulPackages": 54,
+      "status": "passed",
+      "evidence": "go-contract-integrated-final01.log"
+    },
+    "typecheck": "web-typecheck-final01.log",
+    "generated": "check-generated-final01.log",
+    "deliveryPreparation": "delivery-preparation-final01.log"
+  },
+  "nativeEvidence": {
+    "KubernetesTransitWorker": "source-live-attempt01/source-managed-live-owner.json",
+    "sourceMaintenanceBrowser": "source-browser-attempt02/report.json",
+    "VictoriaMetricsAndVictoriaLogs": "victoria-live-attempt03/result.json",
+    "notificationFiveWrites": "notification-native-browser-attempt02/report.json",
+    "incidentSummaryProjection": "incident-summary-native-attempt01.log",
+    "ARM64SQLFreshAndForward": "forward-migration-arm64.json"
+  },
+  "releasePreparation": "release-preparation.json",
+  "externalNotVerified": [
+    "Redfish live hardware",
+    "DeepFlow live backend"
+  ],
+  "deferred": [
+    "AMD64 native acceptance",
+    "KubeVirt/CDI",
+    "Trace",
+    "PyRCA",
+    "production HA"
+  ],
+  "releaseBundleBuilt": false,
+  "mainRuntimeChanged": false,
+  "newRuntimeServices": false,
+  "dimensionBoundary": "Only visual promoted in slice ledger; protocol fixtures do not promote interaction/API/persistence/authorization/live dimensions. Native reports retain their bounded scope.",
+  "priorFailuresPreserved": true,
+  "review": "code-review.md (implementer self-review, not independent release approval)"
+}

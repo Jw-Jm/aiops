@@ -1,0 +1,42 @@
+{
+  "asOf": "2026-12-05",
+  "status": "completed_bounded_scope_with_external_live_gaps",
+  "branch": "codex/project-closeout-20261204",
+  "baseCommit": "59387465",
+  "completedAvailableSourceGates": {
+    "kubernetesProjectedTransitWorker": "source-live-attempt01/source-managed-live-owner.json",
+    "nativeSourceMaintenanceBrowser": "source-browser-attempt02/report.json",
+    "actualTLSVictoriaMetricsAndLogs": "victoria-live-attempt03/result.json"
+  },
+  "externalUnavailable": {
+    "Redfish": "User confirmed no test backend; live remains not_verified",
+    "DeepFlow": "User confirmed no test backend; live remains not_verified"
+  },
+  "releasePreparation": {
+    "migrationSourceClosureThrough88": "passed",
+    "nativeNetworkIsolatedArm64FreshAndForward": "forward-migration-arm64.json",
+    "emptyCacheOfflineRebuild": "migration-offline-rebuild.json",
+    "newReleaseBuilt": false,
+    "mainRuntimeChanged": false,
+    "otherMaterialAndFinalReleaseChecks": "delivery preparation contract and dual-architecture migration/runtime source checks passed; new release installation remains pending",
+    "AMD64OfflineCrossBuild": "migration-offline-rebuild-amd64.json; native deferred"
+  },
+  "visual": {
+    "batchPassed": 103,
+    "projectPassed": 153,
+    "projectTotal": 458,
+    "evidence": "result.json"
+  },
+  "validation": {
+    "fullWebAfterTemplateChange": "Final 460 Vitest and 6 typed SSE tests passed in web-tests-final02.log. Prior three 5-second timeouts under concurrent load retained in web-tests-final01.log; no timeout threshold changes.",
+    "notificationsAndEventsTargeted": "17 passed",
+    "currentMainVisualLedgerStill": 153,
+    "goInternalFull": "54 internal/contract packages passed in go-contract-integrated-final01.log",
+    "SP05BroadInvocation": "not a pass: selected integration tests passed, live/archive/Keycloak tests failed for missing required inputs; broad log preserved"
+  },
+  "remaining": [
+    "Unique candidate build and exact-payload ARM64 offline fresh/residual-clean install, license/auto-unseal/restart acceptance",
+    "Unavailable external Redfish/DeepFlow live gates",
+    "Unrelated remaining project modules/visual states and explicitly deferred items"
+  ]
+}

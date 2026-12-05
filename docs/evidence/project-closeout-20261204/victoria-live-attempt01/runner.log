@@ -1,0 +1,6 @@
+{"status": "failed", "checks": [{"test": "TestSourceProjectedTransitLive", "exitCode": 0, "evidence": "source-transit-live.log"}, {"test": "TestSourceSealersActualProjectedIdentities", "exitCode": 0, "evidence": "source-sealer-live.log"}, {"test": "TestManagedVictoriaBackendAdmissionLive", "exitCode": 1, "evidence": "source-managed-victoria-live.log"}], "mainModified": false, "ownedCleanup": true}
+Traceback (most recent call last):
+  File "/Users/mssc/Documents/Code/ops/platform/scripts/dev/verify-managed-source-runtime.py", line 80, in <module>
+    assert r.returncode==0,f'{test} failed; see retained evidence'
+           ^^^^^^^^^^^^^^^
+AssertionError: TestManagedVictoriaBackendAdmissionLive failed; see retained evidence

@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /Users/mssc/Documents/Code/ops/platform/web
+
+stderr | tests/job_template_drawer.test.tsx > requires explicit review and integer parameters before sending a version-bound preview
+Warning: [antd: Drawer] `width` is deprecated. Please use `size` instead.
+
+stderr | tests/job_template_drawer.test.tsx > requires explicit review and integer parameters before sending a version-bound preview
+Warning: [antd: Drawer] `width` is deprecated. Please use `size` instead.
+
+stderr | tests/job_template_drawer.test.tsx > requires explicit review and integer parameters before sending a version-bound preview
+Warning: [antd: Drawer] `width` is deprecated. Please use `size` instead.
+
+ ❯ tests/job_template_drawer.test.tsx (4 tests | 1 failed) 360ms
+   × requires explicit review and integer parameters before sending a version-bound preview 81ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/job_template_drawer.test.tsx > requires explicit review and integer parameters before sending a version-bound preview
+Error: expect(element).toBeVisible()
+
+Received element is not visible:
+  <div
+  class="v12-template-validation"
+  role="alert"
+/>
+ ❯ tests/job_template_drawer.test.tsx:149:50
+    147|   const submit=await screen.findByRole("button",{name:"生成命令预览"});
+    148|   fireEvent.click(submit);
+    149|   expect(await screen.findByText("请核对范围并勾选确认。")).toBeVisible();
+       |                                                  ^
+    150|   expect(mock.preview).not.toHaveBeenCalled();
+    151|   await screen.findByRole("option",{name:"gateway-api-7f9c"});
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  07:07:36
+   Duration  1.86s (import 47%, environment 27%, tests 11%, setup 7%, transform 7%)
+

@@ -1,0 +1,56 @@
+--- FAIL: TestProjectCloseoutRCAVisualReadContracts (0.00s)
+    project_closeout_visual_test.go:69: current RCA: validate payload against schema "https://ops.local/schemas/current-rca/v2": jsonschema validation failed with 'https://ops.local/schemas/current-rca/v2#'
+        - at '/revision': validation failed
+          - at '/revision/inputManifest/graph': 'oneOf' failed, none matched
+            - at '/revision/inputManifest/graph/nodes/1/namespace': 'anyOf' failed
+              - at '/revision/inputManifest/graph/nodes/1/namespace': minLength: got 0, want 1
+              - at '/revision/inputManifest/graph/nodes/1/namespace': got string, want null
+            - at '/revision/inputManifest/graph': validation failed
+              - at '/revision/inputManifest/graph/schemaVersion': value must be 'rca-graph-unavailable/v2'
+              - at '/revision/inputManifest/graph/partial': value must be true
+              - at '/revision/inputManifest/graph/nodes/1/namespace': 'anyOf' failed
+                - at '/revision/inputManifest/graph/nodes/1/namespace': minLength: got 0, want 1
+                - at '/revision/inputManifest/graph/nodes/1/namespace': got string, want null
+              - at '/revision/inputManifest/graph/freshness': value must be 'unavailable'
+              - at '/revision/inputManifest/graph': additional properties 'observationSources' not allowed
+          - at '/revision/result/impact': 'oneOf' failed, none matched
+            - at '/revision/result/impact/nodes/1/namespace': 'anyOf' failed
+              - at '/revision/result/impact/nodes/1/namespace': minLength: got 0, want 1
+              - at '/revision/result/impact/nodes/1/namespace': got string, want null
+            - at '/revision/result/impact': validation failed
+              - at '/revision/result/impact/nodes/1/namespace': 'anyOf' failed
+                - at '/revision/result/impact/nodes/1/namespace': minLength: got 0, want 1
+                - at '/revision/result/impact/nodes/1/namespace': got string, want null
+              - at '/revision/result/impact/schemaVersion': value must be 'rca-graph-unavailable/v2'
+              - at '/revision/result/impact/freshness': value must be 'unavailable'
+              - at '/revision/result/impact/partial': value must be true
+              - at '/revision/result/impact': additional properties 'observationSources' not allowed
+    project_closeout_visual_test.go:69: current RCA: validate payload against schema "https://ops.local/schemas/current-rca/v2": jsonschema validation failed with 'https://ops.local/schemas/current-rca/v2#'
+        - at '/revision': validation failed
+          - at '/revision/inputManifest/graph': 'oneOf' failed, none matched
+            - at '/revision/inputManifest/graph/nodes/0/namespace': 'anyOf' failed
+              - at '/revision/inputManifest/graph/nodes/0/namespace': minLength: got 0, want 1
+              - at '/revision/inputManifest/graph/nodes/0/namespace': got string, want null
+            - at '/revision/inputManifest/graph': validation failed
+              - at '/revision/inputManifest/graph/nodes/0/namespace': 'anyOf' failed
+                - at '/revision/inputManifest/graph/nodes/0/namespace': minLength: got 0, want 1
+                - at '/revision/inputManifest/graph/nodes/0/namespace': got string, want null
+              - at '/revision/inputManifest/graph/schemaVersion': value must be 'rca-graph-unavailable/v2'
+              - at '/revision/inputManifest/graph/freshness': value must be 'unavailable'
+              - at '/revision/inputManifest/graph/partial': value must be true
+              - at '/revision/inputManifest/graph': additional properties 'observationSources' not allowed
+          - at '/revision/result/impact': 'oneOf' failed, none matched
+            - at '/revision/result/impact/nodes/0/namespace': 'anyOf' failed
+              - at '/revision/result/impact/nodes/0/namespace': minLength: got 0, want 1
+              - at '/revision/result/impact/nodes/0/namespace': got string, want null
+            - at '/revision/result/impact': validation failed
+              - at '/revision/result/impact/schemaVersion': value must be 'rca-graph-unavailable/v2'
+              - at '/revision/result/impact/freshness': value must be 'unavailable'
+              - at '/revision/result/impact/partial': value must be true
+              - at '/revision/result/impact/nodes/0/namespace': 'anyOf' failed
+                - at '/revision/result/impact/nodes/0/namespace': minLength: got 0, want 1
+                - at '/revision/result/impact/nodes/0/namespace': got string, want null
+              - at '/revision/result/impact': additional properties 'observationSources' not allowed
+FAIL
+FAIL	ops-platform/test/contract	0.612s
+FAIL

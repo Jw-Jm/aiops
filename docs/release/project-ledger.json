@@ -1,6 +1,6 @@
 {
   "schemaVersion": "project-ledger/v1",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-05",
   "baselineCommit": "c587a58d66360300c71daca76b48180d4a4b18db",
   "mode": "repository_inventory_no_runtime_reexecution",
   "rules": [
@@ -45,8 +45,8 @@
     },
     "sliceReportedDimensions": {
       "visual": {
-        "not_verified": 408,
-        "passed": 50
+        "not_verified": 305,
+        "passed": 153
       },
       "interaction": {
         "passed": 14,
@@ -173,7 +173,7 @@
         "P0-04",
         "P8-04"
       ],
-      "remaining": "179项合同已绑定23个既有技术责任任务，当前132项精确公共声明及源码符号、47项缺失已逐项登记（docs/plans/contract-owners.json）；仍需补齐缺失合同、正式需求逐任务等价映射、开源复用逐项物料映射及发布兼容门禁。材料文件映射不能代替需求验收。",
+      "remaining": "179项合同已绑定23个技术责任任务；责任清单快照登记142项公共声明、37项缺失（docs/plans/contract-owners.json），接手时须对当前源码复核，不把历史快照当实时实现结论。仍需补齐实际缺失合同、正式需求逐任务等价映射、开源复用逐项物料映射和发布兼容门禁。材料映射不替代需求验收。",
       "acceptance": "所有来源有入口、所有记录有稳定编号；零孤立引用；完成结论绑定实际范围和制品。"
     },
     {
@@ -191,7 +191,7 @@
         "P1-04",
         "P8-01"
       ],
-      "remaining": "12-03两批累计41态页面（前批20+本批总览/资源/拓扑21）完成安全扩展整页/底部0像素验收；连同既有模型9态，累计50/458 visual passed、408未验证。协议夹具不提升真实后端或其余维度；继续逐态推进剩余页面及实际业务闭环。证据 docs/evidence/ui-1to1-20261203/result.json。",
+      "remaining": "截至2026-12-05，原50态加本批103态，累计153/458 visual passed，305态未验证。当前批次含告警/故障81、模板6、通知16，完整画布与溢出底部零差异，重复、负面、参考完整性检查通过。证据 docs/evidence/project-closeout-20261204/result.json。只提升视觉维度；剩余页面从acceptance.csv逐态提取，真实交互/后端/持久化/权限/live独立验收。",
       "acceptance": "同画布字体缩放逐片比较；批准偏差单列；不能以局部像素通过代替整项通过。"
     },
     {
@@ -228,7 +228,7 @@
         "P7-02",
         "P7-06"
       ],
-      "remaining": "12-02 已实现页面新建来源、地址/凭据密封提交、来源范围编辑、轮换/启停/回滚、稳定集群元数据编辑和 Worker 动态装载。真实隔离 OpenBao/TokenReview/Kubernetes/SQL 已验证首次采集、失败来源隔离、缺材料负面回执、轮换和重启恢复；浏览器及独立复审通过，均未部署。详见 docs/evidence/resource-service-closure-20261201/managed-source-closure.json。继续完成适用页面像素级验收、外部真实后端/硬件范围、只读组件检查、关联已有服务及受控补装，并统一制包后做 ARM64 安装验收；L04 整项保持 in_progress。",
+      "remaining": "页面新建来源、地址/凭据密封、范围维护、轮换/启停/回滚及动态 Worker 已实现。真实 OpenBao/TokenReview/Kubernetes 和 TLS VictoriaMetrics/VictoriaLogs 的受控范围、错误凭据、停用及重启验证见 docs/evidence/project-closeout-20261204/README.md；来源维护浏览器使用隔离材料保护器，真实 Transit 证据单列。用户确认暂无 Redfish/DeepFlow 后端，其 live 保持 not_verified。剩余只读组件检查、既有服务关联与受控补装适用场景、外部真实后端/硬件，以及新包 ARM64 安装验收；不重复已有闭环。",
       "acceptance": "登记不等于授权或可用；缺失/未知/无权限/不兼容分开；不接管第三方服务。"
     },
     {
@@ -293,7 +293,7 @@
       "tasks": [
         "P4-02"
       ],
-      "remaining": "业务服务四公共操作及受限成员选择器、稳定UID引用、负责人权限、不可变修订、幂等/并发/撤权/空服务范围，12组隔离原生HTTP回归通过；页面交互与五态视觉、资源详情/故障贯通、统一制包与ARM64验收待完成。源码含迁移81，当前主环境仍为已验收3c5包/迁移80。证据：docs/evidence/resource-service-closure-20261201/README.md。",
+      "remaining": "业务服务公共操作、受限成员选择、稳定 UID、负责人权限、不可变修订、幂等/并发/撤权/空服务范围已通过12组原生HTTP；五态像素及后续回归见 docs/evidence/ui-ownership-pixels-20261202 与 docs/evidence/ui-1to1-20261203/result.json。继续核验尚未覆盖的真实资源/故障归属场景及唯一新包安装，不重复已有五态与原生回归。当前主环境仍为3c5包/迁移80，新开发迁移见交付基线。",
       "acceptance": "与K8s Service区别；同名重建不误绑；成员选择受权限约束。"
     },
     {
@@ -316,7 +316,7 @@
         "P4-04",
         "P4-05"
       ],
-      "remaining": "复用九类Kubernetes配方和真实故障协作；补全状态/合拆/影响阅读适用动作、冻结证据、反例及回放准确性门禁。",
+      "remaining": "本批告警/故障81态视觉与原生摘要投影、冻结 RCA 授权、登记/恢复观测时钟和调查/审计身份绑定证据见 docs/evidence/project-closeout-20261204/result.json。继续补状态/合拆/影响阅读适用动作、冻结证据反例和回放准确性，并在真实运行与候选包中验收。视觉协议不提升真实模型、授权或持久化维度。",
       "acceptance": "不能误确认；来源缺失/冲突如实降级；RCA、模型解释与恢复事实分开。"
     },
     {
@@ -363,7 +363,7 @@
       "tasks": [
         "P6-02"
       ],
-      "remaining": "模板保存、不可变版本、结构参数、只读预览与双命名空间授权修复已通过真实SQL/HTTP生命周期及生产页面协议验收（three-task-review-fixes-20261203）。预览仅为建议，不自动填入或执行命令；后续完整页面视觉、实际运行环境与新发布包验收仍待完成。",
+      "remaining": "保存、不可变版本、结构参数、只读预览和双命名空间授权已通过SQL/HTTP生命周期（three-task-review-fixes-20261203）；本批模板六态及故障人工处置三态视觉见 docs/evidence/project-closeout-20261204/result.json。预览不自动填入或执行命令。剩余实际目标/运行矩阵及唯一新包验收，未覆盖页面以acceptance.csv为准。",
       "acceptance": "不自由拼接Shell；不自动填入/执行命令；目标、版本、权限和确认重新核对。"
     },
     {
@@ -388,7 +388,7 @@
       "tasks": [
         "P7-03"
       ],
-      "remaining": "渠道/路由/测试/三分回执/重试及静默、规则关联已通过隔离真实接收端原生会话与竞争回归；旧静默不得阻断新规则。整页视觉、真实客户通知端点及新发布包运行验收仍待完成。",
+      "remaining": "渠道、路由、受控测试、三分回执、重试、静默及规则关联已有原生会话/SQL/隔离TLS接收端和竞争回归；本批16态视觉与五次原生浏览器写入见 docs/evidence/project-closeout-20261204/result.json。浏览器材料保护器为fixture，真实通知Transit、客户通知端点及新包运行验收仍需完成。旧静默不得阻断新规则，超时仍未知。",
       "acceptance": "静默不改告警事实；秘密不回显；未知投递诚实标识；隔离接收端验证。"
     },
     {
@@ -10704,7 +10704,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-014/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=8;submit=1;confirm=0;local_stage=13;local=13;direct=8;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -10712,7 +10712,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-014",
-      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade)",
+      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-014; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -10746,7 +10746,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-015/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=3;submit=1;confirm=0;local_stage=8;local=8;direct=3;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -10754,7 +10754,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-015",
-      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade)",
+      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-015; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -11976,7 +11976,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-044/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=2;submit=1;confirm=0;local_stage=8;local=14;direct=2;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -11984,7 +11984,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-044",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-044; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -12022,7 +12022,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-045/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=1;submit=1;confirm=0;local_stage=8;local=14;direct=1;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -12030,7 +12030,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-045",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-045; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -12068,7 +12068,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-046/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=1;submit=1;confirm=0;local_stage=8;local=14;direct=1;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -12076,7 +12076,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-046",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-046; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -13432,7 +13432,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-076/SPEC.md",
       "baselineCapabilityAssessment": "open=8;prefetch=1;submit=2;confirm=0;local_stage=12;local=20;direct=1;adapt=1;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -13440,7 +13440,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-076",
-      "evidenceReferences": "evidence/gpt-history-recovery-r35/README.md (controlled history HTTP/authorization and separate live collection/archive evidence; no six-dimension promotion); ../../evidence/scope-history-combinations-20261109/ledger-coverage.json (真实调查运行与受限scope；全部故障协作/状态动作和运行态视觉未逐项验收；仅登记子动作，整片六维不提升);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "evidence/gpt-history-recovery-r35/README.md (controlled history HTTP/authorization and separate live collection/archive evidence; no six-dimension promotion); ../../evidence/scope-history-combinations-20261109/ledger-coverage.json (真实调查运行与受限scope；全部故障协作/状态动作和运行态视觉未逐项验收；仅登记子动作，整片六维不提升);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-076; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -13480,7 +13480,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-077/SPEC.md",
       "baselineCapabilityAssessment": "open=8;prefetch=1;submit=2;confirm=0;local_stage=12;local=20;direct=1;adapt=1;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -13488,7 +13488,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-077",
-      "evidenceReferences": "evidence/gpt-history-recovery-r35/README.md (controlled history HTTP/authorization and separate live collection/archive evidence; no six-dimension promotion); ../../evidence/scope-history-combinations-20261109/ledger-coverage.json (命名空间调查实际结果、同一旧故障旧来源复盘；全部协作/状态动作及视觉未逐项验收；仅登记子动作，整片六维不提升);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-followup-final.json (已归还认领，跟进任务持久化)",
+      "evidenceReferences": "evidence/gpt-history-recovery-r35/README.md (controlled history HTTP/authorization and separate live collection/archive evidence; no six-dimension promotion); ../../evidence/scope-history-combinations-20261109/ledger-coverage.json (命名空间调查实际结果、同一旧故障旧来源复盘；全部协作/状态动作及视觉未逐项验收；仅登记子动作，整片六维不提升);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-followup-final.json (已归还认领，跟进任务持久化);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-077; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -13519,7 +13519,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-078/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=4;submit=1;confirm=0;local_stage=3;local=4;direct=4;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -13527,7 +13527,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-078",
-      "evidenceReferences": "../../evidence/scope-history-combinations-20261109/ledger-coverage.json (固定版本/归档证据可读取且来源和权限重验；完整调查过程抽屉各动作/视觉未逐项验收；仅登记子动作，整片六维不提升);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/scope-history-combinations-20261109/ledger-coverage.json (固定版本/归档证据可读取且来源和权限重验；完整调查过程抽屉各动作/视觉未逐项验收；仅登记子动作，整片六维不提升);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-078; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -14386,7 +14386,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-099/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=5;submit=1;confirm=0;local_stage=8;local=8;direct=5;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -14394,7 +14394,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-099",
-      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade)",
+      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-099; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -14428,7 +14428,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-100/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=3;submit=1;confirm=0;local_stage=3;local=3;direct=3;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -14436,7 +14436,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-100",
-      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade)",
+      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-100; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -14680,7 +14680,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-106/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=2;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=1;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -14688,7 +14688,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-106",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-106; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -16501,7 +16501,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-151/SPEC.md",
       "baselineCapabilityAssessment": "open=2;prefetch=0;submit=0;confirm=1;local_stage=5;local=8;direct=0;adapt=0;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -16509,7 +16509,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-151",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-151; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -16540,7 +16540,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-152/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=0;submit=0;confirm=0;local_stage=5;local=6;direct=0;adapt=0;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -16548,7 +16548,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-152",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-152; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -16582,7 +16582,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-153/SPEC.md",
       "baselineCapabilityAssessment": "open=4;prefetch=0;submit=0;confirm=0;local_stage=5;local=9;direct=0;adapt=0;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -16590,7 +16590,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-153",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-153; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -16625,7 +16625,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-154/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=6;submit=1;confirm=0;local_stage=9;local=9;direct=6;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -16633,7 +16633,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-154",
-      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade)",
+      "evidenceReferences": "; evidence/gpt-native-deploy-r10/result.json (local configuration/auth branches only; no product dimension promoted); evidence/gpt-review-r11/result.json (source/local checks only; no six-dimension upgrade);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-154; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -16663,7 +16663,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-155/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=1;confirm=0;local_stage=6;local=7;direct=0;adapt=4;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -16671,7 +16671,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-155",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-155; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -16741,7 +16741,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-157/SPEC.md",
       "baselineCapabilityAssessment": "open=3;prefetch=0;submit=1;confirm=0;local_stage=2;local=5;direct=0;adapt=0;missing=1;primary=missing;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -16749,7 +16749,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-157",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-157; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -20603,7 +20603,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-251/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -20611,7 +20611,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-251",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-251; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -20640,7 +20640,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-252/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -20648,7 +20648,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-252",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-252; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -20689,7 +20689,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-253/SPEC.md",
       "baselineCapabilityAssessment": "open=7;prefetch=4;submit=2;confirm=0;local_stage=12;local=19;direct=4;adapt=0;missing=2;primary=missing;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -20697,7 +20697,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-253",
-      "evidenceReferences": "../../evidence/scope-history-combinations-20261109/ledger-coverage.json (真实故障到调查和证据统一入口；原型全部故障协作/状态动作及视觉未逐项验收；仅登记子动作，整片六维不提升);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/scope-history-combinations-20261109/ledger-coverage.json (真实故障到调查和证据统一入口；原型全部故障协作/状态动作及视觉未逐项验收；仅登记子动作，整片六维不提升);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-253; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -20736,7 +20736,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-254/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=0;submit=2;confirm=0;local_stage=9;local=15;direct=0;adapt=1;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -20744,7 +20744,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-254",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-254; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -20782,7 +20782,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-255/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=1;submit=1;confirm=0;local_stage=8;local=14;direct=1;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -20790,7 +20790,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-255",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-255; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -20820,7 +20820,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-256/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -20828,7 +20828,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-256",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-256; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -20858,7 +20858,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-257/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -20866,7 +20866,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-257",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-257; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -20904,7 +20904,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-258/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=2;submit=1;confirm=0;local_stage=8;local=14;direct=2;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -20912,7 +20912,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-258",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-258; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -20942,7 +20942,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-259/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -20950,7 +20950,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-259",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-259; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -20980,7 +20980,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-260/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=6;local=7;direct=0;adapt=3;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -20988,7 +20988,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-260",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-260; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21019,7 +21019,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-261/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21027,7 +21027,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-261",
-      "evidenceReferences": "../../evidence/scope-history-combinations-20261109/ledger-coverage.json (从真实故障携带上下文询问AI；原型特定资源/故障文案和视觉未按原切片对比；仅登记子动作，整片六维不提升)",
+      "evidenceReferences": "../../evidence/scope-history-combinations-20261109/ledger-coverage.json (从真实故障携带上下文询问AI；原型特定资源/故障文案和视觉未按原切片对比；仅登记子动作，整片六维不提升);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-261; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21060,7 +21060,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-262/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21068,7 +21068,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-262",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-262; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21097,7 +21097,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-263/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21105,7 +21105,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-263",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-263; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21145,7 +21145,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-264/SPEC.md",
       "baselineCapabilityAssessment": "open=8;prefetch=0;submit=2;confirm=0;local_stage=12;local=20;direct=0;adapt=0;missing=2;primary=missing;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21153,7 +21153,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-264",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-264; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21192,7 +21192,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-265/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=0;submit=2;confirm=0;local_stage=9;local=15;direct=0;adapt=1;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21200,7 +21200,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-265",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-265; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21237,7 +21237,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-266/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=0;submit=1;confirm=0;local_stage=8;local=14;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21245,7 +21245,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-266",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-266; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21275,7 +21275,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-267/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21283,7 +21283,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-267",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-267; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21313,7 +21313,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-268/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21321,7 +21321,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-268",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-268; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21359,7 +21359,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-269/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=1;submit=1;confirm=0;local_stage=8;local=14;direct=1;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21367,7 +21367,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-269",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-269; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21397,7 +21397,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-270/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21405,7 +21405,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-270",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-270; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21435,7 +21435,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-271/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=6;local=7;direct=0;adapt=3;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21443,7 +21443,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-271",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-271; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21474,7 +21474,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-272/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21482,7 +21482,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-272",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-272; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21515,7 +21515,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-273/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21523,7 +21523,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-273",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-273; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21552,7 +21552,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-274/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21560,7 +21560,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-274",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-274; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21601,7 +21601,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-275/SPEC.md",
       "baselineCapabilityAssessment": "open=7;prefetch=1;submit=2;confirm=0;local_stage=12;local=19;direct=1;adapt=0;missing=2;primary=missing;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21609,7 +21609,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-275",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-275; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21648,7 +21648,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-276/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=0;submit=2;confirm=0;local_stage=9;local=15;direct=0;adapt=1;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21656,7 +21656,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-276",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-276; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21693,7 +21693,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-277/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=0;submit=1;confirm=0;local_stage=8;local=14;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21701,7 +21701,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-277",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-277; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21731,7 +21731,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-278/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21739,7 +21739,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-278",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-278; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21769,7 +21769,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-279/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21777,7 +21777,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-279",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-279; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21815,7 +21815,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-280/SPEC.md",
       "baselineCapabilityAssessment": "open=6;prefetch=1;submit=1;confirm=0;local_stage=8;local=14;direct=1;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21823,7 +21823,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-280",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-280; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21853,7 +21853,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-281/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21861,7 +21861,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-281",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-281; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21891,7 +21891,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-282/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=6;local=7;direct=0;adapt=3;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21899,7 +21899,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-282",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-282; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -21930,7 +21930,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-283/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -21938,7 +21938,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-283",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-283; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -23059,7 +23059,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-310/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -23067,7 +23067,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-310",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-310; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -23108,7 +23108,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-311/SPEC.md",
       "baselineCapabilityAssessment": "open=7;prefetch=4;submit=2;confirm=0;local_stage=12;local=19;direct=4;adapt=1;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -23116,7 +23116,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-311",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-311; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -23158,7 +23158,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-312/SPEC.md",
       "baselineCapabilityAssessment": "open=7;prefetch=5;submit=2;confirm=0;local_stage=15;local=22;direct=0;adapt=6;missing=1;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -23166,7 +23166,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-312",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-graph-actions.json (缩放、重置、节点抽屉)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-graph-actions.json (缩放、重置、节点抽屉);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-312; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -23197,7 +23197,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-313/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=1;local_stage=3;local=4;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -23205,7 +23205,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-313",
-      "evidenceReferences": ";evidence/gpt-history-recovery-r35/README.md (controlled history HTTP/authorization and separate live collection/archive evidence; no six-dimension promotion);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": ";evidence/gpt-history-recovery-r35/README.md (controlled history HTTP/authorization and separate live collection/archive evidence; no six-dimension promotion);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-313; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -23235,7 +23235,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-314/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=5;local=5;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -23243,7 +23243,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-314",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-314; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -23879,7 +23879,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-330/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=2;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=1;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -23887,7 +23887,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-330",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-330; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24517,7 +24517,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-346/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24525,7 +24525,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-346",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-346; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24556,7 +24556,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-347/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24564,7 +24564,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-347",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-347; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24595,7 +24595,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-348/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=0;confirm=1;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24603,7 +24603,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-348",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-348; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24634,7 +24634,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-349/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24642,7 +24642,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-349",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-349; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24674,7 +24674,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-350/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24682,7 +24682,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-350",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-350; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24714,7 +24714,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-351/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24722,7 +24722,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-351",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-351; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24753,7 +24753,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-352/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24761,7 +24761,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-352",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-352; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24792,7 +24792,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-353/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24800,7 +24800,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-353",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-353; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24830,7 +24830,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-354/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=1;confirm=0;local_stage=4;local=5;direct=0;adapt=4;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24838,7 +24838,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-354",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-354; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24868,7 +24868,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-355/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=1;confirm=0;local_stage=4;local=5;direct=0;adapt=4;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24876,7 +24876,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-355",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-355; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24952,7 +24952,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-357/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=2;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=2;primary=missing;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -24960,7 +24960,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-357",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-357; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -24992,7 +24992,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-358/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=2;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=2;primary=missing;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -25000,7 +25000,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-358",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-358; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -25032,7 +25032,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-359/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=2;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=2;primary=missing;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -25040,7 +25040,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-359",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-359; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26438,7 +26438,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-394/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26446,7 +26446,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-394",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-394; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26475,7 +26475,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-395/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=0;confirm=0;local_stage=2;local=2;direct=0;adapt=0;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26483,7 +26483,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-395",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-395; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26513,7 +26513,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-396/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26521,7 +26521,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-396",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-396; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26551,7 +26551,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-397/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=4;local=5;direct=0;adapt=3;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26559,7 +26559,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-397",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-397; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26589,7 +26589,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-398/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=4;local=5;direct=0;adapt=3;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26597,7 +26597,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-398",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-398; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26628,7 +26628,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-399/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26636,7 +26636,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-399",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-399; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26667,7 +26667,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-400/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=2;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=1;primary=missing;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26675,7 +26675,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-400",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-400; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26714,7 +26714,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-401/SPEC.md",
       "baselineCapabilityAssessment": "open=8;prefetch=0;submit=1;confirm=0;local_stage=12;local=20;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26722,7 +26722,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-401",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-401; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26764,7 +26764,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-402/SPEC.md",
       "baselineCapabilityAssessment": "open=7;prefetch=1;submit=1;confirm=0;local_stage=12;local=19;direct=0;adapt=1;missing=1;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26772,7 +26772,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-402",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-pvc-node-read.json (准确 PVC 节点与故障返回)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-pvc-node-read.json (准确 PVC 节点与故障返回);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-402; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26811,7 +26811,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-403/SPEC.md",
       "baselineCapabilityAssessment": "open=8;prefetch=0;submit=1;confirm=0;local_stage=12;local=20;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26819,7 +26819,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-403",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-pvc-node-turns.json (真实 PVC 固定证据与同故障历史)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-pvc-node-turns.json (真实 PVC 固定证据与同故障历史);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-403; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26849,7 +26849,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-404/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=4;local=5;direct=0;adapt=3;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26857,7 +26857,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-404",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-404; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26887,7 +26887,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-405/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=4;local=5;direct=0;adapt=3;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26895,7 +26895,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-405",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-405; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26926,7 +26926,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-406/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26934,7 +26934,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-406",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-406; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -26965,7 +26965,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-407/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=2;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=1;primary=missing;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -26973,7 +26973,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-407",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-407; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -27012,7 +27012,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-408/SPEC.md",
       "baselineCapabilityAssessment": "open=8;prefetch=0;submit=1;confirm=0;local_stage=12;local=20;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -27020,7 +27020,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-408",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-408; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -27062,7 +27062,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-409/SPEC.md",
       "baselineCapabilityAssessment": "open=7;prefetch=1;submit=1;confirm=0;local_stage=12;local=19;direct=0;adapt=1;missing=1;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -27070,7 +27070,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-409",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-pvc-node-read.json (准确 Node 节点与故障返回)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-pvc-node-read.json (准确 Node 节点与故障返回);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-409; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -27109,7 +27109,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-410/SPEC.md",
       "baselineCapabilityAssessment": "open=8;prefetch=0;submit=1;confirm=0;local_stage=12;local=20;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -27117,7 +27117,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-410",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/node-investigation-after-archive.json (Node 正式引用与同故障历史)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/node-investigation-after-archive.json (Node 正式引用与同故障历史);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-410; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -27147,7 +27147,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-411/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=5;local=5;direct=0;adapt=0;missing=1;primary=missing;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -27155,7 +27155,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-411",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-411; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -27185,7 +27185,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-412/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=4;local=5;direct=0;adapt=3;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -27193,7 +27193,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-412",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-412; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -27223,7 +27223,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-413/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=3;submit=0;confirm=0;local_stage=4;local=5;direct=0;adapt=3;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -27231,7 +27231,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-413",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-413; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -27262,7 +27262,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-414/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -27270,7 +27270,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-414",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-414; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -27817,7 +27817,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-428/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=1;missing=0;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -27825,7 +27825,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-428",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-428; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -27858,7 +27858,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-429/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=0;submit=1;confirm=0;local_stage=3;local=4;direct=0;adapt=1;missing=0;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -27866,7 +27866,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-429",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-graph-actions.json (精确 UID 入口及同故障返回)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-graph-actions.json (精确 UID 入口及同故障返回);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-429; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -27897,7 +27897,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-430/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=1;local_stage=3;local=3;direct=1;adapt=1;missing=0;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -27905,7 +27905,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-430",
-      "evidenceReferences": ";evidence/gpt-history-recovery-r35/README.md (controlled history HTTP/authorization and separate live collection/archive evidence; no six-dimension promotion);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维)",
+      "evidenceReferences": ";evidence/gpt-history-recovery-r35/README.md (controlled history HTTP/authorization and separate live collection/archive evidence; no six-dimension promotion);../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-430; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28088,7 +28088,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-435/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28096,7 +28096,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-435",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-435; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28127,7 +28127,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-436/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28135,7 +28135,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-436",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-436; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28167,7 +28167,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-437/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28175,7 +28175,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-437",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-437; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28206,7 +28206,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-438/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28214,7 +28214,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-438",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-438; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28245,7 +28245,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-439/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=1;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=1;primary=direct;composite=no",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28253,7 +28253,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-439",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-439; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28283,7 +28283,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-440/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=2;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=2;primary=missing;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28291,7 +28291,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-440",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-440; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28323,7 +28323,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-441/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=2;confirm=0;local_stage=3;local=3;direct=0;adapt=0;missing=2;primary=missing;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28331,7 +28331,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-441",
-      "evidenceReferences": "",
+      "evidenceReferences": ";../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-441; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28835,7 +28835,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-454/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=0;submit=0;confirm=0;local_stage=3;local=4;direct=0;adapt=0;missing=0;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28843,7 +28843,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-454",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-pvc-node-read.json (准确 PVC 节点排查入口)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-pvc-node-read.json (准确 PVC 节点排查入口);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-454; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28875,7 +28875,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-455/SPEC.md",
       "baselineCapabilityAssessment": "open=1;prefetch=0;submit=0;confirm=0;local_stage=3;local=4;direct=0;adapt=0;missing=0;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28883,7 +28883,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-455",
-      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-pvc-node-read.json (准确 Node 节点排查入口)",
+      "evidenceReferences": "../../evidence/p405-focus-budget-20261109/README.md (重点/预算垂直链路现场；其余动作待收口，未提升整片六维);../../evidence/four-task-closure-20261110/live/incident-pvc-node-read.json (准确 Node 节点排查入口);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-455; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     },
@@ -28989,7 +28989,7 @@
       "prototypeReference": "ui-handoff/ops-platform-v1.2-20261020/slices/SL-458/SPEC.md",
       "baselineCapabilityAssessment": "open=0;prefetch=0;submit=2;confirm=0;local_stage=3;local=3;direct=0;adapt=2;missing=0;primary=direct;composite=yes",
       "dimensions": {
-        "visual": "not_verified",
+        "visual": "passed",
         "interaction": "not_verified",
         "api": "not_verified",
         "persistence": "not_verified",
@@ -28997,7 +28997,7 @@
         "live": "not_verified"
       },
       "statusAuthority": "docs/plans/ui-v12-replication-20261021/acceptance.csv#SL-458",
-      "evidenceReferences": ";../../evidence/four-task-closure-20261110/live/resource-session.json (真实页面 HTTP 201 与准确 UID)",
+      "evidenceReferences": ";../../evidence/four-task-closure-20261110/live/resource-session.json (真实页面 HTTP 201 与准确 UID);../../evidence/project-closeout-20261204/result.json (103-state independent safety-extension full-frame visual only; native and external live boundaries recorded separately)",
       "chainEvidence": "evidence/state-bindings.csv#SL-458; evidence/act-bindings.csv; evidence/form-bindings.csv; evidence/confirm-bindings.csv",
       "currentReleaseAcceptance": "not_reexecuted"
     }
